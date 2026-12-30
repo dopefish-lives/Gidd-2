@@ -3,7 +3,17 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
-This is a reconstruction from the project conversation, screenshots, historical development and playtest notes, and surviving puzzle files. The original book and both builds were unavailable for a direct comparison. The chapter structure is new. Use this file as the editable reference in the new project.
+## Recovery edition · playable baseline v0.0.92
+
+This book reconstructs the historical v0.0.140 target. The surviving .92 standalone has now been inspected and run. The later executable and original project remain unavailable. The chapters below preserve the handoff’s historical wording, including its original uncertainty markers. Use the [assessment](../RECOVERY.md), [release ledger](RELEASES.csv), [acceptance findings](REBUILD_CHECKS.csv) and [runtime catalog](../catalog-92.json) alongside them. The checkboxes remain the historical checklist. Track new findings in the CSVs.
+
+### Verified baseline differences
+
+- **02A** starts with Bo in the name getter. Bosse appears with Bea’s story threshold. The lander gives 4 scrap once. Bea’s pod gives 2. Repair checks 8 scrap and 2 biomass and consumes 2 of each, leaving 6 scrap at the threshold. This distinction was reproduced on seed 6.
+- **03–04** already has the eight default bindings and inventory continuation. Dirt, Wood and Scrap cap at 99, 3 and 8. Wood defaults to 3 × 1 and rotates. A log makes four shelves. A bucket costs one scrap. Filling switches items without debiting water. The tutorial uses one 45-second clock and yields three tomatoes. Portable crops and free pattern matching remain future restoration work.
+- **05–07** sells Dirt at 1 credit each. A full-pack inventory transaction already rejects an unplaceable kit without consuming copper. A 16 × 10 starting Verksta heats in 7 seconds or 5 lined. Ladders start at 65 px/s. Connected terrain ends at 704 m. The 420 m dive constants coexist. Seed 6 has twelve LIVE-A rooms. Hand recycling takes three strikes. Arc phase and reach precede the .140 art pass.
+- **08** already contains all 138 Bosse archive entries within 219 listed takes. Preserve the shipped audio and pause loop. No later regional music system was found.
+- **12** uses save version 1, build 45, inventory version 2. Restore rejects a different build. Keep upgrade tests separate from the current save round trip. Chapter 11 proposals and the later lore note remain outside .140.
 
 [01 Release history](#release-history) · [02 Arrival](#arrival) · [03 Controls and cargo](#controls-and-cargo) · [04 Crafting and food](#crafting-and-food) · [05 Industry](#industry) · [06 Rig and geology](#rig-and-geology) · [07 First kilometre](#first-kilometre) · [08 Scenery and sound](#scenery-and-sound) · [09 Second kilometre](#second-kilometre) · [10 Refrigeration](#refrigeration) · [11 Puzzle audit](#puzzle-audit) · [12 Restoration](#restoration)
 

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#090e18" />
+    <title>Gidd 2 · Short Rations</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin>{{script}}</script>
+    <style rel="stylesheet" crossorigin>{{style}}</style>
+  </head>
+  <body>
+    <main>
+      <canvas
+        aria-label="Sunlit mining outpost. E interacts. 1 chooses a build item. Click or tap to place it. Move with A and D or arrows. Hold against walls to drill. S drills down. Space jumps. W jumps, steps up, climbs, or drills a low ceiling from solid ground. E trades. Tab opens your backpack. Right-click dismantles ladders and platforms."
+      ></canvas>
+      <div id="blockTip" role="tooltip" hidden></div>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 42 32" fill="currentColor">
+            <path id="emblem" d="M0 29 14 3h7L7 29zm11 0L25 3h7L18 29zm11 0 10-19 4 7-3 6h6l3 6z" /></svg
+          >Gidd <span>2</span>
+        </div>
+        <div class="title" id="chapter">The saga continues</div>
+        <small>v0.0.92</small>
+        <nav>
+          <button id="openCodex" title="Field codex (C)" aria-label="Field codex" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="bookIcon" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h4"/></svg>
+          </button>
+          <button id="audio" aria-label="Mute" title="Mute (M)">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+              <path class="off" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <button id="pause" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 24 24" class="solid">
+              <path class="on" d="M6 4h4v16H6zm8 0h4v16h-4z" />
+              <path class="off" d="M6 4v16l14-8z" />
+            </svg>
+          </button>
+          <button
+            id="tune"
+            class="yellow"
+            aria-expanded="false"
+            aria-controls="panel"
+            title="Toggle tuning (T)"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9" />
+              <circle cx="9" cy="6" r="2" />
+              <circle cx="15" cy="12" r="2" />
+              <circle cx="10" cy="18" r="2" /></svg
+            ><span>Tuning</span>
+          </button>
+        </nav>
+      </header>
+      <button id="bag" title="Backpack (Tab)" aria-label="Backpack and crafting" hidden>
+        <svg viewBox="0 0 24 24"><path d="M9 5V3h6v2M5 10c0-7 14-7 14 0v11H5zM5 13h14M10 15h4" /></svg>
+        <span class="packKey">Pack · Tab</span><span id="cells"></span><b id="balance"></b>
+      </button>
+      <button id="codexUpdate" aria-controls="codex" aria-live="polite" aria-atomic="true" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookIcon" /></svg>
+        <span>Codex updated<b id="discovery"></b></span>
+        <kbd>C</kbd>
+      </button>
+      <section class="stats" aria-label="Run statistics">
+        <div>
+          <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 20h16" /></svg>Depth <b id="depth">0 m</b>
+        </div>
+        <div id="impacts" hidden>Damage <b id="damageTotal">0</b></div>
+      </section>
+      <div id="vitals" hidden>
+        <span id="health"></span><i><b id="lifebar"></b></i><strong id="region"></strong
+        ><span id="danger"></span>
+      </div>
+      <section id="tutorial" aria-label="Tutorial" hidden>
+        <div id="compass" hidden aria-hidden="true">
+          <svg viewBox="-28 -28 56 56">
+            <circle r="20" fill="#091929df" stroke="#102033" stroke-width="3" />
+            <circle r="20" stroke="#a8e3dd" stroke-width="1" />
+            <path d="M0 -19v3 M0 19v-3 M-19 0h3" stroke="#91babf" />
+            <path d="M25 0 -11 -11 -5 0 -11 11Z" fill="#ffb331" stroke="#131d29" stroke-width="4" />
+            <path d="M25 0 -11 -11 -5 0Z" fill="#fff2a1" stroke="none" />
+            <path d="M25 0 -11 -11 -5 0 -11 11Z" stroke="#ffdc61" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="task" aria-live="polite">
+          <div id="checklist" aria-label="Bo’s checklist" hidden><span>Shelter</span><span>Communication</span><span>Food</span></div>
+          <div id="objective"></div>
+          <div id="hint"></div>
+        </div>
+        <button id="taskAction" class="yellow" hidden><strong>E</strong><span id="actionName"></span></button>
+      </section>
+      <div id="planetName" hidden>Mellanland</div>
+      <section id="terminal" aria-label="Shipboard terminal" hidden>
+        <div class="crt">
+          <div class="transmission"><b>LIVE-D</b> PERSONNEL <span>RX / 02</span></div>
+          <div class="forms">
+            <div class="employee">TO: EMPLOYEE <b>0471</b><span>STATUS: APPROVED</span></div>
+            <div class="docTitle">Notice of promotion</div>
+            <div id="orderText"></div>
+            <div class="priorities">
+              <div>Operational priorities</div>
+              <ol>
+                <li><b>01</b>Extract precious minerals.</li>
+                <li><b>02</b>Recover valuable Live-A equipment.</li>
+                <li><b>03</b>Retrieve proprietary engineering plans.</li>
+                <li><b>04</b>Recover geological survey data.</li>
+                <li><b>05</b>Reclaim unused fuel and consumables.</li>
+                <li><b>06</b>Recover reusable packaging.</li>
+                <li><b>07</b>Recover Live-A personnel.</li>
+              </ol>
+            </div>
+            <div class="allocation">
+              <div>Personnel allocation</div>
+              <div>Your previous assignment was successfully completed without assistance.</div>
+              <div>We are pleased to confirm that this level of support will be maintained.</div>
+            </div>
+            <div class="placement">
+              <div><small>Additional staff</small><span id="additional">0000</span></div>
+              <div><small>Total team size</small><span id="assigned">0001</span></div>
+            </div>
+            <div class="staffResult">
+              <span class="staffBox"><span class="staffCheck" role="img" aria-label="Checked"></span></span>
+              <span>Minimum staffing requirements met.</span>
+            </div>
+          </div>
+          <div class="promotionActions">
+            <button id="land"><strong>E</strong> <em>Accept Promotion</em><span aria-hidden="true">▮</span></button>
+            <button id="decline" aria-haspopup="dialog" hidden>Decline Promotion</button>
+          </div>
+        </div>
+        <div class="hardware"><b>SVEA <i>84</i></b><span>FLYGDATOR</span><em>BO</em><i class="slots"></i><i class="led"></i></div>
+      </section>
+      <section id="radio" aria-label="Radio and dialogue" hidden>
+        <canvas id="portrait" width="56" height="56" aria-hidden="true"></canvas>
+        <div class="speech">
+          <div class="speaker" id="speaker"></div>
+          <div id="line" aria-live="polite"></div>
+        </div>
+        <button id="talk" class="yellow"><strong>E</strong><span id="reply">Lend a hand</span></button>
+      </section>
+      <section id="hotbar" aria-label="Hotbar" hidden></section>
+      <button id="skip">Skip to settlement →</button>
+      <button id="survey" hidden></button>
+      <div id="route" hidden></div>
+      <button id="call" hidden>Talk to Bea · E</button>
+      <div id="note" role="status" hidden></div>
+      <div id="paused" hidden>
+        <h1>Paused</h1>
+        <button class="yellow" id="resume">Resume</button>
+        <button id="pausedCodex" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="#228c90" d="M0 3h7v1h2V3h7v11H9v1H7v-1H0z"/>
+            <path fill="#acf9da" d="M1 2h5v1h1v9H6v-1H1zm14 0h-5v1H9v9h1v-1h5z"/>
+            <path fill="#4fc4ae" d="M2 5h4v1H2zm0 2h3v1H2zm8-2h4v1h-4zm0 2h3v1h-3z"/>
+          </svg>Field codex
+        </button>
+        <button id="showStatistics" aria-haspopup="dialog">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="#579fd3" d="M1 9h3v5H1zm5-4h3v9H6zm5-4h3v13h-3z"/>
+            <path fill="#adf5ff" d="M1 9h3v2H1zm5-4h3v2H6zm5-4h3v2h-3z"/>
+            <path fill="#345e89" d="M0 14h16v1H0z"/>
+          </svg>Statistics
+        </button>
+        <button id="showTrophies" aria-controls="trophies">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="#d87927" d="M3 1h10v1h3v5h-1v1h-3v1h-2v1H9v2h2v1h2v2H3v-2h2v-1h2v-2H6V9H4V8H1V7H0V2h3zm0 3H1v2h2zm10 0v2h2V4z" fill-rule="evenodd"/>
+            <path fill="#ffc143" d="M3 1h10v2h-1v4h-2v2H6V7H4V3H3zM7 9h1v4H5v-1h2zm-3 4h8v1H4z"/>
+            <path fill="#fff69c" d="M3 1h10v1H3zm2 2h2v4H5z"/>
+          </svg>Achievements
+        </button>
+        <section id="trophies" hidden></section>
+        <button id="backToPause" hidden>← Back to pause menu</button>
+      </div>
+      <aside id="panel" hidden>
+        <div class="heading">
+          Rig tuning<button id="close" title="Close tuning (Esc)" aria-label="Close tuning">×</button>
+        </div>
+        <div class="row"><button id="standard">Standard</button><button id="heavy">Heavy</button></div>
+        <button id="openArchive">Voice archive</button>
+        <div id="sliders"></div>
+        <label class="switch">Impact damage<input id="damage" type="checkbox" /></label>
+        <label class="switch">Hold jump for thrust<input id="thrust" type="checkbox" /></label>
+        <div class="row">
+          <button id="defaults">Restore defaults</button><button id="copy">Copy preset</button>
+        </div>
+        <textarea aria-label="Preset text" hidden readonly></textarea>
+      </aside>
+    </main>
+    <div id="controlsDock">
+      <button id="toggleKeys" aria-expanded="false" aria-controls="keyTray" aria-label="Show controls" title="Show controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+      </button>
+      <footer id="keyTray" hidden>
+        <div class="controls">
+          <div><button data-key="KeyA">A</button><button data-key="KeyD">D</button>Move</div>
+          <div><button data-key="Space">Space</button><button data-key="KeyW">W</button>Jump / Up</div>
+          <div><button data-key="KeyS">S</button>Down</div>
+          <div><button data-key="Digit1" aria-label="Select first hotbar slot">1</button>–8 Hotbar</div>
+          <div><button data-key="KeyB" aria-label="Place selected item">Place</button><span id="tool">Cabin</span></div>
+          <div class="hint">
+            <svg viewBox="0 0 24 24"><path d="M2 12h14m-5-5 5 5-5 5m10-13v16" /></svg>Click to place · Right-click
+            to dismantle
+          </div>
+        </div>
+        <button id="reset" title="New game (R)">
+          <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" /></svg>Reset <kbd>R</kbd>
+        </button>
+      </footer>
+    </div>
+    <dialog id="counter" aria-labelledby="counterTitle">
+      <div class="bar">
+        <canvas id="dealer" width="36" height="36" hidden></canvas>
+        <div class="intro">
+          <small id="eyebrow"></small>
+          <h2 id="counterTitle"></h2>
+        </div>
+        <button id="leave" aria-label="Close">×</button>
+      </div>
+      <div id="meter"></div>
+      <canvas id="shipping" width="300" height="62" aria-label="Orbital freight camera"></canvas>
+      <div id="shelves"></div>
+      <div id="receipt" role="status"></div>
+    </dialog>
+    <dialog id="voiceArchive" aria-labelledby="archiveTitle">
+      <div class="bar">
+        <div class="intro">
+          <small>Live-D · Radio check</small>
+          <h2 id="archiveTitle">Voice archive</h2>
+        </div>
+        <button id="archiveClose" aria-label="Close archive">×</button>
+      </div>
+      <div id="cast" role="group" aria-label="Speaker"></div>
+      <div class="deck">
+        <b id="tapeSide"></b><span id="playStatus" role="status"></span
+        ><button id="playSide">▶ Play all</button>
+      </div>
+      <div id="takes" aria-label="Voice recordings"></div>
+      <div class="mix">
+        <label for="voiceVolume">Voices</label
+        ><input id="voiceVolume" type="range" min="0" max="100" step="1" value="85" /><span
+          id="voiceLevel"
+        ></span
+        ><button id="archiveMute">Mute</button>
+      </div>
+    </dialog>
+    <dialog id="statistics" aria-labelledby="statisticsTitle">
+      <div class="bar">
+        <canvas width="56" height="56" aria-hidden="true"></canvas>
+        <div>0471 · BO RINGHOLM<h2 id="statisticsTitle">Statistics</h2></div>
+        <form method="dialog"><button autofocus>← Pause menu</button></form>
+      </div>
+      <div class="recordBody" tabindex="0"></div>
+    </dialog>
+    <dialog id="codex" aria-labelledby="codexTitle">
+      <div class="bar">
+        <div><div class="folio">0471 / FIELD NOTES</div><h2 id="codexTitle">Codex</h2></div>
+        <div id="codexCount"></div>
+        <button id="closeCodex" aria-label="Close codex" autofocus>×</button>
+      </div>
+      <div id="codexTabs" role="group" aria-label="Codex sections"></div>
+      <div id="codexBody">
+        <div id="codexIndex" role="group" aria-label="Entries"></div>
+        <article id="codexPage" aria-live="polite" tabindex="0"></article>
+      </div>
+    </dialog>
+    <dialog id="promotionError" role="alertdialog" aria-labelledby="errorTitle" aria-describedby="errorReason">
+      <form method="dialog">
+        <div id="errorTitle">LIVE-D / PERSONNEL ERROR</div>
+        <div id="errorReason">
+          <svg width="32" height="32" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path fill-rule="evenodd" d="M7 1h2v2h1v2h1v2h1v2h1v2h1v2h1v2H1v-2h1v-2h1V9h1V7h1V5h1V3h1zM7 5v5h2V5zm0 6v2h2v-2z"/>
+          </svg>
+          <span>Promotion is mandatory.</span>
+        </div>
+        <button autofocus>OK</button>
+      </form>
+    </dialog>
+    <dialog id="saga" aria-labelledby="sagaTitle">
+      <form method="dialog">
+        <p>Before he could dig, he had to learn to hop.</p>
+        <canvas width="208" height="80" aria-hidden="true"></canvas>
+        <p>From the creator of <em>Gnippoh</em> and <em>Gid</em> comes the stunning conclusion to a saga decades in the making.</p>
+        <div class="brand" id="sagaTitle">
+          <svg viewBox="0 0 42 32" aria-hidden="true"><use href="#emblem" /></svg>
+          Gidd <span>2</span>
+        </div>
+        <button class="yellow" autofocus><strong>E</strong> Begin</button>
+      </form>
+    </dialog>
+    <div id="unlocked" role="status" popover="manual" hidden>Achievement unlocked<b></b></div>
+  <pre hidden>Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></body>
+</html>

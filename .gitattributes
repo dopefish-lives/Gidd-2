@@ -1,0 +1,8 @@
+originals/* -text
+src/assets/** -text
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.md text eol=lf

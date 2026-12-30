@@ -1,50 +1,50 @@
-﻿Version,Historical README heading if known,Evidence,Change or comparison point,Section,New build findings
-0.0.92,,Listing,"Fallback HTML, about 9.79 MB. Inspect the opening, pod salvage, completed LIVE-A rooms, and existing inventory before rebuilding. No direct build inspection here.","02A, 12A",
-0.0.93,,Checks,"Remove the shifting cargo panel. Equip in toolbar, floating stack above UI, release outside to drop, Quest Log, and rotation feedback.",03A–B,
-0.0.94,,Checks,Add the chart-gated Map icon to Pause. Esc returns to pause.,03A,
-0.0.95,,Build,"Interactive Survey Map, 1–8 before Hand, equal-volume scoops and pours, and watering by left click. E still harvests.","03A, 04C",
-0.0.96,,Build,"Grow bed pattern, hotbar placement, independent irrigation, dismantling, and persistence. Tutorial beds share water.",04C,
-0.0.97,The old coal run,Record,"Abandoned mineshafts, coal, seed finds, and fuel choices. CoalRun, Roots, and Mineshaft artifact names.","05B, 07A",
-0.0.98,Harvest by hand,Record,Switch tomato harvest to Hand and left click. Keep watering on the equipped bucket.,04C,
-0.0.99,"Iron, steel, and crafting space",Checks,"Iron in existing workings, dense iron, steel bit, and capacity checks for crafted output. Recheck full-pack copper rungs.","04A, 06B",
-0.0.100,Craft by shape,Checks,"Infer 4 × 3 patterns, optional ghost guides, field recipes at bench, and unique shapes. Bucket changes to a V. Old checkpoint prompt still visible.",04A–B,
-0.0.101,Backpack shortcuts and supplies,Record,"Tab cycle, checkpoint guidance, single greenhouse foundation row, planks for shelves, 400/80/20 caps, and automatic stack continuation.","02B, 03, 04",
-0.0.102,Craft from stacks,Build,"Deposit stacks, add 1 per right click, craft the limiting number of sets, retain leftovers, and remove batch controls.",04A,
-0.0.103,,Build,"The Second Drill. Optional animal shortcut, answering knocks, and an upper bypass. Debug equipment and physics needed revision.",07B,
-0.0.104,,Build,"Revised chamber, falling and occupancy, richer seam, Room for Two adoption, fractured ceilings, and iron braces. Retire the explicit guide next.",07B–C,
-0.0.105,Bellstone,Mixed,"Replace the rhythm guide. Machine links, cloud, concealment, slower recycling, and charges appear around this pass.","05A, 07",
-0.0.106,Tomatoes on the hotbar,Record,Equip and left-click to eat. Nearby water rework makes drinks and returns the bucket.,04B,
-0.0.107,Drowned Works,Record,"Pump 04, water main, pressure hatch, pumps, pipes, and valves.",07C,
-0.0.108,Silver and the vibration sensor,Record,Refine silver to contacts. Craft a sensor. Check range bands and target completion.,07C,
-0.0.109,Dispatch Yard,Record,"Loader ride, optional board clue, and salvage after reading the archive and parking the loader.",07D,
-0.0.110,The first kilometre,Build,"New faults, lower Rift, mineral cores, Nia’s tip plan, and a 1,304 m floor.","06C, 07E",
-0.0.111,The first 100 m,Record,"Shallow outcrops, hatch routing, and 10 Dirt per credit. Shelf, Guide, Spill, and Verksta captures.","05C, 07A",
-0.0.112,Music for the descent,Record,First score. Descent audio and soundtrack archives survive as filenames. Verify the initial region count.,08D,
-0.0.113,A theme for every biome,Record,Each geological layer gets its own music. Select by actual column and depth.,08D,
-0.0.114,Town and Topsoil,Record,Randomize 3 arrangements per early region without repeating the previous play.,08D,
-0.0.115,Faster ladders,Checks,"W and S at 16 blocks/s, or 24 with the Ladder counterweight. Both directions tested on 300 m.",03C,
-0.0.116,Ladders carry cargo,Record,Pipe-enabled rungs and drag placement. Parallel shafts need an explicit link.,"03C, 05C",
-0.0.117,Drag to build,Checks,"Extend click-drag runs to blocks, platforms, pipes, and shelves. Revalidate on release.",03C,
-0.0.118,Drag to dismantle,Record,"Right-drag, Remove, or Shift + left-drag. Orange preview and tracked player-placed solids.",03C,
-0.0.119,,Record,Signal clip. Early timed surface failure. Superseded immediately by the story milestones.,08A,
-0.0.120,Surface signal,Record,Replace elapsed time with Nia’s arrival and the first and second survey filings.,08A,
-0.0.121,Piece Rate,Record,Add subtle landing faults and 2 industrial surface tracks.,"08A, 08D",
-0.0.122,Dead air,Record,"Underground broadcast station, directional recorded bird, violet cable, and 25 monitored destinations.",08C,
-0.0.123,Deadwood,Checks,"The third swing exposes a bare tree as it topples, even under a working sky.",08B,
-0.0.124,Ashfall,Record,"The industrial state has leafless trees, dead grass, and drifting ash.",08B,
-0.0.125,Soot moths,Record,"Ragged flying life and mutated, wilted flowers replace the healthy versions.",08B,
-0.0.126,Mill noise,Checks,"Industrial ambience and work effects for drill, cut, pickup, landing, and locker transfer.",08D,
-0.0.127,Across the lake,Record,"Five ambient calls, spatial variation, and replies across the meadow.",08E,
-0.0.128,Stuck on repeat,Checks,Synchronize 75 ms bird fragments to visual faults. Cut outdoor birds on collapse.,08E,
-0.0.129,The little boat,Checks,"Final-reveal poses, yellow ! markers, and optional conversations replace the automatic exchange.",08B,
-0.0.130,Channel 13,Record,SCENERY.EXE diagnostics and revised Finn dialogue about the mill.,08B,
-0.0.131,System sounds,Mixed,Retro error sequence. Keep green crowns in front and glitch foliage with the projection. Verify exact layering in a build.,08B,
-0.0.132,Back on the air,Record,Let the player restore the lake or cut back to the mill after the story reveal.,08C,
-0.0.133,Channel surfing,Record,Retune to other destinations. Recover the final artwork and controls separately.,08C,
-0.0.134,Sleeper to Åsby,Record,"Six arrangements for 24 remote channels, local effects, and the train on 18.",08C–D,
-0.0.135,Still on the clock,Record,"Extend to 2,104 m, add 3 LIVE-D stations, violet cables, service ladders, and the 2 km first crossing.",09A,
-0.0.136,Broken freight lines,Record,"Hanging gravel, a copper route, and 3 deep freight crossings with independent cases.","07A, 09B",
-0.0.137,Follow the seam,Record,"Connected ore acceleration, machine and fuel feedback, pinned plans, early guidance, and the 0471 slip.",09C,
-0.0.138,The refrigeration line,Build,"2,500 m survey, 3 refrigeration plants, physical ice, valves, and a 2,552 m floor. Timed runs exposed skipped rooms.","10A–B, 11C",
-0.0.139,Clock in,Checks,"DRAIN, ORE, SINK, lift parcel, interactive clock, and physical pipe discovery. Protect existing saves.",10C–E,
-0.0.140,,Mixed,"First-kilometre pass. Arc cues verified. Audit mentions wash, kiln, scales, dispatch, and alternative routes. Full layouts remain open.","06D, 07, 11",
+﻿Version,Historical README heading if known,Evidence,Change or comparison point,Section,Status,New build findings
+0.0.92,,Listing,"Fallback HTML, about 9.79 MB. Inspect the opening, pod salvage, completed LIVE-A rooms, and existing inventory before rebuilding. No direct build inspection here.","02A, 12A",Present,"Offline run and save round trip. Seed 6 has 12 LIVE-A rooms. 02 AE, 08 landing, 00 CC."
+0.0.93,,Checks,"Remove the shifting cargo panel. Equip in toolbar, floating stack above UI, release outside to drop, Quest Log, and rotation feedback.",03A–B,Partial,14 ag has movingParcel and rotation but cargoInfo still houses Equip and Rotate. 15 pack still includes Equipment.
+0.0.94,,Checks,Add the chart-gated Map icon to Pause. Esc returns to pause.,03A,Absent,18 KeyG checks chartAvailable. src/index.html paused controls lack a map button.
+0.0.95,,Build,"Interactive Survey Map, 1–8 before Hand, equal-volume scoops and pours, and watering by left click. E still harvests.","03A, 04C",Partial,"15 map has a static chart and color key. 03 SB has eight slots. 08 fillBucket changes item only, useField handles beds."
+0.0.96,,Build,"Grow bed pattern, hotbar placement, independent irrigation, dismantling, and persistence. Tutorial beds share water.",04C,Partial,"08 placeBed only accepts uV tutorial outlines. One growing timer, no independent bed recipe in 07."
+0.0.97,The old coal run,Record,"Abandoned mineshafts, coal, seed finds, and fuel choices. CoalRun, Roots, and Mineshaft artifact names.","05B, 07A",Absent,00 CC has no coal. 02 has utility rooms but no coal workings or shaft seed economy.
+0.0.98,Harvest by hand,Record,Switch tomato harvest to Hand and left click. Keep watering on the equipped bucket.,04C,Absent,08 useField handles harvest at the plot. 18 routes field interaction through E.
+0.0.99,"Iron, steel, and crafting space",Checks,"Iron in existing workings, dense iron, steel bit, and capacity checks for crafted output. Recheck full-pack copper rungs.","04A, 06B",Partial,No iron or steel in catalog. 00 fabricate passes direct full-pack and free-strip probes. Check recipe UI separately.
+0.0.100,Craft by shape,Checks,"Infer 4 × 3 patterns, optional ghost guides, field recipes at bench, and unique shapes. Bucket changes to a V. Old checkpoint prompt still visible.",04A–B,Partial,14 uses selected outlines. 08 bucket and 07 salvage both take one scrap. No inferred catalogue.
+0.0.101,Backpack shortcuts and supplies,Record,"Tab cycle, checkpoint guidance, single greenhouse foundation row, planks for shelves, 400/80/20 caps, and automatic stack continuation.","02B, 03, 04",Partial,00 add continues stacks. Caps are 99/3/8. 05 shelf uses wood. 18 Tab toggles pack. 08 retains checkpoint hint.
+0.0.102,Craft from stacks,Build,"Deposit stacks, add 1 per right click, craft the limiting number of sets, retain leftovers, and remove batch controls.",04A,Partial,14 can place one by right click with a limit per outline. Maximum batches control still present.
+0.0.103,,Build,"The Second Drill. Optional animal shortcut, answering knocks, and an upper bypass. Debug equipment and physics needed revision.",07B,Absent,"01 and 08 have no answering animal, gallery, or burrowing state."
+0.0.104,,Build,"Revised chamber, falling and occupancy, richer seam, Room for Two adoption, fractured ceilings, and iron braces. Retire the explicit guide next.",07B–C,Absent,08 save lacks adoption and roof states. 05 and 07 lack braces.
+0.0.105,Bellstone,Mixed,"Replace the rhythm guide. Machine links, cloud, concealment, slower recycling, and charges appear around this pass.","05A, 07",Partial,07 already has seismic charges. 18 QK recycles in three strikes. No Bellstone in 01 or 08. Attribution of ancillary changes uncertain.
+0.0.106,Tomatoes on the hotbar,Record,Equip and left-click to eat. Nearby water rework makes drinks and returns the bucket.,04B,Partial,08 eatTomato exists. 03 lacks tomato binding. 07 still consumes a filter with water.
+0.0.107,Drowned Works,Record,"Pump 04, water main, pressure hatch, pumps, pipes, and valves.",07C,Absent,"02 pump room is LIVE-A. No Pump 04 gauge, pressure hatch or plumbing kits in 05."
+0.0.108,Silver and the vibration sensor,Record,Refine silver to contacts. Craft a sensor. Check range bands and target completion.,07C,Absent,00 CC has no silver or contacts. No vibration sensor in 07.
+0.0.109,Dispatch Yard,Record,"Loader ride, optional board clue, and salvage after reading the archive and parking the loader.",07D,Absent,08 yardStart is the Verksta fixture. 02 dispatch rooms lack a rideable loader and archive route.
+0.0.110,The first kilometre,Build,"New faults, lower Rift, mineral cores, Nia’s tip plan, and a 1,304 m floor.","06C, 07E",Absent,01 _A.surface ends at 704. No deep core or tip in catalog.
+0.0.111,The first 100 m,Record,"Shallow outcrops, hatch routing, and 10 Dirt per credit. Shelf, Guide, Spill, and Verksta captures.","05C, 07A",Partial,08 prepareStores and shallow facilities exist. 00 Dirt price is one each and 08 freightQuote multiplies directly. Outcrop pass unconfirmed.
+0.0.112,Music for the descent,Record,First score. Descent audio and soundtrack archives survive as filenames. Verify the initial region count.,08D,Absent,17 pauseMusic plays a WAV. No descent score or mixer found.
+0.0.113,A theme for every biome,Record,Each geological layer gets its own music. Select by actual column and depth.,08D,Absent,01 layer data exists but 17 has no layer music routing.
+0.0.114,Town and Topsoil,Record,Randomize 3 arrangements per early region without repeating the previous play.,08D,Absent,17 lacks the surface and Topsoil arrangement pools.
+0.0.115,Faster ladders,Checks,"W and S at 16 blocks/s, or 24 with the Ladder counterweight. Both directions tested on 300 m.",03C,Partial,00 kQ is 65 px/s. 05 Do is 1.5. Counterweight exists at old speed.
+0.0.116,Ladders carry cargo,Record,Pipe-enabled rungs and drag placement. Parallel shafts need an explicit link.,"03C, 05C",Partial,05 routes uses construction pieces and linked tube. 00 ladders are separate. No rung routing or drag run.
+0.0.117,Drag to build,Checks,"Extend click-drag runs to blocks, platforms, pipes, and shelves. Revalidate on release.",03C,Absent,18 pointer handling places individual pieces. No dominant-axis or elbow run planner.
+0.0.118,Drag to dismantle,Record,"Right-drag, Remove, or Shift + left-drag. Orange preview and tracked player-placed solids.",03C,Absent,18 has single removal and recycling. No orange run or placement-origin tracking for reclamation.
+0.0.119,,Record,Signal clip. Early timed surface failure. Superseded immediately by the story milestones.,08A,Absent,"No timed failure in 08 or 16. Superseded prototype, omit."
+0.0.120,Surface signal,Record,Replace elapsed time with Nia’s arrival and the first and second survey filings.,08A,Absent,08 survey and Nia flags exist but no saved projection transition or filing queue.
+0.0.121,Piece Rate,Record,Add subtle landing faults and 2 industrial surface tracks.,"08A, 08D",Absent,16 landing and 17 sound lack synchronized faults and industrial score.
+0.0.122,Dead air,Record,"Underground broadcast station, directional recorded bird, violet cable, and 25 monitored destinations.",08C,Absent,02 room kinds lack a broadcast room. No monitor bank or directional loop in 16–17.
+0.0.123,Deadwood,Checks,"The third swing exposes a bare tree as it topples, even under a working sky.",08B,Partial,08 swingAxe fells on third strike. fell credits wood immediately. No separate reveal of dead crown found.
+0.0.124,Ashfall,Record,"The industrial state has leafless trees, dead grass, and drifting ash.",08B,Absent,"10 and 16 lack a worksite switch, industrial plants and ash state."
+0.0.125,Soot moths,Record,"Ragged flying life and mutated, wilted flowers replace the healthy versions.",08B,Absent,No worksite-specific moth or flower variants in 10 and 16.
+0.0.126,Mill noise,Checks,"Industrial ambience and work effects for drill, cut, pickup, landing, and locker transfer.",08D,Partial,17 has work effects. No industrial mix or mill ambience.
+0.0.127,Across the lake,Record,"Five ambient calls, spatial variation, and replies across the meadow.",08E,Partial,11 contains bird.mp3. No five-call meadow system with replies found in 17.
+0.0.128,Stuck on repeat,Checks,Synchronize 75 ms bird fragments to visual faults. Cut outdoor birds on collapse.,08E,Absent,11 and 17 lack survey-synced bird repeats and collapse cutoff.
+0.0.129,The little boat,Checks,"Final-reveal poses, yellow ! markers, and optional conversations replace the automatic exchange.",08B,Absent,02 conversations exist without collapse reactions or unread reveal flags in 08.
+0.0.130,Channel 13,Record,SCENERY.EXE diagnostics and revised Finn dialogue about the mill.,08B,Absent,No SCENERY.EXE diagnostics in 16 or mill exchange in 02.
+0.0.131,System sounds,Mixed,Retro error sequence. Keep green crowns in front and glitch foliage with the projection. Verify exact layering in a build.,08B,Absent,17 lacks the failure sequence. 10 has tree art without projection compositing. Historical layering uncertain.
+0.0.132,Back on the air,Record,Let the player restore the lake or cut back to the mill after the story reveal.,08C,Absent,08 has no saved receiver or choice between lake and mill.
+0.0.133,Channel surfing,Record,Retune to other destinations. Recover the final artwork and controls separately.,08C,Absent,No tuning catalogue or destination views in 16. Exact later art unknown.
+0.0.134,Sleeper to Åsby,Record,"Six arrangements for 24 remote channels, local effects, and the train on 18.",08C–D,Absent,No Åsby train in 16 or remote mixes in 17.
+0.0.135,Still on the clock,Record,"Extend to 2,104 m, add 3 LIVE-D stations, violet cables, service ladders, and the 2 km first crossing.",09A,Absent,01 bottom 704. 02 contains no D-series stations. 08 has no 2 km flag.
+0.0.136,Broken freight lines,Record,"Hanging gravel, a copper route, and 3 deep freight crossings with independent cases.","07A, 09B",Absent,01 lacks hanging-gravel encounter and cannot generate return crossings. 08 has no separate freight case flags.
+0.0.137,Follow the seam,Record,"Connected ore acceleration, machine and fuel feedback, pinned plans, early guidance, and the 0471 slip.",09C,Absent,"00 excavate has per-face timing. No seam streak, pinned plan or lift slip in 08 and 15–16."
+0.0.138,The refrigeration line,Build,"2,500 m survey, 3 refrigeration plants, physical ice, valves, and a 2,552 m floor. Timed runs exposed skipped rooms.","10A–B, 11C",Absent,01 lacks Lower Norrsken. 06 liquid simulation has no freeze cycle. 08 lacks plant state.
+0.0.139,Clock in,Checks,"DRAIN, ORE, SINK, lift parcel, interactive clock, and physical pipe discovery. Protect existing saves.",10C–E,Absent,"08 lacks parcel, punch and listen flags. 16 lacks DRAIN, ORE and SINK route signs."
+0.0.140,,Mixed,"First-kilometre pass. Arc cues verified. Audit mentions wash, kiln, scales, dispatch, and alternative routes. Full layouts remain open.","06D, 07, 11",Partial,01 cQ and 10 use 56/81 percent and violet beam. Later warning art absent. Full room scripts and scope unknown.

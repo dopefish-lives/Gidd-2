@@ -1,0 +1,62 @@
+"""Use only in-memory HTTP responses and temporary Chromium profiles."""
+import json, shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+def run(browser, path, save=None):
+    ctx = browser.new_context(offline=True, viewport={'width':1280,'height':720})
+    p = ctx.new_page()
+    p.set_default_timeout(10000)
+    errors = []
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    url = 'http://localhost/index.html'
+    def respond(route):
+        if route.request.url == url:
+            route.fulfill(path=path)
+        else:
+            errors.append(route.request.url)
+            route.abort()
+    p.route('**/*', respond)
+    p.goto(url)
+    p.locator('#saga').wait_for()
+    p.evaluate('document.fonts.ready')
+    css = p.evaluate('Array.from(document.styleSheets[0].cssRules,r=>r.cssText)')
+    assert p.locator('main>canvas').evaluate('e=>[e.width,e.height]') == [672,378]
+    p.keyboard.press('e')
+    p.locator('#skip').wait_for()
+    assert 'v0.0.92' in p.locator('body').inner_text()
+    p.keyboard.press('e')
+    p.get_by_text('Notice of promotion',exact=False).first.wait_for()
+    p.locator('#skip').click()
+    p.locator('#hotbar').wait_for()
+    p.keyboard.press('Tab')
+    button = lambda name:p.get_by_role('button',name=name,exact=True)
+    if save:
+        with p.expect_file_chooser() as chooser:
+            button('Import save').click()
+        chooser.value.set_files({'name':'test.json','mimeType':'application/json','buffer':save})
+        button('Load this shift').click()
+        p.locator('#dealer').wait_for(state='hidden')
+        p.keyboard.press('Tab')
+    with p.expect_download() as dl:
+        button('Export save').click()
+    data = dl.value.path().read_bytes()
+    obj = json.loads(data)
+    assert (obj['version'],obj['build'],obj['inventoryVersion']) == (1,45,2)
+    if save:
+        for key in ('groveSeed','hotbar','collected','stage','credits','levels','hp','beds'):
+            assert obj[key]==json.loads(save)[key],key
+    assert not errors,errors
+    print(path, 'export',len(data),'bytes, seed',obj['groveSeed'])
+    ctx.close()
+    return data,css
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    original=Path('originals/Gidd-2-0.0.92.html')
+    built=Path('dist')/original.name
+    save,css=run(browser,original)
+    result,styles=run(browser,built,save)
+    assert styles==css,[(i,a[:90],b[:90]) for i,(a,b) in enumerate(zip(styles,css)) if a!=b][:3]
+    run(browser,original,result)
+    browser.close()

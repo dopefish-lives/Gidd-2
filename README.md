@@ -1,0 +1,32 @@
+# Gidd 2 · Short Rations
+
+Recovered v0.0.92. [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+
+## Play and edit
+
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.92.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.92.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+
+E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab opens the backpack, G the unlocked map, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
+
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. R contains destructive playtest starts. Export first. Storage is per browser origin and shared with builds using the same key. Neither backup format captures browser storage.
+
+## Source boundaries
+
+- `src/index.html` retains markup, SVG, credits and license text. The builder fills script and style placeholders. Edit the numbered JS files in lexical order. They share one module scope. Names like NA are shipped symbols. See the [source guide](docs/RECOVERY.md). Keep asset tokens intact.
+- `src/assets.csv` maps each asset path to MIME type, size and digest. Files under `src/assets` are exact decodes. The catalog is a test snapshot. Edit game data in JS.
+- `originals` is the permanent evidence copy. `python3 tools/game.py extract` creates an optional new raw directory and verifies byte-identical assembly. It refuses to overwrite an existing directory. Never copy raw over src.
+- The one-time JS formatting used Prettier 3.5.3 with default settings. The 19 source sections follow top-level boundaries. CSS has line breaks after rules. No formatter runs during builds.
+
+## Verify
+
+`make check` builds and verifies the handoff, hashes, lossless raw extraction and ledger coverage. For `make test`, install Python Playwright with `python3 -m pip install -r requirements-test.txt` in a virtual environment and use system Chromium on PATH or `python3 -m playwright install chromium`. Tests use isolated profiles. Run without Python optimization.
+
+`tests/browser.py` drives the unmodified pages. `tests/catalog.py` injects probe.js only into in-memory test responses. Its committed reference comes from the original. Preserve this checkpoint and branch future expected changes explicitly when mechanics diverge.
+
+## Recover independently
+
+1. Download the source ZIP, Git bundle, HTML and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-<id>.bundle gidd` for full history. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. No remote or automatic external replication is configured.
+
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The historical .140 target is still outstanding.

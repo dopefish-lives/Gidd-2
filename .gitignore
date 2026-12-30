@@ -1,0 +1,8 @@
+/raw/
+/dist/
+/backups/
+/saves/
+Gidd-2-shift*.json
+__pycache__/
+.venv/
+node_modules/

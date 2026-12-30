@@ -1,0 +1,1385 @@
+const f = (E) => document.getElementById(E),
+  MA = new _a(document.querySelector("canvas")),
+  VK = f("shipping").getContext("2d"),
+  PE = f("blockTip");
+function qK() {
+  const E = MA.pointer,
+    A =
+      E && !k.scene && !MA.moment && !zA && !EA.open && !nE.open && !sV.open
+        ? BK(MA.worldPoint(E.x, E.y))
+        : "";
+  (PE.hidden = !A),
+    !(!E || !A) &&
+      (PE.textContent !== A && tM(PE, A),
+      (PE.style.left =
+        Math.min(E.x + 15, innerWidth - PE.offsetWidth - 6) + "px"),
+      (PE.style.top = (E.y < 40 ? E.y + 20 : E.y - 34) + "px"));
+}
+const hA = new AK(),
+  cV = new sa(hA),
+  xC = oY();
+let qi = !1;
+const bg = ma((E) => {
+    E && xC("box"), kq("dll");
+  }, yM),
+  FE = new wG();
+function pM() {
+  const E = !EA.open && !nE.open && !sV.open && !document.hidden;
+  if (
+    (hA.pauseMusic(qi && zA && E, () => xC("beat")),
+    zA || !E || hA.muted || !hA.context)
+  ) {
+    FE.stop();
+    return;
+  }
+  k.beaFlight
+    ? FE.sync(hA.context, xi, k.beaTime, cV.volume)
+    : k.story
+      ? FE.sync(hA.context, fV[k.story.id].sounds, k.story.time, cV.volume)
+      : k.crash && !k.inOrbit
+        ? FE.sync(hA.context, fV.promotion.sounds, JE - k.crash, cV.volume)
+        : FE.stop();
+}
+let TM = new zD(),
+  jM = !1;
+function rE(E) {
+  k.beginStory(E) && (Vq(), cV.stop(), SA(""), yA());
+}
+function kq(E) {
+  k.story ||
+    k.beaFlight ||
+    ((E === "rant" || E === "shout") && TM.recovered(), cV.play(E));
+}
+const xB = f("saga"),
+  Ei = "gidd-2/connected-" + uQ;
+let k = NA.landing(),
+  rC = !0,
+  oM,
+  ZM = !0,
+  sQ = 0;
+try {
+  const E = localStorage.getItem(Ei);
+  E &&
+    ((k = NA.restore(E, Date.now())), (rC = !1), (jM = !!k.awayReport), yA());
+} catch {
+  ZM = !1;
+}
+function yA() {
+  if (ZM)
+    try {
+      localStorage.setItem(Ei, k.serialize(oM ?? Date.now()));
+    } catch {
+      ZM = !1;
+    }
+}
+window.addEventListener("pagehide", yA);
+function bA(E) {
+  if (zA || EA.open || MA.moment) return;
+  if ((Vq(), f("panel").hidden || dg(), SA(""), E === "locker")) {
+    const g = k.openLocker();
+    if (!g) return;
+    hA.mechanism(g.grid.size ? "doors" : "hinge"), yA();
+  }
+  Xi(k, E) && yA();
+  const A = jG(k, E);
+  A && kq(A);
+  let V = -1 / 0,
+    q = k.credits;
+  za(
+    k,
+    E,
+    (g) => {
+      yA(),
+        g === "pulse" &&
+          (MA.sounding(k),
+          hA.sounding(),
+          SA("Survey complete · " + fB + " m · G for map")),
+        E === "buyer" &&
+          k.credits > q &&
+          ((q = k.credits), (MA.freightTime = 0), hA.boost());
+      const M = performance.now();
+      g !== "cargo" &&
+        E !== "pack" &&
+        M - V > (g ? 65 : 130) &&
+        (g ? hA.build(!1, g === "lift") : hA.chime(), (V = M)),
+        gV(),
+        EA.open || (MA.reset(), MA.effects(k), MA.draw(k, 0));
+    },
+    oK,
+    ZM,
+    oi,
+    kq,
+    (g, M) => hA.cargo(g, M),
+    () => {
+      cV.stop(), f("bootPC").focus({ preventScroll: !0 }), bg.boot();
+    },
+    nC,
+    ZV,
+  );
+}
+f("leave").onclick = () => EA.close();
+EA.addEventListener("close", gV);
+f("survey").onclick = () => bA("map");
+f("bag").onclick = () => bA("pack");
+const zM = f("skip"),
+  pI = 0.78;
+let Ag;
+function gi() {
+  (Ag = void 0), zM.style.removeProperty("--held");
+}
+function Mi() {
+  zA ||
+    !k.scene ||
+    k.inOrbit ||
+    (Vq(), cV.stop(), k.skipScene(), FE.stop(), yA(), gV(), MA.draw(k, YA));
+}
+zM.onclick = () => {
+  if (!zA) {
+    if (k.scene && !k.inOrbit) return Mi();
+    k.stage === "offer" &&
+      (Vq(), cV.stop(), k.skipIntro(), (DV = !1), gV(), MA.draw(k, 0), yA());
+  }
+};
+let zA = !1;
+const ZV = { ...LM },
+  xM = new Set(),
+  rB = new Map();
+let rM = !1,
+  yB = !1;
+const Eq = (E) => xM.has(E) || [...rB.values()].includes(E),
+  EK = [
+    "KeyB",
+    ...Array.from({ length: 8 }, (E, A) => "Digit" + (A + 1)),
+    "KeyW",
+    "KeyA",
+    "KeyD",
+    "KeyS",
+    "Space",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowDown",
+    "ArrowUp",
+  ],
+  wg = () => Eq("Space"),
+  qB = f("toggleKeys"),
+  EB = f("keyTray");
+qB.onclick = () => {
+  (EB.hidden = !EB.hidden),
+    qB.setAttribute("aria-expanded", String(!EB.hidden)),
+    (qB.ariaLabel = qB.title = EB.hidden ? "Show controls" : "Hide controls");
+};
+const aQ = f("hotbar");
+function yC(E) {
+  if (!E) return bA("pack");
+  if (!dB(k, E)) {
+    SA(uB[E] + " · None in backpack");
+    return;
+  }
+  (k.tool = E), SA(""), gV(), yA();
+}
+function gK(E = 1) {
+  const A = _i(k);
+  if (!A.length) return;
+  const V = A.indexOf(k.tool);
+  yC(A[V < 0 ? 0 : (V + E + A.length) % A.length]);
+}
+window.addEventListener(
+  "wheel",
+  (E) => {
+    k.scene ||
+      zA ||
+      sV.open ||
+      EA.open ||
+      E.ctrlKey ||
+      !E.deltaY ||
+      !f("panel").hidden ||
+      k.tools.length < 2 ||
+      (E.preventDefault(), gK(Math.sign(E.deltaY)));
+  },
+  { passive: !1 },
+);
+const LC = document.querySelectorAll("[data-key]"),
+  hE = f("portrait");
+let TI = 0,
+  jI = !1;
+function MK(E) {
+  if (((hE.hidden = E !== "Bea" && E !== "Nia" && E !== "Bosse"), hE.hidden))
+    return;
+  const A = hE.dataset.speaker !== E;
+  if (
+    (A && ((hE.dataset.speaker = E), (hE.width = hE.height = 56), (TI = MA.t)),
+    E === "Bosse")
+  ) {
+    const V = (MA.t - TI) % 3.1 > 2.96;
+    (A || V !== jI) && jC(hE.getContext("2d"), V), (jI = V);
+  } else if (A) {
+    const V = hE.getContext("2d");
+    E === "Nia" ? TC(V, !0) : ro(V);
+  }
+}
+let DV = k.stage !== "done",
+  SM = !1,
+  LB = 0,
+  YB = 0;
+function SA(E) {
+  kV("note", E), (f("note").hidden = !E), (YB = E ? 1.35 : 0);
+}
+function Bi(E) {
+  const A = k.nearbyTree;
+  if (
+    A &&
+    (k.solo || !DV) &&
+    Math.abs(E.x - A.column) <= 1 &&
+    E.y < A.row &&
+    E.y >= A.row - 5
+  )
+    return A;
+}
+function BK(E) {
+  const A = hG(k, E, MA.t, MA.freightTime);
+  if (A || k.inMine) return A;
+  const V = JG(k, E, MA.t);
+  if (!V || typeof V == "string") return V ?? "";
+  const q = Bi({ x: Math.floor(E.x / Y), y: Math.floor(E.y / Y) });
+  return q === V && !k.chopping
+    ? "Tree · Hold left click · " + ko(q) + " wood"
+    : "Tree";
+}
+let eC;
+function Qi() {
+  (eC = void 0), (k.chopping = void 0);
+}
+for (const E of ["pointerup", "pointercancel", "lostpointercapture"])
+  MA.canvas.addEventListener(E, (A) => {
+    eC === A.pointerId && Qi(),
+      MA.recycling?.pointer === A.pointerId && (MA.recycling = void 0);
+  });
+function QK(E) {
+  const A = MA.recycling;
+  if (!A) return;
+  const { cell: V, target: q } = A,
+    g = AE(k, V);
+  if (
+    E ||
+    !UC(k) ||
+    k.scene ||
+    !g ||
+    g.room !== q.room ||
+    g.pod !== q.pod ||
+    !hC(k, V)
+  ) {
+    MA.recycling = void 0;
+    return;
+  }
+  const M = Math.floor(A.hits);
+  if (
+    ((A.hits += YA * BC(ZV, eB(k.levels.drill, k.career.link))),
+    Math.floor(A.hits) === M)
+  )
+    return;
+  const B = (V.x + 0.5) * Y,
+    Q = (V.y + 0.5) * Y;
+  (k.facing = B < k.x ? -1 : 1),
+    k.events.push({
+      type: "chip",
+      x: B,
+      y: Q,
+      force: 1,
+      dir: k.facing,
+      upwards: !1,
+    }),
+    A.hits >= 3 && ((MA.recycling = void 0), hq(V, !1, !0));
+}
+function $Q(E) {
+  SA(""), Vq(), cV.stop(), (MA.moment = { kind: E, time: 0 }), yA(), gV();
+}
+function CK() {
+  const E = MA.moment,
+    A = E.time;
+  E.time += YA;
+  for (const [V, q] of ei[E.kind])
+    A >= V ||
+      V > E.time ||
+      (q === "mast" ? kq(q) : hA.mechanism(q),
+      (q === "lock" || q === "doors" || q === "slam") && (MA.shake = 2.3));
+  E.time >= Eo[E.kind] && Ci();
+}
+function Ci() {
+  MA.moment?.kind === "cabin" && SA("Cabin built · No signal"),
+    (MA.moment = void 0),
+    Vq(),
+    rE(sC(k)),
+    yA();
+}
+function Kg(E) {
+  if (zA) return;
+  if (MA.moment) {
+    MA.moment.kind === "cabin" && Ci();
+    return;
+  }
+  if (k.scene) {
+    if (k.inOrbit && VE && !VE.done) {
+      VE.finish();
+      return;
+    }
+    k.inOrbit
+      ? k.setDown() && (Vq(), cV.stop(), hA.boost(), yA(), gV())
+      : (k.advanceCall(),
+        k.scene || (Vq(), cV.stop()),
+        FE.stop(),
+        pM(),
+        gV(),
+        yA());
+    return;
+  }
+  if (k.chopping) return;
+  if (!DV && k.lockerAction) return bA("locker");
+  const A = k.nearbyStorage();
+  if (!DV && A && !k.fieldAction && !k.atStop)
+    return (k.storageAccess = A), bA("warehouse");
+  if (
+    k.atBench &&
+    (["saw", "assemble"].includes(k.stage) || (!DV && k.stage === "done"))
+  )
+    return (k.benchAccess = E ?? k.bench), bA("bench");
+  if (k.solo) {
+    if (k.houseReady) return hq();
+    if (k.sheltered && !k.broadcasting && k.atMast && !k.inspectedMast)
+      rE("serial"), gV();
+    else if (k.repairMast()) $Q("mast");
+    else if (k.searchStores()) $Q(k.pantry === "seeds" ? "locker" : "hatch");
+    else if (k.signal()) Vq(), cV.stop(), pM(), yA(), gV();
+    else if (k.atDesk) return bA("quarters");
+    return;
+  }
+  if (k.atDesk && k.stage !== "done" && !k.nearBea) return bA("quarters");
+  if (k.stage === "done") {
+    if (!DV && k.fieldAction) {
+      const V = k.useField();
+      SA(V),
+        V.includes("Lockers dismantled")
+          ? hA.mechanism("doors")
+          : (V.startsWith("+") || V.startsWith("Watered")) && hA.chime(),
+        yA(),
+        gV();
+      return;
+    }
+    if (!DV && k.atStop) return bA("lift");
+    if (!DV && k.chartAvailable) {
+      if (k.atWreck) return bA("wreck");
+      if (k.atStation && !k.logged) return bA("relay");
+      if (k.atLift) return bA("lift");
+      if (k.inMine) return SA(k.toLift + " · Return on foot");
+    }
+    if (!DV && k.site) return bA(k.site);
+    (DV || k.atBea) && ((DV = !DV), (SM = DV), DV && kq(TM.visit(k)));
+  } else
+    k.interact() &&
+      (k.walking ? rE("sure") : rE("water"), yA(), (DV = !0), hA.chime());
+  gV();
+}
+function kV(E, A) {
+  const V = f(E);
+  V.textContent !== A && (V.textContent = A);
+}
+function IK(E) {
+  const A = f("hint");
+  if (A.textContent === E) return;
+  const V = E.split(/\b(Tab|[WASD1])\b/);
+  A.replaceChildren(
+    ...V.map((q, g) => {
+      if (g % 2 === 0) return q;
+      const M = document.createElement("kbd");
+      return (M.textContent = q), M;
+    }),
+  );
+}
+const ZI = f("compass");
+let VE;
+function gV() {
+  !k.scene && !EA.open && DV && !SM && rE(Li(k));
+  const E = Ha(k);
+  (ZI.hidden = E === void 0), E !== void 0 && (ZI.style.rotate = E + "rad");
+  const A = k.knowsLadders,
+    V = DV && !SM && !MA.moment ? ua(k) : void 0,
+    q = !!V?.action && k.solo;
+  f("tutorial").classList.toggle("nearby", q),
+    q &&
+      f("tutorial").style.setProperty(
+        "--actor",
+        (100 * (k.x - MA.camX)) / MA.canvas.width + "%",
+      ),
+    (f("tutorial").hidden = !V);
+  const g = f("checklist");
+  if (((g.hidden = !k.solo), V && k.solo)) {
+    const w = k.broadcasting ? 2 : k.sheltered ? 1 : 0;
+    Array.from(g.children).forEach((D, G) => {
+      D.classList.toggle("checked", G < w),
+        D.classList.toggle("current", G === w);
+    });
+  }
+  kV("objective", V?.title ?? ""),
+    IK(V?.hint ?? ""),
+    kV("actionName", V?.action ?? ""),
+    (f("taskAction").hidden = !V?.action);
+  const M = k.scene || (!MA.moment && DV) ? da(k, SM) : void 0;
+  (f("planetName").hidden = f("terminal").hidden = !k.inOrbit),
+    (f("radio").hidden = !M || k.inOrbit),
+    (aQ.hidden =
+      zA ||
+      k.solo ||
+      k.scene ||
+      !!MA.moment ||
+      EA.open ||
+      sV.open ||
+      nE.open ||
+      (k.tools.length === 1 && k.tool === "dirt")),
+    aQ.hidden || eD(aQ, k, (w, D) => yC(D)),
+    f("radio").classList.toggle("machineText", M?.speaker === "Live-D"),
+    kV("chapter", k.inOrbit ? "The saga continues" : "Short Rations"),
+    kV("speaker", M?.speaker === "Bosse" ? k.playerName : (M?.speaker ?? "")),
+    MK(M?.speaker);
+  const B = M?.line ?? "";
+  k.inOrbit
+    ? (VE ??= nG(B, (w) => hA.terminal(w)))
+    : (VE?.finish(), (VE = void 0), kV("line", B)),
+    kV("reply", M?.reply ?? ""),
+    (f("talk").hidden = !M?.reply),
+    document.body.classList.contains("cinema") !== k.scene &&
+      document.body.classList.toggle("cinema", k.scene),
+    (MA.removing = ug()),
+    (f("tool").parentElement.hidden = k.solo && k.broadcasting),
+    kV("tool", ug() ? "Remove" : k.solo && k.sheltered ? "Beacon" : uB[k.tool]);
+  const Q = k.scene && !k.inOrbit;
+  (zM.hidden = Q
+    ? !!k.story && fV[k.story.id].lines.length === 1
+    : !k.scene && (k.stage !== "offer" || k.solo)),
+    kV("skip", Q ? "Skip all  ·  Hold E" : "Skip to settlement →"),
+    (f("bag").hidden = k.scene),
+    (f("openCodex").hidden = f("pausedCodex").hidden = k.scene),
+    kV("balance", k.credits + " ¤"),
+    kV("cells", k.load + "/" + k.capacity),
+    f("bag").classList.toggle("full", k.load >= k.capacity),
+    (f("survey").hidden = !k.chartAvailable),
+    k.chartAvailable && kV("survey", "Map · " + k.bearing + " · G");
+  const C = k.nearbyStorage(),
+    I = k.atStop
+      ? "Checkpoint · Ride up"
+      : C
+        ? C.key === "terminal"
+          ? "Pneumatic terminal"
+          : "Warehouse wall"
+        : k.atWreck
+          ? k.recovered.has(k.zone)
+            ? k.zone === "ridge"
+              ? "Wreck log & computer"
+              : "Read wreck log"
+            : "Search wreck"
+          : k.atStation && !k.logged
+            ? k.distress
+              ? "Answer distress call"
+              : "Read relay"
+            : k.inMine
+              ? k.atLift
+                ? "Ride up"
+                : ""
+              : k.site
+                ? k.site === "foundry" && !k.works.built
+                  ? "Build Verksta"
+                  : k.atDesk
+                    ? "Enter cabin"
+                    : AA[k.site].title
+                : k.atBea
+                  ? "Talk to Bea"
+                  : "",
+    o = k.lockerAction,
+    i = o
+      ? (o.grid.size
+          ? o.opened
+            ? "Reopen locker"
+            : "Search locker"
+          : "Empty locker") +
+        " · " +
+        o.code
+      : k.fieldAction || I;
+  (f("call").hidden =
+    k.scene ||
+    !!MA.moment ||
+    (DV && (!k.atDesk || !!V?.action || k.nearBea)) ||
+    !i),
+    kV("call", i + " · E");
+  const h = k.lostPack || k.nextGoal;
+  (f("route").hidden = k.scene || DV || !h),
+    kV("route", h),
+    document.body.classList.contains("built") !== A &&
+      document.body.classList.toggle("built", A);
+}
+const kM = f("promotionError");
+f("decline").onclick = () => {
+  if (zA || !k.inOrbit || !VE?.done || kM.open) return;
+  const E = CY(++k.declines);
+  (kM.querySelector("#errorReason span").textContent = E.message),
+    hA.terminal("stop"),
+    kM.showModal(),
+    E.award && xC("decline"),
+    yA();
+};
+f("land").onclick =
+  f("taskAction").onclick =
+  f("call").onclick =
+  f("talk").onclick =
+    () => Kg();
+function ug() {
+  return (
+    k.stage === "fold" ||
+    (k.stage === "done" &&
+      (k.tool === "remove" || Eq("ShiftLeft") || Eq("ShiftRight")))
+  );
+}
+function hq(E, A = !1, V = ug()) {
+  if (zA || MA.moment || k.scene) return;
+  if (V || (k.stage === "done" && k.tool === "platform")) {
+    const B = V ? (E ?? k.removeTarget()) : void 0,
+      Q = B && AE(k, B),
+      C = V && k.canStripLocker,
+      I = V && E && k.construction.at(E.x, E.y),
+      o = k.benches.length,
+      i = k.network?.kits,
+      h = V ? k.dismantle(B) : k.platform(E ?? k.platformTarget());
+    if (h) return SA(h);
+    Q && (MA.scrapped(k, Q), hA.mechanism("doors")),
+      SA(
+        Q
+          ? Q.name + " recycled"
+          : I
+            ? OV[I.key] + " packed"
+            : i !== k.network?.kits
+              ? "Checkpoint packed"
+              : C && k.lockerScrapped
+                ? "+2 scrap · Lockers dismantled"
+                : k.benches.length < o
+                  ? "Bench packed"
+                  : "",
+      ),
+      hA.build(!1, V),
+      yA(),
+      gV();
+    return;
+  }
+  if (k.solo) {
+    if (k.sheltered) {
+      ((!k.broadcasting &&
+        k.atMast &&
+        (!E || Math.abs(E.x + 0.5 - k.mastX / Y) < 2)) ||
+        (k.broadcasting &&
+          k.atCabin &&
+          (!E || Math.abs(E.x + 0.5 - AA.quarters.x / Y) < 2.5))) &&
+        Kg();
+      return;
+    }
+    if (
+      k.crash > 0 ||
+      (E && !k.houseReady) ||
+      (E && (E.x < iA + 12 || E.x > iA + 16 || E.y < t - 4 || E.y > t))
+    )
+      return;
+    if (!k.buildHouse()) return SA("Press and hold the trunk to chop.");
+    $Q("cabin");
+    return;
+  }
+  if (k.stage === "offer" || (k.stage === "dig" && E)) return;
+  if (k.stage === "beds") {
+    const B = k.placeBed(E);
+    if (B) return SA(B);
+    SA(""), hA.build(!1), k.beds.size === uV.length && hA.chime(), yA(), gV();
+    return;
+  }
+  if (k.tool === "checkpoint") {
+    const B = k.placeCheckpoint(E);
+    if (B) return SA(B);
+    hA.build(!1),
+      hA.chime(),
+      SA("Checkpoint linked · E nearby to ride up"),
+      yA(),
+      gV();
+    return;
+  }
+  if (k.tool === "bucket") {
+    const B = E ? k.fillBucket(E) : "Left-click water to fill the bucket.";
+    B || (hA.chime(), yA(), gV()),
+      SA(B || "Bucket filled · Water the beds or filter a drink.");
+    return;
+  }
+  if (k.tool === "bench") {
+    const B = k.benchTarget(E);
+    if (!k.placeBench(B)) return SA(k.benchError(B));
+    SA(""), hA.build(!1), yA(), gV();
+    return;
+  }
+  if (
+    k.stage === "saw" ||
+    k.stage === "assemble" ||
+    k.tool === "stuga" ||
+    k.tool === "hand"
+  )
+    return;
+  if (k.tool === "workshop") {
+    if (E && (E.x < iA + 59 || E.x > iA + 66 || E.y < t - 5 || E.y > t))
+      return SA("Use the plot east of the lift.");
+    const B = k.buildWorkshop();
+    if (B) return SA(B);
+    hA.build(!1), kq("wonderful"), SA("Verksta built · E to enter"), yA(), gV();
+    return;
+  }
+  const q = k.tool === "ladder",
+    g = k.stage,
+    M = k.place(E ?? k.quickTarget(q), q);
+  if (M) {
+    A || SA(M);
+    return;
+  }
+  SA(""),
+    IE(k.tool) && yA(),
+    hA.build(q),
+    g !== k.stage && gV(),
+    g === "ladder" && k.stage === "report" && (hA.chime(), kq("clever")),
+    g === "done" && !IE(k.tool) && kq(q ? "hupp" : "done");
+}
+MA.canvas.onpointermove = (E) => {
+  MA.pointer =
+    E.pointerType === "mouse" ? { x: E.clientX, y: E.clientY } : void 0;
+};
+MA.canvas.onpointerleave = () => {
+  (MA.pointer = void 0), (PE.hidden = !0);
+};
+MA.canvas.oncontextmenu = (E) => E.preventDefault();
+MA.canvas.onpointerdown = (E) => {
+  if (zA || MA.moment || k.scene || (E.button !== 0 && E.button !== 2)) return;
+  const A = MA.cell(E.clientX, E.clientY);
+  MA.recycling = void 0;
+  const V = AE(k, A);
+  if (E.button === 2 || (E.shiftKey && V)) {
+    E.preventDefault(),
+      (V || k.stage === "done" || k.stage === "fold") && hq(A, !1, !0);
+    return;
+  }
+  if (
+    (!V && k.stage === "fold") ||
+    (k.stage === "done" && (E.shiftKey || ug()))
+  )
+    return hq(A, !1, !0);
+  const q = k.network?.facilities,
+    g = q?.room(A.x, A.y),
+    M = g && WE(k, g) && q.locker(A.x, A.y);
+  if (M)
+    return k.salvageLocker === M
+      ? bA("locker")
+      : SA("Stand beside the locker.");
+  const B = k.nearbyStorage(A);
+  if (B) return (k.storageAccess = B), bA("warehouse");
+  if (k.tool === "checkpoint") return hq(A);
+  if (k.network?.occupied(A.x, A.y))
+    return k.atStop === k.network.occupied(A.x, A.y)
+      ? bA("lift")
+      : SA("Stand beside the checkpoint.");
+  if (k.tool === "bucket" && k.water?.at(A.x, A.y)) return hq(A);
+  const Q = k.benchAt(A.x, A.y);
+  if (Q) return k.canUseBench(Q) ? Kg(Q) : SA("Stand beside the bench.");
+  if (
+    k.stage !== "done" &&
+    k.atDesk &&
+    Math.abs(A.x + 0.5 - AA.quarters.x / Y) <= 2 &&
+    A.y >= t - 4 &&
+    A.y < t
+  )
+    return bA("quarters");
+  if (k.tool === "tube" && k.works.built && $I(A.x, A.y)) return hq(A);
+  if (Bi(A)) {
+    k.startChop() &&
+      (MA.canvas.setPointerCapture(E.pointerId), (eC = E.pointerId), gV());
+    return;
+  }
+  if (V && UC(k)) {
+    const C = HB(V);
+    if (C) return SA(C);
+    if (!hC(k, A)) return SA("Move within 5 blocks to recycle.");
+    MA.canvas.setPointerCapture(E.pointerId),
+      (MA.recycling = { target: V, cell: A, pointer: E.pointerId, hits: 0 });
+    return;
+  }
+  if (k.stage === "bench" && k.tool === "hand") return bA("pack");
+  if (k.solo || k.tool === "workshop" || k.tool === "bench" || k.tool === "bed")
+    return hq(A);
+  if (
+    k.site === "foundry" &&
+    A.x >= iA + 59 &&
+    A.x <= iA + 66 &&
+    A.y >= t - 5 &&
+    A.y < t
+  )
+    return bA("foundry");
+  if (k.stage === "done" && !k.inMine && A.y >= t - 8 && A.y < t) {
+    const C = Object.values(AA).find(
+      (I) =>
+        (I !== AA.foundry || k.workshopUnlocked) &&
+        (I !== AA.shop || k.niaPresent) &&
+        Math.abs((A.x + 0.5) * Y - I.x) <= 2 * Y,
+    );
+    if (C) {
+      k.site && C === AA[k.site]
+        ? bA(k.site)
+        : SA("Walk closer to " + C.title.split(" · ")[0] + ".");
+      return;
+    }
+  }
+  k.atBea && Math.abs((A.x + 0.5) * Y - k.beaX) < Y && A.y < t && A.y >= t - 4
+    ? Kg()
+    : k.tool !== "hand" && hq(A, !0);
+};
+function Ii(E) {
+  if (
+    ((E === "KeyW" || E === "ArrowUp") && (yB = !0), !(k.scene || MA.moment))
+  ) {
+    if (E.startsWith("Digit")) {
+      const A = SC(k)[Number(E.slice(-1)) - 1];
+      if (A || k.stage === "done") return yC(A);
+    }
+    if (E === "KeyB") {
+      if (k.tool === "hand" && !ug()) return bA("pack");
+      hq(), (LB = 0.22);
+    }
+  }
+}
+function Vq() {
+  (MA.recycling = void 0),
+    gi(),
+    Qi(),
+    xM.clear(),
+    rB.clear(),
+    (yB = !1),
+    (rM = !1);
+  for (const E of LC) E.classList.remove("held");
+}
+function Sg(E, A = !1) {
+  E !== zA && (qi = E && !A && IY()),
+    (zA = E),
+    zA && cV.stop(),
+    pM(),
+    Vq(),
+    (f("paused").hidden = !zA),
+    NC(!1),
+    f("pause").classList.toggle("changed", zA),
+    (f("pause").ariaLabel = zA ? "Resume" : "Pause"),
+    (f("pause").title = f("pause").ariaLabel + " (P)");
+}
+function oK() {
+  oi(NA.landing()), zo();
+}
+function oi(E) {
+  FE.stop(),
+    VE?.finish(),
+    (VE = void 0),
+    (k = E),
+    (WC = new mo(XB(k))),
+    (jq.hidden = !0),
+    (VC = 0),
+    (jM = !1),
+    (TM = new zD()),
+    cV.reset(),
+    (ZM = !0),
+    yA(),
+    (DV = k.stage !== "done"),
+    (LB = 0),
+    (SM = !1),
+    SA(""),
+    MA.reset(),
+    gV(),
+    Sg(!1);
+}
+function yM() {
+  (hA.muted = !hA.muted),
+    hA.muted || hA.unlock(),
+    pM(),
+    hA.muted && cV.stop(),
+    f("audio").classList.toggle("changed", hA.muted),
+    (f("audio").ariaLabel = hA.muted ? "Unmute" : "Mute"),
+    (f("audio").title = f("audio").ariaLabel + " (M)");
+}
+function dg() {
+  const E = f("panel");
+  (E.hidden = !E.hidden),
+    (f("tune").ariaExpanded = String(!E.hidden)),
+    E.hidden &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.blur();
+}
+const nE = yG(cV, hA, yM, () => {
+    Vq(), f("panel").hidden || dg();
+  }),
+  jq = f("codexUpdate");
+let WC = new mo(XB(k));
+function Di() {
+  const E = WC.sync(XB(k), k.codexRead);
+  f("openCodex").classList.toggle("unread", E > 0),
+    (f("openCodex").title =
+      "Field codex (C)" + (E ? " · " + E + " unread" : ""));
+}
+function DK(E) {
+  const V =
+    k.scene ||
+    MA.moment ||
+    zA ||
+    EA.open ||
+    nE.open ||
+    bg.open ||
+    sV.open ||
+    document.hidden ||
+    !f("panel").hidden
+      ? void 0
+      : WC.advance(E);
+  if (!V) {
+    jq.hidden || (jq.hidden = !0);
+    return;
+  }
+  (jq.dataset.entry !== V.id || jq.hidden) &&
+    ((jq.dataset.entry = V.id), kV("discovery", V.title), (jq.hidden = !1));
+}
+function nC() {
+  if (k.scene || MA.moment || sV.open || nE.open || bg.open) return;
+  Vq(), f("panel").hidden || dg(), cV.stop();
+  const E = jq.hidden ? void 0 : jq.dataset.entry;
+  (jq.hidden = !0), BY(k, yA, E);
+}
+jq.onclick = f("openCodex").onclick = f("pausedCodex").onclick = nC;
+sV.onclose = Di;
+function NC(E) {
+  (f("trophies").hidden = f("backToPause").hidden = !E),
+    (f("resume").hidden =
+      f("showStatistics").hidden =
+      f("showTrophies").hidden =
+        E),
+    (f("pausedCodex").hidden = E || k.scene);
+}
+f("showStatistics").onclick = () => zG(k, ZV);
+f("showTrophies").onclick = () => {
+  NC(!0), f("backToPause").focus();
+};
+f("backToPause").onclick = () => {
+  NC(!1), f("showTrophies").focus();
+};
+f("pause").onclick = () => Sg(!zA);
+f("resume").onclick = () => Sg(!1);
+f("audio").onclick = yM;
+f("reset").onclick = () => bA("reset");
+f("close").onclick = f("tune").onclick = dg;
+window.addEventListener("keydown", (E) => {
+  if (!f("statistics").open) {
+    if (sV.open) {
+      E.code === "KeyC" && !E.ctrlKey && !E.metaKey && !E.repeat && sV.close();
+      return;
+    }
+    if (kM.open) {
+      E.code === "KeyE" && (E.preventDefault(), E.repeat || kM.close());
+      return;
+    }
+    if (xB.open) {
+      ["KeyE", "Space", "Enter", "NumpadEnter"].includes(E.code) &&
+        (E.preventDefault(), E.repeat || xB.close());
+      return;
+    }
+    if (
+      !(nE.open || bg.open) &&
+      !(
+        EA.open &&
+        E.target instanceof HTMLInputElement &&
+        E.target.type === "text"
+      )
+    ) {
+      if (zA && !f("trophies").hidden && E.code === "Escape") {
+        E.repeat || f("backToPause").click();
+        return;
+      }
+      if (
+        E.code === "KeyC" &&
+        !E.ctrlKey &&
+        !E.metaKey &&
+        !E.altKey &&
+        (!EA.open || EA.dataset.screen === "pack")
+      ) {
+        E.repeat || nC();
+        return;
+      }
+      if (
+        E.code === "Tab" &&
+        !E.shiftKey &&
+        !E.altKey &&
+        !E.ctrlKey &&
+        !E.metaKey &&
+        !zA &&
+        !k.scene &&
+        f("panel").hidden &&
+        (!EA.open || EA.dataset.screen === "pack")
+      ) {
+        E.preventDefault(), E.repeat || (EA.open ? EA.close() : bA("pack"));
+        return;
+      }
+      if (EA.open && E.code === "KeyM" && !E.repeat) {
+        yM();
+        return;
+      }
+      if (EA.open) {
+        if (
+          EA.dataset.screen === "pack" &&
+          /^Digit[1-8]$/.test(E.code) &&
+          !E.altKey &&
+          !E.ctrlKey &&
+          !E.metaKey
+        ) {
+          E.preventDefault(),
+            E.repeat ||
+              EA.querySelector(
+                '[data-hotkey="' + (Number(E.code.slice(-1)) - 1) + '"]',
+              )?.click();
+          return;
+        }
+        const A = EA.querySelector("#bootPC");
+        if (
+          A &&
+          !E.ctrlKey &&
+          !E.metaKey &&
+          (E.code === "KeyC" ||
+            (E.target === A &&
+              ["Space", "Enter", "NumpadEnter"].includes(E.code)))
+        ) {
+          E.preventDefault(), E.repeat || A.click();
+          return;
+        }
+        if (A && E.code === "Escape") {
+          E.preventDefault(), E.repeat || EA.close();
+          return;
+        }
+        const V = EA.querySelector("#rideHome, #copyPlan");
+        if (
+          V &&
+          ["KeyE", "Space", "Enter", "NumpadEnter", "Escape"].includes(E.code)
+        ) {
+          E.preventDefault(),
+            E.repeat || (E.code === "Escape" ? EA.close() : V.click());
+          return;
+        }
+        if (
+          E.code === "KeyR" &&
+          !E.ctrlKey &&
+          !E.altKey &&
+          !E.metaKey &&
+          !E.repeat &&
+          !EA.querySelector(".rackGhost") &&
+          aa(EA)
+        ) {
+          E.preventDefault();
+          return;
+        }
+        EA.dataset.screen === "foundry" && Oa(E),
+          !E.repeat &&
+            (E.code === "KeyE" || E.code === "KeyI" || E.code === "KeyG") &&
+            EA.close();
+        return;
+      }
+      if (
+        !(
+          E.ctrlKey ||
+          E.altKey ||
+          E.metaKey ||
+          (E.target instanceof HTMLTextAreaElement && E.code !== "Escape")
+        )
+      ) {
+        if ((hA.unlock(), E.code === "Escape" && !zA && f("panel").hidden)) {
+          if (E.repeat) return;
+          if (
+            (k.stage === "done" || k.stage === "bench") &&
+            k.tool !== "hand"
+          ) {
+            (k.tool = "hand"), SA(""), gV(), yA();
+            return;
+          }
+        }
+        if (
+          !(
+            E.target instanceof HTMLInputElement && E.code.startsWith("Arrow")
+          ) &&
+          !(
+            E.code === "Space" &&
+            E.target instanceof HTMLButtonElement &&
+            E.target.matches(":focus-visible")
+          )
+        ) {
+          if (E.code === "ShiftLeft" || E.code === "ShiftRight") {
+            xM.add(E.code);
+            return;
+          }
+          if (EK.includes(E.code)) {
+            if ((E.preventDefault(), !zA && !E.repeat)) {
+              const A = wg();
+              xM.add(E.code), Ii(E.code), !A && wg() && (rM = !0);
+            }
+          } else
+            E.repeat ||
+              (E.code === "KeyG" && k.chartAvailable && bA("map"),
+              E.code === "KeyE" &&
+                !zA &&
+                (E.preventDefault(),
+                k.scene && !k.inOrbit && !zM.hidden ? (Ag = 0) : Kg()),
+              E.code === "KeyR" && bA("reset"),
+              E.code === "KeyI" && !k.scene && bA("pack"),
+              E.code === "KeyP" && Sg(!zA),
+              E.code === "KeyT" && dg(),
+              E.code === "KeyM" && yM(),
+              E.code === "Escape" && (f("panel").hidden ? Sg(!zA) : dg()));
+        }
+      }
+    }
+  }
+});
+window.addEventListener("keyup", (E) => {
+  xM.delete(E.code),
+    E.code === "KeyE" &&
+      Ag !== void 0 &&
+      (gi(), !zA && k.scene && !k.inOrbit && Kg());
+});
+window.addEventListener("blur", Vq);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden)
+    cV.stop(), (oM = Date.now()), yA(), !EA.open && !xB.open && Sg(!0, !0);
+  else if (oM !== void 0) {
+    const E = (Date.now() - oM) / 1e3;
+    (oM = void 0),
+      E >= 30 && !k.solo && (jM = !0),
+      k.away(E),
+      EA.open && EA.dataset.screen === "warehouse" && ZB?.(!1),
+      yA(),
+      E >= 30 &&
+        k.works.powered &&
+        (EA.open && !bg.open && EA.close(), SA("Foundry report in backpack"));
+  }
+});
+function ii() {
+  hA.unlock(),
+    jM &&
+      !zA &&
+      !nE.open &&
+      !sV.open &&
+      !bg.open &&
+      ((jM = !1), k.solo || kq("absence"));
+}
+window.addEventListener("pointerdown", ii, !0);
+window.addEventListener("keydown", ii, !0);
+for (const E of LC)
+  (E.onpointerdown = (A) => {
+    if ((A.preventDefault(), zA)) return;
+    E.setPointerCapture(A.pointerId);
+    const V = wg();
+    rB.set(A.pointerId, E.dataset.key),
+      Ii(E.dataset.key),
+      !V && wg() && (rM = !0);
+  }),
+    (E.onlostpointercapture =
+      E.onpointercancel =
+      E.onpointerup =
+        (A) => rB.delete(A.pointerId));
+document.querySelectorAll("button").forEach((E) =>
+  E.addEventListener("click", (A) => {
+    A.detail && E.blur();
+  }),
+);
+const AC = [
+  ["speed", "Run speed", 50, 170, 1, "px/s"],
+  ["accel", "Acceleration", 150, 1e3, 10, "px/s²"],
+  ["brake", "Braking", 120, 1200, 10, "px/s²"],
+  ["air", "Air control", 10, 100, 5, "%"],
+  ["jump", "Jump speed", 140, 420, 2, "px/s"],
+  ["gravity", "Gravity", 260, 900, 10, "px/s²"],
+  ["delay", "Dig delay", 0, 400, 10, "ms"],
+  ["cut", "Rock break time", 80, 3e3, 10, "ms"],
+];
+for (const [E, A, V, q, g] of AC) {
+  const M = document.createElement("label");
+  (M.innerHTML =
+    A +
+    '<output id="' +
+    E +
+    'Value"></output><input aria-label="' +
+    A +
+    '" type="range" id="' +
+    E +
+    '" min="' +
+    V +
+    '" max="' +
+    q +
+    '" step="' +
+    g +
+    '">'),
+    f("sliders").append(M);
+  const B = M.querySelector("input");
+  (B.onpointerup = () => B.blur()),
+    (B.oninput = () => {
+      (ZV[E] = B.valueAsNumber), vB();
+    });
+}
+const wi = ["thrust", "damage"];
+for (const E of wi) {
+  const A = f(E);
+  A.onchange = () => {
+    (ZV[E] = A.checked), vB(), A.blur();
+  };
+}
+function vB() {
+  for (const [E, , , , , A] of AC) {
+    const V = f(E);
+    (V.value = String(ZV[E])), (f(E + "Value").textContent = ZV[E] + " " + A);
+  }
+  for (const E of wi) {
+    const A = f(E);
+    A.checked = ZV[E];
+  }
+  f("impacts").hidden = !ZV.damage;
+  for (const [E, A] of Object.entries({ standard: LM, heavy: OI }))
+    f(E).classList.toggle(
+      "active",
+      AC.every(([V]) => ZV[V] === A[V]),
+    );
+  document.querySelector("textarea").hidden = !0;
+}
+function OC(E) {
+  Object.assign(ZV, E), vB();
+}
+f("defaults").onclick = () => OC(LM);
+f("standard").onclick = () =>
+  OC({ ...LM, thrust: ZV.thrust, damage: ZV.damage });
+f("heavy").onclick = () => OC({ ...OI, thrust: ZV.thrust, damage: ZV.damage });
+f("copy").onclick = async () => {
+  const E = JSON.stringify(ZV);
+  try {
+    await navigator.clipboard.writeText(E),
+      (f("copy").textContent = "Copied!"),
+      setTimeout(() => (f("copy").textContent = "Copy preset"), 1600);
+  } catch {
+    const A = document.querySelector("textarea");
+    (A.value = E), (A.hidden = !1), A.select();
+  }
+};
+vB();
+function iK() {
+  MA.resize(), MA.draw(k, 0);
+}
+window.addEventListener("resize", iK);
+let VC = 0,
+  xI = performance.now(),
+  sE = 0;
+function qC(E) {
+  const A = Math.max(0, Math.min(0.075, (E - xI) / 1e3));
+  (xI = E),
+    !k.scene && E >= VC && !sV.open && (Di(), (VC = E + 250)),
+    DK(A),
+    (MA.freightTime += A),
+    EA.open && EA.dataset.screen === "buyer" && YG(VK, MA.freightTime, E / 1e3),
+    qK();
+  const V = EA.open && EA.dataset.screen === "warehouse",
+    q = V || (EA.open && EA.dataset.screen === "foundry");
+  if (!zA && !nE.open && !sV.open && !document.hidden && (!EA.open || q)) {
+    Ag !== void 0 &&
+      ((Ag += A),
+      zM.style.setProperty("--held", Math.min(100, (100 * Ag) / pI) + "%"),
+      Ag >= pI && Mi()),
+      !xB.open && f("panel").hidden && VE?.tick(A),
+      (sQ += A),
+      sQ >= 1.5 && ((sQ = 0), yA());
+    const g = k.construction.warehouse.waiting(KV),
+      M = k.works.completed,
+      B = k.works.blocksReady,
+      Q = k.works.partsReady;
+    if (q) {
+      for (sE += A; sE >= YA; ) k.productionTick(), (sE -= YA);
+      M !== k.works.completed && hA.chime(),
+        V ? ZB?.(!1) : Na(),
+        MA.draw(k, A),
+        requestAnimationFrame(qC);
+      return;
+    }
+    const C = Eq("KeyA") || Eq("ArrowLeft"),
+      I = Eq("KeyD") || Eq("ArrowRight"),
+      o = Eq("KeyS") || Eq("ArrowDown"),
+      i = Eq("KeyW") || Eq("ArrowUp"),
+      h = { KeyW: i, KeyB: Eq("KeyB"), KeyA: C, KeyD: I, KeyS: o, Space: wg() };
+    for (const a of LC) a.classList.toggle("held", h[a.dataset.key]);
+    for (sE += A; sE >= YA; ) {
+      if (MA.moment) {
+        CK(), (sE -= YA);
+        continue;
+      }
+      if (
+        (YB > 0 && (YB -= YA) <= 0 && SA(""),
+        !ug() &&
+          k.tool === "ladder" &&
+          k.knowsLadders &&
+          Eq("KeyB") &&
+          (LB -= YA) <= 0)
+      ) {
+        const L = k.quickTarget(!0);
+        L.y >= t && hq(L, !0), (LB = 0.16);
+      }
+      const a = k.finds,
+        s = k.rigSalvaged,
+        S = k.planks,
+        K = k.stage,
+        l = k.story,
+        p = k.drillLost,
+        R = k.crash,
+        j = k.beaFlight,
+        T = k.niaFlight,
+        x = k.deaths;
+      if (
+        (k.tick(
+          { up: i || yB, dir: +I - +C, down: o, jump: wg(), pressed: rM },
+          ZV,
+        ),
+        QK(C || I || o || i || wg() || k.deaths !== x),
+        p &&
+          !k.drillLost &&
+          (SA("Drill recovered"), hA.mechanism("latch"), yA()),
+        k.deaths !== x)
+      ) {
+        (sE = 0),
+          MA.reset(),
+          MA.draw(k, 0),
+          TM.recovered(),
+          hA.boost(),
+          yA(),
+          bA("death");
+        break;
+      }
+      ((R > 2.7 && k.crash <= 2.7) || (T > JM && k.niaFlight <= JM)) &&
+        hA.boost(),
+        ((R > Eg && k.crash <= Eg) ||
+          (j > rg && k.beaFlight <= rg) ||
+          (T > cE && k.niaFlight <= cE)) &&
+          ((MA.shake = R ? 8 : 4), j || hA.boost(!0)),
+        T > cE - 0.5 && k.niaFlight <= cE - 0.5 && kq("mechanic"),
+        (l || j || T || R) &&
+          !k.scene &&
+          (R && rE("planet"),
+          Vq(),
+          T &&
+            SA(
+              "Verksta plans received · Build east of the lift with 6 planks.",
+            ),
+          yA()),
+        K !== k.stage &&
+          (k.stage === "bench" && hA.chime(),
+          k.stage === "patch" && (k.tool = "dirt"),
+          k.stage === "ladder" && (k.tool = "ladder")),
+        !s &&
+          k.rigSalvaged &&
+          (kq("jackpot"),
+          yA(),
+          SA(
+            k.spilled
+              ? "Survey rig emptied · Loose salvage on ground"
+              : "Live-A survey rig · Salvage collected",
+          )),
+        k.finds > a && SA(hg[k.finds - 1][0] + " · Read in pack"),
+        k.needsCopper &&
+          SA(
+            k.niaPresent
+              ? k.blueprints.has("copper")
+                ? "Grey rock · Craft a copper drill at your bench with 3 copper ingots."
+                : "Grey rock · Buy the copper drill blueprint from Nia."
+              : k.bucket !== "none"
+                ? "Grey rock · Call Nia at freight for a drill upgrade."
+                : "Grey rock · Craft a bucket at your bench.",
+          ),
+        k.townBlocked &&
+          k.stage === "done" &&
+          SA("Town foundations · No digging"),
+        k.events.some((L) => L.type === "timber") && yA(),
+        k.spilled &&
+          YB <= 0 &&
+          SA(
+            (k.load === k.capacity ? "Pack full" : "No space that fits") +
+              " · Make room and walk back for loose items.",
+          ),
+        k.planks > S &&
+          (SA(""),
+          hA.chime(),
+          MA.popup(k, "+" + (k.planks - S) + " Planks", "#ffdf87")),
+        (yB = !1),
+        (rM = !1),
+        !l && !j && !T && !R && !k.scene && (rE(sC(k)), TM.tick(k, kq)),
+        MA.effects(k),
+        hA.play(k.events),
+        (sE -= YA);
+    }
+    const w = k.network?.facilities.signal(k);
+    w && (hA.serviceSignal(w.kind, w.dir), SA(XI(w)));
+    const D = k.construction.warehouse.waiting(KV);
+    D && D !== g && !k.spilled
+      ? (hA.cargo(D.item.id, "launch"),
+        SA("Verksta → Shelves · " + $(D.item.id).name + " × " + D.item.count))
+      : M < k.works.completed &&
+        (hA.chime(),
+        k.spilled ||
+          SA(
+            k.works.blocksReady > B
+              ? "Verksta · Building blocks ready"
+              : k.works.partsReady > Q
+                ? "Verksta · Components ready"
+                : "Verksta · " +
+                  k.works.stock +
+                  (k.works.stock === 1 ? " ingot ready" : " ingots ready"),
+          ));
+    const G = f("vitals");
+    if (((G.hidden = k.stage !== "done" || !!k.scene), !G.hidden)) {
+      kV("health", k.hp + " HP"),
+        (f("lifebar").style.width = k.hp + "%"),
+        kV("region", k.layer + " · " + JQ[k.layer]),
+        (G.dataset.layer = String(k.layer)),
+        G.classList.toggle("hit", k.immunity > 0.8),
+        G.classList.toggle("critical", k.hp <= 36);
+      const a = k.threat;
+      f("danger").classList.toggle("benefit", !a),
+        kV(
+          "danger",
+          a
+            ? (a.phase >= OB ? "! " : "⚠ ") +
+                (a.heat ? "Heat vent · Step aside" : "Arc · Get clear")
+            : k.warming
+              ? "Hearth · +2 HP/s"
+              : k.onWalkway && k.vx
+                ? "Walkway · +40% speed"
+                : "",
+        );
+    }
+    const U =
+      k.depth +
+      " m" +
+      (k.network && k.stage === "done" && k.depth >= 6
+        ? k.zone === "ridge"
+          ? " · Rootwild"
+          : " · Glass Hollow"
+        : k.inMine
+          ? " · Dive " + k.trip
+          : "");
+    f("depth").textContent !== U && (f("depth").textContent = U),
+      f("damageTotal").textContent !== String(k.damage) &&
+        (f("damageTotal").textContent = String(k.damage)),
+      gV(),
+      MA.draw(k, A);
+  }
+  pM(), requestAnimationFrame(qC);
+}
+rC && zo();
+!rC && !k.scene && rE(sC(k));
+k.scene && !k.inOrbit && Sg(!0, !0);
+gV();
+k.awayReport && SA("Foundry report in backpack");
+MA.draw(k, 0);
+requestAnimationFrame(qC);

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ -n $(git status --porcelain) ]]; then
+  echo 'Commit project changes first. Only committed files enter backups.' >&2
+  exit 1
+fi
+id=$(git rev-parse --short=12 HEAD)
+mkdir -p backups
+folder="$PWD/backups/$id"
+mkdir "$folder"
+name=Gidd-2-$id
+git archive --prefix=gidd/ --format=zip -o "$folder/$name-source.zip" HEAD
+git bundle create "$folder/$name.bundle" --all
+git bundle verify "$folder/$name.bundle"
+cp dist/Gidd-2-0.0.92.html "$folder/"
+(cd "$folder" && sha256sum *.zip *.bundle *.html > SHA256SUMS.txt)
+python3 - "$folder" <<'PY'
+import sys,tempfile,subprocess,zipfile
+from pathlib import Path
+folder=Path(sys.argv[1])
+with tempfile.TemporaryDirectory() as work:
+    with zipfile.ZipFile(next(folder.glob('*.zip'))) as z:
+        z.extractall(work)
+    subprocess.run(['git','clone','-q',next(folder.glob('*.bundle')),Path(work)/'clone'],check=True)
+    for project in ['gidd','clone']:
+        root=Path(work)/project
+        subprocess.run(['make','check'],cwd=root,check=True)
+        assert (root/'dist/Gidd-2-0.0.92.html').read_bytes()==(folder/'Gidd-2-0.0.92.html').read_bytes()
+print('Both restores reproduce the playable file.',folder)
+PY

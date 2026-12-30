@@ -1,0 +1,2787 @@
+{
+  "voices": {
+    "Live-D": [
+      {
+        "file": "47-promotion-1",
+        "number": "01",
+        "label": "Congratulations on your promotion.",
+        "condition": "Accept the promotion"
+      },
+      {
+        "file": "47-planet-1",
+        "number": "02",
+        "label": "Welcome to Mellanland.",
+        "condition": "Land on Mellanland"
+      },
+      {
+        "file": "47-vouchers-1",
+        "number": "03",
+        "label": "Employee 0471.",
+        "condition": "Restore the signal"
+      },
+      {
+        "file": "47-vouchers-2",
+        "number": "04",
+        "label": "Managers are ineligible for meal vouchers.",
+        "condition": "Restore the signal"
+      },
+      {
+        "file": "47-vouchers-3",
+        "number": "05",
+        "label": "Please collect emergency rations at the nearby Live-A facility.",
+        "condition": "Restore the signal"
+      },
+      {
+        "file": "fan-1",
+        "number": "06",
+        "label": "Fan…",
+        "condition": "Restore the signal"
+      },
+      {
+        "file": "welcome-1",
+        "number": "07",
+        "label": "Welcome to your new employment",
+        "condition": "Original promotion greeting · Archive"
+      },
+      {
+        "file": "landed-1",
+        "number": "08",
+        "label": "Landing successful",
+        "condition": "Original landing greeting · Archive"
+      },
+      {
+        "file": "viable-1",
+        "number": "09",
+        "label": "Please remain economically viable",
+        "condition": "Short of lift fare"
+      },
+      {
+        "file": "absence-1",
+        "number": "10",
+        "label": "Your absence has been noted",
+        "condition": "Return after 30 seconds away"
+      },
+      {
+        "file": "restored-1",
+        "number": "11",
+        "label": "Productivity restored",
+        "condition": "Restart a previously used furnace"
+      },
+      {
+        "file": "injury-1",
+        "number": "12",
+        "label": "Personal injury detected",
+        "condition": "Impact damage"
+      },
+      {
+        "file": "silence-1",
+        "number": "13",
+        "label": "Please enjoy your allocated silence",
+        "condition": "Descend in the lift"
+      },
+      {
+        "file": "survival-1",
+        "number": "14",
+        "label": "Congratulations on your continued survival",
+        "condition": "Ride back to the surface"
+      },
+      {
+        "file": "consent-1",
+        "number": "15",
+        "label": "Consent recorded",
+        "condition": "Accept the motor link"
+      },
+      {
+        "file": "replacement-1",
+        "number": "16",
+        "label": "Thank you for your replacement",
+        "condition": "Delegate emergency transport"
+      }
+    ],
+    "Mos": [
+      {
+        "file": "freight-1",
+        "number": "01",
+        "label": "What have you got for me?",
+        "condition": "Open the freight chute"
+      },
+      {
+        "file": "payday-1",
+        "number": "02",
+        "label": "Now we’re talking!",
+        "condition": "Valuable sale"
+      },
+      {
+        "file": "scrap-1",
+        "number": "03",
+        "label": "I’ve seen worse",
+        "condition": "Sell scrap"
+      },
+      {
+        "file": "business-1",
+        "number": "04",
+        "label": "Pleasure doing business",
+        "condition": "Sell a stack at the freight chute"
+      },
+      {
+        "file": "fill-1",
+        "number": "05",
+        "label": "That’s practically money!",
+        "condition": "Sell dirt at the freight chute"
+      },
+      {
+        "file": "empty-1",
+        "number": "06",
+        "label": "Absolutely worthless",
+        "condition": "Visit freight with nothing to sell"
+      },
+      {
+        "file": "lot-1",
+        "number": "07",
+        "label": "I’ll take the lot",
+        "condition": "Sell a mixed pack"
+      },
+      {
+        "file": "small-1",
+        "number": "08",
+        "label": "Don’t spend it all at once",
+        "condition": "Small sale"
+      },
+      {
+        "file": "rare-1",
+        "number": "09",
+        "label": "You found that WHERE?",
+        "condition": "Bring azurite to freight"
+      }
+    ],
+    "Nia": [
+      {
+        "file": "mechanic-1",
+        "number": "01",
+        "label": "What’s broken?",
+        "condition": "Visit Nia’s blueprint shop"
+      },
+      {
+        "file": "mechanic-2",
+        "number": "02",
+        "label": "What’s broken?",
+        "condition": "Visit Nia’s blueprint shop"
+      },
+      {
+        "file": "expensive-1",
+        "number": "03",
+        "label": "Oh, that’s expensive",
+        "condition": "Visit with enough for a major upgrade"
+      },
+      {
+        "file": "handOver-1",
+        "number": "04",
+        "label": "Give it here",
+        "condition": "Buy a cargo harness blueprint"
+      },
+      {
+        "file": "probably-1",
+        "number": "05",
+        "label": "There. Probably.",
+        "condition": "Buy a scanner blueprint"
+      },
+      {
+        "file": "normal-1",
+        "number": "06",
+        "label": "That’s supposed to do that",
+        "condition": "Visit after taking damage"
+      },
+      {
+        "file": "power-1",
+        "number": "07",
+        "label": "More power, you say?",
+        "condition": "First drill motor"
+      },
+      {
+        "file": "industrial-1",
+        "number": "08",
+        "label": "Industrial grade, baby!",
+        "condition": "Second drill motor"
+      },
+      {
+        "file": "bong-1",
+        "number": "09",
+        "label": "Now that’s a proper böng",
+        "condition": "First press stroke"
+      },
+      {
+        "file": "standBack-1",
+        "number": "10",
+        "label": "I wouldn’t stand there",
+        "condition": "Install a furnace"
+      },
+      {
+        "file": "spare-1",
+        "number": "11",
+        "label": "You didn’t need that bit anyway",
+        "condition": "Lift a furnace or press"
+      },
+      {
+        "file": "cyber-1",
+        "number": "12",
+        "label": "The flesh bone’s connected to the…",
+        "condition": "Hydraulic legs"
+      }
+    ],
+    "Bea": [
+      {
+        "file": "56-offer",
+        "number": "01",
+        "label": "A little cellar then, Bosse? Just deep enough to keep the frost out.",
+        "condition": "Bea offers the greenhouse job"
+      },
+      {
+        "file": "56-town",
+        "number": "02",
+        "label": "Hey, love! Keep the drill off in town, please.",
+        "condition": "Try drilling in town"
+      },
+      {
+        "file": "55-gold-1",
+        "number": "03",
+        "label": "Oh my gosh, what’s that?",
+        "condition": "Expose the gold seam"
+      },
+      {
+        "file": "55-gold-2",
+        "number": "04",
+        "label": "Is that GOLD?",
+        "condition": "Expose the gold seam"
+      },
+      {
+        "file": "55-gold-3",
+        "number": "05",
+        "label": "Oh, go on, love. It’s yours.",
+        "condition": "Expose the gold seam"
+      },
+      {
+        "file": "55-hole-1",
+        "number": "06",
+        "label": "Ah, that’s great. But now you’ve put a hole where my new garden’s gonna be.",
+        "condition": "Mine the gold"
+      },
+      {
+        "file": "55-hole-2",
+        "number": "07",
+        "label": "Go ahead and fix that.",
+        "condition": "Mine the gold"
+      },
+      {
+        "file": "55-throw-1",
+        "number": "08",
+        "label": "Ah, good enough for government work.",
+        "condition": "Repair the greenhouse floor"
+      },
+      {
+        "file": "55-throw-2",
+        "number": "09",
+        "label": "Heads up, love!",
+        "condition": "Repair the greenhouse floor"
+      },
+      {
+        "file": "55-bench-1",
+        "number": "10",
+        "label": "That there’s a crafting bench. Go ahead and place it down.",
+        "condition": "Collect the folded bench"
+      },
+      {
+        "file": "55-planks-1",
+        "number": "11",
+        "label": "You might have those fancy jumping skills, but the rest of us are gonna need a way to get down there, so…",
+        "condition": "Place the bench"
+      },
+      {
+        "file": "55-planks-2",
+        "number": "12",
+        "label": "Go ahead and turn some of those logs into planks. Then make a few ladder pieces.",
+        "condition": "Place the bench"
+      },
+      {
+        "file": "55-fold-1",
+        "number": "13",
+        "label": "Ah, nice job, love.",
+        "condition": "Craft the ladder sections"
+      },
+      {
+        "file": "55-fold-2",
+        "number": "14",
+        "label": "Now get that crafting bench out of there. It’s gonna be in the way.",
+        "condition": "Craft the ladder sections"
+      },
+      {
+        "file": "55-keep-1",
+        "number": "15",
+        "label": "Yeah, you can keep it. Just put it somewhere else.",
+        "condition": "Fold the bench"
+      },
+      {
+        "file": "55-beds-1",
+        "number": "16",
+        "label": "All right. Three beds.",
+        "condition": "Fold the bench"
+      },
+      {
+        "file": "55-beds-2",
+        "number": "17",
+        "label": "One for the sauce, one for soup, and one for eating on the way home.",
+        "condition": "Fold the bench"
+      },
+      {
+        "file": "55-seeds-1",
+        "number": "18",
+        "label": "Oh wow, that looks really good!",
+        "condition": "Install all three beds"
+      },
+      {
+        "file": "55-seeds-2",
+        "number": "19",
+        "label": "I have no idea how you managed to plant those seeds so quickly. I didn’t even see you do it.",
+        "condition": "Install all three beds"
+      },
+      {
+        "file": "55-water-1",
+        "number": "20",
+        "label": "Next up, these beds need some water.",
+        "condition": "Report back to Bea"
+      },
+      {
+        "file": "55-water-2",
+        "number": "21",
+        "label": "My tomatoes are counting on you.",
+        "condition": "Report back to Bea"
+      },
+      {
+        "file": "47-name-1",
+        "number": "22",
+        "label": "By the way, my name is Bea. Nice to meet you.",
+        "condition": "After the sandwich"
+      },
+      {
+        "file": "56-bosse",
+        "number": "23",
+        "label": "Ah! Bosse. Got it.",
+        "condition": "After the sandwich"
+      },
+      {
+        "file": "look-1",
+        "number": "24",
+        "label": "Well, look at you!",
+        "condition": "Bea leaves her pod"
+      },
+      {
+        "file": "look-2",
+        "number": "25",
+        "label": "Well, look at you!",
+        "condition": "Bea leaves her pod"
+      },
+      {
+        "file": "darling-1",
+        "number": "26",
+        "label": "There you are, darling",
+        "condition": "Revisit Bea"
+      },
+      {
+        "file": "darling-2",
+        "number": "27",
+        "label": "There you are, darling",
+        "condition": "Revisit Bea"
+      },
+      {
+        "file": "poor-1",
+        "number": "28",
+        "label": "Oh, you poor thing",
+        "condition": "Talk after a rough shift"
+      },
+      {
+        "file": "poor-2",
+        "number": "29",
+        "label": "Oh, you poor thing",
+        "condition": "Talk after a rough shift"
+      },
+      {
+        "file": "crops-1",
+        "number": "30",
+        "label": "Mind the tomatoes",
+        "condition": "Cross the greenhouse while tomatoes are growing"
+      },
+      {
+        "file": "crops-2",
+        "number": "31",
+        "label": "Mind the tomatoes",
+        "condition": "Cross the greenhouse while tomatoes are growing"
+      },
+      {
+        "file": "crops-3",
+        "number": "32",
+        "label": "Mind the tomatoes",
+        "condition": "Cross the greenhouse while tomatoes are growing"
+      },
+      {
+        "file": "potatoes-1",
+        "number": "33",
+        "label": "Watch the potatoes",
+        "condition": "Drop into the greenhouse"
+      },
+      {
+        "file": "potatoes-2",
+        "number": "34",
+        "label": "Watch the potatoes",
+        "condition": "Drop into the greenhouse"
+      },
+      {
+        "file": "flub-1",
+        "number": "35",
+        "label": "Mind the…",
+        "condition": "Rare greenhouse mix-up · 1%"
+      },
+      {
+        "file": "goodness-1",
+        "number": "36",
+        "label": "Oh, for goodness’ sake",
+        "condition": "Alternate take · Drill in town"
+      },
+      {
+        "file": "clever-1",
+        "number": "37",
+        "label": "Aren’t you clever?",
+        "condition": "Finish the exit ladder"
+      },
+      {
+        "file": "duktig-1",
+        "number": "38",
+        "label": "Så duktig",
+        "condition": "Alternate take · Report back to Bea"
+      },
+      {
+        "file": "big-1",
+        "number": "39",
+        "label": "That’s a big one",
+        "condition": "Alternate take · Expose the gold seam"
+      },
+      {
+        "file": "putBack-1",
+        "number": "40",
+        "label": "Put it back!",
+        "condition": "Alternate take · Drill through the greenhouse floor"
+      },
+      {
+        "file": "putBack-2",
+        "number": "41",
+        "label": "Put it back!",
+        "condition": "Alternate take · Drill through the greenhouse floor"
+      },
+      {
+        "file": "putBack-3",
+        "number": "42",
+        "label": "Put it back!",
+        "condition": "Alternate take · Drill through the greenhouse floor"
+      },
+      {
+        "file": "government-1",
+        "number": "43",
+        "label": "Good enough for government work",
+        "condition": "Alternate take · Patch the hole"
+      },
+      {
+        "file": "eating-1",
+        "number": "44",
+        "label": "Have you been eating?",
+        "condition": "Visit Bea after an expedition"
+      }
+    ],
+    "Bosse": [
+      {
+        "file": "47-wood-1",
+        "number": "01",
+        "label": "Okay… it says, uh, “Just add wood.”",
+        "condition": "Assemble STUGA"
+      },
+      {
+        "file": "47-serial-1",
+        "number": "02",
+        "label": "Huh. Someone’s filed off the serial number.",
+        "condition": "Inspect the antenna"
+      },
+      {
+        "file": "47-shaft-1",
+        "number": "03",
+        "label": "Well, this says Live-A.",
+        "condition": "Reach the Live-A shaft"
+      },
+      {
+        "file": "47-shaft-2",
+        "number": "04",
+        "label": "Shaft’s plugged with rock.",
+        "condition": "Reach the Live-A shaft"
+      },
+      {
+        "file": "47-shaft-3",
+        "number": "05",
+        "label": "Might still be some food in the service tunnels, though.",
+        "condition": "Reach the Live-A shaft"
+      },
+      {
+        "file": "47-expiry-1",
+        "number": "06",
+        "label": "Ah, here we go. Emergency rations.",
+        "condition": "Inspect the ration locker"
+      },
+      {
+        "file": "47-expiry-2",
+        "number": "07",
+        "label": "Best before… Oh.",
+        "condition": "Inspect the ration locker"
+      },
+      {
+        "file": "47-expiry-3",
+        "number": "08",
+        "label": "Yeah, I’m not eating that.",
+        "condition": "Inspect the ration locker"
+      },
+      {
+        "file": "47-lunch-1",
+        "number": "09",
+        "label": "Tomato seeds? Uh, right. How long till lunch, then?",
+        "condition": "Find the seed packet"
+      },
+      {
+        "file": "47-call-1",
+        "number": "10",
+        "label": "Oh, these seeds say something on the back.",
+        "condition": "Read the back of the packet"
+      },
+      {
+        "file": "47-call-2",
+        "number": "11",
+        "label": "“Crop failure? Call Bea.”",
+        "condition": "Read the back of the packet"
+      },
+      {
+        "file": "47-call-3",
+        "number": "12",
+        "label": "Well, uh, nothing’s growing, so I guess I’d better.",
+        "condition": "Read the back of the packet"
+      },
+      {
+        "file": "56-sure",
+        "number": "13",
+        "label": "Sure.",
+        "condition": "Accept the job"
+      },
+      {
+        "file": "56-number",
+        "number": "14",
+        "label": "Oh, uh… I’m employee number one thousand something, uh…",
+        "condition": "After the sandwich"
+      },
+      {
+        "file": "56-bo",
+        "number": "15",
+        "label": "Forty-four, maybe, uh… But you can just call me Bo.",
+        "condition": "After the sandwich"
+      },
+      {
+        "file": "hop-1",
+        "number": "16",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-2",
+        "number": "17",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-3",
+        "number": "18",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-4",
+        "number": "19",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-5",
+        "number": "20",
+        "label": "Hopp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-6",
+        "number": "21",
+        "label": "Hupp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-7",
+        "number": "22",
+        "label": "Hopp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-8",
+        "number": "23",
+        "label": "Huh!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-9",
+        "number": "24",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-10",
+        "number": "25",
+        "label": "Hupp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-11",
+        "number": "26",
+        "label": "Hupp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-12",
+        "number": "27",
+        "label": "Hopp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-13",
+        "number": "28",
+        "label": "Upp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-14",
+        "number": "29",
+        "label": "Hopp!",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-15",
+        "number": "30",
+        "label": "Hupp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-16",
+        "number": "31",
+        "label": "Hopp",
+        "condition": "Jump"
+      },
+      {
+        "file": "hop-17",
+        "number": "32",
+        "label": "Hopp",
+        "condition": "Jump"
+      },
+      {
+        "file": "fall-1",
+        "number": "33",
+        "label": "Oj oj oj!",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-2",
+        "number": "34",
+        "label": "Oj oj oj!",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-3",
+        "number": "35",
+        "label": "Oj oj oj!",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-4",
+        "number": "36",
+        "label": "Oj",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-5",
+        "number": "37",
+        "label": "Oj då",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-6",
+        "number": "38",
+        "label": "Oj!",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-7",
+        "number": "39",
+        "label": "Oj oj",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-8",
+        "number": "40",
+        "label": "Shit",
+        "condition": "Long fall"
+      },
+      {
+        "file": "fall-9",
+        "number": "41",
+        "label": "Men jösses",
+        "condition": "Long fall"
+      },
+      {
+        "file": "plunge-1",
+        "number": "42",
+        "label": "Oh, shit!",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "plunge-2",
+        "number": "43",
+        "label": "Åh nej",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "plunge-3",
+        "number": "44",
+        "label": "Oh shit",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "plunge-4",
+        "number": "45",
+        "label": "Jesus Kristus!",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "plunge-5",
+        "number": "46",
+        "label": "Herre min getost och skapare",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "plunge-6",
+        "number": "47",
+        "label": "Åh fy fan",
+        "condition": "Very long fall"
+      },
+      {
+        "file": "surprise-1",
+        "number": "48",
+        "label": "Nämen!",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-2",
+        "number": "49",
+        "label": "Det var som fan",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-3",
+        "number": "50",
+        "label": "Dra på trissor",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-4",
+        "number": "51",
+        "label": "Åh fan",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-5",
+        "number": "52",
+        "label": "Men se på tusan",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-6",
+        "number": "53",
+        "label": "Det var ju som fan",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-7",
+        "number": "54",
+        "label": "Nämen!",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-8",
+        "number": "55",
+        "label": "Nä, dra mig baklänges",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-9",
+        "number": "56",
+        "label": "Hörru, kolla in den där",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "surprise-10",
+        "number": "57",
+        "label": "Dra på trissor!",
+        "condition": "Spot gold or azurite"
+      },
+      {
+        "file": "yes-1",
+        "number": "58",
+        "label": "Yes!",
+        "condition": "Collect ingots"
+      },
+      {
+        "file": "yes-2",
+        "number": "59",
+        "label": "Ah",
+        "condition": "Collect ingots"
+      },
+      {
+        "file": "yes-3",
+        "number": "60",
+        "label": "Jo",
+        "condition": "Collect ingots"
+      },
+      {
+        "file": "yes-4",
+        "number": "61",
+        "label": "Jävlar vad gött",
+        "condition": "Collect ingots"
+      },
+      {
+        "file": "yes-5",
+        "number": "62",
+        "label": "Det var inte dumt det",
+        "condition": "Collect ingots"
+      },
+      {
+        "file": "bork-1",
+        "number": "63",
+        "label": "Börk",
+        "condition": "Splash into water · 1%"
+      },
+      {
+        "file": "bork-2",
+        "number": "64",
+        "label": "Börk",
+        "condition": "Splash into water · 1%"
+      },
+      {
+        "file": "hupp-1",
+        "number": "65",
+        "label": "Huppalupp!",
+        "condition": "Place a ladder"
+      },
+      {
+        "file": "hupp-2",
+        "number": "66",
+        "label": "Huhupp!",
+        "condition": "Place a ladder"
+      },
+      {
+        "file": "hupp-3",
+        "number": "67",
+        "label": "Hoppa!",
+        "condition": "Place a ladder"
+      },
+      {
+        "file": "wonderful-1",
+        "number": "68",
+        "label": "Underbart",
+        "condition": "Build Verksta"
+      },
+      {
+        "file": "wonderful-2",
+        "number": "69",
+        "label": "Men satan vad fint",
+        "condition": "Build Verksta"
+      },
+      {
+        "file": "wonderful-3",
+        "number": "70",
+        "label": "Det där var tamejfan det finaste jag sett",
+        "condition": "Build Verksta"
+      },
+      {
+        "file": "wonderful-4",
+        "number": "71",
+        "label": "Vad fin",
+        "condition": "Build Verksta"
+      },
+      {
+        "file": "wonderful-5",
+        "number": "72",
+        "label": "Fy fan vad fränt",
+        "condition": "Build Verksta"
+      },
+      {
+        "file": "perfect-1",
+        "number": "73",
+        "label": "Perfa",
+        "condition": "Craft a kit"
+      },
+      {
+        "file": "perfect-2",
+        "number": "74",
+        "label": "Ja, det var inte illa pinkat",
+        "condition": "Craft a kit"
+      },
+      {
+        "file": "perfect-3",
+        "number": "75",
+        "label": "Inte illa",
+        "condition": "Craft a kit"
+      },
+      {
+        "file": "perfect-4",
+        "number": "76",
+        "label": "Lysande, Sickan",
+        "condition": "Craft a kit"
+      },
+      {
+        "file": "done-1",
+        "number": "77",
+        "label": "Sådär ja",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "done-2",
+        "number": "78",
+        "label": "Sådär ja",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "done-3",
+        "number": "79",
+        "label": "Bra!",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "done-4",
+        "number": "80",
+        "label": "Jo då",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "done-5",
+        "number": "81",
+        "label": "Så då",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "done-6",
+        "number": "82",
+        "label": "Japp",
+        "condition": "Place dirt or split wood"
+      },
+      {
+        "file": "mineral-1",
+        "number": "83",
+        "label": "Mmm, mineral",
+        "condition": "Mine a mineral vein"
+      },
+      {
+        "file": "mineral-2",
+        "number": "84",
+        "label": "Men titta på fan",
+        "condition": "Mine a mineral vein"
+      },
+      {
+        "file": "mineral-3",
+        "number": "85",
+        "label": "Nämen titta på fan",
+        "condition": "Mine a mineral vein"
+      },
+      {
+        "file": "mineral-4",
+        "number": "86",
+        "label": "Men titta",
+        "condition": "Mine a mineral vein"
+      },
+      {
+        "file": "clunk-1",
+        "number": "87",
+        "label": "Kabrönk!",
+        "condition": "Install a press"
+      },
+      {
+        "file": "fan-1",
+        "number": "88",
+        "label": "Fan…",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-2",
+        "number": "89",
+        "label": "Fan…",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-3",
+        "number": "90",
+        "label": "Nä!",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-4",
+        "number": "91",
+        "label": "Nä!",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-5",
+        "number": "92",
+        "label": "Va fan",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-6",
+        "number": "93",
+        "label": "Amen!",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-7",
+        "number": "94",
+        "label": "Amen!",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "fan-8",
+        "number": "95",
+        "label": "Nej, för sjutton",
+        "condition": "Overfilled pack"
+      },
+      {
+        "file": "shout-1",
+        "number": "96",
+        "label": "FAN!",
+        "condition": "Emergency retrieval with a light pack"
+      },
+      {
+        "file": "shout-2",
+        "number": "97",
+        "label": "Va fan!",
+        "condition": "Emergency retrieval with a light pack"
+      },
+      {
+        "file": "shout-3",
+        "number": "98",
+        "label": "Helvete",
+        "condition": "Emergency retrieval with a light pack"
+      },
+      {
+        "file": "shout-4",
+        "number": "99",
+        "label": "Helvete!",
+        "condition": "Emergency retrieval with a light pack"
+      },
+      {
+        "file": "shout-5",
+        "number": "100",
+        "label": "Fy fan",
+        "condition": "Emergency retrieval with a light pack"
+      },
+      {
+        "file": "rant-1",
+        "number": "101",
+        "label": "Men det var då…",
+        "condition": "Emergency retrieval with a heavy pack"
+      },
+      {
+        "file": "rant-2",
+        "number": "102",
+        "label": "Vad i helvete",
+        "condition": "Emergency retrieval with a heavy pack"
+      },
+      {
+        "file": "rant-3",
+        "number": "103",
+        "label": "Nämen för fan",
+        "condition": "Emergency retrieval with a heavy pack"
+      },
+      {
+        "file": "rant-4",
+        "number": "104",
+        "label": "Nämen vad i helvete nu då?",
+        "condition": "Emergency retrieval with a heavy pack"
+      },
+      {
+        "file": "mutter-1",
+        "number": "105",
+        "label": "Men det var då… (mutter)",
+        "condition": "Repeatedly run out of pack space"
+      },
+      {
+        "file": "mutter-2",
+        "number": "106",
+        "label": "Jesus Kristus",
+        "condition": "Repeatedly run out of pack space"
+      },
+      {
+        "file": "mutter-3",
+        "number": "107",
+        "label": "Åh, men…",
+        "condition": "Repeatedly run out of pack space"
+      },
+      {
+        "file": "mutter-4",
+        "number": "108",
+        "label": "Sicket jävla elände",
+        "condition": "Repeatedly run out of pack space"
+      },
+      {
+        "file": "blocked-1",
+        "number": "109",
+        "label": "Kom igen",
+        "condition": "Drill blocked by grey rock"
+      },
+      {
+        "file": "blocked-2",
+        "number": "110",
+        "label": "Kom igen!",
+        "condition": "Drill blocked by grey rock"
+      },
+      {
+        "file": "blocked-3",
+        "number": "111",
+        "label": "Kom igen!",
+        "condition": "Drill blocked by grey rock"
+      },
+      {
+        "file": "blocked-4",
+        "number": "112",
+        "label": "Jahopp, då var det stopp",
+        "condition": "Drill blocked by grey rock"
+      },
+      {
+        "file": "blocked-5",
+        "number": "113",
+        "label": "Nä, det där går aldrig",
+        "condition": "Drill blocked by grey rock"
+      },
+      {
+        "file": "ouch-1",
+        "number": "114",
+        "label": "Huva",
+        "condition": "Take damage"
+      },
+      {
+        "file": "ouch-2",
+        "number": "115",
+        "label": "Huvaligen",
+        "condition": "Take damage"
+      },
+      {
+        "file": "ouch-3",
+        "number": "116",
+        "label": "Aj aj aj",
+        "condition": "Take damage"
+      },
+      {
+        "file": "ouch-4",
+        "number": "117",
+        "label": "Aj!",
+        "condition": "Take damage"
+      },
+      {
+        "file": "ouch-5",
+        "number": "118",
+        "label": "Aj!",
+        "condition": "Take damage"
+      },
+      {
+        "file": "ouch-6",
+        "number": "119",
+        "label": "Aj!",
+        "condition": "Take damage"
+      },
+      {
+        "file": "closeCall-1",
+        "number": "120",
+        "label": "Åh, det var nära",
+        "condition": "Survive on low health"
+      },
+      {
+        "file": "rig-1",
+        "number": "121",
+        "label": "Nu snackar vi",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "rig-2",
+        "number": "122",
+        "label": "Han har bett i sig, gamla Bosse!",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "rig-3",
+        "number": "123",
+        "label": "Här var det krut i bössan",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "rig-4",
+        "number": "124",
+        "label": "Här är krut i gamla bössan",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "rig-5",
+        "number": "125",
+        "label": "Nu jävlar",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "rig-6",
+        "number": "126",
+        "label": "Ja, nu jävlar",
+        "condition": "Install an upgrade at the bench"
+      },
+      {
+        "file": "timber-1",
+        "number": "127",
+        "label": "Jaha, där rök den",
+        "condition": "Fell a tree"
+      },
+      {
+        "file": "timber-2",
+        "number": "128",
+        "label": "Jahopp, där for den",
+        "condition": "Fell a tree"
+      },
+      {
+        "file": "heatPain-1",
+        "number": "129",
+        "label": "Men vad ända in i det glödheta…",
+        "condition": "Burnt by a vent"
+      },
+      {
+        "file": "seeds-1",
+        "number": "130",
+        "label": "Jahopp",
+        "condition": "Original seed packet reaction · Archive"
+      },
+      {
+        "file": "seeds-2",
+        "number": "131",
+        "label": "Jaha",
+        "condition": "Original seed packet reaction · Archive"
+      },
+      {
+        "file": "seeds-3",
+        "number": "132",
+        "label": "Jahopp",
+        "condition": "Original seed packet reaction · Archive"
+      },
+      {
+        "file": "jackpot-1",
+        "number": "133",
+        "label": "Bingolotto!",
+        "condition": "Salvage the survey rig"
+      },
+      {
+        "file": "mast-1",
+        "number": "134",
+        "label": "Lyssna på’n bara",
+        "condition": "Bring the antenna online"
+      },
+      {
+        "file": "dll-1",
+        "number": "135",
+        "label": "Bajs!",
+        "condition": "Launch an old game"
+      },
+      {
+        "file": "dll-2",
+        "number": "136",
+        "label": "Bajs!",
+        "condition": "Launch an old game"
+      },
+      {
+        "file": "snack-1",
+        "number": "137",
+        "label": "Som jordgubbar som plumsar ner i mjölk",
+        "condition": "Eat a tomato"
+      },
+      {
+        "file": "mum-1",
+        "number": "138",
+        "label": "Hälsa till morsan",
+        "condition": "Play the prewar message at the cabin"
+      }
+    ]
+  },
+  "terrain": {
+    "27": {
+      "name": "Red clay",
+      "hp": 2,
+      "color": "#b55a42",
+      "drop": 27
+    },
+    "28": {
+      "name": "River gravel",
+      "hp": 2,
+      "color": "#8e8179",
+      "drop": 28
+    },
+    "29": {
+      "name": "Sand",
+      "hp": 1,
+      "color": "#d7aa69",
+      "drop": 29
+    },
+    "30": {
+      "name": "Ancient root",
+      "hp": 2,
+      "color": "#986134",
+      "drop": 12
+    },
+    "31": {
+      "name": "Peat",
+      "hp": 1,
+      "color": "#796442",
+      "drop": 12
+    },
+    "32": {
+      "name": "Boulder",
+      "hp": 4,
+      "color": "#71667a",
+      "drop": 33
+    },
+    "33": {
+      "name": "Stone",
+      "hp": 4,
+      "color": "#91a5bd",
+      "drop": 33
+    },
+    "34": {
+      "name": "Glass",
+      "hp": 1,
+      "color": "#88e5e9",
+      "drop": 34
+    },
+    "35": {
+      "name": "Brick",
+      "hp": 2,
+      "color": "#e07852",
+      "drop": 35
+    },
+    "36": {
+      "name": "Paver",
+      "hp": 3,
+      "color": "#98a8bb",
+      "drop": 36
+    }
+  },
+  "items": [
+    {
+      "id": 8,
+      "name": "Dirt",
+      "w": 1,
+      "h": 1,
+      "stack": 99,
+      "price": 1
+    },
+    {
+      "id": 34,
+      "name": "Glass",
+      "inputs": [
+        29
+      ],
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 10
+    },
+    {
+      "id": 35,
+      "name": "Brick",
+      "inputs": [
+        27
+      ],
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 9
+    },
+    {
+      "id": 36,
+      "name": "Paver",
+      "inputs": [
+        28
+      ],
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 8
+    },
+    {
+      "id": 21,
+      "name": "Wolfram plate",
+      "ore": 16,
+      "w": 2,
+      "h": 1,
+      "stack": 4,
+      "price": 82
+    },
+    {
+      "id": 22,
+      "name": "Rubber seal",
+      "ore": 15,
+      "w": 1,
+      "h": 1,
+      "stack": 6,
+      "price": 44
+    },
+    {
+      "id": 23,
+      "name": "Copper coil",
+      "ore": 17,
+      "w": 1,
+      "h": 1,
+      "stack": 4,
+      "price": 62
+    },
+    {
+      "id": 24,
+      "name": "Ceramic sleeve",
+      "ore": 18,
+      "w": 1,
+      "h": 1,
+      "stack": 4,
+      "price": 128
+    },
+    {
+      "id": 15,
+      "name": "Sulphur",
+      "w": 1,
+      "h": 1,
+      "stack": 6,
+      "price": 24
+    },
+    {
+      "id": 16,
+      "name": "Wolfram",
+      "w": 2,
+      "h": 1,
+      "stack": 3,
+      "price": 65
+    },
+    {
+      "id": 17,
+      "name": "Malachite",
+      "w": 1,
+      "h": 1,
+      "stack": 4,
+      "price": 46
+    },
+    {
+      "id": 18,
+      "name": "Fluorite",
+      "w": 2,
+      "h": 2,
+      "stack": 2,
+      "price": 105
+    },
+    {
+      "id": 26,
+      "name": "Coil shell",
+      "w": 1,
+      "h": 1,
+      "stack": 3,
+      "price": 36
+    },
+    {
+      "id": 14,
+      "name": "Tomato",
+      "w": 1,
+      "h": 1,
+      "stack": 6,
+      "price": 8
+    },
+    {
+      "tag": "ore",
+      "product": 25,
+      "count": 1,
+      "id": 7,
+      "name": "Gold",
+      "w": 2,
+      "h": 1,
+      "stack": 2,
+      "price": 60
+    },
+    {
+      "id": 11,
+      "name": "Wood",
+      "w": 3,
+      "h": 1,
+      "stack": 3,
+      "price": 4
+    },
+    {
+      "id": 12,
+      "name": "Biomass",
+      "w": 1,
+      "h": 1,
+      "stack": 8,
+      "price": 5
+    },
+    {
+      "id": 13,
+      "name": "Scrap",
+      "w": 1,
+      "h": 1,
+      "stack": 8,
+      "price": 8
+    },
+    {
+      "tag": "ore",
+      "product": 10,
+      "count": 2,
+      "id": 2,
+      "name": "Copper",
+      "w": 1,
+      "h": 1,
+      "stack": 4,
+      "price": 12
+    },
+    {
+      "id": 3,
+      "name": "Azurite",
+      "w": 2,
+      "h": 2,
+      "stack": 1,
+      "price": 42
+    },
+    {
+      "id": 25,
+      "name": "Gold ingot",
+      "w": 2,
+      "h": 1,
+      "stack": 3,
+      "price": 80
+    },
+    {
+      "id": 10,
+      "name": "Copper ingot",
+      "w": 2,
+      "h": 1,
+      "stack": 3,
+      "price": 34
+    },
+    {
+      "id": 54,
+      "name": "Tomato seeds",
+      "w": 1,
+      "h": 1,
+      "stack": 1,
+      "price": 0
+    },
+    {
+      "id": 52,
+      "name": "Water filter",
+      "w": 1,
+      "h": 1,
+      "stack": 8,
+      "price": 0
+    },
+    {
+      "id": 53,
+      "name": "Seismic charge",
+      "w": 1,
+      "h": 1,
+      "stack": 8,
+      "price": 0
+    },
+    {
+      "id": 46,
+      "name": "Ladder kit",
+      "w": 1,
+      "h": 2,
+      "stack": 24,
+      "price": 0
+    },
+    {
+      "id": 47,
+      "name": "Checkpoint kit",
+      "w": 1,
+      "h": 1,
+      "stack": 8,
+      "price": 0
+    },
+    {
+      "id": 48,
+      "name": "Folding bench",
+      "w": 1,
+      "h": 1,
+      "stack": 1,
+      "price": 0
+    },
+    {
+      "id": 49,
+      "name": "Empty bucket",
+      "w": 1,
+      "h": 1,
+      "stack": 1,
+      "price": 0
+    },
+    {
+      "id": 50,
+      "name": "Water bucket",
+      "w": 1,
+      "h": 1,
+      "stack": 1,
+      "price": 0
+    },
+    {
+      "id": 51,
+      "name": "Grow bed",
+      "w": 1,
+      "h": 1,
+      "stack": 3,
+      "price": 0
+    },
+    {
+      "id": 45,
+      "name": "Planks",
+      "w": 1,
+      "h": 1,
+      "stack": 48,
+      "price": 0
+    },
+    {
+      "id": 29,
+      "name": "Sand",
+      "w": 1,
+      "h": 1,
+      "stack": 99,
+      "price": 0
+    },
+    {
+      "id": 28,
+      "name": "Gravel",
+      "w": 1,
+      "h": 1,
+      "stack": 99,
+      "price": 0
+    },
+    {
+      "id": 27,
+      "name": "Clay",
+      "w": 1,
+      "h": 1,
+      "stack": 99,
+      "price": 0
+    },
+    {
+      "id": 33,
+      "name": "Stone",
+      "w": 1,
+      "h": 1,
+      "stack": 99,
+      "price": 0
+    },
+    {
+      "id": 37,
+      "name": "Brick wall",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 38,
+      "name": "Framed window",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 39,
+      "name": "Mine lantern",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 40,
+      "name": "Brick hearth",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 41,
+      "name": "Paved walkway",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 42,
+      "name": "Wooden shelf",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 43,
+      "name": "Glass tube",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    },
+    {
+      "id": 44,
+      "name": "Pneumatic terminal",
+      "w": 1,
+      "h": 1,
+      "stack": 12,
+      "price": 0
+    }
+  ],
+  "supplies": {
+    "bucket": {
+      "name": "Water bucket",
+      "desc": "1 scrap · Reusable",
+      "output": 1
+    },
+    "split": {
+      "name": "Split wood",
+      "desc": "1 wood → 3 planks",
+      "output": 3
+    },
+    "bench": {
+      "name": "Folding bench",
+      "icon": "bench",
+      "parts": [
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "output": 1,
+      "result": 48,
+      "flavor": "Bea’s design. The legs fold on purpose.",
+      "effect": "Unfold on 2 level blocks to craft supplies and upgrades.",
+      "desc": "1 wood + 2 scrap → 1 folding bench"
+    },
+    "salvage": {
+      "name": "Salvaged ladder",
+      "icon": 13,
+      "parts": [
+        [
+          13,
+          1
+        ]
+      ],
+      "output": 1,
+      "result": 46,
+      "flavor": "A few of the rungs still match.",
+      "effect": "Makes 1 ladder kit.",
+      "desc": "1 scrap → 1 ladder kit"
+    },
+    "rungs": {
+      "name": "Copper rungs",
+      "icon": "rungs",
+      "parts": [
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 3,
+      "result": 46,
+      "flavor": "Conducts electricity all the way up.",
+      "effect": "Makes 3 ladder kits.",
+      "desc": "1 copper → 3 ladder kits"
+    },
+    "checkpoint": {
+      "name": "Checkpoint",
+      "icon": 47,
+      "parts": [
+        [
+          13,
+          2
+        ]
+      ],
+      "output": 1,
+      "result": 47,
+      "flavor": "A lift call button with a very long wire.",
+      "effect": "Makes 1 reusable checkpoint for the town lift.",
+      "desc": "2 scrap → 1 checkpoint kit"
+    },
+    "sounding": {
+      "name": "Seismic charge",
+      "icon": 53,
+      "parts": [
+        [
+          27,
+          2
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "output": 1,
+      "result": 53,
+      "flavor": "The casing cracks. The whole valley answers.",
+      "effect": "Use from your backpack to map tunnels and reveal deposits within 12 m. Leaves blocks intact.",
+      "desc": "2 clay + 1 biomass → 1 seismic charge"
+    },
+    "filter": {
+      "name": "Water filter",
+      "icon": 52,
+      "parts": [
+        [
+          29,
+          2
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "output": 1,
+      "result": 52,
+      "flavor": "The last mouthful still crunches.",
+      "effect": "Use from your backpack with 1 full bucket of water to recover up to 25 HP. Keep the empty bucket.",
+      "desc": "2 sand + 1 gravel → 1 water filter"
+    },
+    "ballast": {
+      "name": "Ballasted checkpoint",
+      "icon": "ballast",
+      "parts": [
+        [
+          33,
+          4
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "output": 1,
+      "result": 47,
+      "flavor": "Stone footings leave just enough metal for the call button.",
+      "effect": "Makes 1 reusable checkpoint. Saves 1 scrap.",
+      "desc": "4 stone + 2 gravel + 1 scrap → 1 checkpoint kit"
+    },
+    "ladder": {
+      "name": "Wooden ladder",
+      "desc": "6 planks → 6 ladder kits",
+      "cost": 6,
+      "output": 6
+    }
+  },
+  "construction": {
+    "shelf": {
+      "parts": [
+        [
+          11,
+          1
+        ]
+      ],
+      "output": 4,
+      "flavor": "Some assembly required. Mostly by gravity.",
+      "effect": "Adds 1 storage cell. Join shelves along their edges. Press E to open the wall."
+    },
+    "tube": {
+      "parts": [
+        [
+          34,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 8,
+      "flavor": "Clear glass makes it easier to tell where your lunch went.",
+      "effect": "Links terminals, workbenches, and Verksta. Run a tube to the edge of a bench to craft from shelves."
+    },
+    "terminal": {
+      "parts": [
+        [
+          13,
+          2
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 1,
+      "flavor": "Internal mail. External plumbing.",
+      "effect": "Place beside shelves for remote storage. Connect to Verksta to supply Feeders and collect Outputs."
+    },
+    "wall": {
+      "parts": [
+        [
+          35,
+          2
+        ]
+      ],
+      "output": 4,
+      "flavor": "Half a brick thick. Just enough to hide the geology.",
+      "effect": "Build a wall behind Bosse without blocking movement."
+    },
+    "window": {
+      "parts": [
+        [
+          34,
+          2
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "output": 2,
+      "flavor": "The view is supplied locally.",
+      "effect": "Fit walk-through windows into gaps in a brick wall."
+    },
+    "lantern": {
+      "parts": [
+        [
+          34,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 1,
+      "flavor": "The bulb is rated for 3 shifts longer than the miner.",
+      "effect": "Lights a 4-block radius. Mount on a brick wall or in an empty space."
+    },
+    "hearth": {
+      "parts": [
+        [
+          35,
+          5
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          36,
+          2
+        ]
+      ],
+      "output": 1,
+      "flavor": "A little bit of Norrbotten, wherever you stop.",
+      "effect": "2 × 2 stove. Stand still within 3 blocks to recover 2 HP/s. Place on a level floor."
+    },
+    "walkway": {
+      "parts": [
+        [
+          36,
+          2
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "output": 4,
+      "flavor": "A short stretch of public infrastructure.",
+      "effect": "Run 40% faster on these platforms. Press S to drop through."
+    }
+  },
+  "plans": {
+    "copper": [
+      {
+        "name": "Copper drill",
+        "price": 5,
+        "flavor": "Stamped “SURFACE USE ONLY” on the underside.",
+        "effect": "Cuts through grey rock at 300–320 m.",
+        "parts": [
+          [
+            10,
+            3
+          ]
+        ]
+      }
+    ],
+    "drill": [
+      {
+        "name": "Drill motor I",
+        "price": 45,
+        "flavor": "The extra screws are for the bits that shake loose.",
+        "effect": "Increases the drill’s strike rate.",
+        "parts": [
+          [
+            13,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "Drill motor II",
+        "wreck": "glass",
+        "flavor": "The warning label vibrated off during testing.",
+        "effect": "Increases the drill’s strike rate again.",
+        "parts": [
+          [
+            21,
+            1
+          ],
+          [
+            23,
+            1
+          ]
+        ]
+      }
+    ],
+    "pack": [
+      {
+        "name": "Cargo harness I",
+        "price": 65,
+        "flavor": "The straps still say “travel light.”",
+        "effect": "Adds 2 backpack rows.",
+        "parts": [
+          [
+            13,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "Cargo harness II",
+        "wreck": "ridge",
+        "flavor": "The waist strap now goes round the outside of the cabin.",
+        "effect": "Adds 2 more backpack rows.",
+        "parts": [
+          [
+            13,
+            6
+          ],
+          [
+            10,
+            2
+          ]
+        ]
+      }
+    ],
+    "scanner": [
+      {
+        "name": "Geological scanner",
+        "price": 75,
+        "flavor": "It knows exactly where you left your keys. On Earth.",
+        "effect": "Reveals buried deposits farther away.",
+        "parts": [
+          [
+            13,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      }
+    ],
+    "drive": [
+      {
+        "name": "Hydraulic legs",
+        "price": 90,
+        "flavor": "The return trip is gravity’s department.",
+        "effect": "Hold Jump to reach full height.",
+        "parts": [
+          [
+            13,
+            3
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      }
+    ],
+    "heat": [
+      {
+        "name": "Heat baffle",
+        "flavor": "The paint goes first. That’s your cue.",
+        "effect": "Halves damage from steam vents.",
+        "parts": [
+          [
+            21,
+            2
+          ],
+          [
+            22,
+            1
+          ]
+        ],
+        "price": 50
+      }
+    ],
+    "arc": [
+      {
+        "name": "Insulated harness",
+        "flavor": "Tested on a volunteer. Twice.",
+        "effect": "Halves damage from electrical arcs.",
+        "parts": [
+          [
+            23,
+            2
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "price": 65
+      }
+    ]
+  },
+  "fittings": {
+    "lens": {
+      "name": "Survey lens",
+      "parts": [
+        [
+          34,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "flavor": "Two panes of riverbed in a copper ring.",
+      "effect": "Extends the scanner’s reach at every tier.",
+      "change": null
+    },
+    "lining": {
+      "name": "Firebrick lining",
+      "parts": [
+        [
+          35,
+          5
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "flavor": "Keeps the heat in the furnace and out of the break room.",
+      "effect": "Shortens the heating cycle in every Verksta furnace.",
+      "change": null
+    },
+    "counterweight": {
+      "name": "Ladder counterweight",
+      "parts": [
+        [
+          36,
+          3
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "flavor": "Three paving slabs on the other end of the rope.",
+      "effect": "Climb and descend ladders 50% faster.",
+      "change": null
+    }
+  },
+  "reactions": {
+    "welcome": {
+      "speaker": "Live-D",
+      "label": "Welcome to your new employment",
+      "where": "Original promotion greeting · Archive",
+      "takes": 1
+    },
+    "landed": {
+      "speaker": "Live-D",
+      "label": "Landing successful",
+      "where": "Original landing greeting · Archive",
+      "takes": 1
+    },
+    "viable": {
+      "speaker": "Live-D",
+      "label": "Please remain economically viable",
+      "where": "Short of lift fare",
+      "takes": 1
+    },
+    "absence": {
+      "speaker": "Live-D",
+      "label": "Your absence has been noted",
+      "where": "Return after 30 seconds away",
+      "takes": 1
+    },
+    "restored": {
+      "speaker": "Live-D",
+      "label": "Productivity restored",
+      "where": "Restart a previously used furnace",
+      "takes": 1
+    },
+    "injury": {
+      "speaker": "Live-D",
+      "label": "Personal injury detected",
+      "where": "Impact damage",
+      "takes": 1
+    },
+    "silence": {
+      "speaker": "Live-D",
+      "label": "Please enjoy your allocated silence",
+      "where": "Descend in the lift",
+      "takes": 1
+    },
+    "survival": {
+      "speaker": "Live-D",
+      "label": "Congratulations on your continued survival",
+      "where": "Ride back to the surface",
+      "takes": 1
+    },
+    "consent": {
+      "speaker": "Live-D",
+      "label": "Consent recorded",
+      "where": "Accept the motor link",
+      "takes": 1
+    },
+    "replacement": {
+      "speaker": "Live-D",
+      "label": "Thank you for your replacement",
+      "where": "Delegate emergency transport",
+      "takes": 1
+    },
+    "freight": {
+      "speaker": "Mos",
+      "label": "What have you got for me?",
+      "where": "Open the freight chute",
+      "takes": 1
+    },
+    "payday": {
+      "speaker": "Mos",
+      "label": "Now we’re talking!",
+      "where": "Valuable sale",
+      "takes": 1
+    },
+    "scrap": {
+      "speaker": "Mos",
+      "label": "I’ve seen worse",
+      "where": "Sell scrap",
+      "takes": 1
+    },
+    "business": {
+      "speaker": "Mos",
+      "label": "Pleasure doing business",
+      "where": "Sell a stack at the freight chute",
+      "takes": 1
+    },
+    "fill": {
+      "speaker": "Mos",
+      "label": "That’s practically money!",
+      "where": "Sell dirt at the freight chute",
+      "takes": 1
+    },
+    "empty": {
+      "speaker": "Mos",
+      "label": "Absolutely worthless",
+      "where": "Visit freight with nothing to sell",
+      "takes": 1
+    },
+    "lot": {
+      "speaker": "Mos",
+      "label": "I’ll take the lot",
+      "where": "Sell a mixed pack",
+      "takes": 1
+    },
+    "small": {
+      "speaker": "Mos",
+      "label": "Don’t spend it all at once",
+      "where": "Small sale",
+      "takes": 1
+    },
+    "rare": {
+      "speaker": "Mos",
+      "label": "You found that WHERE?",
+      "where": "Bring azurite to freight",
+      "takes": 1
+    },
+    "mechanic": {
+      "speaker": "Nia",
+      "label": "What’s broken?",
+      "where": "Visit Nia’s blueprint shop",
+      "takes": 2
+    },
+    "expensive": {
+      "speaker": "Nia",
+      "label": "Oh, that’s expensive",
+      "where": "Visit with enough for a major upgrade",
+      "takes": 1
+    },
+    "handOver": {
+      "speaker": "Nia",
+      "label": "Give it here",
+      "where": "Buy a cargo harness blueprint",
+      "takes": 1
+    },
+    "probably": {
+      "speaker": "Nia",
+      "label": "There. Probably.",
+      "where": "Buy a scanner blueprint",
+      "takes": 1
+    },
+    "normal": {
+      "speaker": "Nia",
+      "label": "That’s supposed to do that",
+      "where": "Visit after taking damage",
+      "takes": 1
+    },
+    "power": {
+      "speaker": "Nia",
+      "label": "More power, you say?",
+      "where": "First drill motor",
+      "takes": 1
+    },
+    "industrial": {
+      "speaker": "Nia",
+      "label": "Industrial grade, baby!",
+      "where": "Second drill motor",
+      "takes": 1
+    },
+    "bong": {
+      "speaker": "Nia",
+      "label": "Now that’s a proper böng",
+      "where": "First press stroke",
+      "takes": 1
+    },
+    "standBack": {
+      "speaker": "Nia",
+      "label": "I wouldn’t stand there",
+      "where": "Install a furnace",
+      "takes": 1
+    },
+    "spare": {
+      "speaker": "Nia",
+      "label": "You didn’t need that bit anyway",
+      "where": "Lift a furnace or press",
+      "takes": 1
+    },
+    "cyber": {
+      "speaker": "Nia",
+      "label": "The flesh bone’s connected to the…",
+      "where": "Hydraulic legs",
+      "takes": 1
+    },
+    "look": {
+      "speaker": "Bea",
+      "label": "Well, look at you!",
+      "where": "Bea leaves her pod",
+      "takes": 2
+    },
+    "darling": {
+      "speaker": "Bea",
+      "label": "There you are, darling",
+      "where": "Revisit Bea",
+      "takes": 2
+    },
+    "poor": {
+      "speaker": "Bea",
+      "label": "Oh, you poor thing",
+      "where": "Talk after a rough shift",
+      "takes": 2
+    },
+    "crops": {
+      "speaker": "Bea",
+      "label": "Mind the tomatoes",
+      "where": "Cross the greenhouse while tomatoes are growing",
+      "takes": 3
+    },
+    "potatoes": {
+      "speaker": "Bea",
+      "label": "Watch the potatoes",
+      "where": "Drop into the greenhouse",
+      "takes": 2
+    },
+    "flub": {
+      "speaker": "Bea",
+      "label": "Mind the…",
+      "where": "Rare greenhouse mix-up · 1%",
+      "takes": 1
+    },
+    "goodness": {
+      "speaker": "Bea",
+      "label": "Oh, for goodness’ sake",
+      "where": "Alternate take · Drill in town",
+      "takes": 1
+    },
+    "clever": {
+      "speaker": "Bea",
+      "label": "Aren’t you clever?",
+      "where": "Finish the exit ladder",
+      "takes": 1
+    },
+    "duktig": {
+      "speaker": "Bea",
+      "label": "Så duktig",
+      "where": "Alternate take · Report back to Bea",
+      "takes": 1
+    },
+    "big": {
+      "speaker": "Bea",
+      "label": "That’s a big one",
+      "where": "Alternate take · Expose the gold seam",
+      "takes": 1
+    },
+    "putBack": {
+      "speaker": "Bea",
+      "label": "Put it back!",
+      "where": "Alternate take · Drill through the greenhouse floor",
+      "takes": 3
+    },
+    "government": {
+      "speaker": "Bea",
+      "label": "Good enough for government work",
+      "where": "Alternate take · Patch the hole",
+      "takes": 1
+    },
+    "eating": {
+      "speaker": "Bea",
+      "label": "Have you been eating?",
+      "where": "Visit Bea after an expedition",
+      "takes": 1
+    },
+    "hop": {
+      "speaker": "Bosse",
+      "label": "Hupp!",
+      "where": "Jump",
+      "takes": 17
+    },
+    "fall": {
+      "speaker": "Bosse",
+      "label": "Oj oj oj!",
+      "where": "Long fall",
+      "takes": 9
+    },
+    "plunge": {
+      "speaker": "Bosse",
+      "label": "Oh, shit!",
+      "where": "Very long fall",
+      "takes": 6
+    },
+    "surprise": {
+      "speaker": "Bosse",
+      "label": "Nämen!",
+      "where": "Spot gold or azurite",
+      "takes": 10
+    },
+    "yes": {
+      "speaker": "Bosse",
+      "label": "Yes!",
+      "where": "Collect ingots",
+      "takes": 5
+    },
+    "bork": {
+      "speaker": "Bosse",
+      "label": "Börk",
+      "where": "Splash into water · 1%",
+      "takes": 2
+    },
+    "hupp": {
+      "speaker": "Bosse",
+      "label": "Huppalupp!",
+      "where": "Place a ladder",
+      "takes": 3
+    },
+    "wonderful": {
+      "speaker": "Bosse",
+      "label": "Underbart",
+      "where": "Build Verksta",
+      "takes": 5
+    },
+    "perfect": {
+      "speaker": "Bosse",
+      "label": "Perfa",
+      "where": "Craft a kit",
+      "takes": 4
+    },
+    "done": {
+      "speaker": "Bosse",
+      "label": "Sådär ja",
+      "where": "Place dirt or split wood",
+      "takes": 6
+    },
+    "mineral": {
+      "speaker": "Bosse",
+      "label": "Mmm, mineral",
+      "where": "Mine a mineral vein",
+      "takes": 4
+    },
+    "clunk": {
+      "speaker": "Bosse",
+      "label": "Kabrönk!",
+      "where": "Install a press",
+      "takes": 1
+    },
+    "fan": {
+      "speaker": "Bosse",
+      "label": "Fan…",
+      "where": "Overfilled pack",
+      "takes": 8
+    },
+    "shout": {
+      "speaker": "Bosse",
+      "label": "FAN!",
+      "where": "Emergency retrieval with a light pack",
+      "takes": 5
+    },
+    "rant": {
+      "speaker": "Bosse",
+      "label": "Men det var då…",
+      "where": "Emergency retrieval with a heavy pack",
+      "takes": 4
+    },
+    "mutter": {
+      "speaker": "Bosse",
+      "label": "Men det var då… (mutter)",
+      "where": "Repeatedly run out of pack space",
+      "takes": 4
+    },
+    "blocked": {
+      "speaker": "Bosse",
+      "where": "Drill blocked by grey rock",
+      "label": "Drill blocked by grey rock",
+      "takes": 5
+    },
+    "ouch": {
+      "speaker": "Bosse",
+      "where": "Take damage",
+      "label": "Take damage",
+      "takes": 6
+    },
+    "closeCall": {
+      "speaker": "Bosse",
+      "where": "Survive on low health",
+      "label": "Survive on low health",
+      "takes": 1
+    },
+    "rig": {
+      "speaker": "Bosse",
+      "where": "Install an upgrade at the bench",
+      "label": "Install an upgrade at the bench",
+      "takes": 6
+    },
+    "timber": {
+      "speaker": "Bosse",
+      "where": "Fell a tree",
+      "label": "Fell a tree",
+      "takes": 2
+    },
+    "heatPain": {
+      "speaker": "Bosse",
+      "where": "Burnt by a vent",
+      "label": "Burnt by a vent",
+      "takes": 1
+    },
+    "seeds": {
+      "speaker": "Bosse",
+      "where": "Original seed packet reaction · Archive",
+      "label": "Find the Live-A seed packet",
+      "takes": 3
+    },
+    "jackpot": {
+      "speaker": "Bosse",
+      "where": "Salvage the survey rig",
+      "label": "Salvage the survey rig",
+      "takes": 1
+    },
+    "mast": {
+      "speaker": "Bosse",
+      "where": "Bring the antenna online",
+      "label": "Bring the antenna online",
+      "takes": 1
+    },
+    "dll": {
+      "speaker": "Bosse",
+      "where": "Launch an old game",
+      "label": "Launch an old game",
+      "takes": 2
+    },
+    "snack": {
+      "speaker": "Bosse",
+      "where": "Eat a tomato",
+      "label": "Eat a tomato",
+      "takes": 1
+    },
+    "mum": {
+      "speaker": "Bosse",
+      "label": "Hälsa till morsan",
+      "where": "Play the prewar message at the cabin",
+      "takes": 1
+    }
+  },
+  "archive": "Voice archive · 219 takes",
+  "layers": {
+    "surface": {
+      "rock": 300,
+      "rift": 404,
+      "deep": 544,
+      "bottom": 704
+    },
+    "dive": {
+      "rock": 69,
+      "rift": 176,
+      "deep": 292,
+      "bottom": 420
+    }
+  },
+  "hotbar": [
+    "dirt",
+    "ladder",
+    "platform",
+    "bench",
+    "bucket",
+    "checkpoint",
+    null,
+    null
+  ],
+  "salvage": [
+    4,
+    2
+  ],
+  "simulation": {
+    "tile": 16,
+    "surface": 12,
+    "step": 0.008333333333333333,
+    "ladder": 65,
+    "weight": 1.5,
+    "motors": [
+      1,
+      0.6,
+      0.4
+    ],
+    "heat": 840,
+    "lined": 600
+  },
+  "seed6": {
+    "seed": 6,
+    "width": 480,
+    "rows": 718,
+    "name": "Bo",
+    "rooms": [
+      [
+        "mess",
+        292,
+        79
+      ],
+      [
+        "pump",
+        417,
+        89
+      ],
+      [
+        "repair",
+        98,
+        119
+      ],
+      [
+        "dispatch",
+        251,
+        131
+      ],
+      [
+        "pump",
+        402,
+        147
+      ],
+      [
+        "repair",
+        184,
+        172
+      ],
+      [
+        "dispatch",
+        288,
+        197
+      ],
+      [
+        "mess",
+        410,
+        214
+      ],
+      [
+        "pump",
+        189,
+        242
+      ],
+      [
+        "mess",
+        260,
+        262
+      ],
+      [
+        "dispatch",
+        403,
+        278
+      ],
+      [
+        "repair",
+        114,
+        292
+      ]
+    ]
+  },
+  "checks": {
+    "mast": {
+      "below": false,
+      "first": "",
+      "repeat": "Already recycled.",
+      "before": 8,
+      "repaired": true,
+      "scrap": 6,
+      "biomass": 0
+    },
+    "blocked": false,
+    "remaining": 4,
+    "fits": true,
+    "kits": 3,
+    "copper": 3,
+    "gate": [
+      "Infinity",
+      "1"
+    ],
+    "tough": "Infinity",
+    "arc": 3
+  }
+}

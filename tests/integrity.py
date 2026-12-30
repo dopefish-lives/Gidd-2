@@ -1,0 +1,33 @@
+import csv, hashlib, sys, tempfile, zipfile
+from pathlib import Path
+sys.path.insert(0,str(Path('tools').resolve()))
+import game
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+for line in Path('SHA256SUMS').read_text().splitlines():
+    digest,path=line.split()
+    assert sha(Path(path).read_bytes())==digest,path
+with zipfile.ZipFile('originals/Gidd-2-Design-Handoff.zip') as archive:
+    root='Gidd-2-Design-Handoff/'
+    for line in archive.read(root+'SHA256SUMS.txt').decode().splitlines():
+        digest,path=line.split(maxsplit=1)
+        assert sha(archive.read(root+path))==digest
+    for name,count,fields in [('RELEASES',49,5),('REBUILD_CHECKS',70,4)]:
+        path='docs/GameDesign/'+name+'.csv'
+        original=list(csv.reader(archive.read(root+path).decode('utf-8-sig').splitlines()))
+        current=list(csv.reader(Path(path).read_text(encoding='utf-8-sig').splitlines()))
+        assert len(original)==len(current)==count+1
+        for a,b in zip(original[1:],current[1:]):
+            assert a[:fields]==b[:fields] and b[-2] in {'Present','Partial','Absent','Unknown'} and b[-1]
+with tempfile.TemporaryDirectory() as temp:
+    raw=Path(temp)/'raw'
+    game.extract(raw)
+    assert (raw/'assets.csv').read_bytes()==Path('src/assets.csv').read_bytes()
+    assets=list(csv.DictReader(Path('src/assets.csv').read_text().splitlines()))
+    assert len(assets)==299
+    for row in assets:
+        assert sha((Path('src/assets')/row['path']).read_bytes())==row['sha256']
+assert game.assemble(Path('src'))==(Path('dist')/game.original.name).read_bytes()
+print('Originals, exact reassembly, assets, ledgers and development build OK')
