@@ -16,7 +16,7 @@ def probe(browser,path):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
     baseline=probe(browser,Path('originals/Gidd-2-0.0.92.html'))
-    assert baseline==probe(browser,Path('dist/Gidd-2-0.0.92.html'))
+    assert baseline==probe(browser,Path('dist')/f'Gidd-2-{Path("VERSION").read_text().strip()}.html')
     browser.close()
     snapshot=Path('docs/catalog-92.json')
     if '--record' in sys.argv:

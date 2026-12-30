@@ -51,7 +51,7 @@ function kq(E) {
     ((E === "rant" || E === "shout") && TM.recovered(), cV.play(E));
 }
 const xB = f("saga"),
-  Ei = "gidd-2/connected-" + uQ;
+  Ei = "gidd-2/restored/connected-" + uQ;
 let k = NA.landing(),
   rC = !0,
   oM,

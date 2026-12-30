@@ -8,11 +8,12 @@ id=$(git rev-parse --short=12 HEAD)
 mkdir -p backups
 folder="$PWD/backups/$id"
 mkdir "$folder"
-name=Gidd-2-$id
+version=$(cat VERSION)
+name=Gidd-2-$version-$id
 git archive --prefix=gidd/ --format=zip -o "$folder/$name-source.zip" HEAD
 git bundle create "$folder/$name.bundle" --all
 git bundle verify "$folder/$name.bundle"
-cp dist/Gidd-2-0.0.92.html "$folder/"
+cp "dist/Gidd-2-$version.html" "$folder/"
 (cd "$folder" && sha256sum *.zip *.bundle *.html > SHA256SUMS.txt)
 python3 - "$folder" <<'PY'
 import sys,tempfile,subprocess,zipfile
@@ -25,6 +26,7 @@ with tempfile.TemporaryDirectory() as work:
     for project in ['gidd','clone']:
         root=Path(work)/project
         subprocess.run(['make','check'],cwd=root,check=True)
-        assert (root/'dist/Gidd-2-0.0.92.html').read_bytes()==(folder/'Gidd-2-0.0.92.html').read_bytes()
+        game=next(folder.glob('*.html'))
+        assert (root/'dist'/game.name).read_bytes()==game.read_bytes()
 print('Both restores reproduce the playable file.',folder)
 PY

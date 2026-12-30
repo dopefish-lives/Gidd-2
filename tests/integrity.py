@@ -29,5 +29,5 @@ with tempfile.TemporaryDirectory() as temp:
     assert len(assets)==299
     for row in assets:
         assert sha((Path('src/assets')/row['path']).read_bytes())==row['sha256']
-assert game.assemble(Path('src'))==(Path('dist')/game.original.name).read_bytes()
+assert game.assemble(Path('src'))==game.output.read_bytes()
 print('Originals, exact reassembly, assets, ledgers and development build OK')

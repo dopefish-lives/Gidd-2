@@ -3,6 +3,8 @@ import base64, csv, hashlib, re, sys
 from pathlib import Path
 
 original = Path('originals/Gidd-2-0.0.92.html')
+version = Path('VERSION').read_text().strip()
+output = Path(f'dist/Gidd-2-{version}.html')
 uri = re.compile(r'data:([\w/]+);base64,([A-Za-z0-9+/=]+)')
 fonts = iter(['VT323-400','BarlowCondensed-600','BarlowCondensed-800italic','IBMPlexMono-500'])
 
@@ -40,7 +42,7 @@ def extract(dest):
     assert assemble(dest)==original.read_bytes()
 
 def assemble(root):
-    html = (root/'index.html').read_bytes().decode()
+    html = (root/'index.html').read_bytes().decode().replace('{{version}}', version)
     for tag,pattern in [('script','*.js'),('style','*.css')]:
         code = '\n'.join(p.read_bytes().decode() for p in sorted(root.glob(pattern)))
         assert code and html.count('{{'+tag+'}}')==1
@@ -58,6 +60,6 @@ if __name__=='__main__':
         extract(Path('raw'))
     elif sys.argv[1:]==['build']:
         Path('dist').mkdir(exist_ok=True)
-        Path('dist/Gidd-2-0.0.92.html').write_bytes(assemble(Path('src')))
+        output.write_bytes(assemble(Path('src')))
     else:
         sys.exit('Use extract or build')

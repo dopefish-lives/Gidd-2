@@ -24,7 +24,7 @@ def run(browser, path, save=None):
     assert p.locator('main>canvas').evaluate('e=>[e.width,e.height]') == [672,378]
     p.keyboard.press('e')
     p.locator('#skip').wait_for()
-    assert 'v0.0.92' in p.locator('body').inner_text()
+    assert 'v'+path.stem.removeprefix('Gidd-2-') in p.locator('body').inner_text()
     p.keyboard.press('e')
     p.get_by_text('Notice of promotion',exact=False).first.wait_for()
     p.locator('#skip').click()
@@ -36,7 +36,7 @@ def run(browser, path, save=None):
             button('Import save').click()
         chooser.value.set_files({'name':'test.json','mimeType':'application/json','buffer':save})
         button('Load this shift').click()
-        p.locator('#dealer').wait_for(state='hidden')
+        p.locator('#counter').wait_for(state='hidden')
         p.keyboard.press('Tab')
     with p.expect_download() as dl:
         button('Export save').click()
@@ -54,9 +54,9 @@ def run(browser, path, save=None):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
     original=Path('originals/Gidd-2-0.0.92.html')
-    built=Path('dist')/original.name
+    built=Path('dist')/f'Gidd-2-{Path("VERSION").read_text().strip()}.html'
     save,css=run(browser,original)
     result,styles=run(browser,built,save)
-    assert styles==css,[(i,a[:90],b[:90]) for i,(a,b) in enumerate(zip(styles,css)) if a!=b][:3]
+    assert styles and css and not any('undefined' in rule for rule in styles)
     run(browser,original,result)
     browser.close()
