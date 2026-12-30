@@ -14,7 +14,8 @@ git archive --prefix=gidd/ --format=zip -o "$folder/$name-source.zip" HEAD
 git bundle create "$folder/$name.bundle" --all
 git bundle verify "$folder/$name.bundle"
 cp "dist/Gidd-2-$version.html" "$folder/"
-(cd "$folder" && sha256sum *.zip *.bundle *.html > SHA256SUMS.txt)
+cp "dist/Gidd-2-$version-practice.json" "$folder/"
+(cd "$folder" && sha256sum *.zip *.bundle *.html *.json > SHA256SUMS.txt)
 python3 - "$folder" <<'PY'
 import sys,tempfile,subprocess,zipfile
 from pathlib import Path

@@ -108,8 +108,8 @@ class NA extends ti {
         A === gA.drill &&
         V === gA.deck &&
         (this.drillLost = !1),
-      this.checkBenchSupport(A, V),
-      this.dig?.dir && this.checkBenchSupport(A, V - 1),
+      this.checkFurnitureSupport(A, V),
+      this.dig?.dir && this.checkFurnitureSupport(A, V - 1),
       this.inMine || this.stage !== "done" || V !== rA(A, this.groveSeed))
     )
       return;
@@ -294,14 +294,159 @@ class NA extends ti {
         (this.tool = this.stage === "done" ? "hand" : "dirt"),
         !0);
   }
-  checkBenchSupport(A, V) {
+  checkFurnitureSupport(A, V) {
+    const bed = this.growBedAt(A, V - 1);
+    if (bed && bed.y === V && !this.tile(A, V)) this.packGrowBed(bed);
     const q = this.benchAt(A, V - 1);
     q &&
       q.y === V &&
       (this.benches.splice(this.benches.indexOf(q), 1),
       this.collect(lV, A, V - 1));
   }
+  // Grow beds belong to the persistent terrain, like folding benches.
+  growBeds = [];
+  growBedAt(x, y) {
+    if (!this.inMine)
+      return this.growBeds.find(
+        (b) => x >= b.x && x <= b.x + 1 && y >= b.y - 3 && y < b.y,
+      );
+  }
+  growBedTarget(cell) {
+    const x = cell?.x ?? Math.floor(this.x / Y);
+    const y = cell
+      ? cell.y + (this.tile(x, cell.y) ? 0 : 1)
+      : Math.round(this.y / Y);
+    const target = { x, y };
+    const left = { x: x - 1, y };
+    return this.growBedError(target) && !this.growBedError(left)
+      ? left
+      : target;
+  }
+  growBedError({ x, y }) {
+    if (this.stage !== "done" || this.inMine || !this.amount(fq))
+      return "No seeded grow bed available.";
+    if (
+      !Number.isInteger(x) ||
+      !Number.isInteger(y) ||
+      x < 1 ||
+      x + 1 >= this.cols - 1 ||
+      y < 3 ||
+      y >= this.rows
+    )
+      return "Choose a spot inside the world.";
+    if (Math.hypot(x + 1 - this.x / Y, y - this.y / Y) > 5)
+      return "Move within 5 blocks.";
+    for (const col of [x, x + 1]) {
+      if (!this.tile(col, y)) return "The bed needs 2 level blocks.";
+      if (
+        y === rA(col, this.groveSeed) &&
+        (Object.values(AA).some(
+          (site) => Math.abs(site.x / Y - col - 0.5) < 3,
+        ) ||
+          Math.abs(this.beaX / Y - col - 0.5) < 1 ||
+          this.trees.some(
+            (tree) =>
+              tree.column === col &&
+              this.hasRoots(tree) &&
+              !this.stumps.has(col),
+          ))
+      )
+        return "Keep entrances and trees clear.";
+      for (let row = y - 3; row < y; row++) {
+        const error = this.clearanceError(col, row);
+        if (error) return error;
+        if (
+          this.tile(col, row) ||
+          this.water?.at(col, row) ||
+          this.onLadder(col, row) ||
+          this.benchAt(col, row) ||
+          this.bedAt(col, row) ||
+          this.construction.at(col, row) ||
+          this.network?.occupied(col, row)
+        )
+          return "Clear 3 blocks above both supports.";
+      }
+    }
+    return "";
+  }
+  plantGrowBed(cell) {
+    const target = this.growBedTarget(cell);
+    const error = this.growBedError(target);
+    if (error) return error;
+    this.collected.set(fq, this.amount(fq) - 1);
+    this.growBeds.push({ ...target, growing: -1 });
+    this.tool = "hand";
+    return "";
+  }
+  packGrowBed(bed) {
+    const index = this.growBeds.indexOf(bed);
+    if (index < 0) return;
+    this.growBeds.splice(index, 1);
+    this.collect(fq, bed.x, bed.y - 1);
+    if (bed.growing === 0) this.collect(Aq, bed.x, bed.y - 1);
+  }
+  get ripeGrowBed() {
+    if (!this.inMine && this.grounded)
+      return this.growBeds.find(
+        (b) =>
+          b.growing === 0 &&
+          this.y === b.y * Y &&
+          Math.abs(this.x / Y - b.x - 1) <= 1.4,
+      );
+  }
+  restoreGrowBeds(beds = []) {
+    const tiles = this.surface?.tiles ?? this.tiles;
+    if (
+      !Array.isArray(beds) ||
+      beds.length > (tiles.length * tiles[0].length) / 6 ||
+      (beds.length && this.stage !== "done")
+    )
+      throw Error("Invalid grow beds");
+    const occupied = new Set();
+    for (const entry of beds) {
+      const { x, y, growing } = entry ?? {};
+      if (
+        !Number.isInteger(x) ||
+        !Number.isInteger(y) ||
+        x < 1 ||
+        x + 1 >= tiles[0].length - 1 ||
+        y < 3 ||
+        y >= tiles.length ||
+        !(
+          growing === -1 ||
+          (Number.isFinite(growing) && growing >= 0 && growing <= BB)
+        )
+      )
+        throw Error("Invalid grow bed");
+      for (const col of [x, x + 1]) {
+        if (!tiles[y][col]) throw Error("Unsupported grow bed");
+        for (let row = y - 3; row < y; row++) {
+          const index = row * tiles[0].length + col;
+          if (
+            occupied.has(index) ||
+            tiles[row][col] ||
+            (!this.inMine &&
+              (this.onLadder(col, row) ||
+                this.network?.occupied(col, row) ||
+                this.construction.at(col, row) ||
+                this.network?.facilities.locker(col, row))) ||
+            (row >= ZA - 3 &&
+              row < ZA &&
+              (this.beds.has(col) || this.beds.has(col - 1))) ||
+            this.benches.some(
+              (b) =>
+                col >= b.x && col <= b.x + 1 && row >= b.y - 2 && row < b.y,
+            )
+          )
+            throw Error("Overlapping grow bed");
+          occupied.add(index);
+        }
+      }
+      this.growBeds.push({ x, y, growing });
+    }
+  }
   bedAt(A, V) {
+    if (this.growBedAt(A, V)) return true;
     return (
       !this.inMine &&
       V >= ZA - 3 &&
@@ -376,6 +521,14 @@ class NA extends ti {
       Math.hypot(x + 0.5 - this.x / Y, y + 0.5 - (this.y - uq / 2) / Y) > 5
     )
       return { error: "Move within 5 blocks." };
+    const bed = this.growBedAt(x, y);
+    if (bed) {
+      if (bed.growing === 0)
+        return { error: "Harvest the tomato with E first." };
+      if (bed.growing > 0) return { error: "This bed is already watered." };
+      if (!this.amount(RV)) return { error: "Fill the bucket first." };
+      return { action: "irrigate", bed };
+    }
     if (this.bedAt(x, y)) {
       if (this.beds.size !== uV.length)
         return { error: "Finish installing the beds." };
@@ -423,7 +576,8 @@ class NA extends ti {
     } else {
       this.turnBucket(RV, mV);
       if (plan.action === "irrigate") {
-        this.growing = BB;
+        if (plan.bed) plan.bed.growing = BB;
+        else this.growing = BB;
         plan.message = "Watered · Ready in " + BB + " seconds";
       } else {
         this.water.cells[plan.index] = mB;
@@ -434,6 +588,7 @@ class NA extends ti {
     return plan;
   }
   get fieldAction() {
+    if (this.ripeGrowBed) return "Harvest tomato";
     return this.stage !== "done"
       ? ""
       : this.canStripLocker && this.atLocker
@@ -445,6 +600,13 @@ class NA extends ti {
             : "";
   }
   useField() {
+    const bed = this.ripeGrowBed;
+    if (bed) {
+      if (!this.collected.add(Aq))
+        return "Free some pack space to pick tomatoes.";
+      bed.growing = -1;
+      return "+1 tomato · Sell to Mos";
+    }
     if (!this.fieldAction) return "";
     if (this.canStripLocker && this.atLocker)
       return this.stripLocker() || "+2 scrap · Lockers dismantled";
@@ -460,6 +622,11 @@ class NA extends ti {
     return "";
   }
   advanceField(A) {
+    for (const bed of this.growBeds)
+      if (bed.growing > 0) {
+        bed.growing -= A;
+        if (bed.growing < 1e-8) bed.growing = 0;
+      }
     for (const [V, q] of this.stumps) {
       const g = this.trees.find((M) => M.column === V);
       iI(g, this.surface?.tiles ?? this.tiles) &&
@@ -706,6 +873,7 @@ class NA extends ti {
       ];
       return (
         !this.inMine && this.carryingBench && V.push("bench"),
+        !this.inMine && this.amount(fq) && V.push("bed"),
         this.bucket !== "none" && V.push("bucket"),
         !this.inMine &&
           this.workshopUnlocked &&
@@ -2337,6 +2505,7 @@ class NA extends ti {
     return V || (this.planks--, (this.tiles[A.y][A.x] = iV), "");
   }
   removable({ x: A, y: V }) {
+    if (this.growBedAt(A, V)) return hC(this, { x: A, y: V });
     const q = this.benchAt(A, V);
     return q && (this.stage === "fold" || this.stage === "done")
       ? Math.hypot(q.x + 1 - this.x / Y, q.y - this.y / Y) <= 5
@@ -2405,6 +2574,11 @@ class NA extends ti {
   dismantle(A = this.removeTarget()) {
     if (!A || !this.removable(A))
       return "Move within 5 blocks of something you can dismantle.";
+    const bed = this.growBedAt(A.x, A.y);
+    if (bed) {
+      this.packGrowBed(bed);
+      return "";
+    }
     const V = AE(this, A);
     if (V) return ri(this, V);
     const q = this.construction.at(A.x, A.y);
@@ -2419,7 +2593,7 @@ class NA extends ti {
       if (!this.collected.add(XV[q.key])) return "Backpack full.";
       this.construction.remove(q),
         q.key === "walkway" &&
-          ((this.tiles[q.y][q.x] = 0), this.checkBenchSupport(q.x, q.y));
+          ((this.tiles[q.y][q.x] = 0), this.checkFurnitureSupport(q.x, q.y));
       for (const i of wM(q)) this.network?.loosen(this, i.x, i.y - 1);
       return (this.grounded = this.supported()), (this.dig = null), "";
     }
@@ -2456,7 +2630,7 @@ class NA extends ti {
       this.ladders.delete(I)
         ? (this.collect(_V, Q, C), (this.climbing = !1))
         : ((this.tiles[C][Q] = 0),
-          this.checkBenchSupport(Q, C),
+          this.checkFurnitureSupport(Q, C),
           this.collect(jV, Q, C)),
       this.network?.loosen(this, Q, C - 1),
       (this.grounded = this.supported()),
@@ -2605,6 +2779,7 @@ class NA extends ti {
       tomatoes: this.tomatoes,
       benches: this.benches,
       beds: [...this.beds],
+      growBeds: this.growBeds,
       rigSalvaged: this.rigSalvaged,
       solo: this.solo,
       sheltered: this.sheltered,
@@ -3127,7 +3302,7 @@ class NA extends ti {
         !g.amount(Wq[s]) &&
         (s = "hand"),
       g.stage === "done" &&
-        ["bench", "bucket"].includes(s) &&
+        ["bench", "bucket", "bed"].includes(s) &&
         !g.tools.includes(s) &&
         (s = "hand"),
       !g.tools.includes(s))
@@ -3205,6 +3380,7 @@ class NA extends ti {
           q.network.facilities === void 0
             ? ZE.migrate(g)
             : ZE.restore(g, q.network.facilities)),
+      g.restoreGrowBeds(q.growBeds),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

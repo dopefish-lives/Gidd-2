@@ -779,6 +779,12 @@ function Ra(E, A) {
     });
   }
   switch (E.key) {
+    case "bed":
+      q(0, 1, 0);
+      q(1, 0, 1, false, 1);
+      q(2, 1, 1);
+      q(1, 2, 1, false, 1);
+      break;
     case "bench":
       q(0, 0, 0);
       for (const g of [0, 2]) q(1, g, 1, !1, 1);
@@ -1313,6 +1319,7 @@ function Ja(E, A) {
       ),
     V ||
       q.push({ ...Pq.bench, key: "bench", ready: !E.craftError("bench", A) });
+  if (!V) q.push({ ...Pq.bed, key: "bed", ready: !E.craftError("bed", A) });
   const M = [];
   if (!V) {
     for (const C of og) {
@@ -1518,13 +1525,15 @@ function ca(E, A, V, q, g, M, B) {
           ? "Make " + Z + " kit" + (Z > 1 ? "s" : "")
           : l.rig || l.fitting
             ? "Craft & install"
-            : l.key === "bench"
-              ? "Craft folding bench"
-              : l.key === "bucket"
-                ? "Craft bucket"
-                : l.key === "split"
-                  ? "Saw " + Z + " planks"
-                  : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
+            : l.key === "bed"
+              ? "Craft grow bed"
+              : l.key === "bench"
+                ? "Craft folding bench"
+                : l.key === "bucket"
+                  ? "Craft bucket"
+                  : l.key === "split"
+                    ? "Saw " + Z + " planks"
+                    : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
         : "Missing materials");
     const r = bD(E, l, C, o, x, m, c, M, D);
     (c.onclick = () => {
@@ -1533,6 +1542,7 @@ function ca(E, A, V, q, g, M, B) {
           l.key === "split" ||
           l.key === "ladder" ||
           l.key === "bucket" ||
+          l.key === "bed" ||
           l.key === "bench"
         ) {
           if (!E.craft(l.key, C, r.grid)) {
@@ -1564,7 +1574,7 @@ function ca(E, A, V, q, g, M, B) {
           return;
         }
         (i.textContent =
-          l.kit || l.key === "bench" || l.key === "bucket"
+          l.kit || l.key === "bed" || l.key === "bench" || l.key === "bucket"
             ? l.name + " × " + Z + " packed · Equip from your backpack"
             : l.rig || l.fitting
               ? l.name + " installed"

@@ -541,6 +541,13 @@ function hG(E, A, V, q = 1 / 0) {
     return "Buried drill · Hold S above it";
   if (E.legacyHatch && g > gA.ladder && g <= gA.hatchEnd && M === gA.deck)
     return "Cargo hatch";
+  const bed = E.growBedAt(g, M);
+  if (bed)
+    return bed.growing === 0
+      ? "Ripe tomato · E to harvest"
+      : bed.growing > 0
+        ? "Growing · " + Math.ceil(bed.growing) + " s"
+        : "Dry bed · Left-click with a full bucket";
   if (E.bedAt(g, M)) {
     for (let D = 0; D < Math.min(E.tomatoes, uV.length); D++)
       if (B(uV[D] * Y + 16, Q + 46, 6, 12)) return "Ripe tomato";

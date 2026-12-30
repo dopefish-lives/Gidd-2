@@ -15,6 +15,19 @@ function OE(E, A, V, q, g, M, B) {
   };
 }
 const OM = {
+    bed: OE(
+      "Grow bed",
+      "bed",
+      [
+        [dq, 1],
+        [jV, 2],
+        [VA, 1],
+      ],
+      1,
+      fq,
+      "A little patch of Mellanland under glass.",
+      "Place on 2 level blocks with 3 clear above. Water with a full bucket.",
+    ),
     bench: OE(
       "Folding bench",
       "bench",
@@ -110,10 +123,11 @@ function* HQ(E) {
 }
 function So(E, A, V) {
   if (E.stage !== "done") return "Finish Bea’s job first";
+  if (A === "bed" && !E.atBench) return "Use the crafting bench";
   const q = OM[A];
   if (q.result === vV && !E.network) return "No checkpoint network";
   for (const [g, M] of q.parts)
-    if ((A === "bench" ? tq(E, g, V) : E.amount(g)) < M)
+    if ((A === "bench" || A === "bed" ? tq(E, g, V) : E.amount(g)) < M)
       return "Need " + M + " " + $(g).name.toLowerCase();
   return "";
 }

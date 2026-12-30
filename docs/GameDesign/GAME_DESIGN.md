@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.96
+
+**Independent grow beds** · After Bea’s lesson, the folding bench offers Grow bed under Supplies. The player places one Tomato seeds packet above a piece of Scrap with a Plank on each side of the Scrap. The completed pattern consumes those four items and yields one seeded kit. Three kits stack in a single cell. The recipe uses the original item and the greenhouse drawing routine.
+
+**Placement and harvest** · Assign the kit to a hotbar slot from the backpack. Click a level floor or the air directly above it. A two-column preview checks three blocks of clearance above each support. Successful placement returns to Hand. Left-click with a full bucket to water just that bed. It produces one tomato in 45 seconds. Press E beside the ripe bed to harvest. If the pack is full the tomato stays ripe. Bea’s three fixed beds still share one bucket, timer and three-tomato yield.
+
+**Recovery and saves** · Right-click or remove a support to reclaim the seeded kit and any ripe tomato. Overflow lands on the ground. No separate packet returns. The new optional `growBeds` array stores each left column, support row and remaining growth time in seconds. Dry is −1 and ripe is 0. Existing saves without this array start with no independent beds. Older builds ignore the array, so keep a separate export before switching versions.
+
+**Reconstruction choices** · Placement uses the folding bench’s five-block reach on persistent terrain. If the clicked column cannot be the left support, the game tries it as the right support. Harvesting follows the bench proximity rule on the same floor. Growth uses the original field clock, including elapsed time away. Repacking resets growth. The historical .96 build is unavailable for direct comparison.
+
+**Seed availability** · The lesson consumes its original packet. No spare packet source was found in the surviving game. The separate practice shift supplies two packets, two scrap and two full buckets at the existing bench. It leaves the normal campaign unchanged. Mineshaft seed finds belong to .97. Seed rebates and Hand harvesting come later.
+
+**Verification** · `tests/beds96.py` imports the practice shift, crafts twice through the pattern grid and exercises hotbar assignment, both placement targets, staggered irrigation, harvest, overflow, support loss, right-click removal and save validation. The .95 tests retain the shared greenhouse check. The catalog comparison allows the new recipe and keeps the .92 reference intact.
+
 ## Restored v0.0.95
 
 **Survey Map** · G and Pause → Map retain the .94 chart unlock and return paths. The old HUD button and prose color key are gone. The cross-section shows broad geological layers behind the explored tiles. Depth starts at the surface. The location list pairs pixel symbols with names, depth and horizontal distance. It tracks the player, lift, named checkpoints, lost cargo, relays, wrecks and discovered facilities. The Glass Hollow relay remains a weak signal until exploration or the Rootwild record reveals it.

@@ -344,6 +344,7 @@ function Kg(E) {
     return (k.storageAccess = A), bA("warehouse");
   if (
     k.atBench &&
+    (E || !k.ripeGrowBed) &&
     (["saw", "assemble"].includes(k.stage) || (!DV && k.stage === "done"))
   )
     return (k.benchAccess = E ?? k.bench), bA("bench");
@@ -546,23 +547,26 @@ function hq(E, A = !1, V = ug()) {
       Q = B && AE(k, B),
       C = V && k.canStripLocker,
       I = V && E && k.construction.at(E.x, E.y),
+      packedBed = V && B && k.growBedAt(B.x, B.y),
       o = k.benches.length,
       i = k.network?.kits,
       h = V ? k.dismantle(B) : k.platform(E ?? k.platformTarget());
     if (h) return SA(h);
     Q && (MA.scrapped(k, Q), hA.mechanism("doors")),
       SA(
-        Q
-          ? Q.name + " recycled"
-          : I
-            ? OV[I.key] + " packed"
-            : i !== k.network?.kits
-              ? "Checkpoint packed"
-              : C && k.lockerScrapped
-                ? "+2 scrap · Lockers dismantled"
-                : k.benches.length < o
-                  ? "Bench packed"
-                  : "",
+        packedBed
+          ? "Grow bed recovered"
+          : Q
+            ? Q.name + " recycled"
+            : I
+              ? OV[I.key] + " packed"
+              : i !== k.network?.kits
+                ? "Checkpoint packed"
+                : C && k.lockerScrapped
+                  ? "+2 scrap · Lockers dismantled"
+                  : k.benches.length < o
+                    ? "Bench packed"
+                    : "",
       ),
       hA.build(!1, V),
       yA(),
@@ -591,6 +595,15 @@ function hq(E, A = !1, V = ug()) {
     return;
   }
   if (k.stage === "offer" || (k.stage === "dig" && E)) return;
+  if (k.stage === "done" && k.tool === "bed") {
+    const error = k.plantGrowBed(E);
+    if (error) return SA(error);
+    hA.build(false);
+    yA();
+    gV();
+    SA("Grow bed planted · Left-click with a full bucket");
+    return;
+  }
   if (k.stage === "beds") {
     const B = k.placeBed(E);
     if (B) return SA(B);
@@ -675,7 +688,8 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
-  if (k.tool === "bucket") return hq(A);
+  if (k.tool === "bucket" || (k.stage === "done" && k.tool === "bed"))
+    return hq(A);
   const q = k.network?.facilities,
     g = q?.room(A.x, A.y),
     M = g && WE(k, g) && q.locker(A.x, A.y);

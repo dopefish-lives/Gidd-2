@@ -268,6 +268,7 @@ class GM {
               A.construction.at(q, g + 1) ||
               A.benchAt(q, g - 1) ||
               A.benchAt(q, g + 1) ||
+              A.growBedAt(q, g + 1) ||
               A.water?.at(q, g + 1) ||
               A.drops.some((B) => B.x === q && B.y === g + 1)
             ))
@@ -284,6 +285,7 @@ class GM {
           A.dig?.x === q && Math.abs(A.dig.y - g) <= 2 && (A.dig = null),
             (A.tiles[g][q] = 0),
             (A.tiles[g + 1][q] = M),
+            A.checkFurnitureSupport(q, g),
             this.loose.add(V + A.cols),
             this.loosen(A, q, g - 1);
         }

@@ -1678,55 +1678,58 @@ function cw(E, A, V) {
         (q(I - 11, o - 37, 4, 3, "#ffed91"), M(I - 9, o - 36, 15, "#ff9b3890"));
   }
   if (!A.beds.size && A.stage !== "beds") return;
-  const Q = A.growing < 0 ? 0 : 1 - A.growing / BB,
-    C = Tg + 51;
-  for (const [I, o] of uV.entries()) {
-    const i = o * Y + 2,
-      h = !A.beds.has(o);
-    E.save(),
-      h &&
-        (E.setLineDash([3, 2]),
-        (E.strokeStyle = "#7affa9"),
-        E.strokeRect(i - 1.5, C - 35.5, 31, 48),
-        (E.globalAlpha = 0.32));
-    for (const w of [2, 23])
-      q(i + w, C - 32, 3, 45, "#162433"),
-        q(i + w, C - 32, 1, 44, "#4d7174"),
-        q(i + w - 1, C + 10, 5, 3, "#bd7940");
-    q(i + 4, C + 6, 20, 4, "#1c3442"),
-      q(i + 6, C + 7, 16, 1, A.growing < 0 ? "#be6531" : "#62e3ed"),
-      q(i, C - 34, 28, 3, "#517484"),
-      q(i + 2, C - 33, 24, 2, "#fffdbe"),
-      M(i + 13, C - 31, 29, "#ffe38466"),
-      q(i, C - 2, 29, 8, "#0d2136"),
-      q(i, C, 28, 4, A.growing < 0 ? "#693828" : "#2c8689"),
-      q(i + 1, C + 1, 26, 1, A.growing < 0 ? "#9c6744" : "#71f9ef"),
-      q(i - 1, C - 3, 31, 2, "#b0e1ce");
-    for (let w = 0; w < 3; w++) {
-      const D = i + 5 + w * 9,
-        G = 6 + Math.floor(Q * (8 + B(8)));
-      g(D, C - 4, D, C - G, "#79bb36", 2);
-      for (let U = 6; U <= G; U += 4) {
-        const a = U % 8 === 2 ? -4 : 3;
-        q(D + a - 1, C - U - 2, 5, 3, "#409747"),
-          q(D + a, C - U - 2, 4, 1, "#aeeb50");
-      }
-      A.growing >= 0 &&
-        q(D, C + 1 - B(2), 1, 1 + Math.round(Math.sin(V * 4 + w)), "#d5fffc");
+  for (const [index, x] of uV.entries())
+    drawGrowBed(E, V, x, ZA, A.growing, index < A.tomatoes, !A.beds.has(x), B);
+}
+// Share the original greenhouse pixels and growth animation.
+function drawGrowBed(E, V, x, y, growing, ripe, h = false, B = LA(7531)) {
+  const { box: q, line: g, glow: M } = X(E);
+  const i = x * Y + 2,
+    C = y * Y - 13,
+    Q = growing < 0 ? 0 : 1 - growing / BB;
+  E.save(),
+    h &&
+      (E.setLineDash([3, 2]),
+      (E.strokeStyle = "#7affa9"),
+      E.strokeRect(i - 1.5, C - 35.5, 31, 48),
+      (E.globalAlpha = 0.32));
+  for (const w of [2, 23])
+    q(i + w, C - 32, 3, 45, "#162433"),
+      q(i + w, C - 32, 1, 44, "#4d7174"),
+      q(i + w - 1, C + 10, 5, 3, "#bd7940");
+  q(i + 4, C + 6, 20, 4, "#1c3442"),
+    q(i + 6, C + 7, 16, 1, growing < 0 ? "#be6531" : "#62e3ed"),
+    q(i, C - 34, 28, 3, "#517484"),
+    q(i + 2, C - 33, 24, 2, "#fffdbe"),
+    M(i + 13, C - 31, 29, "#ffe38466"),
+    q(i, C - 2, 29, 8, "#0d2136"),
+    q(i, C, 28, 4, growing < 0 ? "#693828" : "#2c8689"),
+    q(i + 1, C + 1, 26, 1, growing < 0 ? "#9c6744" : "#71f9ef"),
+    q(i - 1, C - 3, 31, 2, "#b0e1ce");
+  for (let w = 0; w < 3; w++) {
+    const D = i + 5 + w * 9,
+      G = 6 + Math.floor(Q * (8 + B(8)));
+    g(D, C - 4, D, C - G, "#79bb36", 2);
+    for (let U = 6; U <= G; U += 4) {
+      const a = U % 8 === 2 ? -4 : 3;
+      q(D + a - 1, C - U - 2, 5, 3, "#409747"),
+        q(D + a, C - U - 2, 4, 1, "#aeeb50");
     }
-    if (I < A.tomatoes) {
-      const w = i + 10,
-        D = C - 15;
-      q(w + 1, D, 7, 9, "#80202c"),
-        q(w, D + 1, 9, 6, "#ac2430"),
-        q(w + 1, D + 1, 7, 6, "#fa4125"),
-        q(w + 1, D + 1, 4, 3, "#ff912a"),
-        q(w + 2, D + 2, 2, 1, "#ffeeae"),
-        q(w + 3, D, 4, 1, "#8bd639"),
-        q(w + 4, D - 2, 2, 2, "#b1eb55");
-    }
-    E.restore();
+    growing >= 0 &&
+      q(D, C + 1 - B(2), 1, 1 + Math.round(Math.sin(V * 4 + w)), "#d5fffc");
   }
+  if (ripe) {
+    const w = i + 10,
+      D = C - 15;
+    q(w + 1, D, 7, 9, "#80202c"),
+      q(w, D + 1, 9, 6, "#ac2430"),
+      q(w + 1, D + 1, 7, 6, "#fa4125"),
+      q(w + 1, D + 1, 4, 3, "#ff912a"),
+      q(w + 2, D + 2, 2, 1, "#ffeeae"),
+      q(w + 3, D, 4, 1, "#8bd639"),
+      q(w + 4, D - 2, 2, 2, "#b1eb55");
+  }
+  E.restore();
 }
 function UI(E, A, V) {
   const { box: q, line: g, glow: M } = X(E);
@@ -1858,6 +1861,20 @@ function tw(E, A, V, q, g = !1) {
       M(h + D, w, 3, Y, "#633635"), M(h + D, w, 2, Y, "#ffe493");
   }
   if (!A.inMine) for (const i of A.benches) UI(E, i);
+  if (!A.inMine)
+    for (const bed of A.growBeds)
+      drawGrowBed(E, V, bed.x, bed.y, bed.growing, bed.growing === 0);
+  if (A.tool === "bed" && A.stage === "done" && !g) {
+    const target = A.growBedTarget(q);
+    const error = A.growBedError(target);
+    E.save();
+    E.globalAlpha = 0.56;
+    drawGrowBed(E, V, target.x, target.y, -1, false);
+    E.restore();
+    E.strokeStyle = error ? "#ff785f" : Q;
+    E.strokeRect(target.x * Y + 0.5, (target.y - 3) * Y + 0.5, 31, 47);
+    return;
+  }
   if (A.stage === "beds") {
     const i = A.bedTarget(q);
     i !== void 0 &&
@@ -1883,7 +1900,11 @@ function tw(E, A, V, q, g = !1) {
   if (g || A.tool === "remove") {
     const i = q ?? A.removeTarget(),
       h = A.stage === "fold" ? A.bench : i && A.benchAt(i.x, i.y);
-    if (h)
+    const bed = i && A.growBedAt(i.x, i.y);
+    if (bed && A.removable(i)) {
+      E.strokeStyle = "#ffae73";
+      E.strokeRect(bed.x * Y + 0.5, (bed.y - 3) * Y + 0.5, 31, 47);
+    } else if (h)
       (E.strokeStyle = "#ffae73"),
         E.strokeRect(h.x * Y + 0.5, h.y * Y - 22.5, 31, 22);
     else if (i && A.removable(i)) {
@@ -2908,7 +2929,7 @@ function JB(E) {
   return (
     (A.width = A.height = 16),
     (A.ariaHidden = "true"),
-    DE(A.getContext("2d"), E === "split" ? "plank" : E),
+    DE(A.getContext("2d"), E === "split" ? "plank" : E === "bed" ? fq : E),
     A
   );
 }
@@ -3184,13 +3205,13 @@ const pC = {
     dq,
     "Tomato seeds",
     "Emergency rations. Allow 1 growing season for preparation.",
-    "Planted when you set down the last grow bed.",
+    "Seeds the last lesson bed or one grow bed at the bench.",
   ],
   bed: [
     fq,
     "Grow bed",
     "A little patch of Mellanland under glass.",
-    "Fits a marked greenhouse plot.",
+    "Set on 2 level blocks with 3 clear above. Water with a full bucket.",
   ],
   plank: [
     jV,
