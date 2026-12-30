@@ -1051,6 +1051,7 @@ function zG(E, A) {
       [
         ["Ceilings inspected by helmet", V.helmets],
         ["Tomatoes used as first aid", V.tomatoes],
+        ["Drinks consumed", V.drinks],
         ["Attempts to decline promotion", E.declines],
       ],
       "recordSafety",

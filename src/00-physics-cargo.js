@@ -37,6 +37,7 @@ function rI() {
     trees: 0,
     freight: 0,
     tomatoes: 0,
+    drinks: 0,
     helmets: 0,
     ladders: 0,
   };
@@ -141,7 +142,7 @@ const Y = 16,
   mV = 49,
   RV = 50,
   fq = 51,
-  Kq = 52,
+  Kq = 52, // Keep old filter stacks in place as individual drinks.
   eq = 53,
   dq = 54,
   COAL = 55,
@@ -848,7 +849,7 @@ const Vg = (E) => xq.some((A) => A.id === E),
   RQ = (E) => dI.includes(E),
   QC = [
     { id: dq, name: "Tomato seeds", w: 1, h: 1, stack: 1, price: 0 },
-    { id: Kq, name: "Water filter", w: 1, h: 1, stack: 8, price: 0 },
+    { id: Kq, name: "Drinking water", w: 1, h: 1, stack: 8, price: 0 },
     { id: eq, name: "Seismic charge", w: 1, h: 1, stack: 8, price: 0 },
     { id: _V, name: "Ladder kit", w: 1, h: 2, stack: 24, price: 0 },
     { id: vV, name: "Checkpoint kit", w: 1, h: 1, stack: 8, price: 0 },
@@ -1072,7 +1073,7 @@ class $q {
   clear() {
     (this.pieces = []), this.used.clear(), (this.masks = []);
   }
-  fabricate(A, V, q, g) {
+  fabricate(A, V, q, g, returns = []) {
     const M = new $q(() => this.rows, this.cols, this.slots);
     M.restore([...this.items]);
     for (const [B, Q] of A) {
@@ -1088,6 +1089,13 @@ class $q {
       if (q !== 0) return !1;
     } else if (!Number.isSafeInteger(q) || q < 1 || M.add(V, q) !== q)
       return !1;
+    for (const [id, count] of returns)
+      if (
+        !Number.isSafeInteger(count) ||
+        count < 1 ||
+        M.add(id, count) !== count
+      )
+        return false;
     return this.restore([...M.items]), !0;
   }
   canMove(A, V, q, g) {

@@ -98,8 +98,16 @@ function planCraft(pack, parts, recipe, sets) {
           " space or merge stacks.",
       };
     }
+    const outputs = new Set([id]);
+    for (const [returned, count] of craftReturns(recipe, sets)) {
+      if (preview.add(returned, count) !== count)
+        return {
+          error: "Make room for the empty bucket. No ingredients spent.",
+        };
+      outputs.add(returned);
+    }
     preview.items.forEach((p, n) => {
-      if (p.id === id && p.count > (remaining.items[n]?.count ?? 0))
+      if (outputs.has(p.id) && p.count > (remaining.items[n]?.count ?? 0))
         highlights.push({ x: p.x, y: p.y });
     });
   }

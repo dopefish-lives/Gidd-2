@@ -571,7 +571,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           const O = E.collected.items[e],
             v = O && KB(O.id);
           if (!v) {
-            wq.textContent = "Select a placeable item or a bucket first.";
+            wq.textContent = "Select a usable item first.";
             return;
           }
           qI(E.hotbar, v, F),
@@ -618,27 +618,6 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         n,
         u
           ? {
-              use(F) {
-                const e = E.collected.items[F]?.id;
-                if (e === Kq)
-                  return {
-                    label: "Filter & drink",
-                    run: () => {
-                      const O = E.hp,
-                        v = Iw(E, F);
-                      if (v) {
-                        wq.textContent = v;
-                        return;
-                      }
-                      B("snack"),
-                        K(
-                          "Recovered " +
-                            (E.hp - O) +
-                            " HP · Empty bucket returned",
-                        );
-                    },
-                  };
-              },
               preview(F, e) {
                 QA?.classList.remove("accept"),
                   (QA = aI(e)),
@@ -693,7 +672,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
             ),
               x("bench"),
               x("sounding"),
-              x("filter"),
+              x("drink"),
               z("Ladders · " + E.kits + " kits", "group"),
               x("salvage"),
               x("rungs"),
@@ -711,19 +690,6 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
       }
       J.prepend(questLog(E));
       if (E.stage === "done") {
-        if (E.amount(Aq))
-          wA(
-            _,
-            "Eat tomato · +30 HP",
-            () => {
-              if (E.eatTomato()) {
-                if (Math.random() < 0.25) B("snack");
-                K(E.hp + " HP");
-              }
-            },
-            E.hp === 100,
-            true,
-          );
         if (!E.atLift && (E.inMine || E.y > t * Y))
           wA(_, "Stuck? Emergency retrieval", () => D("rescue"));
       }
@@ -1146,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Short rations", "group"),
+        z(
+          "Replace this shift at the bench with 45 HP, tomatoes, drinks and water supplies. Slots 7 and 8 are ready.",
+          "fine",
+        ),
+        wA(_, "Start with short rations", () => {
+          EA.close();
+          M(NA.rationsStart());
+        }),
         z("Playtest start · The Second Drill", "group"),
         z(
           "Replace this shift at the Bellstone gallery with a copper drill and supplies for Room for Two.",

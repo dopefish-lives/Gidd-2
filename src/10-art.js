@@ -2744,23 +2744,19 @@ function CB(E, A, V = 16) {
       !0
     );
   if (A === Kq) {
-    q(1, 1, 14, 4, M);
-    for (let B = 0; B < 5; B++)
-      q(2 + B, 3 + B * 2, 12 - B * 2, 2, M),
-        q(
-          3 + B,
-          3 + B * 2,
-          10 - B * 2,
-          2,
-          ["#ffe3a3", "#dd984d", "#bda180", "#837284", "#a9c5d6"][B],
-        );
-    return (
-      q(2, 2, 12, 1, "#e1faff"),
-      q(7, 12, 2, 3, "#60dafa"),
-      q(6, 13, 4, 2, "#60dafa"),
-      q(7, 13, 1, 1, "#fff"),
-      !0
-    );
+    q(5, 0, 6, 5, M);
+    q(6, 1, 4, 2, "#f8c46c");
+    q(3, 4, 10, 11, M);
+    q(4, 3, 8, 13, M);
+    q(4, 5, 8, 9, "#52849d");
+    q(5, 4, 6, 1, "#a4d6db");
+    q(4, 7, 8, 6, "#207bb6");
+    q(4, 7, 8, 1, "#88f4ef");
+    q(5, 5, 1, 7, "#d1ffff");
+    q(7, 9, 4, 3, "#f6edd1");
+    q(8, 10, 2, 1, "#2580ad");
+    q(5, 14, 6, 1, "#79bdcf");
+    return true;
   } else if (A === eq)
     return (
       q(3, 5, 10, 10, M),
@@ -3329,11 +3325,11 @@ const pC = {
     "Still holds water.",
     "Equip and click water to fill it.",
   ],
-  filter: [
+  drink: [
     Kq,
-    "Water filter",
+    "Drinking water",
     "The last mouthful still crunches.",
-    "Use with 1 full bucket to restore up to 25 HP. Keeps the empty bucket.",
+    "Equip and left-click to recover up to " + drinkHP + " HP.",
   ],
   sounding: [
     eq,
@@ -3345,7 +3341,7 @@ const pC = {
     RV,
     "Water bucket",
     "A very small reservoir.",
-    "Left-click open air to pour or a dry bed to water. Can also make 1 filtered drink.",
+    "Left-click open air to pour or a dry bed to water. Makes 8 drinks with 2 sand and 1 gravel.",
   ],
   checkpoint: [
     vV,
@@ -3411,7 +3407,7 @@ const pC = {
     JV,
     "Sand",
     "Fine grains from a buried riverbed.",
-    "Falls without support. Use in water filters or fire with 1 fuel in Verksta to make Glass.",
+    "Falls without support. Use for drinking water or fire with 1 fuel in Verksta to make Glass.",
   ],
   gravel: [
     AV,
@@ -3531,7 +3527,7 @@ const pC = {
     Aq,
     "Tomato",
     "Bea insists it counts as a proper lunch.",
-    "Restores 30 HP.",
+    "Equip and left-click to recover up to 30 HP.",
   ],
 };
 for (const E of gC) {

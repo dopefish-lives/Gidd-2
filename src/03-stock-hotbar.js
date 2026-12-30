@@ -29,7 +29,7 @@ class KC extends $q {
       for (const g of q) g.id === A && (V += g.count);
     return V;
   }
-  pay(A, V, q, g = 0) {
+  pay(A, V, q, g = 0, returns) {
     const M = A.construction.warehouse;
     if (
       this.spent ||
@@ -60,6 +60,7 @@ class KC extends $q {
       q,
       g,
       this,
+      returns,
     )
       ? ((this.spent = !0), M.saveLayouts(Q), !0)
       : !1;
@@ -68,10 +69,10 @@ class KC extends $q {
 function tq(E, A, V) {
   return V instanceof KC ? V.available(A) : E.amount(A);
 }
-function fE(E, A, V, q, g = 0) {
+function fE(E, A, V, q, g = 0, returns) {
   return V instanceof KC
-    ? V.pay(E, A, q, g)
-    : E.collected.fabricate(A, q, g, V);
+    ? V.pay(E, A, q, g, returns)
+    : E.collected.fabricate(A, q, g, V, returns);
 }
 const cM = {
     ladder: _V,
@@ -81,6 +82,8 @@ const cM = {
     checkpoint: vV,
     bed: fq,
     sounding: eq,
+    tomato: Aq,
+    drink: Kq,
   },
   uB = {
     ...OV,
@@ -88,6 +91,8 @@ const cM = {
     bench: "Bench",
     bed: "Grow bed",
     sounding: "Seismic charge",
+    tomato: "Tomato",
+    drink: "Drinking water",
     bucket: "Bucket",
     ladder: "Ladder",
     platform: "Platform",

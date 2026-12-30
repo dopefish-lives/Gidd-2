@@ -943,6 +943,8 @@ class NA extends ti {
           V.push("workshop"),
         this.network && V.push("checkpoint"),
         this.amount(eq) && V.push("sounding"),
+        this.amount(Aq) && V.push("tomato"),
+        this.amount(Kq) && V.push("drink"),
         V.push("remove"),
         V
       );
@@ -1110,6 +1112,25 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static rationsStart() {
+    const game = NA.connected(6);
+    game.skipIntro();
+    game.collected.clear();
+    for (const [id, count] of [
+      [Aq, 2],
+      [Kq, 2],
+      [JV, 2],
+      [AV, 1],
+      [RV, 1],
+    ])
+      game.collected.add(id, count);
+    game.hotbar[6] = "tomato";
+    game.hotbar[7] = "drink";
+    game.tool = "hand";
+    game.hp = 45;
+    game.arrive((Fi + 1) * Y, t);
+    return game;
+  }
   static secondDrillStart() {
     const game = NA.connected(6);
     game.skipIntro();
@@ -2274,6 +2295,13 @@ class NA extends ti {
     return this.layer >= 3
       ? mi(this.tiles, this.x, this.y, this.clock)
       : void 0;
+  }
+  drinkWater() {
+    if (!this.amount(Kq) || this.hp >= Yq) return false;
+    this.collected.set(Kq, this.amount(Kq) - 1);
+    this.lifetime.drinks++;
+    this.hp = Math.min(Yq, this.hp + drinkHP);
+    return true;
   }
   eatTomato() {
     return !this.amount(Aq) || this.hp >= Yq
@@ -3444,7 +3472,7 @@ class NA extends ti {
         !g.amount(Wq[s]) &&
         (s = "hand"),
       g.stage === "done" &&
-        ["bench", "bucket", "bed", "sounding"].includes(s) &&
+        ["bench", "bucket", "bed", "sounding", "tomato", "drink"].includes(s) &&
         !g.tools.includes(s) &&
         (s = "hand"),
       !g.tools.includes(s))

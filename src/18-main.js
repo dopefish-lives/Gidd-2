@@ -57,7 +57,8 @@ const xB = f("saga"),
   suppliesKey = previousShiftKey + "-supplies",
   galleryKey = previousShiftKey + "-gallery",
   roofKey = previousShiftKey + "-roof",
-  Ei = previousShiftKey + "-bellstone";
+  bellstoneKey = previousShiftKey + "-bellstone",
+  Ei = previousShiftKey + "-rations";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -66,6 +67,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(bellstoneKey) ??
     localStorage.getItem(roofKey) ??
     localStorage.getItem(galleryKey) ??
     localStorage.getItem(suppliesKey) ??
@@ -751,6 +753,25 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
+  if (k.tool === "tomato" || k.tool === "drink") {
+    const food = k.tool === "tomato",
+      id = food ? Aq : Kq,
+      before = k.hp;
+    if (!k.amount(id)) {
+      k.tool = "hand";
+      gV();
+      yA();
+      return;
+    }
+    if (!(food ? k.eatTomato() : k.drinkWater())) return SA("Health full");
+    if (!k.amount(id)) k.tool = "hand";
+    if (!food || Math.random() < 0.25) kq("snack");
+    gV();
+    yA();
+    return SA(
+      (food ? "Tomato" : "Drinking water") + " · +" + (k.hp - before) + " HP",
+    );
+  }
   if (k.tool === "sounding") {
     const error = Iw(
       k,

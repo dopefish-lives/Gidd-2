@@ -827,8 +827,11 @@ function Ra(E, A) {
     case "sounding":
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
-    case "filter":
-      q(0, 1, 0, !1, 1), q(0, 1, 1, !1, 1), q(1, 1, 2);
+    case "drink":
+      q(0, 1, 0, false, 1);
+      q(0, 2, 0, false, 1);
+      q(1, 1, 1);
+      q(2, 2, 1);
       break;
     case "ballast":
       for (let g = 0; g < 4; g++) q(0, g, 2, !1, 1);
@@ -922,7 +925,7 @@ function fieldRecipes(shift, stock) {
   return [
     "bench",
     "sounding",
-    "filter",
+    "drink",
     "salvage",
     "rungs",
     ...(shift.network ? ["checkpoint", "ballast"] : []),
@@ -1116,7 +1119,8 @@ function bD(E, A, q, g, M, B, Q, C, recipes, onMatch, previous) {
           total +
           " · " +
           sets +
-          (sets === 1 ? " set" : " sets")
+          (sets === 1 ? " set" : " sets") +
+          (match.returns ? " · Empty bucket × " + sets : "")
         : parts.length
           ? "Incomplete pattern. Click a placed stack to return it."
           : "Place a stack, right-click for one, or Shift-drag for one. R rotates.");

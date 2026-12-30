@@ -3,6 +3,16 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.106 · Tomatoes on the Hotbar
+
+**Eating and drinking** · Equip a tomato or drinking water in the backpack. Select its hotbar slot and left-click in the world. One tomato restores 30 HP. A drink restores **5 HP provisionally**. The handoff leaves that value open. The old filter used water and healed up to 25 HP in one action. Each new use counts toward its own lifetime total, plays the existing snack reaction with the original odds and saves immediately. Health stops at 100. At full health the player keeps the item. Finishing the last one selects Hand. Feeding the burrower still uses Hand.
+
+**Crafting** · At a bench or in the field, combine two sand, one gravel and one water bucket for eight drinks and an empty bucket. Both outputs must fit after spending the ingredients. If either fails, the craft spends nothing. The reconstructed square has sand across the top, gravel at lower left and water at lower right. The quantities are documented. The layout and blue bottle artwork are reconstruction choices.
+
+**Existing shifts** · The new rations slot reads Bellstone first and leaves earlier slots intact. Drinking water keeps item 52 and its stack limit of eight. Each stored filter becomes one drink, preserving stack positions and leaving full buckets untouched. The conversion ratio is inferred.
+
+**Practice and checks** · Start with short rations puts the player beside a bench at 45 HP with two tomatoes in slot 7, two drinks in slot 8 and supplies for one batch. This loadout is for testing. `tests/rations106.py` and `tests/rations106.js` cover equipping, use, health limits, save restoration, field crafting, repeated batches, bench capacity and seismic scans. Drowned Works belongs to .107.
+
 ## Restored v0.0.105 · Bellstone
 
 **The Second Drill** · In new worlds a dark blue-green shell surrounds a larger dry gallery in Rootwild. The western entrance has a low ceiling. Even a steel drill cannot breach the shell or bank. Strike any interior wall, floor or reachable ceiling with the drill. Five separate contacts across any combination of surfaces prompt two answering knocks. Dust, vibration and flashes make the answer visible with sound muted. The demonstration, beat labels and E/Q guide are gone. The burrower opens the eight-column passage and Room for Two continues as in .104.
@@ -447,8 +457,8 @@ Right-click an unheld stack to split it. While carrying a stack, right-click pla
 
 **Consumables.** Put seismic charges, drinking water, and tomatoes on the hotbar. Left-click uses the selected item. Remove their old backpack action buttons. Keep tomato eating. Tomatoes restore 30 HP. A hearth restores 2 HP/s when dry and still within 3 blocks. An older filter healed up to 25 HP when used with water. Do not copy that number to a single drink without evidence.
 
-- [ ] With room for drinks but no room for the empty bucket, verify the craft is reversible or refused. Compare full and empty bucket counts.
-- [ ] Use a charge underground and compare terrain before and after. Check that eating and drinking decrement only the selected stock.
+- [x] With room for drinks but no room for the empty bucket, verify the craft is reversible or refused. Compare full and empty bucket counts.
+- [x] Use a charge underground and compare terrain before and after. Check that eating and drinking decrement only the selected stock.
 
 ### 04C · Buckets, beds, and the seed economy
 

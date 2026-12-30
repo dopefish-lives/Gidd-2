@@ -40,6 +40,12 @@ with sync_playwright() as pw:
     charge=current['supplies']['sounding']
     assert charge['effect']=='Equip and left-click underground to map tunnels and reveal deposits within 12 m. Leaves blocks intact.'
     charge['effect']=baseline['supplies']['sounding']['effect']
+    drink=current['supplies'].pop('drink')
+    assert drink['parts']==[[29,2],[28,1],[50,1]] and (drink['result'],drink['output'],drink['returns'])==(52,8,49)
+    current['supplies']['filter']=baseline['supplies']['filter']
+    water=next(i for i in current['items'] if i['id']==52)
+    assert water['name']=='Drinking water'
+    water['name']='Water filter'
     shelf=current['construction']['shelf']
     assert shelf['parts']==[[45,3]] and shelf['output']==4
     shelf['parts']=[[11,1]]

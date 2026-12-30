@@ -71,5 +71,4 @@ with sync_playwright() as pw:
     page.wait_for_timeout(250)
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Adoption, travel, falling, braces, cave-ins and recovery OK')

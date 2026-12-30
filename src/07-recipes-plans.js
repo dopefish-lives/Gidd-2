@@ -1,5 +1,5 @@
 const fB = 12,
-  ao = 25;
+  drinkHP = 5; // Provisional. Only the old filter healing amount survived.
 function OE(E, A, V, q, g, M, B) {
   const Q = V.map(([I, o]) => o + " " + $(I).name.toLowerCase()).join(" + "),
     C = q + " " + $(g).name.toLowerCase() + (q > 1 ? "s" : "");
@@ -90,20 +90,25 @@ const OM = {
         fB +
         " m. Leaves blocks intact.",
     ),
-    filter: OE(
-      "Water filter",
-      Kq,
-      [
-        [JV, 2],
-        [AV, 1],
-      ],
-      1,
-      Kq,
-      "The last mouthful still crunches.",
-      "Use from your backpack with 1 full bucket of water to recover up to " +
-        ao +
-        " HP. Keep the empty bucket.",
-    ),
+    drink: {
+      ...OE(
+        "Drinking water",
+        Kq,
+        [
+          [JV, 2],
+          [AV, 1],
+          [RV, 1],
+        ],
+        8,
+        Kq,
+        "The last mouthful still crunches.",
+        "Returns the empty bucket. Equip and left-click for up to " +
+          drinkHP +
+          " HP per drink.",
+      ),
+      desc: "2 sand + 1 gravel + 1 full bucket → 8 drinks + 1 empty bucket",
+      returns: mV,
+    },
     ballast: OE(
       "Ballasted checkpoint",
       "ballast",
@@ -140,6 +145,9 @@ function So(E, A, V) {
     if (tq(E, g, V) < M) return "Need " + M + " " + $(g).name.toLowerCase();
   return "";
 }
+function craftReturns(recipe, sets) {
+  return recipe.returns === undefined ? [] : [[recipe.returns, sets]];
+}
 function Cw(E, A, V, sets) {
   if (So(E, A, V)) return !1;
   const q = OM[A];
@@ -149,34 +157,26 @@ function Cw(E, A, V, sets) {
     V,
     q.result,
     q.output * sets,
+    craftReturns(q, sets),
   );
 }
 function Iw(E, A) {
   const V = E.collected.items[A]?.id;
-  if (E.stage !== "done" || (V !== Kq && V !== eq))
-    return "Select a supply first.";
-  if (V === Kq) {
-    if (E.hp >= Yq) return "Health full";
-    if (E.bucket !== "full")
-      return E.bucket === "none"
-        ? "Need a water bucket"
-        : "Fill the bucket first";
+  if (E.stage !== "done" || V !== eq) return "Select a seismic charge first.";
+  if (!E.chartAvailable || !E.depth) return "Use underground";
+  const cells = Array.from(HQ(E));
+  if (
+    !cells.some(
+      ({ x, y, index }) =>
+        !E.explored.has(index) || (E.tiles[y][x] && !E.discovered.has(index)),
+    )
+  )
+    return "Area already scanned";
+  E.collected.consume(A, 1);
+  for (const { x, y, index } of cells) {
+    E.explored.add(index);
+    if (E.tiles[y][x]) E.discovered.add(index);
   }
-  if (V === eq) {
-    if (!E.chartAvailable || !E.depth) return "Use underground";
-    let q = !1;
-    for (const { x: g, y: M, index: B } of HQ(E))
-      if (!E.explored.has(B) || (E.tiles[M][g] && !E.discovered.has(B))) {
-        q = !0;
-        break;
-      }
-    if (!q) return "Area already scanned";
-  }
-  if ((E.collected.consume(A, 1), V === Kq))
-    (E.bucket = "empty"), (E.hp = Math.min(Yq, E.hp + ao));
-  else
-    for (const { x: q, y: g, index: M } of HQ(E))
-      E.explored.add(M), E.tiles[g][q] && E.discovered.add(M);
   return "";
 }
 const Ig = 180,
