@@ -1,0 +1,1166 @@
+# Gidd 2 · Short Rations
+
+**Game design and reconstruction reference**  
+Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
+
+This is a reconstruction from the project conversation, screenshots, historical development and playtest notes, and surviving puzzle files. The original book and both builds were unavailable for a direct comparison. The chapter structure is new. Use this file as the editable reference in the new project.
+
+[01 Release history](#release-history) · [02 Arrival](#arrival) · [03 Controls and cargo](#controls-and-cargo) · [04 Crafting and food](#crafting-and-food) · [05 Industry](#industry) · [06 Rig and geology](#rig-and-geology) · [07 First kilometre](#first-kilometre) · [08 Scenery and sound](#scenery-and-sound) · [09 Second kilometre](#second-kilometre) · [10 Refrigeration](#refrigeration) · [11 Puzzle audit](#puzzle-audit) · [12 Restoration](#restoration)
+
+## Release history
+
+### 01A · What the player is here for
+
+A newly promoted manager crash-lands in Mellanland. LIVE-D offers congratulations. Managers are ineligible for meal vouchers. Getting fed involves repairing an antenna, reopening an abandoned ration facility, growing tomatoes, and getting to know the people left on the surface.
+
+Under the lawn lies one connected mine. The quickest way to reach a depth might be straight down. A cable disappearing behind a wall, a noise in the wrong place, or a distant blinking panel should make the player change their mind.
+
+#### Three decisions that make the game work
+
+1. **What can I take home?** A log is 3 cells long. A pocket of ore changes the return trip. A ladder can become a freight route. Building an outpost changes the value of the next discovery.
+2. **What can I get this place to do?** Old machinery still works. Drain a tank, listen to stone, follow a service line, or clock in for a shift that should have ended years ago. Hazards, physical tools, and occasional creatures carry the tension. Combat is a minor consideration.
+3. **What was I looking at?** The pleasant lake is a broadcast. Let small failures accumulate. The industrial valley has always been there. A player who knows the truth can still choose the lake.
+
+#### How to read the evidence
+
+| Label | Meaning in this book |
+|---|---|
+| Record | A screenshot, historical code inspection, implementation note, or recorded playtest supports this. It may describe an intermediate build. |
+| Intent | The creator asked for this behavior. Release or final tuning is unverified. |
+| Audit | A reported route, code fragment, or test observation. Check it against a running build. |
+| Proposal | A future idea, a candidate fix, or recovery advice. Keep it separate from historical behavior. |
+| Verify | A specific gap. Preserve a surviving value before choosing a replacement. |
+
+The checkboxes are **new acceptance tests**. An empty box means the new environment has yet to verify the behavior. It says nothing about whether the original team finished it.
+
+### 01B · The fallback and free crafting
+
+The ledger covers all 48 increments after .92. The headings in bold come from earlier README records. Where the title is unknown, the row describes the work without inventing one.
+
+| Build | Change and evidence | See |
+|---|---|---|
+| .92 | Fallback HTML, about 9.79 MB. Inspect the opening, pod salvage, completed LIVE-A rooms, and existing inventory before rebuilding. No direct build inspection here. *Listing* | 02A, 12A |
+| .93 | Remove the shifting cargo panel. Equip in toolbar, floating stack above UI, release outside to drop, Quest Log, and rotation feedback. *Checks* | 03A–B |
+| .94 | Add the chart-gated Map icon to Pause. Esc returns to pause. *Checks* | 03A |
+| .95 | Interactive Survey Map, 1–8 before Hand, equal-volume scoops and pours, and watering by left click. E still harvests. *Build* | 03A, 04C |
+| .96 | Grow bed pattern, hotbar placement, independent irrigation, dismantling, and persistence. Tutorial beds share water. *Build* | 04C |
+| .97 | **The old coal run** · Abandoned mineshafts, coal, seed finds, and fuel choices. CoalRun, Roots, and Mineshaft artifact names. *Record* | 05B, 07A |
+| .98 | **Harvest by hand** · Switch tomato harvest to Hand and left click. Keep watering on the equipped bucket. *Record* | 04C |
+| .99 | **Iron, steel, and crafting space** · Iron in existing workings, dense iron, steel bit, and capacity checks for crafted output. Recheck full-pack copper rungs. *Checks* | 04A, 06B |
+| .100 | **Craft by shape** · Infer 4 × 3 patterns, optional ghost guides, field recipes at bench, and unique shapes. Bucket changes to a V. Old checkpoint prompt still visible. *Checks* | 04A–B |
+| .101 | **Backpack shortcuts and supplies** · Tab cycle, checkpoint guidance, single greenhouse foundation row, planks for shelves, 400/80/20 caps, and automatic stack continuation. *Record* | 02B, 03, 04 |
+| .102 | **Craft from stacks** · Deposit stacks, add 1 per right click, craft the limiting number of sets, retain leftovers, and remove batch controls. *Build* | 04A |
+| .103 | The Second Drill. Optional animal shortcut, answering knocks, and an upper bypass. Debug equipment and physics needed revision. *Build* | 07B |
+| .104 | Revised chamber, falling and occupancy, richer seam, Room for Two adoption, fractured ceilings, and iron braces. Retire the explicit guide next. *Build* | 07B–C |
+
+**Evidence key.** Listing means a visible filename. Build means a historical playable check. Checks means test or implementation evidence. Record includes earlier notes and headings. Mixed includes uncertain grouping. None implies a fresh run here.
+
+### 01C · From Bellstone to better travel
+
+These releases finish the first deep progression chain. A new soundtrack and a faster return trip make the same mine feel different on the way home.
+
+| Build | Change and evidence | See |
+|---|---|---|
+| .105 | **Bellstone** · Replace the rhythm guide. Machine links, cloud, concealment, slower recycling, and charges appear around this pass. *Mixed* | 05A, 07 |
+| .106 | **Tomatoes on the hotbar** · Equip and left-click to eat. Nearby water rework makes drinks and returns the bucket. *Record* | 04B |
+| .107 | **Drowned Works** · Pump 04, water main, pressure hatch, pumps, pipes, and valves. *Record* | 07C |
+| .108 | **Silver and the vibration sensor** · Refine silver to contacts. Craft a sensor. Check range bands and target completion. *Record* | 07C |
+| .109 | **Dispatch Yard** · Loader ride, optional board clue, and salvage after reading the archive and parking the loader. *Record* | 07D |
+| .110 | **The first kilometre** · New faults, lower Rift, mineral cores, Nia’s tip plan, and a 1,304 m floor. *Build* | 06C, 07E |
+| .111 | **The first 100 m** · Shallow outcrops, hatch routing, and 10 Dirt per credit. Shelf, Guide, Spill, and Verksta captures. *Record* | 05C, 07A |
+| .112 | **Music for the descent** · First score. Descent audio and soundtrack archives survive as filenames. Verify the initial region count. *Record* | 08D |
+| .113 | **A theme for every biome** · Each geological layer gets its own music. Select by actual column and depth. *Record* | 08D |
+| .114 | **Town and Topsoil** · Randomize 3 arrangements per early region without repeating the previous play. *Record* | 08D |
+| .115 | **Faster ladders** · W and S at 16 blocks/s, or 24 with the Ladder counterweight. Both directions tested on 300 m. *Checks* | 03C |
+| .116 | **Ladders carry cargo** · Pipe-enabled rungs and drag placement. Parallel shafts need an explicit link. *Record* | 03C, 05C |
+| .117 | **Drag to build** · Extend click-drag runs to blocks, platforms, pipes, and shelves. Revalidate on release. *Checks* | 03C |
+| .118 | **Drag to dismantle** · Right-drag, Remove, or Shift + left-drag. Orange preview and tracked player-placed solids. *Record* | 03C |
+
+**Balance check.** Ladder speed, freight capacity, drill rate, and ore yield interact. Measure a round trip as well as a single strike.
+
+### 01D · The scenery begins to fail
+
+Use the final story triggers, including the restrained early faults. The earlier timer is history.
+
+| Build | Change and evidence | See |
+|---|---|---|
+| .119 | Signal clip. Early timed surface failure. Superseded immediately by the story milestones. *Record* | 08A |
+| .120 | **Surface signal** · Replace elapsed time with Nia’s arrival and the first and second survey filings. *Record* | 08A |
+| .121 | **Piece Rate** · Add subtle landing faults and 2 industrial surface tracks. *Record* | 08A, 08D |
+| .122 | **Dead air** · Underground broadcast station, directional recorded bird, violet cable, and 25 monitored destinations. *Record* | 08C |
+| .123 | **Deadwood** · The third swing exposes a bare tree as it topples, even under a working sky. *Checks* | 08B |
+| .124 | **Ashfall** · The industrial state has leafless trees, dead grass, and drifting ash. *Record* | 08B |
+| .125 | **Soot moths** · Ragged flying life and mutated, wilted flowers replace the healthy versions. *Record* | 08B |
+| .126 | **Mill noise** · Industrial ambience and work effects for drill, cut, pickup, landing, and locker transfer. *Checks* | 08D |
+| .127 | **Across the lake** · Five ambient calls, spatial variation, and replies across the meadow. *Record* | 08E |
+| .128 | **Stuck on repeat** · Synchronize 75 ms bird fragments to visual faults. Cut outdoor birds on collapse. *Checks* | 08E |
+| .129 | **The little boat** · Final-reveal poses, yellow ! markers, and optional conversations replace the automatic exchange. *Checks* | 08B |
+| .130 | **Channel 13** · SCENERY.EXE diagnostics and revised Finn dialogue about the mill. *Record* | 08B |
+
+**Sequence.** A first-time player should hear the lake before hearing it fail. Let the player approach people after the crash and choose when to talk.
+
+### 01E · Remote channels and the lower mine
+
+After the story reveal, choosing a pleasant transmission is a player decision. Underground, the second kilometre and refrigeration line give the player reasons to listen to machinery.
+
+| Build | Change and evidence | See |
+|---|---|---|
+| .131 | **System sounds** · Retro error sequence. Keep green crowns in front and glitch foliage with the projection. Verify exact layering in a build. *Mixed* | 08B |
+| .132 | **Back on the air** · Let the player restore the lake or cut back to the mill after the story reveal. *Record* | 08C |
+| .133 | **Channel surfing** · Retune to other destinations. Recover the final artwork and controls separately. *Record* | 08C |
+| .134 | **Sleeper to Åsby** · Six arrangements for 24 remote channels, local effects, and the train on 18. *Record* | 08C–D |
+| .135 | **Still on the clock** · Extend to 2,104 m, add 3 LIVE-D stations, violet cables, service ladders, and the 2 km first crossing. *Record* | 09A |
+| .136 | **Broken freight lines** · Hanging gravel, a copper route, and 3 deep freight crossings with independent cases. *Record* | 07A, 09B |
+| .137 | **Follow the seam** · Connected ore acceleration, machine and fuel feedback, pinned plans, early guidance, and the 0471 slip. *Record* | 09C |
+| .138 | **The refrigeration line** · 2,500 m survey, 3 refrigeration plants, physical ice, valves, and a 2,552 m floor. Timed runs exposed skipped rooms. *Build* | 10A–B, 11C |
+| .139 | **Clock in** · DRAIN, ORE, SINK, lift parcel, interactive clock, and physical pipe discovery. Protect existing saves. *Checks* | 10C–E |
+| .140 | First-kilometre pass. Arc cues verified. Audit mentions wash, kiln, scales, dispatch, and alternative routes. Full layouts remain open. *Mixed* | 06D, 07, 11 |
+
+**After .140.** Proposed pressure guards, extra machine requirements, and winch clearance belong to the separate audit. Synthcola is a later writing idea. No released .141 is established.
+
+## Arrival
+
+### 02A · A promotion and an empty stomach
+
+**Record · Opening dialogue and quests.** LIVE-D welcomes Employee 0471 to Mellanland and congratulates him on his promotion. His benefits do not include meal vouchers. Let the player learn what this means by trying to get lunch.
+
+| Beat | Action and fiction |
+|---|---|
+| Landing | A small break in the sky during impact foreshadows the broadcast. Use the actual impact event. See 08A. |
+| Shelter | The STUGA carton reads “Just add wood.” Hold left click on a trunk. The original objective counts 4 wood. |
+| Drill | Recover the drill. The landing pod can now be dismantled for scrap. Make salvage useful immediately, even before restoring communications. |
+| Antenna | **Repair the antenna** tracks 8 scrap and 2 biomass. Bo notices someone filed off the serial number. Reclaiming the pod should help pay for the repair. Verify the pod’s precise yield. |
+| Radio | **Restore communications** and **Reach the cabin radio** lead to the manager’s ration problem. The cabin supports saved messages. |
+| Emergency rations | LIVE-D sends him to the nearby LIVE-A facility. Find the rock-plugged shaft. In .111 a short path right leads to seeds and expired rations. Salvage lies left. “Crop failure? Call Bea.” |
+| Bea | Her landing gets its own barely visible glitch. The sandwich precedes introductions. She offers a cellar job and asks him to leave the town ground intact. |
+
+#### A nickname is an event
+
+He fumbles his employee number, then offers “Bo.” Bea replies, “Ah! Bosse. Got it.” Gate the character tooltip and other player-visible names on this exchange. Use a neutral tooltip until his identity is spoken. The later clock printing **0471** deliberately recalls the welcome message.
+
+**Verify** the precise order of minor objective handoffs, the drill recovery interaction, and when cabin messages become available. Early screenshots group objectives as Shelter, Communication, and Food. The carton goes down before gathering wood. Dig the drill out of the crater by hand. Inspect the mast before the scrap objective.
+
+- [ ] Start fresh, hover the character before and after the exchange, and check the same states after a reload.
+- [ ] Recover the drill, salvage the pod, and use the scrap toward the antenna. Check that the story can still advance.
+
+### 02B · Bea’s cellar and Nia’s invitation
+
+**Record · Teaching through construction.** The player learns to plan a small build in the greenhouse before being asked to design a factory. Bea reacts to a gold discovery where the greenhouse will go.
+
+1. Clear the upper 2 rows of the plot, excavate down to the floor, and repair the floor. Keep the assigned work area diggable.
+2. Place Bea’s folding bench by hand. The lesson calls for 4 logs. Each log yields 3 planks. Cut planks before making the ladder kits. Place the ladder, and pack the bench back up.
+3. Install Bea’s 3 starter beds. The ration packet is consumed by the last installation. Keep this starter path possible without extra seed drops.
+4. Equip an empty bucket, scoop water, and pour it on any dry bed. One shared irrigation line starts the whole group. Report back to Bea. Field crafting unlocks after completing the greenhouse.
+5. The greenhouse handoff includes a checkpoint kit. The bench and bucket come before the Verksta. **Call Nia** directs the player to request a mechanic at the freight chute. Nia’s arrival pays off that request and introduces the workshop. Give her vehicle and shop the same pixel detail, silhouette clarity, and scale as the other townsfolk.
+
+#### Where the town rule applies
+
+**Intent.** Remove the luminous grid over safe ground. Bea’s request and local rejection feedback explain it. Under the town tomato plants, protect just the single supporting row. Show “Town foundations · No digging”. Do not extend that protection down the shaft or across the whole cellar. Portable beds use ordinary support rules.
+
+#### Keep work moving
+
+The crop remarks about tomatoes and potatoes are incidental lines. Play them occasionally after the tutorial. A subtitle is optional. They must never seize the camera or lock input. Reserve a conversation camera for deliberate exchanges. See 08E for recorded triggers.
+
+- [ ] Finish the lesson using its supplied seed packet. Check targeted floor refusal, dig below it, and verify ordinary beds elsewhere.
+- [ ] Check that the call precedes Nia’s arrival and the factory lesson. Walk the growing greenhouse deck without entering a cutscene.
+
+## Controls and cargo
+
+### 03A · The interface follows the task
+
+**Record and intent.** The world stays visible behind compact navy panels, cyan headings, condensed titles, pixel icons, and amber selections. Leave room to see Bosse and the block beneath him. The upper-left HUD needs useful context such as depth, area, and health. Remove duplicate stock totals and blocks dug. The hotbar and Statistics own them.
+
+| Context | Input and result |
+|---|---|
+| World | Number keys 1–8 match the first 8 visible slots. Then Hand and Remove. Esc selects Hand in the shown world bar. Keep menu dismissal contextual. |
+| Assign | Drag a backpack item to a slot, or hover and press its number. The binding points to stock. The binding never creates an extra item. |
+| Tab | Play → backpack → field crafting → play once unlocked. No key repeat. During the lesson Tab closes the pack. Esc closes immediately. |
+| Hand | Left-click a ripe bed to harvest. Use the empty hand for physical interactions. Some machines also support E. |
+| Conversation | After Bea’s lesson, F talks nearby. A yellow ! marks new material. E advances. Preserve Next, Done, and saved line position. |
+| Reference | C opens the Field Codex. G or Pause → Map opens the map. Statistics is reachable from the menu. M mutes all sound. |
+| Other contexts | R rotates cargo or the selected machine. Right click depends on the active surface. See 03B, 03C, 04A, and 05A. |
+
+#### Map and Quest Log
+
+Unlock with the chart. Esc returns to pause from its Map button. The v0.0.94–.95 map adds a pause-menu icon, terrain cross-section, pan, zoom, depth markings, a location list, pixel markers, Center, and Show all. Represent player, town lift, checkpoint, relay, wreck, and lost cargo with legible symbols. Remove the prose color key and top-right Map button.
+
+Default slots are Dirt, Ladder, Platform, Bench, Bucket, Checkpoint, and 2 blanks. Drop through platforms with S. The backpack shows up to 3 current objectives. A lost pack takes priority. Remove the duplicate Codex button and unrelated healing, hazard, and equipment guide. Replace the confusing .100 “Checkpoint · Hotbar or backpack” hint with contextual feedback only when useful.
+
+- [ ] Bind slots 1 and 8, empty a stack, resupply it, cycle Tab, and reach the map both ways. Check that cargo stays visible in the quest list.
+
+### 03B · One inventory geometry
+
+**Record · .93 and .101.** All carried things have actual footprints. This includes planks, ladder kits, grow beds, checkpoints, and full and empty buckets. A quantity readout alone cannot do the job. The starting backpack is 6 × 4. A 36-cell upgrade is visible in an older HUD. Harness II reaches 6 × 8.
+
+| Item | Backpack footprint | Stack and handling |
+|---|---|---|
+| Dirt | 1 × 1 | 400. Also sellable. |
+| Wood | 1 × 3 | 80. Rotate to 3 × 1 for a fuel row. |
+| Scrap | 1 × 1 | 20. Earlier images show 8. |
+| Planks | 1 × 1 | 48. Drag directly into recipes. |
+| Ladder kit | 1 × 2 | 24. Turn sideways when needed. |
+| Raw gold | 2 × 1 | Older tooltip shows 2 per stack and 60 credits each. |
+| Ingots | 2 × 1 | Earlier copper ingot stack held 3. Preserve footprint in outputs. |
+| Grow bed / seed packet | Each 1 × 1 | Bed stacks to 3. Packet stacks to 1 in the .95 record. |
+
+#### Actions
+
+Use the same item art, orientation, occupied cells, and count across backpack, crafting, sale, warehouse, Feeder, and Output. Hover or hold and press R. Earlier touch builds support double tap. Allow rotation only if the resulting footprint fits. Reject overlap without losing the source. Keep cell sizes fixed when moving long items.
+
+Render the held item above modal edges, labels, and panels. A deliberate drag outside the inventory drops the stack in the world. Esc or Tab cancels. Avoid drops over unrelated UI, protected lesson wood, and instant pickup after an intentional drop. Equip moved to the toolbar. Preserve Auto-sort and ordinary click-to-select behavior. Use floating tooltips. Remove the shifting selected-item card and its Rotate button.
+
+- [ ] Rotate a log in the bottom row, carry it outside the panel, and drop it. Check dimensions, layering, collision, and inventory totals.
+- [ ] Reproduce a 15/24 pack with only a horizontal strip available. Ground wood must enter a valid strip or compatible stack. A truly full pack must leave the pickup retrievable.
+
+### 03C · Construction, movement, and return trips
+
+**Record · .115–.118.** Early platforms beat ladders. A long ladder now wins a repeated commute and doubles as freight infrastructure.
+
+#### Work in runs
+
+- Start within 5 blocks. Drag from the first rung vertically. Existing sections cost nothing. Release to place, or Esc to cancel. Platforms and walkways stay level. Blocks, shelves, walls, windows, and lanterns follow the dominant axis. Pipes and tubes can turn once. A click opens a shelf. A drag extends it.
+- W and S climb at 16 blocks/s, or 24 with the counterweight, replacing 65 px/s. A 300 m ascent takes 18.75 or 12.5 s. Release to stop, move sideways to leave, or press Space to jump off. Service ladders carry freight too.
+- Revalidate on release. No skipping an obstruction, unsupported cell, or stock shortage. Respect player and creature clearance. Use the same validator for clicks and runs. Keep discrete machines individually placed unless verified otherwise.
+- Right-drag, use Remove, or Shift + left-drag. The orange preview stops at gaps, different materials, protected pieces, occupied shelves, active freight, or pack limits. .118 tracks newly placed solids, including falling sand and gravel. Older solids require drilling.
+
+#### Travel is part of the mine
+
+Use placeable checkpoint kits and a town lift to return to established sites in the continuous world. Later plants can commission named lift stops. Make recovery of the lost pack a clear objective. The old guidance says the town lift restores full health.
+
+**Debug starts** are test fixtures. Later starts should have suitable upgrades already installed. Leave progression earned by ordinary checkpoint users intact. A remembered 1 km start stands on a ledge at 996 m. That coordinate is not a geological boundary.
+
+- [ ] Compare a long ladder with repeated platform jumping. Verify that goods can reach a connected destination through the rungs.
+- [ ] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again.
+- [ ] Reach a checkpoint, return to town, travel back, and recover a dropped pack. A practice start should never grant items to the normal save.
+
+## Crafting and food
+
+### 04A · A pattern you can learn
+
+**Record · .100–.102.** One 4 × 3 grid serves ordinary crafting. The bench also offers field recipes. Early recipes used a selected ghost layout. The later direction is to let a player who remembers the layout build it without selecting a recipe. Treat a recipe selection as optional help. Render the needed shapes, orientation, and remaining counts without supplying items.
+
+#### Match and reserve
+
+Compare the relative offsets, IDs, and orientations of the occupied ingredients. An otherwise identical pattern moved within the grid should still match. Do not silently rotate ingredients. Every available layout needs one unambiguous outcome. In particular, the old single-scrap Salvaged ladder and Empty bucket visibly collided. The later bucket uses 3 scrap in a V. Reject ambiguous matches instead of selecting the first catalogue entry.
+
+The later grid records borrowed ingredients with their source inventory, position, and orientation. Combine backpack and connected warehouse stock. The player can undo, reset, change patterns, or leave without destroying or duplicating reserved stock.
+
+#### Work with stacks
+
+Right-click an unheld stack to split it. While carrying a stack, right-click places 1 unit per click, including onto a compatible occupied recipe position. Continue in visual inventory order. Drag or select and click to drop a whole stack. Shift-drag places 1. One click crafts as many sets as the limiting socket permits. “Craft ×N” shows total output. The batch picker is obsolete. Tutorial, rig, and Verksta fittings cap placements at 1 set.
+
+**Acceptance rule.** Before spending ingredients, simulate the entire matched batch after consumption, including residual stacks, merges, rotation, and returned containers. Confirm only if the full result fits. Highlight the merged result. Leave surplus ingredients in place. Example from .102, a row of 4, 2, and 3 planks makes 8 shelves and leaves 2, 0, and 1. Refilling to 2 each predicts 8 more.
+
+- [ ] Reproduce the 24/24 Copper rungs report with 4 copper in one cell. Spending 1 leaves 3 in that cell. If no kit fits, preserve the materials and explain the blockage.
+- [ ] Repeat with a freed 1 × 2 strip and with an existing kit stack. Check output totals and undo behavior after a partial run.
+- [ ] Fill a pattern from 2 storage sources, exhaust one stack, then cancel. Recover every unused item once.
+
+### 04B · Recipe reference and item use
+
+**Record · Prefer .100–.102 patterns over .95–.96 examples.** Relative positions distinguish outputs. Reserve space for both the crafted stack and any returned containers.
+
+| Product | Evidence for inputs and result |
+|---|---|
+| Folding bench | 1 horizontal log over 2 scrap at the outer ends. Placeable 2 × 2 bench. More can be made. |
+| Planks | 1 horizontal log → 3 planks. The greenhouse uses a single 4-log socket → 12 planks. |
+| Ladder kits | 6 planks in a 2 × 3 rectangle → 6 kits in the lesson. 1 scrap → 1 kit or 1 copper ore anywhere → 3 kits. 3 copper stacked → 9 kits. |
+| Platform / wooden shelf | 1 plank places a platform. Later, 3 planks in a row → 4 wooden shelves. |
+| Checkpoint | 2 vertically adjacent scrap. Ballasted kit uses 4 stone, 2 gravel, and 1 scrap. Both yield 1 kit. |
+| Empty bucket | 3 scrap in a V. A straight line fails. Supersedes the 1-scrap bucket. |
+| Seismic charge | Clay, biomass, and clay in one row. Equip and left-click underground to reveal deposits and tunnels within 12 m. No terrain damage. Preserve charges on repeat scans. Switch to Hand when empty. |
+| Drinking water | 2 sand + 1 gravel + 1 full bucket → 8 drinks and 1 empty bucket. Migrate old filters to drinks. |
+| Tube / mine lantern | Glass right of copper → glass tube. Glass below copper → mine lantern. |
+| Grow bed | 1 seed packet + 2 planks + 1 scrap → 1 seeded kit. See 04C. |
+
+**Consumables.** Put seismic charges, drinking water, and tomatoes on the hotbar. Left-click uses the selected item. Remove their old backpack action buttons. Keep tomato eating. Tomatoes restore 30 HP. A hearth restores 2 HP/s when dry and still within 3 blocks. An older filter healed up to 25 HP when used with water. Do not copy that number to a single drink without evidence.
+
+- [ ] With room for drinks but no room for the empty bucket, verify the craft is reversible or refused. Compare full and empty bucket counts.
+- [ ] Use a charge underground and compare terrain before and after. Check that eating and drinking decrement only the selected stock.
+
+### 04C · Buckets, beds, and the seed economy
+
+**Record · .95 onward.** A full bucket contains 8 fluid units, exactly 1 full tile. Reach is 5 blocks. With the bucket equipped, left-click water to scoop, or left-click a valid empty space to pour. A shallow scoop can draw from connected water. Failed transfers leave the world and bucket unchanged. Ordinary Dirt can overwrite water. The proposed pressure exception is in 11A.
+
+#### From the lesson to an outpost
+
+Bea’s original plot measures 8 blocks across by 4 deep. The ladder is at the left. The 3 fixed beds are 2 columns wide apiece. The last installation consumes the lesson packet. Pouring 1 bucket onto any dry bed waters the group without flooding the room. A complete group produces 3 tomatoes after 45 seconds. Rewater after harvesting.
+
+After the lesson, the folding bench lists **Grow bed** under Supplies. Assemble it manually. Each letter below is one ingredient cell. The outside dots stay empty.
+
+```text
+· S ·    S  Tomato seed packet
+P X P    P  Plank     X  Scrap
+```
+
+> A little patch of Mellanland under glass.
+
+Place the kit over 2 level blocks with 3 blocks of headroom. The .96 check allowed clicking either the ground or the empty tile above. Successful placement returns to Hand. Each independent bed takes 1 bucket and grows 1 tomato in 45 seconds. A dry bed stores −1, a growing bed saves remaining seconds, and a ripe bed stores 0.
+
+Right-click returns the seeded kit. Removing a ripe bed also collects its fruit. Removing support recovers the kit. The original seed cannot be duplicated. In .95–.96, E harvested. The later interaction uses **Hand and left click within 5 blocks**. Mineshafts bring seed finds. A later rule returns 1 seed packet per 6 harvested tomatoes.
+
+- [ ] Pour onto the second half of a standalone bed, reload mid-growth, and harvest with Hand. Verify the shared group is still dry.
+- [ ] Scoop shallow connected water, pour into air, and repeat near a blocked cell. Check the net 8-unit transfer and unchanged failures.
+
+### 04D · Building and bench patterns
+
+**Record · Working pattern dictionary.** Match orientations exactly. Rows in these descriptions can slide around the grid as a unit. The pattern book is a guide. An arrangement of actual items is sufficient.
+
+| Recipe | Arrangement | Result |
+|---|---|---|
+| Ballasted checkpoint | Bottom row of 4 Stone. Place Gravel, Scrap, and Gravel directly above. Check the horizontal offset. | 1 kit |
+| Charcoal | 2 horizontal logs, one above the other. | 2 fuel |
+| Glass tube | Copper left of Glass. | 8 tubes |
+| Mine lantern | Copper above Glass. | 1 light, radius 4 blocks |
+| Pneumatic terminal | Scrap, Glass, and Scrap. Copper directly below the Glass. | 1 terminal |
+| Brick wall | 2 Bricks in a row. | 4 sections |
+| Window | Glass, Scrap, and Glass in a row. | 2 windows |
+| Walkway | Paver, Scrap, and Paver in a row. | 4 sections, +40% running speed |
+| Hearth | 5 Bricks, 1 Glass, and 2 Pavers. Confirm exact layout. | 1 healing station |
+
+#### Permanent fittings
+
+| Fitting | Materials | Effect |
+|---|---|---|
+| Glass survey lens | 2 Glass and 1 copper | +1 scan block |
+| Firebrick lining | 5 Bricks and 1 Scrap | Furnace heating 7 → 5 s |
+| Ladder counterweight | 3 Pavers and 2 Scrap | Climbing speed 16 → 24 blocks/s |
+
+**Historical water pattern.** The filter was a vertical column of sand, sand, and gravel. The replacement was designed as a diamond with a full bucket above, sand at both sides, and gravel below. The later yield and empty-bucket return are recorded. Verify the diamond layout before fixing a canonical shape.
+
+- [ ] Turn copper and glass from horizontal to vertical and verify the result switches between tubes and a lantern. Test at different grid offsets.
+- [ ] Build and recover a shelf wall, test a walkway and hearth, and compare the actual heating time before and after the lining.
+
+## Industry
+
+### 05A · Inside the Verksta
+
+**Record and intent.** The workshop turns raw material into things the player wants to carry back down. Start with a readable line and let the player reconfigure it. A common observed sequence is Feeders → belts → smelter → press → Output. A layout guide and a scrap count sit above the floor.
+
+#### Scale matters
+
+| Where | Geometry and interaction |
+|---|---|
+| Production floor | 16 × 10 shown. Feeders, Outputs, and conveyor pieces each occupy 1 × 1. The illustrated smelter and press occupy 2 × 2. |
+| Feeder inventory | Four cells in one row. Wood must be rotated horizontally and occupies 3 cells. Compact fuels have a spatial advantage. |
+| Output inventory | Four cells in one row. A 2 × 1 bar occupies 2 adjacent cells. Use spare stack capacity before requiring a new footprint. |
+| Placement | R rotates the held machine. Right click releases it. Left-click a machine with a free hand to inspect or configure it. |
+
+#### Routing must explain itself
+
+Differentiate the smelter’s material inlet from its fuel inlet both on the floor and beside the numbered Feeders. A player should be able to trace a line from either end. Display machine state, active countdown, occupied cells, and destination. Rotate machine ports with R. Mixed cargo on a shared belt jams it. A branch on the hot-material belt alternates ready presses. A full Output stalls the press with the product intact.
+
+Treat incompatible input, missing fuel, crossed belts, and a full output as different conditions. Point to the affected port, item, and remedy. A valid piece of gold should never be diagnosed as a belt jam simply for being gold.
+
+- [ ] Rotate a log in the backpack, place it in fuel, and compare its art and footprint. Swap material and fuel to see the correct rejection.
+- [ ] Feed 1 gold plus fuel. Block and then clear the output. Verify exactly 1 gold ingot is eventually available and no stock disappears.
+
+### 05B · The material loop
+
+**Record and intent.** Use ore metadata to associate a feedstock with the right bar, ingot, or plate. Preserve recipe-specific batch sizes. The gold correction does not require every ore to have identical economics.
+
+| Feedstock | Processing and reason to carry it |
+|---|---|
+| Copper | 2 ore + 1 fuel → 1 ingot through furnace and press. Copper drill uses 3 ingots. Raw copper also appears in the emergency ladder recipe. |
+| Gold | 1 raw gold → 1 gold ingot with valid fuel. Support a single lucky find. |
+| Iron | Find deposits of 4–5 from about 200 m in deeper Topsoil mineshafts. Mine with copper. 2 iron ore + 1 fuel → 1 ingot. |
+| Steel | Bring iron to town with copper installed. Install the bit with 2 iron ingots, 1 coal, and 1 scrap. No separate steel biome. |
+| Silver | Found in Glass Hollow. 2 ore + 1 fuel → 1 pack of contacts. Used in the sensor and tip. |
+| Wolfram | 1 ore + 1 fuel → 1 plate. Dense ore and violet cores drop ordinary wolfram in different quantities. |
+| Stone | Rock, granite, boulders, and rubble drop Stone. Crusher converts Stone → Gravel → Sand without fuel. |
+| Sand and clay | Sand → Glass. Clay → Bricks. Kiln products also include Pavers. Sulphur, fuel, and 1 extra biomass binder make rubber seals. |
+| Gravel | A separate resource used for water production, ballasted checkpoints, and further crushing. |
+
+Sand, Clay, Gravel, and Stone stack to 99 each. Dirt is separate. A bench makes 2 charcoal from 2 wood. With 1 fuel per batch, 80 wood in 3 cells can beat coal’s 12 per cell. Recheck this tension against the intended compact-fuel advantage. Keep the Ladder Counterweight. Stone rungs were rejected.
+
+- [ ] Recover each surface material and inspect its identity. Exercise both Crusher steps and the Glass and Brick recipes.
+- [ ] Verify which machines, fuels, and yields apply to iron, steel, and silver before balancing. Preserve the 1-gold exception in every feed path.
+
+### 05C · Warehouse, trade, and plans
+
+**Record · .73–.74 network and .82 bench.** The warehouse wall and pneumatic freight system make small underground outposts useful. A checkpoint handles travel. Tubes handle stock. Conventional isolated chests were superseded by this shared storage direction.
+
+#### Connect a working line
+
+1. One shelf gives 1 storage cell. Adjacent shelves form a wall. Route glass tubes toward the socket on the Verksta’s right wall. Connect shafts through the pipe-equipped rungs. Confirm the final connection rules with the fallback.
+2. Let an incoming tube feed a specific Feeder. Its Auto-fill selection requests one material, such as Copper or Biomass. Off leaves it manual. Only request quantities that actually fit the row.
+3. Auto-send routes output to storage. Preserve items through full warehouses, disconnected lines, and interrupted production. Verksta activates freight on old and new ladders. Mint lights mark the right rail. Tubes or terminals connect there. Adjacent shafts remain separate until linked. In-flight capsules keep their route.
+4. A connected folding bench may borrow warehouse materials directly alongside backpack items. Return cancelled stock to its original source. Completed products enter the backpack.
+
+#### Trade and progression
+
+Use the ordinary inventory for selling. In this context, right-click moves an entire stack to the sale window, including Dirt. In .111 freight buys 10 Dirt for 1 ¤ and leaves leftover blocks in the pack. Mos recognizes azurite, an empty pack, Dirt, scrap, mixed loads, and more valuable shipments. Earlier speech branches use 50 credits for high value and 20 credits or any ingots for business.
+
+Nia’s store is a blueprint grid. Hide wreck-only plans. A purchase leaves the sale grid and enters **Purchased**. Default there when sold out. Show **Ready to install** first, then other uninstalled plans, then dimmed installed ones. Installation spends the actual materials at the appropriate bench. Use “Install” and “Installed” consistently. Nia comments on rig condition, upgrade types, and expensive purchases from 140 credits.
+
+- [ ] Request copper and fuel independently, stop the belt, fill storage, and restart. Reconcile backpack, line, and warehouse totals.
+- [ ] Buy the final available plan. Check tab selection, sorting after changing materials, wreck exclusions, and installation cost. Sell a whole Dirt stack with one right click.
+
+### 05D · Timing, prices, and bottlenecks
+
+**Record · Production values from historical implementation and design notes.** Treat these as comparison values for the new build. Where a single sell price appears it applies per item, even if a batch uses several inputs.
+
+| Process | Recorded timing |
+|---|---|
+| Conveyor | 1 s per edge. The longer supply route determines ignition. |
+| Furnace | 7 s or 5 s lined. Each batch burns 1 Wood, Biomass, Coal, or Charcoal. |
+| Press | 3 s. The recorded starter line takes 17 s to deliver its first ingot. |
+| Crusher | 3 s per pass. No fuel. |
+| Extractor | Costs 35 ¤ and 1 copper ingot. Supplies 1 copper every 10 s. Respect requests for other stock. |
+
+| Material | Raw ¤ | Product | Product ¤ |
+|---|---|---|---|
+| Copper | 12 | Copper ingot | 34 |
+| Gold | 60 | Gold ingot | 80 |
+| Iron | 9 | Iron ingot | 26 |
+| Silver | 23 | Silver contacts | 56 |
+| Wolfram | 65 | Wolfram plate | 82 |
+| Sulphur | 24 | Rubber seal with binder | 44 |
+| Malachite | 46 | Copper coil | 62 |
+| Fluorite | 105 | Ceramic sleeve | 128 |
+| Sand / Clay / Gravel | Verify | 1 unit → Glass / Brick / Paver | 10 / 9 / 8 |
+
+**Capacity check.** A row held 48 coal, 32 biomass, or 24 charcoal. Earlier unit prices for coal and charcoal were 4 ¤ and 3 ¤. Recorded ore stacks include iron 4, silver 3, and wolfram 3. Contacts stack to 4 at 1 × 1. A plate stacks to 4 at 2 × 1. Verify later balance changes before forecasting profit.
+
+- [ ] Time an empty starter line through first output. Fill an Output during production, empty it again, and confirm the press resumes with no lost material.
+- [ ] Observe a branching hot belt, the extractor with a non-copper request, and the same fuel load with and without lining.
+
+## Rig and geology
+
+### 06A · A drill the player can hear
+
+**Record · Mining and rig calculations.** The motor determines how often the bit strikes. Penetration determines which blocks it can cut and how much toughness remains. Damage determines how much HP a valid hit removes. Show and sound each impact. The earlier roughly 148 hits/s readout was rejected.
+
+```text
+if penetration < block.minimumPenetration → blocked
+remainingToughness = max(0, block.toughness − penetration)
+effectiveDamage = drill.damage − remainingToughness
+if effectiveDamage <= 0 → blocked
+hits = ceil(block.HP / effectiveDamage)
+rate = 3 / (motorTimeMultiplier × careerTimeMultiplier)
+nominalSeconds = hits / rate
+```
+
+| Motor | Time multiplier | Hits/s before career link | 4 HP rock, 1 effective damage |
+|---|---|---|---|
+| Starter | 1 | 3 | 4 hits, about 1.33 s |
+| I | 0.6 | 5 | 4 hits, 0.8 s |
+| II | 0.4 | 7.5 | 4 hits, about 0.53 s |
+
+Base damage is 1. The career link supplies a separate 0.75 time multiplier when active, otherwise 1. Nominal time expresses continuous throughput. Verify the first-hit phase, cancellation, and tick rounding against runtime. At 120 Hz, the unmodified intervals are 40, 24, and 16 ticks.
+
+#### Why a 1 HP core can stop the player
+
+A minimum is a hard gate. A 1 HP block with minimum 10 and zero toughness resists the starter forever. Copper breaks it in 1 hit. A violet wolfram core uses the same idea at 30. Increasing motor speed alone never bypasses the gate.
+
+A sideways cut takes the duration of the harder of its 2 targets. Both pay out together. Releasing early or jumping cancels. Tell the player which material or tip is needed when blocked.
+
+- [ ] Check 1 HP gates at 9 and 10 penetration, then a case with no effective damage. Check rock at all 3 motor rates.
+- [ ] Interrupt a paired cut and resume. Verify that neither half pays twice and the motor does not change when installing a tip.
+
+### 06B · Rig upgrades and the Statistics page
+
+**Record · Earlier costs and sources.** Price buys access to a plan. Installing uses materials. Wreck-exclusive and free delivery plans stay out of the paid catalogue.
+
+| Plan | Source or cost | Installation |
+|---|---|---|
+| Copper drill | Nia, 5 ¤ | 3 copper ingots → 10 penetration |
+| Steel drill bit | Free after copper and iron brought to town | 2 iron ingots, 1 coal, and 1 scrap → 20 |
+| Wolfram tip | Free after steel and a finished plate in town | 2 plates, 1 silver contacts pack, and 1 scrap → 30 |
+| Drill motor I / II | 45 ¤ / Glass Hollow LIVE-B boring rig | 2 scrap / 1 wolfram plate and 1 copper coil |
+| Cargo harness I / II | 65 ¤ / Rootwild LIVE-A freight crawler | 4 scrap / 6 scrap and 2 copper ingots |
+| Geological scanner | 75 ¤ | 2 scrap and 1 copper ingot |
+| Hydraulic legs | 90 ¤ | 3 scrap and 1 copper ingot |
+| Heat baffle | 50 ¤ | 2 wolfram plates and 1 rubber seal |
+| Insulated harness | 65 ¤ | 2 copper coils and 1 ceramic sleeve |
+
+#### Show what the player can do
+
+Compare old and new values with the old value muted and the new one green. Give separate flavor and mechanics lines. Use digits, units, and the Oxford comma throughout the UI, Codex, and dialogue.
+
+**Hydraulic legs**  
+Jump height · 4 → 6 blocks. A 1.25× jump-speed increase changes the height through gravity and the discrete simulation. Calculate actual height. **Geological scanner** · 3 → 5 blocks. A survey lens adds 1. **Backpack** · 6 × 4 → 6 × 6 → 6 × 8.
+
+The menu’s Statistics page shows one lifetime, including blocks dug, distance travelled, deepest point, jumps, trees, freight, tomatoes, drinks, helmets, and ladders. Preserve the odd counters. Keep Humanity hidden except in a deliberately opened debug section.
+
+- [ ] Check each plan source, material deduction, and resulting statistic. Installation is permanent across reloads. No double-counting between “shift” and “lifetime.”
+
+### 06C · Reading the section
+
+**Record · Surface-world constants.** 1 vertical block = 1 m. A tile is 16 internal pixels. The surface reference row is 12. The connected world is 480 columns across. Earlier settlement coordinates were retained with a westward extension of 192 columns. Distinguish a survey destination such as Glass Hollow from the geological layer beneath it.
+
+| Stratum | Entry depth | Read the ground |
+|---|---|---|
+| Topsoil | 0 m | Deep dirt, caves, roots, streambeds, and workings. Iron fits here. |
+| Grey rock | 300–320 m | First sustained penetration check. The town copper bit matters. |
+| Svavel Rift | 404–424 m | Heat, sulphur, and upward vents. Check side passages. |
+| Norrsken Deep | 544–564 m | Electrical danger. This upper band predates the 2 km extension. |
+| Faulted rock | 704–724 m | Dipping fractures and branching seams of iron, copper, and gold. |
+| Lower Svavel Rift | 1,000–1,020 m | Hot horizontal tubes, wolfram, and later LIVE-D return works. |
+| Lower Norrsken | 2,000–2,020 m | Rolling contact, upright fissures, cold seams, and refrigeration. |
+| Bedrock | 2,552 m | Final 2 rows. The last survey is 52 m above this seal. |
+
+Contacts roll independently with relief of 20 blocks. Query the actual column for rendering, HUD, scanning, and music. Avoid a straight horizontal join. A survey can still be awarded at an exact depth. Save exposed terrain and keep new procedural passes from moving existing digs.
+
+**History.** Separate 420 m dives remain a compatibility case. The connected mine ended at 704 m through .109, then 1,304 m in .110. The older screenshot showing Svavel at 131 m predates the distance expansion. Do not mix those scales. New return works start at 1,304 m. The later ice extension starts at 2,104 m.
+
+- [ ] Trace one boundary across multiple columns. Compare terrain, HUD, and soundtrack. Verify crossing the survey line away from its sign.
+- [ ] Compare an upgraded world and a new world with the same seed. Check the original dig, player structures, and old bedrock join.
+
+### 06D · Physical feedback and hazards
+
+**Record.** Fixed simulation step 1/120 s. Standard top speed 150 px/s or 9.375 blocks/s. Standard gravity 780 px/s². Heavy tuning uses 165 and 850 respectively. Terminal downward speed was 480 px/s. Velocity units in a simulation are not necessarily the most useful UI units.
+
+**Statistics intent.** Display top speed in blocks/s, acceleration in blocks/s², jump height, jumps available, scan radius, pack dimensions, and drill performance. The initial jump count is 1. Reserve double and triple jumps and flight statistics for supported upgrades. A historical jet speed of 110 px/s alone does not establish a playable flight feature.
+
+| Hazard | Readable warning and response | Base hit |
+|---|---|---|
+| Heat vent | Up to 4 blocks upward. Period 4.6 s. Wait, cover it, or remove the source. | 26 HP |
+| Arc node | Up to 6 blocks right. Period 3.8 s. Platforms let it through. Solid cover stops it. | 36 HP |
+| Rockfall | Read the supporting pillar and warning. Install a brace, or get clear. | 15 HP |
+
+Health starts at 100 HP, armor at 0, and regeneration at 0 HP/s. Matching hazard protection halves damage. Check rounding for odd values. Preserve town lift healing and pack retrieval at the fall site.
+
+#### Electrical readability pass · .140
+
+The phase was `(time / period + x × 0.387 + y × 0.173) mod 1`. Arcs start warning at 56% and fire at 81%. The art revision keeps the existing rules. Use yellow lightning stencils, ceramic insulators, amber cues on every threatened tile, and a branching violet-white discharge. The fixture at 577 m showed all 3 phases. A node must never read as a safe platform.
+
+- [ ] Compare a platform, solid cover, and an open arc lane. Match the warning cells to the actual reach. Test vent orientation separately.
+- [ ] Verify protection, low-health feedback, lost-pack priority, and healing using the same HP values as Statistics.
+
+## First kilometre
+
+### 07A · Give dirt a geography
+
+**Record.** The player should know a streambed from a seam before opening a tooltip. Shade unscanned cells slightly darker. Scanning reveals mineral hints in the ground. Reveal the whole interior when the player digs to a ruin. Apply concealment to platforms, supports, and room decorations as well as walls.
+
+| Encounter | What pulls the player sideways |
+|---|---|
+| Natural Topsoil | Caves, peat, roots, fossils, boulders, clay-lined pools, and gold-bearing sand and gravel. Copper clusters of 3–6 or a richer 10–20 reward following the seam. Azurite occurs deeper. |
+| Shallow outcrops · .111 | At 31–94 m, choose between a dry passage and a mineral-bearing split. Early ore should teach the value of turning. |
+| Buried LIVE-A | The recorded layout attempts 12 rooms across 55–290 m, with a mess hall near 65 m east of Bea. Mess, pump, repair, and dispatch rooms have cable and pipe traces extending 50–90 tiles on opposite sides. |
+| Mineshaft · .97–.99 | Spot a hoist, old carts, salvage, seed finds, and compact fuel. Deeper Topsoil supports copper-gated iron from about 200 m. Ancient roots in the 450–599 m region also carry 4–7 coal. |
+| Hanging gravel · .136 onward | A dry streambed hangs over a fossil support. A release opens access to a gold shelf. Explore the alternative copper route. See 11B for the unresolved incentive. |
+
+#### Empty the lockers, then take the walls
+
+Two withdrawal-only 4 × 2 lockers per LIVE-A facility. An empty locker yields 1 scrap when dismantled. The later facility pass increased a fully looted ruin from 3 to 15 strikes. At the 3 motor rates that is 5, 3, or 2 seconds. Right-click and Remove also require holding. The empty landing pod has its own early eligibility rule.
+
+- [ ] Follow a buried line with the scanner. Confirm no deck shows through the fog. Loot, leave, return, and dismantle without duplicating cargo.
+- [ ] Play the mineshaft with a copper bit. Bring home enough iron and coal for steel and leave the normal tunnel usable.
+
+### 07B · The Second Drill and Room for Two
+
+**Record · .103–.105.** The blind, armored burrower feels vibrations through its claws. It is an animal with a job to do. The player gets a shortcut, a rich pocket, and eventually a choice about bringing it home.
+
+#### How the puzzle changed
+
+- **.103** placed a dry Rootwild gallery around 458–599 m by iron, old roots, and glowing mushrooms. Drill noise elicited 2 answering knocks. A second burst attracted it through the bank. Players could bypass it over the top. It could also float when undermined.
+- **.104** added falling, body occupancy, a sealed bank, a larger reward, and the optional adoption quest. The prototype showed an explicit rhythm guide. Recorded reward was 8 iron and 2 gold tiles. The shortcut was 8 blocks long and 2 high. Verify geometry after enlargement.
+- **.105 · Bellstone.** Enlarge the chamber and surround it with visibly different, impenetrable rock. Remove the named beats, tutorial panel, automatic demonstration, E/Q prompts, and single target. The internal reference is the traditional “Shave and a Haircut” knock. Keep its name off screen. Let the player knock 5 times with the drill on any wall, ceiling, or floor. One attempt can span surfaces. The animal supplies the final 2 knocks. Let dust and vibration communicate a reply with sound muted.
+
+The .103 sequence was idle → listen → warning (1.5 s) → dig (19 ticks per tile) → feed (1.3 s) → return (30 ticks per tile). The burrower pushes gently, leaves ore, and earns no player mining credit. Protect occupied cells and player property, and save mid-excavation.
+
+#### Room for Two
+
+After the tunnel opens and the animal settles, approach within 3 blocks with Hand and give it 1 tomato. Build a nest in the Stuga with 2 planks and 2 biomass. Return to invite it home. Under the desk lamp, petting it releases 3 fading hearts. The gallery remains open. Quest states are `none → hungry → fed → nest → home`.
+
+- [ ] Try digging around the roof, drilling mixed surfaces with sound muted, undermining the animal, and building through it.
+- [ ] Reload before and after each adoption step. Keep only one animal and charge for the nest once.
+
+### 07C · A roof, a pump, and a sensor
+
+**Record · Living ground, Drowned Works, and Silver.** The recurring pattern is to make the terrain readable, let the player interfere, and leave the consequences in place.
+
+#### Fractured ceiling · .104 onward
+
+Try 4 ceilings across the world, 1 per horizontal sector, at 335–394 m. A central pillar supports a marked 3-block span. Disturb the support and give a warning before 3 rubble blocks fall. Rubble has 2 HP and yields Stone. Bracing allows a controlled approach.
+
+**Iron brace.** Craft at a bench after the Verksta is built. Place 1 plank above a vertical iron ingot in the pattern. The item takes 1 × 2 cells, rotates in inventory, and stacks to 12. Anchor the 1 × 2 jack at its lower end, including over a rear brick wall. Dismantle either half to recover it. The sprite has a wooden cap and copper collar.
+
+> Warranty void in the event of a cave-in.
+
+#### LIVE-B Pump 04 · .107
+
+Follow a water main in Glass Hollow to the flooded cistern and its pressure gauge. Cross above it for gold and azurite, or remove enough water to release the service hatch. After building Verksta, craft pumps, pipes, and valves at the folding bench. The practice loadout included steel, 1 pump, 12 pipes, 2 valves, and 4 drinks. Check drainage, buckets, and pumping as valid solutions. The anti-erasure rule is still a proposal.
+
+#### Silver and vibration · .108
+
+In Glass Hollow at 480–599 m, 2 silver seams have 2–3 ore apiece. Smelt and press contacts. Craft a reusable vibration sensor with scrap, contacts, and scrap in one row. Equip and left-click underground. Bearing strength is 1 bar within 240 m, 2 within 96 m, and 3 within 32 m. Signals include facilities, the sealed gallery, Pump 04, Dispatch Yard, and later hoists and cores.
+
+- [ ] Brace the marked span and cut beside it. Repeat without the brace. Compare rubble, warning, and recovery.
+- [ ] Approach a live target at each sensor boundary and check whether it retires after completion.
+
+### 07D · Surveys and Dispatch Yard
+
+**Record.** The connected mine has two survey storylines. Rootwild and Glass Hollow share a surface. Free travel resumes at safe named stops. Early wrecks and much deeper mineral opportunities can carry the same regional name.
+
+| Route | Early records | Consequence |
+|---|---|---|
+| Rootwild | Relay at 21–27 m, wreck at 25–30 m. LIVE-A freight crawler. | 45 ¤ report and the Cargo harness II plan from the wreck. |
+| Glass Hollow | Relay at 36–42 m, wreck at 44–49 m. LIVE-B boring rig. Finn’s distress call. | Drill motor II from the wreck. Bring Finn home, or return the recorder for 95 ¤ and leave him below. |
+
+The Survey Map identifies You, Town lift, Canteen junction, relays, wrecks, checkpoints, facilities, and lost cargo. Entries can show a bearing, depth, remaining locker count, or “Plan recovered.” Examples include A-01 Mess hall and A-02 Pump room. Filing at the lift drives the sky events. An escort or unfiled record alone does not count.
+
+#### LIVE-B Dispatch Yard · .109
+
+At 620–675 m in Glass Hollow, the optional 37-block yard has a flooded trench, a 17-block conveyor, and a working loader. Follow it, park it with the maintenance isolator, or register at a pigeonhole and ride as freight. The loader can push but does no damage. It dwells 300 ticks, travels 16 blocks in 540 ticks, and takes 78 ticks to board or leave.
+
+All routes reach the archive at the east office. Completing the pallet trip earns the separate departure-board clue. The final 17 occupied seats on Shuttle 17 are assigned to AZURITE. A tiny house is scratched beside seat 17. Copy the archive and park the loader before dismantling. Allow room for 10 scrap and require 15 strikes. The track then becomes removable platforms.
+
+- [ ] Try all 3 routes, jump off before the end, and complete a full ride. Keep the clue tied to the ride and the archive accessible independently.
+- [ ] Complete the 2 surveys in both orders, with each Finn choice. Verify distinct records and the same final revelation.
+
+### 07E · The first kilometre
+
+**Record · .110.** Follow the fractures, set a checkpoint before crossing the hot vents, and meet the lower Rift. Reaching 1,000 m marks the actual first crossing on the chart, unlocks a Codex entry, and enables signals for unmined cores. A plaque belongs on a physical cavern wall. The debug start is at 996 m with the crossing to the right.
+
+#### Why come back with a better bit?
+
+Ordinary wolfram starts past 1,040 m. Beyond 1,200 m, 2 dense seams contain 2 and 3 blocks. Six violet cores appear in 2 early pairs and at the ends of the dense seams. The lowest-HP prize has the highest penetration requirement.
+
+| Deposit | HP | Minimum penetration | Yield |
+|---|---|---|---|
+| Iron / dense iron | 6 / 9 | 10 / 20 | 1 / 2 iron |
+| Silver | 9 | 10 | Silver ore |
+| Wolfram | 10 | Copper can cut it | 1 wolfram |
+| Dense wolfram | 12 | 20 | 2 wolfram |
+| Violet core | 1 | 30 | 3 wolfram |
+
+Return with steel installed and a finished plate in the pack, Verksta Outputs, or warehouse. Nia delivers the free Wolfram tip plan. At the bench, lay horizontal plates across the top and bottom of a 2 × 3 rectangle. Place scrap at middle left and silver contacts at middle right. Installation increases penetration alone.
+
+> Nia stamped her initials on the tip. It cost her a perfectly good stamp.
+
+**Wolfram seam practice.** The .110 fixture starts at 1,265 m with steel, scanner, Motor II, a checkpoint on the left, and a prepared line. The save must include the wreck flag that makes Motor II legal.
+
+- [ ] Locate a core with steel, fail the penetration check, bring a plate home, and install the tip using the pattern without choosing a recipe.
+- [ ] Cut the same core in 1 strike. Check for 3 wolfram, unchanged motor rate, and the correct remaining sensor targets.
+
+## Scenery and sound
+
+### 08A · The lake is a transmission
+
+**Record · .119–.122 with .127–.130 refinements.** The .119 prototype used faults at 30 minutes and a crash at 50 minutes after 60 seconds of surface exposure. Retire that timer. The visual shift carries the corporate horror. First let the player like the lake. Later, let them notice that somebody has been keeping it running.
+
+> The lake view is a transmission. The first fault should be easy to dismiss. By the time the picture fails, the player should have seen enough of the working valley behind it to suspect what’s coming. Nobody interrupts to explain it.
+
+#### The story clock
+
+| Story event | Picture and sound |
+|---|---|
+| Bo’s crash | A faint 0.18 s tear in one patch of sky. If the impact is skipped, skip its fault. |
+| Bea lands | Another 0.18 s tear elsewhere. Preserve the different placement. |
+| Nia arrives | A slightly stronger defect with a brief music dip. |
+| First survey paid at the town lift | A 3 s warning, repeated stutters, and a glimpse of working industry. Keep the fault easy to rationalize. |
+| Both Rootwild and Glass Hollow paid | A 6 s failure. The scenery drops away to a working valley. Cut the meadow birds. Bring in the mill and the new score. |
+
+Either filing order works. Either outcome for Finn counts. If both are filed together, play the warning before the collapse. Neither a pending record nor an escort is a filed survey. Do not trigger on 30 minutes elapsed, current depth, upgrades, production, or accepted contracts.
+
+The collapse advances during active surface play down to 1 m. Suspend it underground, while paused, in the backpack, or while away. Save a partial transition. Keep movement available. Reduced motion substitutes a dim band and dissolve for tearing. Afterward, the failure remains part of the story even if the player tunes a working feed.
+
+- [ ] File each survey first, file both together, and test both Finn outcomes. Confirm exactly one warning and one final failure.
+- [ ] Walk below 1 m during the collapse, reload mid-transition, and compare paused, muted, and reduced-motion play. Returning to a scenic channel must not reset story credit.
+
+### 08B · What breaks, and who notices
+
+**Record and intent.** Even before the reveal, the third swing strips the crown. The bare tree topples for 0.75 s, like a rendering mistake. At impact it drops 4–6 wood. Fix the unrelated flat-cut cloud edge. Preserve the intentional glitch.
+
+#### The projection fails
+
+Permanent loss advances from 1.15 to 5.05 s. The retro error windows read `LIVE-D SCENERY.EXE` and `CH 13`. The backup error names `LAKE_01.VID`. The last window reads `FATAL ERROR` and `WORKSITE VISIBLE`. Keep green crowns in front of the windows. Break up the leaves and every other patch of replaced foliage with the failing signal. Use original short error sounds at 0.25, 2.05, and 3.50 s. Progress from a bright warning through a lower double strike to a weighty error with a repeating 60 ms fragment.
+
+Standing trees remain bare in the worksite. Grass goes grey and brown. Replace butterflies with grimy moths and the bright flowers with wilted, strange survivors. Ash drifts. Keep the player, town, and interactable silhouettes readable against the factories.
+
+#### The little boat · .129
+
+Only the final collapse earns these reactions. Poses settle by 6 seconds. Each available speaker gets a yellow ! for an optional conversation. F starts it and E advances. Use the existing cutscene system and the brass handset for Mos. Preserve unread status across saves and do not replay a full town exchange on every flicker.
+
+| Speaker | Physical reaction and subject |
+|---|---|
+| Bea | Looks up and covers her mouth. The little boatman waved with the same arm and exactly the same pause. |
+| Nia | Lowers her wrench and puts on welding goggles. The rattle she chased in her truck was the mill. |
+| Mos | His remote freight handset lights up. His camera still shows the lake and Bosse waving while Bosse stands still. |
+| Finn, if home | Spills coffee. The revised .130 line connects the mill’s pounding to what he heard underground and mistook for rescuers. |
+
+- [ ] Leave one conversation unread, reload, and return. Test a recorder-only ending and a rescued Finn. Check both the sound and the overlap of canopies and error windows.
+
+### 08C · Broadcast station and remote channels
+
+**Record · .122 station, later tuning, and .134 remote sound.** After the scenery fails, a thick violet cable and an impossibly familiar bird lead sideways to an optional 19 × 9 room. Search dry, untouched ground at 65–295 m. Avoid player structures, water, other facilities, and protected terrain.
+
+A 10 s directional recording repeats exactly. A first call starts at 0.35 s, an answer at 2.42 s, then a late doubled call and a long silence. Muffle and attenuate with distance. While voices or warnings play, reduce it to 25% of current level. A proposed hearing radius was about 24 tiles beyond the room. Verify the final range.
+
+Banks of monitors show the same view down to the birds’ positions. The MELLANLAND unit has failed. Let the player inspect the room, read **Line 13**, and notice the handwritten “Leave the birds on.” Inspection makes it eligible for 15-strike salvage worth 10 scrap. The town lift keeps a usable receiver after recycling.
+
+#### Destination labels in channel order
+
+| 01–05 | 06–10 | 11–15 | 16–20 | 21–25 |
+|---|---|---|---|---|
+| 01 Sundvik | 06 Solbacka | 11 Granlid | 16 Myrheden | 21 Nyhamn |
+| 02 Berghem | 07 Ängsby | 12 Norrhamn | 17 Lövsta | 22 Fårö |
+| 03 Haga | 08 Ljusdal | **13 Mellanland** | **18 Åsby** | 23 Kopparvik |
+| 04 Svanholm | 09 Västervik | 14 Österdal | 19 Skogås | 24 Tallnäs |
+| 05 Tjärnö | 10 Bruket | 15 Kallvik | 20 Sandudden | 25 Söderled |
+
+Select 13 to restore the lake or **Mill** to cut the feed. The 24 remote destinations share 6 musical arrangements, with local sounds such as gulls. A train passes on 18, Åsby. Verify the remaining artwork and sound assignments. Distinguish the repeated monitor imagery from later selectable views.
+
+- [ ] Follow the recorded bird, inspect and recycle the room, and tune from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, score, local sounds, and persistent story state.
+
+### 08D · Soundscape and timing
+
+**Record.** A pre-remote version had 13 tracks. The surface and Topsoil each had 3 arrangements, selected randomly without immediate repetition. The 5 deeper layers had individual themes. The revealed valley alternated 2 more. Do not mistake this historical count for the later total including channel arrangements.
+
+| Region | Music and acoustic cue |
+|---|---|
+| Surface | `meadow`, `orchard`, and `jetty`. Stay on the surface score in the crash pit and greenhouse. |
+| Topsoil | `shale` family. Descending changes at 9 m. Ascending returns at 5 m or shallower to avoid rapid switching. |
+| Below | Grey rock `stone`, Svavel `rift`, Norrsken `aurora`, Faulted rock `fault`, and Lower Svavel `core`. Both Norrsken bands use *A Sky Underground*, with flute, harp, and bowed harmonics. |
+| Worksite | *Piece Rate* starts at its first bar on failure. Stamp press, electric bass, worn piano, and struck steel. Alternate with *The Settling Pond*. |
+| Remote | Blend relay music, local sounds, and machine ambience independently. Keep the mill audible when only music is set to zero. |
+
+#### Mixer behavior
+
+Recorded arrangements use 120-second cycles of 40 bars at 80 BPM. For an ordinary region change, wait 1.25 s of residence, join the same point in the cycle, and crossfade with a 0.78 s exponential time constant. Stop the outgoing source after 5 s. A checkpoint ride skips intermediate layers.
+
+Default music volume was 55%. Speech ducking uses 22% of normal music gain on the quiet setting. Voice gain defaults to 85%. Persist settings. Pause, mute, and hidden tabs stop playback and retain its position. Test the first bar exception on collapse.
+
+The post-reveal action palette gives drilling and loot an industrial edge. Fans, motors, chains, vents, and the press drift on 11.7 s and 8.3 s loops. Both surface ambience sets fade with depth from 2 to 9 m.
+
+- [ ] Cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind.
+
+### 08E · Voices, birds, and the people behind them
+
+**Record · Across the lake and Stuck on repeat.** The meadow has 5 varied calls, sometimes answered from the far bank. On each landing and Nia’s arrival, repeat a 75 ms fragment twice. The first survey uses 2, 3, and 4 repetitions at 0, 0.58, and 1.22 s. Retain the pitch and position of the sampled call. Bea’s impact leaves space near 3,100 Hz. Cut all ambient birds on collapse. The hidden station still plays its recording.
+
+#### Cast reference
+
+| Familiar name | Archive or narrative detail |
+|---|---|
+| Bo Ringholm | Mining Operations Manager. Employee 0471 to LIVE-D, Bosse to Bea. |
+| Bea | Bearnaisesås. Sister Hollandaisesås. Gardening, food, and town foundations. |
+| Mos | Potatismos. Brother Rotmos. Remote freight and trading. |
+| Nia | Scania R730 V8. Father Volvo FH16. Rig and workshop expertise. |
+| Finn | Finn Vägen. Mother Visa Vägen. Rescue or recorder branch. Some audio was provisional. |
+| Lars Vegas | Archived recreation concessionaire. The Kontor 486 includes Gnippoh.exe and Gid.exe, with missing-DLL jokes. |
+
+#### Voice priorities
+
+Bosse chooses uniformly among takes for a cue, avoiding the previous take. Other speakers usually cycle. Do not randomize recorded pitch. Drop incidental speech when another voice is active. A conversation may interrupt a remark. Scripted scenes synchronize their own playback. Tuning → Voice archive pauses play and supports previews by speaker.
+
+Bea’s incidental deck and potato lines require a growing or ripe crop after the tutorial. Crossing the deck has a 20% roll, with a rare flub recorded at 1%. Passing 2 blocks below has a 20% potato roll. Recorded deck, flub, and potato cooldowns are 18, 30, and 16 s. Her visit dialogue also distinguishes injuries and new expeditions.
+
+- [ ] Check the 2 landing tears and the survey stutter against the actual call present. Walk past Bea repeatedly. Verify that her lines leave the drill, camera, and movement responsive.
+
+### 08F · Bosse’s voice archive
+
+**Record · Voice audit around .110.** The 138-entry archive comprised 15 scripted and 123 reaction or legacy entries. Another 40 cuts were held in reserve outside the game. Match extracted audio using these cue numbers. A dash means no recorded cooldown.
+
+| Archive | Cue | Cooldown or condition |
+|---|---|---|
+| 16–32 | Jump | 3.4 s |
+| 33–41 / 42–47 | Fall / plunge | 10 s each |
+| 48–57 / 58–62 | Gold or azurite discovery / ingots | 16 s / 5 s |
+| 63–64 / 65–67 | Splash / place ladder | 16 s with 1% chance / 12 s |
+| 68–72 / 73–76 | Verksta / kit | — / 5 s |
+| 77–82 / 83–86 | Dirt or split wood / copper, gold, or azurite mining | 9.5 s / 18 s |
+| 87 / 88–95 | Press / full pack | 6.5 s / 9 s |
+| 96–100 / 101–104 | Emergency retrieval, light / heavy | — |
+| 105–108 / 109–113 | Repeated spills / grey rock | 14 s / 19 s |
+| 114–119 / 120 | Damage / close call | 5.5 s / 12 s |
+| 121–126 / 127–128 | Install / fell tree | — / 15 s with 44% chance |
+| 129 / 130–132 | Heat / original seed line | 9 s / archive only |
+| 133 / 134 | Survey rig / antenna | — |
+| 135–136 / 137 / 138 | Computer game / food or drink / cabin message | 9 s / 12 s / — |
+
+Above 435 px/s downward, trigger once per descent. Use plunge if the next 4 rows are clear of solids and ladders. At 20 HP or less after impact, prioritize close call, then heat for heat injury. Other damage gives LIVE-D a 35% announcement chance. Spills reset a 3 s window. Every third eligible incident gets a mutter.
+
+**Deferred recording pass.** Review long early falls, louder early jumps, `hupp-1`, `mineral-1`, and the shared `snack-1` joke. The jump also has a separate synthesized effect. Keep scripted performances intact. No rerecording was approved.
+
+## Second kilometre
+
+### 09A · Still on the clock
+
+**Record · .135.** Open the old 1,304 m floor and descend through Lower Svavel Rift to the light at 2 km. The route is a working piece of infrastructure. Machines outlived their shift. Below 1,300 m, the quest points to violet cables and the vibration sensor. It appears after the first kilometre when Bosse has a wolfram drill or has reached the return region.
+
+#### Follow the cables
+
+Cable runs typically reach 192 blocks from a station center. The vibration sensor can pick up hoists. Each station has 2 salvage lockers and a Codex maintenance slip. Empty both at D-01 or D-02 for the next bearing. Keep the slips after recycling. Cases at damaged crossings are separate from room inventory.
+
+| Stop | What the player hears and finds |
+|---|---|
+| D-01 · Time office | An empty office punches the same card every 12 s. |
+| D-02 · Compressor hall | Ventilation fans and the warm crossing. |
+| D-03 · Cold store | Weak compressor and intermittent refrigerant hiss near live electrical equipment. |
+
+Duck station sounds for voices and signals. Fade them on departure. With the wolfram tip, casing takes 6 strikes and a striped hatch takes 3. Each yields 1 scrap. Opening a service route drops actual ladders. The final ladder reaches 1,996 m. Walk east to the 2 km sign.
+
+**First crossing.** Record the real column even when the player missed every station. The protected survey landing has an 8-tile-wide passage extending 27 rows below it. An arc guards a green malachite vein opposite violet fluorite.
+
+> The lighting crew bolted a sign to the ice. Their cable ends here, wound around a nail.
+
+> The curtains of light keep moving. Whatever is lighting this place, it isn’t plugged in.
+
+- [ ] Follow the cable from each direction. Empty lockers, collect a slip, recycle, and read it again.
+- [ ] Descend elsewhere and verify the actual 2 km pin. Keep map credit separate from station salvage.
+
+### 09B · Broken freight lines
+
+**Record · .136.** Each damaged crossing asks a different question about the terrain. The upper path gets the player to the ladder. A lower route rewards someone willing to work under the deck. A jump, an overhead bridge, and excavation are all reasonable ways to get across.
+
+| Room | Recorded span | Stranded cargo |
+|---|---|---|
+| D-01 · Time office | 11 × 9 m dry | 12 ladder kits |
+| D-02 · Compressor hall | 14 × 12 m, heat vent | 4 seismic charges |
+| D-03 · Cold store | 16 × 15 m, electrical arc | 2 checkpoint kits |
+
+Each case is 4 m below the far lip. Steel penetration of 20 and 4 hits were recorded for the case. The surrounding LIVE-D casing has a higher requirement. A lower route record lists 3 dense wolfram, 2 ordinary wolfram, and 2 sulphur blocks. Verify exact placement and whether the same bundle repeats in every room.
+
+#### Generation notes
+
+Preserve the old map above the prior seal. Replace the old 2 bedrock rows and generate the new area in a separate pass shared by upgraded saves and fresh seeds. Keep the 2 km terrain and ore on their original random stream.
+
+- Pair sloping galleries that fold back. First leg `50 + roll(44)`, second `26 + roll(firstLegLength)`. Constrain height to 4–10 blocks. Chimney radii range from 2 to 6.
+- Favor exposed ore starts over buried ones. The remembered tests use `roll(14)` versus `roll(240)`. Length is `2 + roll(5)` for these veins.
+- Hot veins run across the galleries. Cold ones turn upright. Keep each seam on its own side of the rolling contact. Give vents space overhead and electrical sources horizontal clearance.
+
+**Audit.** Being able to cross and being able to recover the case are separate questions. The 3-row winch rule in 11B was proposed after .140.
+
+- [ ] Try the upper route, lower route, and a high bridge at each crossing. Check independent locker, case, and map states and both room orientations.
+
+### 09C · Follow the seam
+
+**Record · .137.** Give the player a reason to commit to a run of exposed ore. The first strike still tells them the hardness of the new face. The following strikes should make it feel good to follow the deposit sideways.
+
+#### Momentum
+
+- Continue to an edge-sharing face within 0.75 s. Dense and ordinary variants connect. Check how a gap, a diagonal, a different mineral, and a released drill end a run.
+- Keep the first strike on each face at the ordinary speed. The stock motor then climbs from 3 to 5, 7, and 9 hits/s. With upgrades, cap the bonus at 12 hits/s.
+- Preserve the strike count and penetration checks. Increase impact playback speed by 6.5% per level in both sound palettes. Tie pitch, sparks, and the ore tally to the same run.
+- The recovered timing rule in 06A is the base case. Exact interaction between the career link, bonuses, and the ceiling needs verification.
+
+#### Other changes in this pass
+
+Place finished goods above machine status. Forecast fuel for the whole recipe. Support pinned bench patterns. Five Bea instructions became nonblocking. Improve the 9 m overhead-parts hint. A quiet punched 0471 time card appears on the town lift’s right post, long before the player reaches the cold personnel room.
+
+| Regression fixture | .136 | .137 |
+|---|---|---|
+| Seed 7, depth 37 m, hold right through 5 columns | 14.71 s | 9.34 s |
+| Copper received | 7 | 7 |
+| Audible strikes | 40 | 40 |
+
+The speed gain came from the cadence. The reward and required impacts stayed constant. Keep the timing fixture tied to stock equipment and the same terrain.
+
+- [ ] Reproduce the 7-copper run. Compare an uninterrupted pass with a delay longer than 0.75 s. Check that running into a harder gate never inherits permission to cut it.
+- [ ] Pin a plan and compare the fuel forecast with the completed product. Play the revised Bea instructions while moving.
+
+## Refrigeration
+
+### 10A · The last 500 m
+
+**Record · .138.** At 2 km, follow the coolant pipe east from the sign. From a distance, its bright amber fittings carry the direction. At close range the pipe is blue. Scanned rock shows the buried trace, and open sections hang free. Amber arrow hangers mark the way along horizontal galleries.
+
+| Plant | Generated floor depth | Blasting case |
+|---|---|---|
+| 0 · Defrost bay | 2,136–2,144 m | 4 seismic charges |
+| 1 · Coolant lift | 2,286–2,294 m | 12 ladder kits |
+| 2 · Personnel storage | 2,436–2,444 m | 2 checkpoint kits |
+
+The first landing is 14 blocks east of the second-kilometre face. Subsequent offsets are 56–82 blocks, alternating directions. Face the first room east when its arrival column is below 240, otherwise west. In local coordinates mirror the horizontal offset with `dir`. Preserve whether each site was reached.
+
+#### From the arrival shaft, in the direction of travel
+
+| Local column | Function |
+|---|---|
+| −4 to +25 | Room extent. Typical ceiling height 9 blocks, reaching 12 in part of the middle room. |
+| −2 / +3 | Safe town-lift landing / compressor wheel. |
+| +6 to +14 | 9-wide, 4-deep sump. The middle room starts thawed with a ledge 4 blocks above the floor. |
+| +10 or +17 | Outer rooms have a case 3 below the floor at +10. Middle case is 5 above it at +17. Cases have 4 HP and need steel. |
+| +15 and +16 | Final room’s ice door is 2 blocks wide and 5 high. Catch its meltwater. |
+| +22 | Original striped service hatch. The first 2 release 64 m of ladder apiece. The last reaches 2,500 m. |
+
+Service ladders stop at obstructing construction. They carry freight, can be salvaged, and do not inflate player placement statistics. A short counter-route at each landing hides rich ore beneath ice.
+
+- [ ] Verify left- and right-facing rooms, hatch delivery against construction, and a safe return without requiring every optional case.
+
+### 10B · Water has to come from somewhere
+
+**Record · .138.** The cold region uses faceted dark blue gneiss, split icicles, parallax chimneys, and mint and violet auroras. Tilted clefts and lens chambers freeze across their lower halves. Malachite has 8 HP, fluorite 11 HP. In this extension seams run 3–10 cells where possible. Shaft ribs repeat over 36 blocks, starting with 9 ice and 5 mineral blocks. Side chimneys can carry arcs. Keep the intended descent clear.
+
+#### The physical rules
+
+1. A tile of ice holds exactly 8 water units. Mining, fracture, and heat release that amount. Freezing spends water. Water advances every 8 simulation ticks, or 15 times per second.
+2. Thin ice has empty terrain directly underneath. Under continuous load, creak at 0.375 and 1.125 s. Fracture after 1.5 s. Both eligible tiles underfoot can break together. Adjacent supported banks remain intact.
+3. Ground Bosse within 2.5 blocks horizontally and 1 vertically of the wheel center. Press E or use Hand. A cycle takes 6 s, or 720 ticks. Reversing starts the opposite mode at zero elapsed time and leaves existing water transfers in place.
+4. The outer rooms offer heat first. The middle offers cold. Heat moves outward over 9 pool columns, or 11 including the last door. Cold caps eligible columns with one layer of ice. Require a full cell and valid support or full water beneath it. Never freeze through the player, cargo, or equipment.
+5. The first complete cycle commissions a named lift stop if the landing is clear. Let the player clear it and retry. Packing up a stop cannot create duplicates.
+
+Use 7 procedural ice cues. Separate compressor idle, heat, and cold speeds. Duck music under strain and share one effect for simultaneous changes. Outside installed sumps, cold does not automatically make ice.
+
+- [ ] Stand across 2 weak tiles and then straddle a bank. Compare the warning times, broken cells, and released water.
+- [ ] Reverse the wheel mid-cycle, drain a column, and freeze again. Confirm the missing water stays missing and obstructions stay safe.
+
+### 10C · A shortcut worth finding
+
+**Record · .139.** A timed .138 run spent 63 seconds getting to the first room. Much of the digging came before the first choice. Add a visible fork, a faster fall, and a reason to look above or below the horizontal route.
+
+| Marker | What changes |
+|---|---|
+| DRAIN · 2,052 m | A reinforced landing still permits the usual descent. Follow the amber diversion 12 blocks right to a 3-wide brittle cap. |
+| RETURN · 2,098 m | After the 46-block fall, head left to rejoin the regular pipe. The 2,104 m boundary begins the extension. Defrost bay itself is deeper. |
+| ORE | In the next long passage, a hoist holds 10 fluorite blocks 9 above the main floor. Build or excavate to reach them. |
+| SINK | The following spur has a brittle ice roof and stepped deposits going 9 blocks below the normal path. |
+
+Malachite lines the upper drain face and fluorite the lower one, each 6 blocks high. Pipe collars animate toward the destination. Casing reinforces the first plant’s arrival so holding Down no longer instantly drills through the stop. In a seed 6 test using the older Ice shelf practice save, the new approach took about 29 s.
+
+#### Coolant lift maintenance parcel
+
+The 9 × 4 upper tank holds 36 bucket equivalents. Drill 1 malachite and 1 casing under the flashing central grate. Casing has 6 HP and needs 30 penetration. Coolant falls naturally into a catch basin extending 22 m below the wheel. The return pipe sends later cycles there.
+
+Use the stepped exit and dry landing. The parcel is 8 blocks overhead. The 12 ladder kits upstairs make an 8-rung approach possible. Allow construction or digging. The compressor must be restored and the tank drained. Ignore isolated films too small to collect. Remaining ice counts toward pressure. After release, refilling cannot relock the parcel. Recover the **Ladder array** plan and install at a bench.
+
+- [ ] Try a jump across the upper room, then deliberately drain the tank. Compare travel, pressure, lift status, and parcel eligibility.
+- [ ] Freeze the lower basin with equipment nearby. Verify the alternate ledge delivery on a previously modified save.
+
+### 10D · Personnel storage and the end plate
+
+**Record · .138 to .139.** Four people behind glass and an unresponsive clock made a player want to do something. The follow-up gives them exactly one ordinary workplace action.
+
+#### Punch in
+
+Stand beside the clock and press E or click with Hand. Stop the second hand. Print a gold **0471** for Bosse. A metal rack moves across the overhead sign. The nearest worker press answers first. All 4 workers stir and open their eyes. Every red card reads **0471**.
+
+| Elapsed | Event |
+|---|---|
+| 0 s | Player stamp. |
+| 1.8, 2.7, 3.6, and 4.5 s | Four answers pan across the room. Keep the digits legible in both orientations. |
+| 7 s | Mark complete. Cards remain. Offer **Punch again**. |
+| Next return | An extra stamp at the town lift is recorded in code. Verify it plays once. |
+
+The later request to require a full local heat cycle is **not part of this recorded interaction**. It is a proposed remedy for a bypass in 11B.
+
+#### Listen at the pipe
+
+The first crossing of 2,500 m records the actual column, chimes, autosaves, and marks the map. A separate physical plate at the end of the service route gains a Listen interaction. Three knocks answer at 0.8, 1.24, and 2.5 s. Finish at 3.2 s. The .138 art marker sat 4.5 tiles to the right of the final ladder. Check its alignment with the later interaction.
+
+Earlier builds ended the refrigeration quest at any crossing. Preserve that survey credit. Retaining leads to unfinished sites is a playtest request. The parcel, punch card, and pipe interaction each need their own state.
+
+- [ ] Reach the clock from both sides. Check all 5 stamps, leave and return, reload, and punch again without a second permanent reward.
+- [ ] Cross 2,500 m far from the plate. Then find the plate and listen. Check separate map and discovery flags.
+
+### 10E · What the paperwork says
+
+**Record · Narrative fragments.** The lines below were retained in previous source inspections. Preserve their pairing. Earlier builds associated the plant entries with restoration and the final entry with the survey. Verify the later mapping to physical discoveries before moving unlocks.
+
+#### Frozen freight · Defrost bay
+
+> The defrost log lists 4 blasting charges and 1 return ticket. The ticket expired 9 years ago.
+
+> Someone has written on the pipe in grease pencil. ‘Run hot to get it out. Run cold to get across.’
+
+#### Crossing allowance · Coolant lift
+
+> The last maintenance crew requested a footbridge. Accounts sent back the price of 6 seconds of electricity.
+
+> A boot print at the far lip has frozen all the way through.
+
+#### Clock in · Personnel storage
+
+> There are 4 men behind the glass. The clock punches 4 cards. Each one says 0471.
+
+> In the box marked “Time outside paid hours”, the counter is still running.
+
+#### End of the line · Lower Norrsken
+
+> The pipe ends in a blind flange. Someone on this side has put an ear to it often enough to polish the brass.
+
+> I stood there for a while with the drill off.
+
+#### Earlier echoes
+
+The **Overtime** entry under LIVE-A payroll reconciliation unlocks after all 4 relief shift records. The recorded gist is that all 8 miners came up in the last cage, one in socks. The soup urn is still on the payroll while waiting for a replacement before its transfer to the surface. Another record puts LIVE-A personnel recovery seventh, after reusable packaging. The original Kiruna tally survives in a Glass Hollow safety file.
+
+**Writing direction.** Let a mundane instruction, a repeated number, or a physical trace carry the implication. Give the player time to notice it. A switch that still does something is often a better punchline than another explanation.
+
+## Puzzle audit
+
+### 11A · Pressure and phase changes
+
+**Proposal · After .140.** The surviving puzzle archive is an unapplied candidate. Its tests describe the desired outcomes. They do not prove the fixes were in a release. First reproduce each shortcut in a disposable copy. The goal is to preserve all sensible travel options and keep special rewards tied to their mechanism.
+
+#### Pump 04 and Coolant lift
+
+A player could repeatedly overwrite wet cells with Dirt, take the Dirt back, and lower a pressure reading without handling the water. Keep ordinary lake fill. Reject only a wet cell in an active protected tank. Share the rejection between hover preview, single click, drag start, and final placement.
+
+| Regression route | Expected candidate behavior |
+|---|---|
+| Pump 04 · 8 Dirt, 6 passes | Against the seed 6 practice tank, sweep from −6 to +1 on the row above the floor, then reclaim. No stock, water, mining credit, or hatch state changes. |
+| Coolant lift · 9 Dirt, 4 passes | Sweep the lowest wet row in either orientation. Do not earn the Ladder array. A bridge above the water stays legal. |
+| Legitimate drainage | Let a bucket remove water. Keep pumps, drain cuts, dry construction, and ordinary lake reclamation available. End the exception after release. |
+
+The candidate uses pump offsets −6 through +5 horizontally and −4 through −1 vertically, relative to its floor anchor. This 12 × 4 region was inferred. The lift uses 6–14 and 0–3 relative to its oriented plant origin. Check that the actual anchor is the same before applying these bounds. Verify other solid-fill tools too.
+
+#### Defrost bay
+
+The red case pays 4 charges. The proposed extra requirement for the **Impact collar** drawing is finished heat, recovered case, then finished cold. The case may precede the heat. Reversing heat after 30 ticks, or 0.25 s, cannot substitute. Store `defrostHeated` through reload. The earlier code awarded the drawing on completed cold with the red case gone.
+
+- [ ] Prove both valid orders, an immediate reversal, a thaw saved before cooling, and zero inventory or water loss on a rejected drag.
+
+### 11B · Keep a crossing different from a reward
+
+**Proposal · After .140.** A jump can be a good solution. The design question is whether it also grants something it should take machinery, investigation, or risk to obtain.
+
+#### Personnel storage
+
+Allow jumping the door, tunneling, and reaching the clock. In the proposed rule only a completed local heat cycle sets `clockPowered`. Starting heat, completing only cold, or restoring another plant cannot substitute. Explain an offline clock at the interaction. Keep any already-punched card valid on older saves. Save the powered state before the first punch.
+
+#### Freight winch
+
+At the case interaction, require the existing bit and inspect the gap from the near edge inclusive to the far bank exclusive. The deck row and the 2 rows above it need to be clear of Dirt and platforms. A single hole over the case cannot clear the rest of the lane. A higher bridge, reclaiming the deck from below, and ordinary crossing remain viable. Show a useful obstruction cue. Confirm the final case material, lane visualization, and behavior of other solids before implementation.
+
+#### Playtest ideas still open
+
+| Observation | Experiment to run |
+|---|---|
+| 9 Dirt can reach the hanging gravel gold shelf. | Leave a small find available above. Shift more value into the chute exposed by cutting the fossil support. |
+| 3 Dirt allow access 2 blocks left of the fractured pillar. | Widen the supported span over richer ore. Keep bracing an effective solution. |
+| Direct shafts can miss the mine’s best material. | Replay seed 6, columns 274, 471, and 477, with copper. Test staggered shelves below 1 km. Compare the original 50 seeds without adding a continuous wall. |
+| Wash, kiln, scales, and dispatch office allow creative routes. | Keep these routes. Preserve independent shipment checks, ride receipt, and Bellstone seal. The complete room scripts are missing. |
+
+- [ ] Try jumping, digging, cold-only, and powered clock routes. Reload each and compare card flags.
+- [ ] At all 3 crossings, try a full deck, one hole, a bridge 3 rows above, and removal from below.
+
+### 11C · What the playtests actually found
+
+**Audit · Historical measurements.** These figures identify problems worth testing again. They are not timing requirements for the rebuild.
+
+| Earlier test | Observation |
+|---|---|
+| .110 | Around 1,039 m, a 48 s stretch covered 24 m down and 33 m across with only a 1-bar sensor change. |
+| .135 | In 18 direct descents, just 1 station was discovered. Violet cables need to be detectable before the room has already gone by. |
+| .138 | 36 descents over 12 seeds. Straight down missed all 3 plants in 6 worlds. Median straight route 3 min 32 s. Restore all 3 in 1 min 53 s. Follow the route but bypass valves in 1 min 22 s. |
+| .138 | Of 628 blocks drilled on the 12 restoration routes, 592 were before the first plant. The .139 DRAIN fork addressed the long opening. |
+
+#### One reproducible 2 km practice save · .138
+
+| Route | Time | Cuts | Jumps | Restored |
+|---|---|---|---|---|
+| Hold Down | 5:02 | 394 | 0 | 0 |
+| Follow pipe, complete cycles and hatches | 2:14 | 80 | 2 | 3 |
+| Jump from pool lip, clear door | 1:43 | 81 | 2 | 0 |
+| Tunnel below ledge, jump over door | 1:50 | 93 | 2 | 0 |
+
+All 4 ended at 100 HP. Rooms appeared at 2,136, 2,286, and 2,437 m. The final ladder was at column 348. Direct descent reached 2,500 m at column 381. The first room appeared about 0.27 s before landing, and the player could drill through its floor roughly 0.55 s later. This explains the reinforcement.
+
+**Repeatable method.** Use normal inputs from a known fixture. Keep terrain, items, and movement honest. Measure discovery, travel, spending, machine use, loot, and return separately. Repeat in both orientations and after a reload.
+
+- [ ] Log a straight run, the intended route, and at least one creative path through every site. Report any reward obtained while its physical prerequisite remains untouched.
+
+## Restoration
+
+### 12A · Start in the new environment
+
+**Recovery advice.** Use a copy of the player’s newest standalone HTML in the new environment. The listing shows .92, .74, .59, .44, .42, and .41. None were inspected for this book. Keep the originals and exported saves outside the working copy. A standalone HTML is a playable-build candidate. A JSON save contains progress. Neither is automatically a source archive.
+
+1. **Inventory first.** Record filenames, byte counts, checksums, and version strings. Inspect script, style, media, and source-map references without running the build. Check whether maps contain original source text. Inventory external dependencies and missing files.
+2. **Preserve a reference run.** In an isolated browser profile, test offline loading without writing over a real save. Record the opening, dimensions, controls, item tables, seeds, and exports. Keep the unmodified copy to compare against.
+3. **Extract what exists.** Keep shipped audio and sprites byte-for-byte where present. Map embedded JavaScript to readable modules in a separate project. A bundle may lack original names, comments, types, tests, unused recordings, and art masters.
+4. **Compare before adding.** For each row in the version ledger and each acceptance check, record Present, Partial, Absent, or Unknown. A direction in the chat can already be in .92. A later screenshot can show the bug that prompted a fix.
+5. **Rebuild in playable slices.** Start with cargo conservation and the opening. Then restore the first kilometre, surface story and sound, freight routes, and frozen works. Keep .140 behavior distinguishable from the later puzzle proposals.
+6. **Protect the result.** Keep versioned source, assets, design notes, saves, tests, and an independently restorable backup. Check that a clean checkout can produce the same offline build before discarding any intermediate work.
+
+**If .140 resurfaces**, compare it directly with this record. Prefer its actual numbers for historical parity. Keep the creator’s later corrections as pending design decisions.
+
+- [ ] Produce a read-only inventory of .92 and a missing-feature report before modifying the extracted code.
+- [ ] Restore one playable baseline, reload an exported save, and verify an independent backup.
+
+### 12B · Technical continuity
+
+**Record.** A TypeScript simulation drives a pixel-art canvas. Earlier technical records name the following files. These are search hints for a recovered project. Minified bundles may no longer contain these strings.
+
+| System | Historical names |
+|---|---|
+| World and save | `Shift`, `shift.ts`, `sim.ts`, `depths.ts`, `serialize`, `restore` |
+| Field | `geology.ts`, `outcrops.ts`, `facilityLayout.ts`, `roofLayout.ts`, `burrower.ts`, `bellstone.ts`, `knock.ts` |
+| Late progression | `drowned.ts`, `plumbing.ts`, `silver.ts`, `yardLayout.ts`, `kilometre.ts`, `deepReturn.ts`, `deepWorks.ts`, `crossings.ts` |
+| Cold works | `deepIce.ts`, `frost.ts`, `coolantLine.ts`, `sump.ts`, `lineRecords.ts`, `timeClock.ts`, `iceArt.ts`, `iceSound.ts` |
+| Display and sound | `main.ts`, `render.ts`, `mapLocations.ts`, `questLog.ts`, `lore.ts`, `machineFoley.ts` |
+
+#### Save invariants
+
+- Product version and save format are distinct. A .110 record used `BUILD = 45`. Legacy dives used 420 m. Older single-bench saves, saved stack positions, and already-installed upgrades need migration paths.
+- Extend at the prior seals. Preserve exploration, water, equipment, player edits, and opened rooms. Compare the full proposed footprint to the original seed before adding galleries. Record success **and** skip in `frost.galleries`. Skipped migrations must not draw arrows to missing routes.
+- Preserve `punched`, `listened`, `collar`, `array`, and `released`. Keep `clockPowered` and `defrostHeated` in the later proposal. Default missing new upgrade fields safely. Do not reissue installed plans.
+- The .110 performance notes mention bitsets above 5% coverage, a 5 MB import cap, autosaves about every 1.5 s, and a 3× map raster. Benchmark those assumptions at 2,552 m before more growth.
+
+- [ ] Load a legacy save, a modified connected world, and a pristine upgrade candidate twice. Verify no duplicate kit, lift stop, or regenerated vein.
+
+### 12C · What to leave open
+
+**Verify.** The original interactive design book had 12 chapters. This reconstruction groups the surviving material into 12 new chapters. Its text, coverage, and structure differ from the original. The Markdown file is the editing source. Reconcile this book with recovered code or recordings as they become available.
+
+#### Decisions that still need evidence
+
+- Exact contents of the .92 file, every original release title and intermediate hotfix, and final numerical tuning after the recorded tests.
+- Healing per drink, the complete pattern catalogue, pneumatic throughput, and each item’s sell price. Recover the actual values and their units.
+- The full .140 early environmental puzzle layouts and scripts, final channel-to-scene and audio assignments, and asset provenance. A screenshot cannot recover an unshipped animation or unused recording.
+- Any changes after the last .140 evidence. The proposal in 11A–B and its unintegrated tests must remain separate until verified in a working copy.
+
+#### Parked ideas
+
+A handheld remote Verksta interface with quantum transfer was explicitly deferred. Keep the main mine continuous. The proposed 4 km Resonant Caverns, echo glass, replayable echo beacon, and distant simulation work belong to the roadmap. A proposal used 1 shard, 1 copper coil, and 1 scrap for the beacon. Do not make them .140 requirements.
+
+#### Future lore · Synthcola
+
+The creator wants “it has a pleasantly carcinogenic smell” attached to a real product Bosse fondly remembers. The following is a later draft for a dead LIVE-A break-room vending machine. The name is provisional.
+
+> Synthcola, original formula. Just like Bosse remembers, it has a pleasantly carcinogenic smell.
+
+> Dad used to bring me one home from the plant every Friday.
+>
+> First time I had a cold one, I thought it’d gone off.
+
+**Continuity.** Preserve the recognition and warmth. The player supplies the unease. Save this scene for a later writing pass.
+
+- [ ] Review proposed and unresolved material with the creator before converting it into release history.
+
+### 12D · How to verify the reconstruction
+
+**Sources.** The player’s requests establish design intent. Screenshots document a particular moment, often a problem before its fix. The historical records here are retained accounts from earlier implementation and QA work in this conversation. Release headings, recorded constants, and test results were recovered from those accounts. Neither the old repository nor the earlier reports were available for direct reinspection.
+
+| Material | How to use it |
+|---|---|
+| .74, .100, and .104 screenshots | Identify earlier UI, item shapes, names, world appearance, and complaints. Never copy a reported defect as the target. |
+| Prior README and design notes | 40 headings between .97 and .139 were recalled. Other labels in the ledger explain evidence without claiming an exact title. |
+| Implementation and browser notes | Strongest for .95–.96 buckets and beds, .99–.102 patterns, .103–.110 mining, .119–.130 story, and .135–.140 infrastructure. Later passes can change earlier constants. |
+| Historical test records | Reported counts include 380 at .95, 449 at .102, 572 at .109, 585 at .110, 683 at .128, and 690 at .130. These are checkpoints in development. The original suites have not been restored. |
+| Surviving puzzle package | The README, staging script, rules, and tests are included as reference. Only the isolated rule and staging tests can run without the game. |
+| Later lore note | A preserved copy of the provisional Synthcola scene, separate from the .140 target. |
+
+**Earlier design library.** References include `docs/GAME_DESIGN.md`, `MINING_PROGRESSION.md`, `MINING_AND_EXPLORATION.md`, `AUTOMATION_AND_ECONOMY.md`, `TECHNICAL_DESIGN.md`, `WORLD_AND_LORE.md`, and `ROADMAP.md`. Some material was generated by `tools/design.mjs`. Preserve originals if they turn up. The name `Gidd-2-Design.html` belonged to a design reader.
+
+**Design milestone names.** Earlier notes group the mine into Fuel, Iron, Living ground, Water and freight, and Deep return. Step 5a was the first kilometre, 5b the second, 5b.1 side routes, and 5c.1 refrigeration. The proposed 5c.2 was beyond .140.
+
+### 12E · Finding the old test scenes
+
+**Record · Verify against a recovered build.** Historical debug starts let developers reach a single encounter without replaying the story. Treat these names, coordinates, and function signatures as search terms. Some come from different releases. Keep a disposable copy of each test save and record the seed, upgrades, starting side, and last story event with it.
+
+| Scene | Starting conditions to look for |
+|---|---|
+| The Second Drill | Seed 6, about 460 m down, with the copper drill. Test a new save alongside a previously visited chamber. |
+| Room for Two | Carry a tomato, 2 biomass, planks, and a checkpoint. Test adoption separately from opening the chamber. |
+| Fractured ceiling | Start with 2 braces. Compare going straight through, supporting the roof, and digging in from the side. |
+| Flood and freight | Search for `Shift.drownedStart(6)` and `Shift.freightStart` with the choices `time`, `air`, or `cold`. |
+| First kilometre | `Shift.kilometreStart`. Compare the 996 m approach with the deeper seam start near 1,265 m. Check for the steel bit and Drill motor II. |
+| Signal fault | Look for “Start at the signal fault” in the R menu. Rootwild already filed, Finn escorted. Walk right to the lift. |
+| Broadcast station | Start near 89 m at the violet cable junction. Confirm that the recorded call leads to the receiver. |
+| Refrigeration | Look for `Shift.deepWorksStart` with the cold option and `Shift.frostStart` with indices 0, 1, and 2. |
+
+#### Where to look for a physical sign
+
+The recorded column calculations use JavaScript 32-bit multiplication. Compare these with the generated wall. The player's first crossing may be anywhere across the map.
+
+- **1 km** · `137 + ((Math.imul(seed, 0x9e3779b1) >>> 0) % 206)`
+- **2 km** · `100 + ((Math.imul(seed ^ 0x27da6371, 0x85ebca6b) >>> 0) % 280)`
+
+#### Further search terms
+
+For the optional skies, search for `receiverAlerts.ts`, `broadcastPanel.ts`, `channels.ts`, `programmeArt.ts`, `railway.ts`, `channelFoley.ts`, `channelMix.ts`, and `channelSound.ts`. Look under `tools/` for checks such as `check_map.py`, `check_bucket.py`, `check_burrower.py`, `check_wolfram_tip.py`, `check_scenery.py`, and `check_town_talk.py`. Bundling can remove filenames. Search distinctive visible strings next.
