@@ -3,6 +3,16 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.98 · Harvest by Hand
+
+**Controls** · Select Hand on the hotbar or press Escape while playing with another tool equipped. Left-click or tap a ripe bed within five blocks. E still searches mine carts and opens nearby benches. Watering remains a separate left-click with a full bucket. Clicking ripe fruit with a bucket leaves the fruit and water intact. Right-clicking an independent bed still returns its seeded kit and any ripe tomato.
+
+**Crop rules** · Harvesting an independent bed returns one tomato and leaves its neighbours untouched. Bea’s three fixed beds share one harvest. A click on the group collects up to three tomatoes. Each crop becomes dry after the last fruit is picked. A full pack leaves ripe plants unchanged. A partial stack accepts as many tomatoes as fit and the plot keeps the remainder. The original 45-second growth period, .97 save format and coal autosave slot are unchanged. The later seed rebate remains outside this release.
+
+**Reconstruction choices** · The release ledger specifies Hand and left click. Chapter 04C gives the five-block limit. The actual .98 build is unavailable. Reach follows the bucket rule from the player’s midpoint to the selected tile centre. Both columns and all three rows of a bed are valid targets. A green outline marks an available crop and a red outline signals blocked harvesting. The outline spans the shared plot for a group harvest. The practice save starts with two independent beds, the shared plot ripe and two full buckets.
+
+**Verification** · `tests/harvest98.py` imports the practice shift and checks mouse and touch input, E and bucket behaviour, the five-block boundary, repeat clicks, partial backpack capacity, rewatering and persistence. The .95 and .96 tests now exercise Hand harvesting after watering. A mid-growth reload checks that selecting the second column of one bed leaves both its neighbour and the starter plot unchanged.
+
 ## Restored v0.0.97 · The Old Coal Run
 
 **Historical scope** · The release ledger records abandoned mineshafts, coal, seed finds and fuel choices. The later design chapters describe hoists, carts, salvage, 4–7 coal near deep roots and the charcoal recipe. The .97 executable is unavailable. The exact placement, appearance, interactions and loot below are reconstructed. E still harvests tomatoes. Hand harvesting, iron and steel remain separate .98 and .99 changes.
@@ -372,7 +382,7 @@ Place the kit over 2 level blocks with 3 blocks of headroom. The .96 check allow
 
 Right-click returns the seeded kit. Removing a ripe bed also collects its fruit. Removing support recovers the kit. The original seed cannot be duplicated. In .95–.96, E harvested. The later interaction uses **Hand and left click within 5 blocks**. Mineshafts bring seed finds. A later rule returns 1 seed packet per 6 harvested tomatoes.
 
-- [ ] Pour onto the second half of a standalone bed, reload mid-growth, and harvest with Hand. Verify the shared group is still dry.
+- [x] Pour onto the second half of a standalone bed, reload mid-growth, and harvest with Hand. Verify the shared group is still dry. Verified in the restored .98 tests.
 - [ ] Scoop shallow connected water, pour into air, and repeat near a blocked cell. Check the net 8-unit transfer and unchanged failures.
 
 ### 04D · Building and bench patterns

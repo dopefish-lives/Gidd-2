@@ -511,6 +511,12 @@ function hG(E, A, V, q = 1 / 0) {
     B = (D, G, U, a) => Math.abs(A.x - D) <= U && A.y < G && A.y >= G - a,
     Q = t * Y,
     C = Math.round(E.y + E.stepLift);
+  const harvest = E.harvestPlan({ x: g, y: M });
+  if (harvest)
+    return (
+      harvest.error ?? "Left-click to harvest · " + harvest.count + " ripe"
+    );
+  if (E.bedAt(g, M)) return "Hydroponic bed";
   if (
     B(E.x, C, 9, 35) ||
     B(E.x + E.facing * 11, C - 23, 3, 5) ||
@@ -544,22 +550,6 @@ function hG(E, A, V, q = 1 / 0) {
     return "Buried drill · Hold S above it";
   if (E.legacyHatch && g > gA.ladder && g <= gA.hatchEnd && M === gA.deck)
     return "Cargo hatch";
-  const bed = E.growBedAt(g, M);
-  if (bed)
-    return bed.growing === 0
-      ? "Ripe tomato · E to harvest"
-      : bed.growing > 0
-        ? "Growing · " + Math.ceil(bed.growing) + " s"
-        : "Dry bed · Left-click with a full bucket";
-  if (E.bedAt(g, M)) {
-    for (let D = 0; D < Math.min(E.tomatoes, uV.length); D++)
-      if (B(uV[D] * Y + 16, Q + 46, 6, 12)) return "Ripe tomato";
-    if (E.stage === "done" && !E.tomatoes)
-      return E.growing >= 0
-        ? "Growing · " + Math.ceil(E.growing) + " s"
-        : "Dry bed · Left-click with a full bucket";
-    return "Hydroponic bed";
-  }
   const o = E.network?.facilities.lead(g, M);
   if (o && zB(E, o) && !E.construction.at(g, M) && !E.onLadder(g, M)) {
     const D = KI(E, { x: g, y: M });

@@ -35,4 +35,5 @@ assert f'<small>v{game.version}</small>'.encode() in built
 assert b'{{asset:' not in built and b'window.cargoTest' not in built and b'window.readClock' not in built
 assert b'window.test95' not in built and b'window.test96' not in built
 assert b'window.coalTest' not in built
+assert b'window.harvest98' not in built
 print('Originals, exact reassembly, assets, ledgers and development build OK')

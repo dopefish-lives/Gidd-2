@@ -385,15 +385,6 @@ class NA extends ti {
     this.collect(fq, bed.x, bed.y - 1);
     if (bed.growing === 0) this.collect(Aq, bed.x, bed.y - 1);
   }
-  get ripeGrowBed() {
-    if (!this.inMine && this.grounded)
-      return this.growBeds.find(
-        (b) =>
-          b.growing === 0 &&
-          this.y === b.y * Y &&
-          Math.abs(this.x / Y - b.x - 1) <= 1.4,
-      );
-  }
   restoreGrowBeds(beds = []) {
     const tiles = this.surface?.tiles ?? this.tiles;
     if (
@@ -508,6 +499,48 @@ class NA extends ti {
       Math.abs(this.y / Y - t - 10) <= 2
     );
   }
+  withinReach(x, y) {
+    return (
+      Number.isInteger(x) &&
+      Number.isInteger(y) &&
+      Math.hypot(x + 0.5 - this.x / Y, y + 0.5 - (this.y - uq / 2) / Y) <= 5
+    );
+  }
+  // The original plot shares one crop. Independent beds each hold one fruit.
+  harvestPlan({ x, y }) {
+    if (this.stage !== "done" || !this.bedAt(x, y)) return;
+    const bed = this.growBedAt(x, y);
+    const growing = bed?.growing ?? this.growing;
+    const count = bed ? Number(growing === 0) : this.tomatoes;
+    if (!count)
+      return {
+        error:
+          growing > 0
+            ? "Growing · " + Math.ceil(growing) + " s"
+            : "Dry bed · Left-click with a full bucket",
+      };
+    if (this.tool !== "hand")
+      return { error: "Select Hand and left-click to harvest." };
+    if (!this.withinReach(x, y)) return { error: "Move within 5 blocks." };
+    if (!this.collected.canAdd(Aq))
+      return { error: "Free some pack space to pick tomatoes." };
+    return { bed, count };
+  }
+  harvest(cell) {
+    const plan = this.harvestPlan(cell);
+    if (!plan || plan.error) return plan;
+    const count = this.collected.add(Aq, plan.count);
+    if (plan.bed) plan.bed.growing = -1;
+    else {
+      this.tomatoes -= count;
+      if (!this.tomatoes) this.growing = -1;
+    }
+    return {
+      count,
+      message:
+        "+" + count + " tomato" + (count === 1 ? "" : "es") + " · Sell to Mos",
+    };
+  }
   bucketPlan({ x, y }) {
     if (
       this.stage !== "done" ||
@@ -515,16 +548,11 @@ class NA extends ti {
       this.bucket === "none"
     )
       return { error: "Equip the bucket first." };
-    if (
-      !Number.isInteger(x) ||
-      !Number.isInteger(y) ||
-      Math.hypot(x + 0.5 - this.x / Y, y + 0.5 - (this.y - uq / 2) / Y) > 5
-    )
-      return { error: "Move within 5 blocks." };
+    if (!this.withinReach(x, y)) return { error: "Move within 5 blocks." };
     const bed = this.growBedAt(x, y);
     if (bed) {
       if (bed.growing === 0)
-        return { error: "Harvest the tomato with E first." };
+        return { error: "Select Hand and left-click to harvest." };
       if (bed.growing > 0) return { error: "This bed is already watered." };
       if (!this.amount(RV)) return { error: "Fill the bucket first." };
       return { action: "irrigate", bed };
@@ -532,7 +560,8 @@ class NA extends ti {
     if (this.bedAt(x, y)) {
       if (this.beds.size !== uV.length)
         return { error: "Finish installing the beds." };
-      if (this.tomatoes) return { error: "Harvest the tomatoes with E first." };
+      if (this.tomatoes)
+        return { error: "Select Hand and left-click to harvest." };
       if (this.growing >= 0) return { error: "The beds are already watered." };
       if (!this.amount(RV)) return { error: "Fill the bucket first." };
       return { action: "irrigate" };
@@ -621,39 +650,16 @@ class NA extends ti {
   }
   get fieldAction() {
     if (this.nearbyCart) return "Search mine cart";
-    if (this.ripeGrowBed) return "Harvest tomato";
-    return this.stage !== "done"
-      ? ""
-      : this.canStripLocker && this.atLocker
-        ? "Dismantle lockers · +2 scrap"
-        : this.atBench
-          ? "Crafting bench"
-          : this.atBeds && this.tomatoes
-            ? "Harvest tomatoes × " + this.tomatoes
-            : "";
+    if (this.stage !== "done") return "";
+    if (this.canStripLocker && this.atLocker)
+      return "Dismantle lockers · +2 scrap";
+    return this.atBench ? "Crafting bench" : "";
   }
   useField() {
     const cart = this.nearbyCart;
     if (cart) return this.searchCart(cart);
-    const bed = this.ripeGrowBed;
-    if (bed) {
-      if (!this.collected.add(Aq))
-        return "Free some pack space to pick tomatoes.";
-      bed.growing = -1;
-      return "+1 tomato · Sell to Mos";
-    }
-    if (!this.fieldAction) return "";
-    if (this.canStripLocker && this.atLocker)
+    if (this.stage === "done" && this.canStripLocker && this.atLocker)
       return this.stripLocker() || "+2 scrap · Lockers dismantled";
-    if (this.atBench) return "";
-    if (this.tomatoes) {
-      const A = this.collected.add(Aq, this.tomatoes);
-      return A
-        ? ((this.tomatoes -= A),
-          this.tomatoes || (this.growing = -1),
-          "+" + A + " tomato" + (A > 1 ? "es" : "") + " · Sell to Mos")
-        : "Free some pack space to pick tomatoes.";
-    }
     return "";
   }
   advanceField(A) {
@@ -1761,7 +1767,8 @@ class NA extends ti {
     if (this.works.partsReady) return A("foundry", "Collect parts");
     if (LE.some((g) => this.amount(g.ore)))
       return A("foundry", "Verksta · Components");
-    if (this.tomatoes && !this.atBeds)
+    if (this.tomatoes && this.atBeds) return "Hand · Left-click ripe beds";
+    if (this.tomatoes)
       return this.x > DA * Y ? "← Tomatoes ready" : "Tomatoes ready →";
     if (
       !this.levels.drill &&

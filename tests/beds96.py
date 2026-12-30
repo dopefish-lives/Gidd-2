@@ -31,6 +31,12 @@ window.test96 = {
     check(s.amount(fq)===1 && s.growBeds.length===1 && s.growBeds[0]===second,"support recovery");
     s.cutFinished(first.x+1,first.y);
     check(s.amount(fq)===1&&!s.amount(dq),"no duplicated seed");
+    const reloaded=NA.restore(snapshot);
+    reloaded.advanceField(30);
+    reloaded.tool="hand";
+    check(reloaded.harvest({x:first.x+1,y:first.y-2}).count===1 &&
+      reloaded.growing===-1 && reloaded.tomatoes===0 &&
+      reloaded.growBeds[1].growing>0,"mid-growth reload and targeted harvest");
     const full=NA.restore(snapshot);
     full.advanceField(45);
     const ripe=NA.restore(full.serialize());
@@ -39,7 +45,8 @@ window.test96 = {
     ripe.arrive((crop.x+.5)*Y,crop.y);
     ripe.collected.clear();
     ripe.collected.add(RV,ripe.capacity);
-    ripe.useField();
+    ripe.tool="hand";
+    check(ripe.harvest({x:crop.x,y:crop.y-1}).error.includes("pack space"),"full pack");
     check(crop.growing===0 && !ripe.amount(Aq),"failed harvest preserves fruit");
     const drops=ripe.drops.length;
     ripe.dismantle({x:crop.x,y:crop.y-1});
@@ -126,6 +133,10 @@ with sync_playwright() as pw:
     page.evaluate('test96.advance(30)')
     page.evaluate('([x,y])=>test96.stand(x,y)',[x+2,y])
     key('e')
+    assert state()[5]==0 and state()[-1][0]['growing']==0
+    page.locator('#hotbar [data-tool="hand"]').click()
+    page.wait_for_timeout(350)
+    click(x+3,y-2)
     assert state()[5]==1 and state()[-1][0]['growing']==-1 and state()[-1][1]['growing']>0,state()
     page.evaluate('test96.advance(15)')
     page.wait_for_timeout(500)

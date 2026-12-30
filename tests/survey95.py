@@ -121,6 +121,9 @@ with sync_playwright() as pw:
     page.evaluate('test95.ripen()')
     assert state()[3]==3
     key('e')
+    assert state()[3]==3
+    key('Escape')
+    page.mouse.click(*page.evaluate('test95.bed()'))
     assert state()[2:5]==[-1,0,initial[4]+3], state()
     assert not errors, errors
     browser.close()

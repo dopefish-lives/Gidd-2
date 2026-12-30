@@ -1897,6 +1897,21 @@ function tw(E, A, V, q, g = !1) {
     co(E, i, V, !A.network.error(A, i), !0);
     return;
   }
+  if (A.tool === "hand" && !g && q && A.stage === "done" && A.bedAt(q.x, q.y)) {
+    const bed = A.growBedAt(q.x, q.y);
+    if (bed ? bed.growing === 0 : A.tomatoes > 0) {
+      const x = bed?.x ?? uV[0],
+        y = bed?.y ?? ZA;
+      E.strokeStyle = A.harvestPlan(q).error ? "#ff785f" : Q;
+      E.strokeRect(
+        x * Y + 0.5,
+        (y - 3) * Y + 0.5,
+        (bed ? 1 : uV.length) * 2 * Y - 1,
+        3 * Y - 1,
+      );
+    }
+    return;
+  }
   if (A.tool === "bucket" && !g) {
     q &&
       C(q.x, q.y, A.bucketPlan(q).error ? "#ff785f" : "#72faff", "#69eeff33");

@@ -1395,6 +1395,7 @@ class _a {
               Yg(A.tool) ||
               [
                 "checkpoint",
+                "hand",
                 "bucket",
                 "platform",
                 "remove",

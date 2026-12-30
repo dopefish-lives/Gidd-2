@@ -15,15 +15,23 @@ function packObjectives(shift) {
     else if (shift.network?.carried.size || (shift.inMine && shift.logged))
       add("File survey data", "Return to the lift · " + shift.pending + " ¤");
     const goal = shift.nextGoal;
-    if (goal && !goal.startsWith("Checkpoint ·")) add(goal);
+    const harvestGoal =
+      goal.includes("Tomatoes ready") || goal.includes("Left-click ripe beds");
+    if (goal && !goal.startsWith("Checkpoint ·"))
+      add(
+        goal,
+        goal.includes("Tomatoes ready") ? "Select Hand and left-click" : "",
+      );
     if (
       !shift.niaCalled &&
       shift.bucket !== "none" &&
       !goal.includes("Call Nia")
     )
       add("Call Nia", "Request a mechanic at the freight chute.");
-    if (shift.tomatoes && !goal.includes("Tomatoes ready"))
-      add("Harvest tomatoes", "Greenhouse · " + shift.tomatoes + " ready");
+    const ripe =
+      shift.tomatoes + shift.growBeds.filter((b) => b.growing === 0).length;
+    if (ripe && !harvestGoal)
+      add("Harvest tomatoes", ripe + " ready · Select Hand and left-click");
     if (shift.chartAvailable && !shift.escort && !shift.network?.carried.size) {
       const area =
         shift.logged && shift.network

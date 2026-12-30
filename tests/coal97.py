@@ -55,5 +55,4 @@ with sync_playwright() as pw:
     assert page.evaluate("JSON.parse(localStorage['gidd-2/restored/connected-45-coal']).network.shafts.length")==4
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Mine carts, ore, roots, fuel, charcoal, save isolation and migration OK')

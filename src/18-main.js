@@ -345,7 +345,7 @@ function Kg(E) {
     return (k.storageAccess = A), bA("warehouse");
   if (
     k.atBench &&
-    (E || (!k.ripeGrowBed && !k.nearbyCart)) &&
+    (E || !k.nearbyCart) &&
     (["saw", "assemble"].includes(k.stage) || (!DV && k.stage === "done"))
   )
     return (k.benchAccess = E ?? k.bench), bA("bench");
@@ -689,6 +689,16 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
+  if (k.tool === "hand") {
+    const result = k.harvest(A);
+    if (result?.error) return SA(result.error);
+    if (result) {
+      hA.chime();
+      yA();
+      gV();
+      return SA(result.message);
+    }
+  }
   if (k.tool === "bucket" || (k.stage === "done" && k.tool === "bed"))
     return hq(A);
   const q = k.network?.facilities,
