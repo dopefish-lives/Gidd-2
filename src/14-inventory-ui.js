@@ -818,6 +818,12 @@ function Ra(E, A) {
     case "bucket":
       q(0, 1, 1);
       break;
+    case "steel":
+      q(0, 0, 0, false, 1);
+      q(1, 0, 1);
+      q(2, 1, 1);
+      q(0, 0, 2, false, 1);
+      break;
     case "copper":
       for (let g = 0; g < 3; g++) q(0, 1, g, !1, 1);
       break;
@@ -878,6 +884,28 @@ function Ra(E, A) {
       break;
   }
   return V;
+}
+// Pattern placement has already withdrawn ingredients from the working grids.
+// Simulate output on a copy of the remaining backpack, including partial stacks.
+function outputError(pack, recipe, batches) {
+  if (recipe.rig || recipe.fitting) return "";
+  const result = recipe.kit ? XV[recipe.kit] : recipe.result;
+  const count = recipe.output * batches;
+  const preview = new $q(() => pack.rows, pack.cols, pack.slots);
+  preview.restore(pack.items);
+  if (preview.add(result, count) === count) return "";
+  const item = $(result);
+  return (
+    "No room for " +
+    count +
+    " × " +
+    item.name +
+    " · Free " +
+    item.w +
+    " × " +
+    item.h +
+    " space or merge stacks."
+  );
 }
 function bD(E, A, V, q, g, M, B, Q, C) {
   const I = Ra(A, V),
@@ -945,6 +973,7 @@ function bD(E, A, V, q, g, M, B, Q, C) {
       );
     });
   function S() {
+    const blocked = a() && A.ready ? outputError(o, A, V) : "";
     Z(),
       I.forEach((J, n) => {
         const d = s[n];
@@ -955,9 +984,9 @@ function bD(E, A, V, q, g, M, B, Q, C) {
           (d.ariaLabel = $(J.id).name + " · " + J.placed + " of " + J.need);
       }),
       (G.disabled = !I.some((J) => J.placed)),
-      (B.disabled = !A.ready || !a()),
+      (B.disabled = !A.ready || !a() || !!blocked),
       (U.textContent = a()
-        ? "Pattern complete"
+        ? blocked || "Pattern complete"
         : A.key === "ladder"
           ? "Hold planks and right-click each outline to place 1."
           : I.some((J) => $(J.id).w !== $(J.id).h)
@@ -1293,6 +1322,7 @@ function Ja(E, A) {
       }[C],
       effect: o,
       parts: [[i, h * w]],
+      result: C === "split" ? jV : C === "ladder" ? _V : mV,
       output: Pq[C].output * w,
       ready: !E.craftError(C, A),
       locked: D ? (C === "split" ? "Done" : "Next") : void 0,
@@ -2745,7 +2775,7 @@ function ea(E, A, V, q, g) {
       (G.querySelector("progress").value = E.load),
       a("stock", E.amount(VA) + " scrap"),
       a("goldCost", "1 gold + 1 fuel → 1 gold ingot"),
-      a("batchCost", "2 copper + 1 fuel → 1 copper ingot");
+      a("batchCost", "2 copper or iron + 1 fuel → 1 matching ingot");
     for (const JA of aE)
       U(
         s("use-" + JA).querySelector("small"),

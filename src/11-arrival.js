@@ -495,6 +495,11 @@ function KI(E, { x: A, y: V }) {
     if (I === 3) return "Basalt";
     if (I === 4) return "Gneiss";
   }
+  if (C === IRON && !E.copperDrill) return "Iron · Requires copper bit";
+  if (C === DENSE_IRON)
+    return E.steelDrill
+      ? "Dense iron · 2 iron"
+      : "Dense iron · Requires steel bit";
   return C === ng && !E.copperDrill
     ? "Boulder · Requires copper bit"
     : (UV.get(C)?.name ?? yE.get(C)?.name ?? UG[C] ?? "");

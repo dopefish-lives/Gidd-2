@@ -1497,7 +1497,7 @@ class _a {
           a,
           A.levels,
           A.career.link,
-          A.copperDrill,
+          A.steelDrill ? "steel" : A.copperDrill,
           A.chopping && {
             elapsed: A.chopping.elapsed,
             reach: Math.abs((A.chopping.tree.column + 0.5) * Y - A.x),

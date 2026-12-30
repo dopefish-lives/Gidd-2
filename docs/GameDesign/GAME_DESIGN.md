@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.99 · Iron, steel, and crafting space
+
+**Progression** · Look beneath the tracks in Topsoil workings from 200 m down. Copper cuts ordinary iron (6 HP, penetration 10, one ore). Bring iron back to town with copper installed to receive Nia’s free steel drill bit plan. Smelt four ore in two batches using one fuel per batch. At the folding bench spend two iron ingots, one coal and one scrap. Steel raises penetration to 20 without changing motor speed. Dense iron takes 9 hits and yields two ore. Ore sells for 9 ¤ and ingots for 26 ¤.
+
+**Crafting** · When the last ingredient is placed, simulate the whole output against a copy of the remaining pack. Include partial stacks and rotated placements. If the result cannot fit, show the required space and disable confirmation. Reset returns the ingredients. Direct equipment installations require no cargo space. This release retains recipe selection. Shape recognition and later batch changes belong to subsequent releases.
+
+**Reconstruction choices** · The .99 executable is missing. The number and position of dense blocks, sprites, wording and steel pattern are estimates. Each eligible new gallery has four or five ordinary blocks and two dense blocks under the supporting row. The original tunnel stays open. Ore stacks to four and horizontal two-cell ingots stack to three. The town trigger accepts either ore or an ingot in the pack. The bench pattern places horizontal ingots above and below a row of coal and scrap, in that order.
+
+**Persistence** · The new iron autosave slot reads the coal slot first when empty, then the earlier restored slot. Migration skips mined, seen and occupied locations. A saved marker prevents regeneration. Previously explored workings may therefore contain less iron or none. Keep earlier exports for earlier builds.
+
+**Verification** · `tests/iron99.py` imports the 210 m practice shift, checks migration, both drill gates and the right cart, returns via checkpoint, reloads during smelting and installs steel through the bench UI. It checks motor level, dense yield, persistence and three copper-rungs pack layouts. The practice route is in the README.
+
 ## Restored v0.0.98 · Harvest by Hand
 
 **Controls** · Select Hand on the hotbar or press Escape while playing with another tool equipped. Left-click or tap a ripe bed within five blocks. E still searches mine carts and opens nearby benches. Watering remains a separate left-click with a full bucket. Clicking ripe fruit with a bucket leaves the fruit and water intact. Right-clicking an independent bed still returns its seeded kit and any ripe tomato.
@@ -335,8 +347,9 @@ Right-click an unheld stack to split it. While carrying a stack, right-click pla
 
 **Acceptance rule.** Before spending ingredients, simulate the entire matched batch after consumption, including residual stacks, merges, rotation, and returned containers. Confirm only if the full result fits. Highlight the merged result. Leave surplus ingredients in place. Example from .102, a row of 4, 2, and 3 planks makes 8 shelves and leaves 2, 0, and 1. Refilling to 2 each predicts 8 more.
 
-- [ ] Reproduce the 24/24 Copper rungs report with 4 copper in one cell. Spending 1 leaves 3 in that cell. If no kit fits, preserve the materials and explain the blockage.
-- [ ] Repeat with a freed 1 × 2 strip and with an existing kit stack. Check output totals and undo behavior after a partial run.
+- [x] Reproduce the 24/24 Copper rungs report with 4 copper in one cell. Spending 1 leaves 3 in that cell. If no kit fits, preserve the materials and explain the blockage.
+- [x] Repeat with a freed 1 × 2 strip and with an existing kit stack. Check output totals.
+- [ ] Check undo behavior after a partial run with later batch crafting.
 - [ ] Fill a pattern from 2 storage sources, exhaust one stack, then cancel. Recover every unused item once.
 
 ### 04B · Recipe reference and item use

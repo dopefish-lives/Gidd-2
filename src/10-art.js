@@ -1189,6 +1189,14 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === IRON || h === DENSE_IRON) {
+        E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
+        E.save();
+        E.translate(w, D);
+        drawIron(E, h === DENSE_IRON);
+        E.restore();
+        continue;
+      }
       if (h === COAL) {
         if (U) aw(E, U, w, D, OA, G);
         else E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
@@ -2571,6 +2579,8 @@ function FB(E, A, V, q) {
       );
     case "scanner":
       return g("Scan distance", "blocks", (M) => WI(M) + E.scanBonus);
+    case "steel":
+      return g("Penetration", "", (level) => (level ? 20 : 10));
     case "copper":
       return g("Penetration", "", (M) => nI(M > 0));
     case "pack":
@@ -2621,7 +2631,36 @@ function yo(E) {
       A(q + 10, g, 2, 3, "#ffcb70"),
       A(q + 3, g + 1, 3, 1, "#cf7730");
 }
+function drawIron(ctx, dense = false) {
+  const { box } = X(ctx);
+  const fragments = dense
+    ? [
+        [1, 2],
+        [6, 0],
+        [10, 4],
+        [0, 9],
+        [6, 8],
+        [10, 11],
+      ]
+    : [
+        [1, 6],
+        [7, 2],
+        [8, 10],
+      ];
+  for (const [x, y] of fragments) {
+    box(x, y + 1, 6, 4, "#332034");
+    box(x + 1, y, 4, 5, "#5a3440");
+    box(x + 1, y + 1, 4, 3, "#a84f39");
+    box(x + 2, y, 3, 2, dense ? "#ede2c5" : "#e48755");
+    box(x + 1, y + 1, 2, 2, "#aebfce");
+    box(x + 1, y + 1, 1, 1, "#fff8df");
+  }
+}
 function CB(E, A, V = 16) {
+  if (A === IRON) {
+    drawIron(E);
+    return true;
+  }
   const { box: q, line: g } = X(E),
     M = "#101627";
   if (A === COAL || A === CHARCOAL) {
@@ -2753,7 +2792,7 @@ function aq(E, A) {
   }
   const h = ["#374055", "#63748b", "#92a9ba", "#d1e8ed", "#ffffff"],
     w = ["#773522", "#b85127", "#ee8040", "#ffb96a", "#ffe8a6"];
-  if ([COAL, CHARCOAL, dq, Kq, eq, _V, vV, lV, mV, RV, fq].includes(E))
+  if ([IRON, COAL, CHARCOAL, dq, Kq, eq, _V, vV, lV, mV, RV, fq].includes(E))
     B.translate(2, 2), CB(B, E, M - 4);
   else if (E === jV) B.translate(2, 2), yo(B);
   else if (E === RA) {
@@ -2782,7 +2821,7 @@ function aq(E, A) {
         Q(D + 1, 3, 3, 3, h[3]),
         Q(D + 1, 9, 3, 3, h[2]),
         Q(D + 2, 10, 1, 1, h[4]);
-  } else if (E === PA || E === wE || E === Gg) {
+  } else if (E === PA || E === wE || E === Gg || E === IRON_INGOT) {
     const D =
       E === wE
         ? ["#87491c", "#d58010", "#ffb900", "#ffdf45", "#ffffbc"]
@@ -3100,16 +3139,18 @@ function DE(E, A) {
     else if (A === "bucket") CB(E, mV);
     else if (typeof A == "number") {
       const [Q, C, I] =
-        A === oA
-          ? ["#336039", "#8cd13f", "#e3ff66"]
-          : A === VA
-            ? ["#8e3b24", "#ae8366", "#cfdce1"]
-            : A === HA || A === wE
-              ? ["#c76a0e", "#ffbd26", "#fff99c"]
-              : A === VV
-                ? ["#2779aa", "#44e0fa", "#c8ffff"]
-                : ["#a3462e", "#ed8348", "#ffcb88"];
-      if (A === PA || A === wE)
+        A === IRON_INGOT
+          ? ["#46586d", "#91a8be", "#f0f8ff"]
+          : A === oA
+            ? ["#336039", "#8cd13f", "#e3ff66"]
+            : A === VA
+              ? ["#8e3b24", "#ae8366", "#cfdce1"]
+              : A === HA || A === wE
+                ? ["#c76a0e", "#ffbd26", "#fff99c"]
+                : A === VV
+                  ? ["#2779aa", "#44e0fa", "#c8ffff"]
+                  : ["#a3462e", "#ed8348", "#ffcb88"];
+      if (A === PA || A === wE || A === IRON_INGOT)
         V(2, 7, 13, 6, Q),
           V(3, 5, 11, 5, C),
           V(4, 4, 9, 2, I),
@@ -3131,18 +3172,30 @@ function DE(E, A) {
         V(3, 4, 11, 4, "#ffb145"),
         V(4, 9, 9, 4, "#ec8046"),
         V(7, 7, 3, 3, M);
-    else if (A === "copper") {
+    else if (A === "copper" || A === "steel") {
       V(0, 4, 5, 9, g), V(1, 5, 4, 7, "#668698"), V(1, 6, 3, 2, "#d7f0ff");
       for (let Q = 0; Q < 6; Q++) {
         const C = 4 + 2 * Q;
         V(C, 2 + Q, 2, 13 - 2 * Q, g),
-          V(C, 3 + Q, 2, 11 - 2 * Q, Q % 2 ? "#b95a34" : "#f18f45"),
+          V(
+            C,
+            3 + Q,
+            2,
+            11 - 2 * Q,
+            A === "steel"
+              ? Q % 2
+                ? "#698ba3"
+                : "#adcad8"
+              : Q % 2
+                ? "#b95a34"
+                : "#f18f45",
+          ),
           V(
             C,
             4 + Q,
             2,
             Math.min(3, 10 - 2 * Q),
-            Q % 2 ? "#ffb35c" : "#ffeba1",
+            A === "steel" ? "#ecffff" : Q % 2 ? "#ffb35c" : "#ffeba1",
           );
       }
     } else if (A === "drill") {
@@ -3268,6 +3321,18 @@ const pC = {
     "Scrap",
     "Reclaimed metal with a few good years left.",
     "Builds machinery, belts, ladders, and rig upgrades.",
+  ],
+  iron: [
+    IRON,
+    "Iron",
+    "Rust included at no extra charge.",
+    "Mine with copper. Smelt 2 iron with 1 fuel for an ingot.",
+  ],
+  "iron ingot": [
+    IRON_INGOT,
+    "Iron ingot",
+    "Stamped and ready for further stamping.",
+    "Use two with coal and scrap for a steel drill bit.",
   ],
   copper: [
     CA,
@@ -3519,6 +3584,8 @@ function tB(E, A, V, q = !1) {
       ...LE.flatMap((Q) => [V.amount(Q.ore), V.amount(Q.id)]),
       V.amount(VA),
       V.amount(CA),
+      V.amount(IRON),
+      V.amount(IRON_INGOT),
       V.amount(oA),
       V.amount(COAL),
       V.amount(CHARCOAL),
@@ -3536,11 +3603,13 @@ function tB(E, A, V, q = !1) {
   const M = A.indexOf("→");
   let B = 0;
   for (const Q of A.matchAll(
-    /\b(\d+) (planks?|wood|scrap|gold ingots?|gold|copper ingots?|copper coil|wolfram plate|rubber seal|ceramic sleeve|copper|biomass|coal|charcoal|dirt|sand|gravel|clay|stone|fuel|sulphur|malachite|wolfram|fluorite)\b/gi,
+    /\b(\d+) (planks?|wood|scrap|gold ingots?|gold|copper ingots?|iron ingots?|iron|copper coil|wolfram plate|rubber seal|ceramic sleeve|copper|biomass|coal|charcoal|dirt|sand|gravel|clay|stone|fuel|sulphur|malachite|wolfram|fluorite)\b/gi,
   )) {
     const [C, I, , o] =
         pC[
-          Q[2].toLowerCase().replace(/^(plank|gold ingot|copper ingot)s$/, "$1")
+          Q[2]
+            .toLowerCase()
+            .replace(/^(plank|gold ingot|copper ingot|iron ingot)s$/, "$1")
         ],
       i = yw(V, C, q),
       h = M < 0 || Q.index < M,
@@ -4910,14 +4979,18 @@ function _w(
         1,
         x * 2 + 1,
         (T + Math.floor(M ? C * (24 + 8 * I.drill) : 0)) % 3
-          ? i
-            ? "#dd763e"
-            : gE
-          : i
-            ? "#924331"
-            : $M,
+          ? i === "steel"
+            ? "#a2cde1"
+            : i
+              ? "#dd763e"
+              : gE
+          : i === "steel"
+            ? "#547898"
+            : i
+              ? "#924331"
+              : $M,
       ),
-      s(8 + T, -x, 1, 1, i ? "#ffd992" : nq);
+      s(8 + T, -x, 1, 1, i === "steel" ? "#f1ffff" : i ? "#ffd992" : nq);
   }
   E.restore();
 }

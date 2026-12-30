@@ -110,6 +110,7 @@ window.coalTest = {
     const [dug, seen, untouched] = s.network.shafts;
     const raw = JSON.parse(s.serialize());
     delete raw.network.shafts;
+    delete raw.network.ironSeams;
     const tiles = pQ(6, true);
     new GM(6, s.collected).carve(tiles, wI(tiles), false);
     raw.ground.tiles = tiles;

@@ -97,5 +97,4 @@ with sync_playwright() as pw:
     assert state()==['hand',1,2,3,0,-1],state()
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Hand, touch, reach, partial harvest, independent growth and reload OK')

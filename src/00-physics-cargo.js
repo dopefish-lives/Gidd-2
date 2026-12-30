@@ -146,6 +146,9 @@ const Y = 16,
   dq = 54,
   COAL = 55,
   CHARCOAL = 56,
+  IRON = 57,
+  IRON_INGOT = 58,
+  DENSE_IRON = 59,
   XV = {
     wall: 37,
     window: 38,
@@ -208,6 +211,11 @@ const nB = (E) => MC.find((A) => Wq[A] === E),
     [zV, { name: OV.stone, hp: Xq, color: "#91a5bd", drop: zV }],
   ]),
   UV = new Map([
+    [IRON, { name: "Iron", color: "#ee9a70", hp: 6, minPenetration: 10 }],
+    [
+      DENSE_IRON,
+      { name: "Dense iron", color: "#ffc7a6", hp: 9, minPenetration: 20 },
+    ],
     [COAL, { name: "Coal", color: "#95afce", hp: 3 }],
     [iE, { name: "Coil shell", color: "#ffe0aa", hp: 3 }],
     [rq, { name: "Sulphur", color: "#ffe753", hp: 6 }],
@@ -716,9 +724,12 @@ class Si {
         const S = this.tiles[s][A];
         if (!S) continue;
         this.mined++, this.lifetime.blocks++;
-        const K = yE.get(S)?.drop ?? (S === OA || S === IV ? zV : S);
+        const K =
+          S === DENSE_IRON
+            ? IRON
+            : (yE.get(S)?.drop ?? (S === OA || S === IV ? zV : S));
         if (nB(K) || UV.has(K))
-          for (let l = 0; l < (S === WB ? 2 : 1); l++)
+          for (let l = 0; l < (S === WB || S === DENSE_IRON ? 2 : 1); l++)
             this.collect(K, A, s) && UV.has(K) && a.set(K, (a.get(K) ?? 0) + 1);
         this.tiles[s][A] = 0;
       }
@@ -786,6 +797,16 @@ const PA = 10,
   RM = Object.keys(Ng),
   mQ = (E, A = 1) => ({ tag: "ore", product: E, count: A }),
   xq = [
+    {
+      ...mQ(IRON_INGOT, 2),
+      id: IRON,
+      name: "Iron",
+      w: 1,
+      h: 1,
+      stack: 4,
+      price: 9,
+    },
+    { id: IRON_INGOT, name: "Iron ingot", w: 2, h: 1, stack: 3, price: 26 },
     { id: COAL, name: "Coal", w: 1, h: 1, stack: 12, price: 4 },
     { id: CHARCOAL, name: "Charcoal", w: 1, h: 1, stack: 6, price: 3 },
     { id: mA, name: OV.dirt, w: 1, h: 1, stack: 99, price: 1 },

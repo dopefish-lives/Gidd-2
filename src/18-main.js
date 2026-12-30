@@ -52,14 +52,18 @@ function kq(E) {
 }
 const xB = f("saga"),
   previousShiftKey = "gidd-2/restored/connected-" + uQ,
-  Ei = previousShiftKey + "-coal";
+  coalShiftKey = previousShiftKey + "-coal",
+  Ei = previousShiftKey + "-iron";
 let k = NA.landing(),
   rC = !0,
   oM,
   ZM = !0,
   sQ = 0;
 try {
-  const E = localStorage.getItem(Ei) ?? localStorage.getItem(previousShiftKey);
+  const E =
+    localStorage.getItem(Ei) ??
+    localStorage.getItem(coalShiftKey) ??
+    localStorage.getItem(previousShiftKey);
   E &&
     ((k = NA.restore(E, Date.now())), (rC = !1), (jM = !!k.awayReport), yA());
 } catch {
@@ -1260,7 +1264,8 @@ function qC(E) {
         const L = k.quickTarget(!0);
         L.y >= t && hq(L, !0), (LB = 0.16);
       }
-      const a = k.finds,
+      const hadSteelPlan = k.hasPlan("steel"),
+        a = k.finds,
         s = k.rigSalvaged,
         S = k.planks,
         K = k.stage,
@@ -1320,6 +1325,15 @@ function qC(E) {
               : "Live-A survey rig · Salvage collected",
           )),
         k.finds > a && SA(hg[k.finds - 1][0] + " · Read in pack"),
+        !hadSteelPlan &&
+          k.hasPlan("steel") &&
+          (SA(
+            "Nia · Steel drill bit blueprint delivered · Craft at your bench",
+          ),
+          hA.chime(),
+          yA(),
+          gV()),
+        k.bitWarning && SA(k.bitWarning),
         k.needsCopper &&
           SA(
             k.niaPresent

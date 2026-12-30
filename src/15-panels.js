@@ -198,7 +198,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
               !0,
               !0,
             ),
-            QA = bD(E, { key: W, parts: m.parts, ready: !Z }, 1, y, J, d, u, Q);
+            QA = bD(E, { ...m, key: W, ready: !Z }, 1, y, J, d, u, Q);
           wA(d, "Back to recipes", P), (_.scrollTop = 0);
         },
         !1,

@@ -333,7 +333,10 @@ class GM {
       $E.flatMap((g) => Object.values(this.sites[g])),
     )),
       (this.facilities = ZE.generate(A, V, this.seed));
-    if (includeCoal) this.shafts = coalRun(A, V, this.seed, this.facilities);
+    if (includeCoal) {
+      this.shafts = coalRun(A, V, this.seed, this.facilities);
+      addIronSeams(A, this.shafts, this.seed);
+    }
   }
   occupied(A, V) {
     return this.stops.find(
@@ -412,6 +415,7 @@ class GM {
   snapshot() {
     return {
       shafts: this.shafts,
+      ironSeams: true,
       facilities: this.facilities.snapshot(),
       loose: [...this.loose],
       fossil: this.fossil,

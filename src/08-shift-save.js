@@ -152,6 +152,23 @@ class NA extends ti {
       M(A.elapsed) === 3 && this.fell(V, !0));
   }
   copperDrill = !1;
+  steelDrill = false;
+  deliverSteelPlan() {
+    if (
+      !this.copperDrill ||
+      this.steelDrill ||
+      this.blueprints.has("steel") ||
+      this.stage !== "done" ||
+      this.inMine ||
+      !this.grounded ||
+      this.depth !== 0 ||
+      (!this.site && (this.x < iA * Y || this.x > (DA + 1) * Y)) ||
+      !(this.amount(IRON) || this.amount(IRON_INGOT))
+    )
+      return false;
+    this.blueprints.add("steel");
+    return true;
+  }
   needsCopper = !1;
   wetTime = 0;
   get bucket() {
@@ -1723,6 +1740,11 @@ class NA extends ti {
       const g = "Craft " + this.nextPlan(q).name;
       return this.atBench ? g : this.x < (V.x + 1) * Y ? g + " →" : "← " + g;
     }
+    if (this.hasPlan("steel")) {
+      if (this.works.ready(IRON_INGOT))
+        return A("foundry", "Collect iron ingots");
+      if (this.amount(IRON) >= 2) return A("foundry", "Smelt iron");
+    }
     if (this.works.blocked) return A("foundry", "Belt overflow");
     if (this.works.blocksReady) return A("foundry", "Collect building blocks");
     if (!this.copperDrill) {
@@ -2045,12 +2067,13 @@ class NA extends ti {
     super.excavate(A, V, q, g, M);
   }
   get drillPenetration() {
-    return nI(this.copperDrill);
+    return this.steelDrill ? 20 : nI(this.copperDrill);
   }
   blockAt(A, V) {
     const q = super.blockAt(A, V);
     if (this.solo || this.stage !== "done") return q;
     const g = this.tile(A, V);
+    if (g === IRON || g === DENSE_IRON) return q;
     return g === OA ||
       g === IV ||
       g === ng ||
@@ -2068,8 +2091,14 @@ class NA extends ti {
     )
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
-    if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration)
-      return (this.needsCopper = !0), !1;
+    if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
+      if (this.tile(A, V) === DENSE_IRON)
+        this.bitWarning = "Dense iron · Requires a steel drill bit.";
+      else if (this.tile(A, V) === IRON)
+        this.bitWarning = "Iron · Requires a copper drill.";
+      else this.needsCopper = true;
+      return false;
+    }
     if (this.inMine) return !0;
     if (this.solo && this.pantry === "open" && A > TA.turn) {
       const q = this.y / Y;
@@ -2276,7 +2305,8 @@ class NA extends ti {
       (this.chopping = void 0),
       this.productionTick(),
       (this.spilled = 0),
-      (this.needsCopper = !1);
+      (this.needsCopper = !1),
+      (this.bitWarning = "");
     const q = eB(this.levels.drill, this.career.link);
     this.water &&
       ++this.waterTick >= 8 &&
@@ -2350,6 +2380,7 @@ class NA extends ti {
       this.depth === 0 && this.grounded && (this.network.underground = !1),
       this.atLift && this.network.carried.size && this.deliver());
     const Q = this.settleDrops();
+    this.deliverSteelPlan();
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
       !M && this.wading && this.event("splash", 0.72),
       (this.wetTime = M || this.wading ? 3 : Math.max(0, this.wetTime - YA)),
@@ -2412,6 +2443,7 @@ class NA extends ti {
   }
   blueprints = new Set();
   levelOf(A) {
+    if (A === "steel") return Number(this.steelDrill);
     return A === "copper"
       ? Number(this.copperDrill)
       : A === "heat" || A === "arc"
@@ -2425,7 +2457,7 @@ class NA extends ti {
     const V = this.nextPlan(A);
     return this.site !== "shop" ||
       !V ||
-      V.wreck ||
+      V.price === undefined ||
       this.blueprints.has(A) ||
       this.credits < V.price
       ? !1
@@ -2463,11 +2495,13 @@ class NA extends ti {
       !fE(this, this.nextPlan(A).parts, V)
       ? !1
       : (this.blueprints.delete(A),
-        A === "copper"
-          ? (this.copperDrill = !0)
-          : A === "heat" || A === "arc"
-            ? (this.protection[A] = !0)
-            : this.levels[A]++,
+        A === "steel"
+          ? (this.steelDrill = true)
+          : A === "copper"
+            ? (this.copperDrill = !0)
+            : A === "heat" || A === "arc"
+              ? (this.protection[A] = !0)
+              : this.levels[A]++,
         !0);
   }
   craftError(A, V) {
@@ -2814,6 +2848,7 @@ class NA extends ti {
       groveSeed: this.groveSeed,
       stumps: [...this.stumps],
       copperDrill: this.copperDrill,
+      steelDrill: this.steelDrill,
       blueprints: [...this.blueprints],
       recovered: [...this.recovered],
       niaCalled: this.niaCalled,
@@ -3295,6 +3330,8 @@ class NA extends ti {
       throw Error("Invalid beds");
     if (
       typeof q.copperDrill != "boolean" ||
+      (q.steelDrill !== undefined && typeof q.steelDrill !== "boolean") ||
+      (q.steelDrill && !q.copperDrill) ||
       (g.inMine && !q.copperDrill) ||
       !(
         q.growing === -1 ||
@@ -3308,6 +3345,7 @@ class NA extends ti {
       throw Error("Invalid surface progress");
     if (
       ((g.copperDrill = q.copperDrill),
+      (g.steelDrill = q.steelDrill ?? false),
       !Array.isArray(q.recovered) || q.recovered.length > UM.length)
     )
       throw Error("Invalid wreck log");
@@ -3325,7 +3363,9 @@ class NA extends ti {
       if (
         !og.includes(K) ||
         g.blueprints.has(K) ||
-        g.nextPlan(K)?.price === void 0
+        (K === "steel"
+          ? !g.copperDrill || g.steelDrill
+          : g.nextPlan(K)?.price === void 0)
       )
         throw Error("Invalid blueprint");
       g.blueprints.add(K);
@@ -3424,6 +3464,9 @@ class NA extends ti {
             : ZE.restore(g, q.network.facilities)),
       g.restoreGrowBeds(q.growBeds),
       restoreCoalRun(g, q.network?.shafts),
+      g.network &&
+        !q.network.ironSeams &&
+        addIronSeams(g.tiles, g.network.shafts, g.groveSeed, g),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

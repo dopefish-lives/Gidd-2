@@ -304,6 +304,18 @@ class RB {
   }
 }
 const nV = {
+    steel: [
+      {
+        name: "Steel drill bit",
+        flavor: "Approved for the material it was made from.",
+        effect: "Cuts dense iron. Motor speed stays the same.",
+        parts: [
+          [IRON_INGOT, 2],
+          [COAL, 1],
+          [VA, 1],
+        ],
+      },
+    ],
     copper: [
       {
         name: "Copper drill",
