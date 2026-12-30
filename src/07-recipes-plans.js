@@ -140,10 +140,16 @@ function So(E, A, V) {
     if (tq(E, g, V) < M) return "Need " + M + " " + $(g).name.toLowerCase();
   return "";
 }
-function Cw(E, A, V) {
+function Cw(E, A, V, sets) {
   if (So(E, A, V)) return !1;
   const q = OM[A];
-  return fE(E, q.parts, V, q.result, q.output);
+  return fE(
+    E,
+    q.parts.map(([id, n]) => [id, n * sets]),
+    V,
+    q.result,
+    q.output * sets,
+  );
 }
 function Iw(E, A) {
   const V = E.collected.items[A]?.id;

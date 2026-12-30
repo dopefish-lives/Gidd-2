@@ -915,50 +915,6 @@ function Ra(E, A) {
   }
   return V;
 }
-// Pattern placement has already withdrawn ingredients from the working grids.
-// Simulate output on a copy of the remaining backpack, including partial stacks.
-function outputError(pack, recipe, batches) {
-  if (recipe.rig || recipe.fitting) return "";
-  const result = recipe.kit ? XV[recipe.kit] : recipe.result;
-  const count = recipe.output * batches;
-  const preview = new $q(() => pack.rows, pack.cols, pack.slots);
-  preview.restore(pack.items);
-  if (preview.add(result, count) === count) return "";
-  const item = $(result);
-  return (
-    "No room for " +
-    count +
-    " × " +
-    item.name +
-    " · Free " +
-    item.w +
-    " × " +
-    item.h +
-    " space or merge stacks."
-  );
-}
-// Only translation is free. The player supplies the orientation and the counts.
-function shapeKey(parts) {
-  const left = Math.min(...parts.map((p) => p.x)),
-    top = Math.min(...parts.map((p) => p.y));
-  return parts
-    .map((p) => {
-      const { w, h } = hV(p);
-      return [p.x - left, p.y - top, p.id, w, h, p.placed ?? p.need].join(",");
-    })
-    .sort()
-    .join("|");
-}
-function matchShape(parts, recipes, batches = 1) {
-  if (!parts.length) return;
-  const key = shapeKey(parts);
-  const hits = recipes.filter((recipe) => {
-    if (recipe.locked) return false;
-    const pattern = Ra(recipe, batches);
-    return key === shapeKey(pattern.map((p) => ({ ...p, placed: p.need })));
-  });
-  return hits.length === 1 ? hits[0] : undefined;
-}
 function fieldRecipes(shift, stock) {
   return [
     "bench",
@@ -973,8 +929,9 @@ function fieldRecipes(shift, stock) {
     ready: !shift.craftError(key, stock),
   }));
 }
-function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
-  const guide = A ? Ra(A, V) : [];
+function bD(E, A, q, g, M, B, Q, C, recipes, onMatch, previous) {
+  const guide = A ? Ra(A, 1) : [];
+  let sets, plan;
   const o = C ?? new $q(() => E.collected.rows);
   let i = o,
     T,
@@ -1009,29 +966,19 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
       !parts.some((p) => overlaps(p, piece))
     );
   }
-  function undo(piece) {
-    for (const loan of [...piece.loans].reverse()) {
-      const { grid, original, count } = loan;
-      const stack = grid.items.find(
-        (p) => p.x === original.x && p.y === original.y && p.id === piece.id,
-      );
-      if (stack && stack.count + count <= $(piece.id).stack)
-        stack.count += count;
-      else if (
-        grid.open(original.x, original.y, hV(original).w, hV(original).h)
-      )
-        grid.restore([...grid.items, { ...original, count }]);
-      else {
-        const restored = grid.add(piece.id, count);
-        if (restored < count) {
-          loan.count -= restored;
-          piece.placed -= restored;
-          break;
-        }
-      }
-      piece.placed -= count;
-      piece.loans.pop();
+  function releaseExcess(piece, keep) {
+    while (piece.placed > keep) {
+      const loan = piece.loans.at(-1);
+      const count = Math.min(loan.count, piece.placed - keep);
+      const restored = returnStock(loan.grid, loan.original, count);
+      loan.count -= restored;
+      piece.placed -= restored;
+      if (!loan.count) piece.loans.pop();
+      if (restored < count) break;
     }
+  }
+  function undo(piece) {
+    releaseExcess(piece, 0);
     if (!piece.placed) parts.splice(parts.indexOf(piece), 1);
     T.refresh();
     S();
@@ -1070,7 +1017,8 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
       piece = { ...candidate, placed: 0, loans: [], need: slot?.need ?? 1 };
       parts.push(piece);
     }
-    const count = Math.min(limit, source.count, piece.need - piece.placed);
+    const cap = singleCraft(A) ? piece.need : $(piece.id).stack;
+    const count = Math.min(limit, source.count, cap - piece.placed);
     if (!count) return;
     const original = { ...source };
     if (i.consume(index, count)) {
@@ -1095,16 +1043,18 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
     if (item.id !== undefined) {
       const amount = piece?.placed ?? 0;
       const badge = document.createElement("b");
-      badge.textContent = amount === item.need ? "✓" : amount + "/" + item.need;
-      button.classList.toggle("filled", amount === item.need);
-      button.ariaLabel = $(item.id).name + " · " + amount + " of " + item.need;
+      badge.textContent =
+        amount >= item.need ? "×" + amount : amount + "/" + item.need;
+      button.classList.toggle("filled", amount >= item.need);
+      button.ariaLabel =
+        $(item.id).name + " × " + amount + " · " + item.need + " per set";
       sg(button, item.id, undefined, width + " × " + height + " cells");
       button.append(aq(item.id, item.turned), badge);
     } else button.className = "emptySocket";
-    button.onclick = () => {
+    button.onclick = (event) => {
       if (T.selected >= 0) {
         const source = i.items[T.selected];
-        put(T.selected, target);
+        put(T.selected, target, source.turned, event.shiftKey ? 1 : Infinity);
         T.refresh(i.items.includes(source) ? -1 : nextCraftStack(i, source));
       } else if (piece) undo(piece);
       else U.textContent = "Select a stack in your inventory first.";
@@ -1120,6 +1070,15 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
     w.append(button);
   }
   function S() {
+    match = matchShape(parts, recipes);
+    if (A && match !== A) match = undefined;
+    // In a free grid the installation limit becomes known only on recognition.
+    if (!A && singleCraft(match)) {
+      const slots = orderedSlots(Ra(match, 1));
+      orderedSlots(parts).forEach((piece, n) =>
+        releaseExcess(piece, slots[n].need),
+      );
+    }
     Z();
     w.replaceChildren();
     if (A) guide.forEach(cell);
@@ -1135,21 +1094,30 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
       if (!item) cell(target);
       else if (!A && item.x === target.x && item.y === target.y) cell(item);
     }
-    match = matchShape(parts, recipes, V);
-    if (A && match !== A) match = undefined;
-    const blocked = match?.ready ? outputError(o, match, V) : "";
+    sets = match ? craftSets(parts, match) : 0;
+    plan = sets ? planCraft(o, parts, match, sets) : undefined;
     G.disabled = !parts.length;
-    B.disabled = !match?.ready || !!blocked;
+    B.disabled = !sets || !match?.ready || !!plan?.error;
+    const total = sets * (match?.output ?? 0);
+    B.textContent =
+      match?.rig || match?.fitting
+        ? "Craft & install"
+        : total
+          ? "Craft ×" + total
+          : "Craft";
     U.textContent =
-      blocked ||
-      (match
-        ? match.name + " × " + match.output * V + " · Pattern complete"
-        : A
-          ? "Fill the outlines. R rotates. Click a placed item to return it."
-          : parts.length
-            ? "No matching pattern. Click a placed item to return it."
-            : "Place items anywhere. R rotates. Select a recipe for a guide.");
-    onMatch?.(match);
+      plan?.error ||
+      (total
+        ? match.name +
+          " × " +
+          total +
+          " · " +
+          sets +
+          (sets === 1 ? " set" : " sets")
+        : parts.length
+          ? "Incomplete pattern. Click a placed stack to return it."
+          : "Place a stack, right-click for one, or Shift-drag for one. R rotates.");
+    onMatch?.(match, total);
   }
   function socket(event) {
     const button =
@@ -1177,15 +1145,15 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
           id: source.id,
           turned: turned ?? source.turned,
         };
-        const slot = guide.find(
-          (p) => p.x === candidate.x && p.y === candidate.y,
-        );
-        const ok = A
-          ? slot &&
-            slot.id === candidate.id &&
+        const at = (p) => p.x === candidate.x && p.y === candidate.y;
+        const placed = parts.find(at),
+          slot = placed ?? guide.find(at);
+        const ok = slot
+          ? slot.id === candidate.id &&
             hV(slot).w === hV(candidate).w &&
-            !target.button.classList.contains("filled")
-          : fits(candidate);
+            (placed?.placed ?? 0) <
+              (singleCraft(A) ? slot.need : $(slot.id).stack)
+          : !A && fits(candidate);
         target.button.classList.add(ok ? "match" : "wrong");
       },
       release(index, event, turned, limit) {
@@ -1209,10 +1177,10 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
     P.append(W, m), x.append(P);
     for (const n of L.keys()) H.add(new Option("", String(n)));
     const J = L.findIndex((n) =>
-      A?.parts.some(([d, u]) => o.get(d) < u * V && n.grid.get(d)),
+      A?.parts.some(([d, u]) => o.get(d) < u && n.grid.get(d)),
     );
     (H.selectedIndex = Math.max(0, J)),
-      J >= 0 && (i = L[J].grid),
+      !previous && J >= 0 && (i = L[J].grid),
       x.append(H),
       (W.onclick = () => r(o)),
       (m.onclick = H.onchange = () => r(L[H.selectedIndex].grid));
@@ -1266,7 +1234,32 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
     T.refresh();
     S();
   }
-  return y(), { grid: o, complete: () => !B.disabled && match };
+  y();
+  if (previous) {
+    reserveSurplus(o, parts, previous.leftovers);
+    T.refresh();
+    S();
+    for (const { x, y } of previous.highlights) {
+      const n = o.items.findIndex((p) => p.x === x && p.y === y);
+      T.panel.querySelectorAll(".cargoPiece")[n]?.classList.add("crafted");
+    }
+  }
+  return {
+    craft() {
+      if (B.disabled || !match || !plan) return;
+      if (!commitCraft(E, o, match, sets, plan)) {
+        U.textContent = "Stock changed. Reset the pattern or reopen crafting.";
+        return;
+      }
+      B.disabled = true;
+      return {
+        recipe: match,
+        total: match.output * sets,
+        leftovers: plan.leftovers,
+        highlights: plan.highlights,
+      };
+    },
+  };
 }
 const AB = og.flatMap((E) =>
   nV[E].flatMap((A, V) =>
@@ -1475,6 +1468,7 @@ function Ja(E, A) {
         bucket: "Passed the leak test on its second attempt.",
       }[C],
       effect: o,
+      lesson: V,
       parts: [[i, h * w]],
       result: C === "split" ? jV : C === "ladder" ? _V : mV,
       output: Pq[C].output * w,
@@ -1562,13 +1556,12 @@ function Ja(E, A) {
   return { basics: q, gear: M, extras: B, kits: Q };
 }
 function ca(E, A, V, q, g, M, B) {
-  let Q,
-    C = 1;
+  let Q;
   const I = E.stage !== "done",
     o = document.createElement("div");
   (o.className = "benchLayout"), A.append(o);
   const i = document.getElementById("receipt");
-  function h() {
+  function h(previous) {
     const w = E.benchAccess ?? E.bench,
       D = !I && w ? new KC(E, w) : void 0,
       { basics: G, gear: U, extras: a, kits: s } = Ja(E, D),
@@ -1584,15 +1577,6 @@ function ca(E, A, V, q, g, M, B) {
         output: 1,
       };
     Q = selected;
-    const p = !I && (!!l.kit || l.key === "split" || l.key === "ladder"),
-      R = l.kit
-        ? lC(E, l.kit, D)
-        : p
-          ? l.key === "split"
-            ? tq(E, RA, D)
-            : Math.floor(tq(E, jV, D) / Pq.ladder.cost)
-          : 1;
-    C = Math.min(Math.max(1, R), C);
     const j = o.querySelector(".benchBook")?.scrollTop ?? 0;
     o.replaceChildren();
     const T = document.createElement("div");
@@ -1602,7 +1586,6 @@ function ca(E, A, V, q, g, M, B) {
     if (!I) {
       const free = wA(T, "Free grid", () => {
         Q = undefined;
-        C = 1;
         h();
       });
       free.ariaPressed = String(!selected);
@@ -1638,8 +1621,7 @@ function ca(E, A, V, q, g, M, B) {
           (QA.className = u.ready ? "ready" : ""),
           QA.append(JB(u.icon ?? u.key), lA, F),
           (QA.onclick = () => {
-            (C = 1),
-              (i.textContent = ""),
+            (i.textContent = ""),
               (Q = u),
               h(),
               matchMedia("(max-width:640px)").matches &&
@@ -1686,7 +1668,7 @@ function ca(E, A, V, q, g, M, B) {
             : "Output") +
       "</small><strong>" +
       l.name +
-      (l.output * C > 1 ? " × " + l.output * C : "") +
+      (l.output > 1 ? " × " + l.output : "") +
       "</strong>"),
       P.append(JB(l.icon ?? (selected ? l.key : "bench")), H);
     const W = l.fitting
@@ -1696,119 +1678,46 @@ function ca(E, A, V, q, g, M, B) {
         : void 0;
     x.append(P, aM(l.flavor, l.effect, W));
     const m = document.createElement("div");
-    if (((m.className = "benchActions"), x.append(m), p && R > 1)) {
-      let y = function (n, d) {
-        const u = document.createElement("button");
-        (u.textContent = n),
-          (u.disabled = C === d || d < 1 || d > R),
-          (u.ariaLabel =
-            n === "−"
-              ? "One fewer batch"
-              : n === "+"
-                ? "One more batch"
-                : "Maximum batches"),
-          (u.onclick = () => {
-            (C = d), h();
-          }),
-          J.append(u);
-      };
-      const J = document.createElement("div");
-      (J.className = "benchCount"),
-        J.append(C === 1 ? "1 batch" : C + " batches"),
-        y("−", C - 1),
-        y("+", C + 1),
-        y("Max", R),
-        m.append(J);
-    }
+    m.className = "benchActions";
+    x.append(m);
     const c = document.createElement("button");
-    (c.className = "primary"), (c.disabled = !0);
-    const Z = l.output * C;
-    c.textContent =
-      l.locked ??
-      (l.ready
-        ? l.kit
-          ? "Make " + Z + " kit" + (Z > 1 ? "s" : "")
-          : l.rig || l.fitting
-            ? "Craft & install"
-            : l.key === "charcoal"
-              ? "Make 2 charcoal"
-              : l.key === "bed"
-                ? "Craft grow bed"
-                : l.key === "bench"
-                  ? "Craft folding bench"
-                  : l.key === "bucket"
-                    ? "Craft bucket"
-                    : l.key === "split"
-                      ? "Saw " + Z + " planks"
-                      : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
-        : "Missing materials");
-    const r = bD(E, selected, C, o, x, m, c, M, D, recipes, (match) => {
-      if (selected) {
-        if (
-          DI(l.key) &&
-          l.ready &&
-          !["bench", "bed", "charcoal"].includes(l.key)
-        )
-          c.textContent = "Craft";
+    c.className = "primary";
+    const r = bD(
+      E,
+      selected,
+      o,
+      x,
+      m,
+      c,
+      M,
+      D,
+      recipes,
+      (match, total) => {
+        const shown = match ?? l;
+        const count = total || shown.output;
+        H.querySelector("strong").textContent =
+          shown.name + (count > 1 ? " × " + count : "");
+        if (!selected)
+          P.firstChild.replaceWith(JB(match?.icon ?? match?.key ?? "bench"));
+      },
+      previous,
+    );
+    c.onclick = () => {
+      const result = r.craft();
+      if (!result) return;
+      const { recipe, total } = result;
+      const install = recipe.rig || recipe.fitting;
+      g(install ? "rig" : recipe.key === "split" ? "done" : "perfect");
+      V();
+      if (E.stage === "fold") {
+        q();
         return;
       }
-      H.querySelector("strong").textContent = match
-        ? match.name + " × " + match.output
-        : "Free grid";
-      P.firstChild.replaceWith(JB(match?.icon ?? match?.key ?? "bench"));
-      c.textContent =
-        match?.rig || match?.fitting ? "Craft & install" : "Craft";
-    });
-    c.onclick = () => {
-      const l = r.complete();
-      if (l) {
-        const Z = l.output * C;
-        if (DI(l.key) || ["split", "ladder", "bucket"].includes(l.key)) {
-          if (!E.craft(l.key, C, r.grid)) {
-            i.textContent =
-              l.key === "ladder"
-                ? "Make room for a 1 × 2 ladder stack."
-                : "Make room in your backpack.";
-            return;
-          }
-        } else if (l.kit) {
-          if (!gw(E, l.kit, C, r.grid)) {
-            i.textContent = "Make room in your backpack or craft fewer kits.";
-            return;
-          }
-        } else if (
-          !(l.rig
-            ? E.craftUpgrade(l.rig, r.grid)
-            : l.fitting && E.fit(l.fitting, r.grid))
-        )
-          return;
-        if (
-          (g(
-            l.rig || l.fitting ? "rig" : l.key === "split" ? "done" : "perfect",
-          ),
-          V(),
-          E.stage === "fold")
-        ) {
-          q();
-          return;
-        }
-        (i.textContent =
-          l.key === "charcoal"
-            ? "2 charcoal packed · Feed to the furnace"
-            : l.kit || DI(l.key) || l.key === "bucket"
-              ? l.name + " × " + Z + " packed · Equip from your backpack"
-              : l.rig || l.fitting
-                ? l.name + " installed"
-                : Z +
-                  " " +
-                  (l.key === "split"
-                    ? "planks"
-                    : "ladder kit" + (Z > 1 ? "s" : "")) +
-                  " made"),
-          (I || l.rig || l.fitting) && (Q = void 0),
-          (C = 1),
-          h();
-      }
+      i.textContent = install
+        ? recipe.name + " installed"
+        : recipe.name + " × " + total + " packed";
+      if (I || install) Q = undefined;
+      h(result);
     };
     m.append(c), (T.scrollTop = j);
   }

@@ -35,10 +35,10 @@ with sync_playwright() as pw:
     def put(name,n):
         if item(name).get_attribute('aria-pressed')!='true':
             item(name).click()
-        cell(n).click()
+        cell(n).click(modifiers=["Shift"])
     def button(name):
         return page.get_by_role('button',name=name,exact=True)
-    craft=button("Craft")
+    craft=page.locator(".benchActions .primary")
     hint=page.locator('.patternHint')
     key('e')
     expect(page.locator('.pattern button')).to_have_count(12)
@@ -51,7 +51,9 @@ with sync_playwright() as pw:
     craft.click()
     assert totals()[:2]==[5,1],totals()
     put("Copper",6)
+    page.keyboard.down("Shift")
     item("Glass").drag_to(cell(7))
+    page.keyboard.up("Shift")
     expect(hint).to_contain_text("tube")
     craft.click()
     put("Copper",2)
@@ -104,13 +106,14 @@ with sync_playwright() as pw:
     page.evaluate('shape100.lesson()')
     key('e')
     expect(page.locator('[data-pattern]')).to_have_count(1)
-    put("Wood",4)
+    item("Wood").click()
+    cell(4).click()
     expect(page.locator('[data-pattern]')).to_contain_text("3/4")
     put("Wood",4)
-    button("Saw 12 planks").click()
+    button("Craft ×12").click()
     for n in [1,2,5,6,9,10]:
         put("Planks",n)
-    button("Make 6 ladder kits").click()
+    button("Craft ×6").click()
     assert page.evaluate('shape100.result()')==['fold',0,6,6]
     assert not errors,errors
     browser.close()

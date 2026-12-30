@@ -909,9 +909,6 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .benchMaterial canvas{width:24px;height:24px}
 .benchActions{margin-top:auto;padding-top:12px}
 #shelves .benchActions .primary{width:100%;height:44px;font-size:15px}
-.benchCount{display:flex;align-items:center;gap:5px;color:#a8bed2;margin-bottom:12px}
-#shelves .benchCount button{height:34px;min-width:35px;padding:0 10px}
-.benchCount button:first-child{margin-left:auto}
 @media(max-width:640px){#counter[data-screen=bench] #shelves{padding:12px}
 .benchLayout{grid-template-columns:100%;gap:12px}
 .benchGrid{margin-bottom:9px}
@@ -1188,3 +1185,4 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
   #counter[data-screen=map] #eyebrow{display:none}
 }
 #shelves .pattern button.emptySocket{background:#0b1a29;border:1px solid #26415a;margin:1px}#shelves .pattern button.emptySocket:hover{border-color:#87dbce;background:#173137}
+#shelves .cargoBoard .cargoPiece.crafted{outline:2px solid #86ffcd;outline-offset:-3px;background-color:#19473e}

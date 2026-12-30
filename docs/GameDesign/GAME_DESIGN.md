@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.102 · Craft from Stacks
+
+**Placement** · Drag a stack or select it and click a position in the field or bench grid. Right-click while holding or selecting a stack to place one unit, including on an occupied position with the same item and orientation. Shift-drag places one. Right-click an unheld inventory stack to split it. R rotates. Select a guide or use the free grid. The batch picker is retired.
+
+**Output** · Match relative positions and oriented items first. Divide the quantity at each position by its requirement for one set and round down. The smallest result determines the number of complete sets. The Craft ×N button shows the total number of items produced. Bea’s lesson, rig upgrades and Verksta fittings accept one set per operation. Three copper ore in one position yield nine ladder kits. A horizontal row of 4, 2 and 3 planks makes eight shelves and leaves 2, 0 and 1 in place. Refill to two each to make eight more.
+
+**Inventory safety** · The capacity check includes leftover ingredients, stack merges, rotations and the entire output. If it fails, nothing is spent. The backpack highlights stacks that receive output. Click a placed stack with no item selected to undo. Reset, changing recipes or closing returns outstanding ingredients. The .101 save format and supplies slot remain unchanged. Reloading puts reserved ingredients back in their inventories.
+
+**Reconstruction choices** · The original .102 executable is unavailable. Each position uses the item’s inventory stack limit. When several stacks feed one position, the oldest contribution there is spent first. Remainders keep their source inventory and prefer their previous position. Shift-click also places one. Output highlights last until the inventory is redrawn. Water filters remain as in .101. The later drinking-water recipe and empty-container return are outside this release.
+
+**Verification** · `tests/stacks102.py` checks the shelf example, refill, undo, highlighting, save round trips, field crafting, two buckets in one operation, split stacks, rejection when the full output cannot fit and mixed warehouse stock. The earlier tests cover the original shapes, one-unit placements, the greenhouse lesson, rig installation, stack continuation and the 24/24 copper-rungs case.
+
 ## Restored v0.0.101 · Backpack Shortcuts and Supplies
 
 **Shortcuts** · After Bea’s lesson Tab cycles from play to backpack to field crafting and back to play. Holding Tab skips no steps. During the lesson Tab closes the backpack directly. Escape dismisses the active menu. If carrying cargo, Escape cancels the drag first and Tab cancels and closes the pack. The generic underground checkpoint reminder is gone. Selecting Checkpoint shows how to place a kit or prompts you to make one.
@@ -373,7 +385,7 @@ Right-click an unheld stack to split it. While carrying a stack, right-click pla
 
 - [x] Reproduce the 24/24 Copper rungs report with 4 copper in one cell. Spending 1 leaves 3 in that cell. If no kit fits, preserve the materials and explain the blockage.
 - [x] Repeat with a freed 1 × 2 strip and with an existing kit stack. Check output totals.
-- [ ] Check undo behavior after a partial run with later batch crafting.
+- [x] Check undo behavior after a partial run with later batch crafting.
 - [x] Fill a pattern from 2 storage sources, exhaust one stack, then cancel. Recover every unused item once.
 
 ### 04B · Recipe reference and item use

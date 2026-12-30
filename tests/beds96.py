@@ -94,12 +94,13 @@ with sync_playwright() as pw:
     page.locator('.benchBook strong').filter(has_text='Grow bed').click()
     state = lambda: page.evaluate('test96.state()')
     assert state()[1:5] == [0,2,2,24]
-    craft = page.get_by_text('Craft grow bed',exact=True)
+    craft = page.locator('.benchActions .primary')
     for count in (1,2):
         for i,name in enumerate(['Tomato seeds','Planks','Scrap','Planks']):
             expect(craft).to_be_disabled()
-            page.locator(f'.benchSources [data-item="{name}"]').first.click()
-            page.locator(f'[data-pattern="{i}"]').click()
+            source = page.locator(f'.benchSources [data-item="{name}"]').first
+            if source.get_attribute("aria-pressed")!="true": source.click()
+            page.locator(f'[data-pattern="{i}"]').click(modifiers=["Shift"])
         craft.click()
         assert state()[1:5] == [count,2-count,2-count,24-2*count]
     key('Escape')

@@ -59,8 +59,9 @@ with sync_playwright() as pw:
     result,styles=run(browser,built,save)
     # Guard the baseline CSS outside the restored inventory rules.
     for rule in set(css).difference(styles):
-        assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel')), rule[:150]
+        assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel', '.benchCount')), rule[:150]
     assert any('.questLog' in rule for rule in styles)
+    assert not any('.benchCount' in rule for rule in styles)
     # Coal tiles are unknown to the evidence build. Verify both native round trips.
     run(browser,original,save)
     run(browser,built,result)

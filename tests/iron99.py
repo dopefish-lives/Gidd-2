@@ -46,8 +46,8 @@ with sync_playwright() as pw:
         page.get_by_text('Field crafting',exact=True).click()
         page.locator('[data-recipe=rungs]').click()
         page.locator('.benchSources [data-item=Copper]').first.click()
-        page.locator('[data-pattern="0"]').click()
-        craft=page.get_by_role('button',name='Craft',exact=True)
+        page.locator('[data-pattern="0"]').click(modifiers=["Shift"])
+        craft=page.get_by_role('button',name='Craft ×3',exact=True)
         if mode=='blocked':
             expect(craft).to_be_disabled()
             expect(page.locator('.patternHint')).to_contain_text('1 × 2')

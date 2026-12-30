@@ -2544,8 +2544,8 @@ class NA extends ti {
   craft(A, V = 1, q) {
     if (A === "split") return this.sawWood(V, q);
     if (!Number.isSafeInteger(V) || V < 1 || this.craftError(A, q)) return !1;
-    if (DI(A)) return V === 1 && Cw(this, A, q);
-    if (A === "bucket") return V === 1 && fE(this, [[VA, 3]], q, mV, 1);
+    if (DI(A)) return Cw(this, A, q, V);
+    if (A === "bucket") return fE(this, [[VA, 3 * V]], q, mV, V);
     const g = this.stage === "assemble";
     return (g && V !== 1) ||
       !fE(this, [[jV, Pq.ladder.cost * V]], q, _V, Pq.ladder.output * V)

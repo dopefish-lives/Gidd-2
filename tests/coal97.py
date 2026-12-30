@@ -45,8 +45,8 @@ with sync_playwright() as pw:
     expect(wood).to_have_attribute('aria-description',re.compile('3 × 1'))
     for i in range(2):
         if wood.get_attribute("aria-pressed")!="true": wood.click()
-        page.locator(f'[data-pattern="{i}"]').click()
-    page.get_by_text('Make 2 charcoal',exact=True).click()
+        page.locator(f'[data-pattern="{i}"]').click(modifiers=["Shift"])
+    page.get_by_text('Craft ×2',exact=True).click()
     assert state()==[1,3,3,2,3],state()
     key('Escape')
     old_size=page.evaluate('coalTest.legacy()')

@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         page.mouse.up(button='right')
     page.mouse.up()
     expect(page.locator(".patternHint")).to_contain_text("Wooden shelf × 4")
-    page.get_by_role('button',name='Craft',exact=True).click()
+    page.get_by_role('button',name='Craft ×4',exact=True).click()
     key('Escape')
     assert totals()==[400,80,20,1,4],totals()
     page.evaluate('supplies101.lesson()')
@@ -74,5 +74,5 @@ with sync_playwright() as pw:
     expect(counter).to_be_hidden()
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
+
 print('Tab cycle, caps, supply continuation, shelf recipe, checkpoint hints and greenhouse floor OK')

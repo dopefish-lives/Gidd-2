@@ -152,7 +152,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
   function T() {
     (j = !j), (wq.textContent = ""), P(), (_.scrollTop = 0);
   }
-  function openField(key) {
+  function openField(key, previous) {
     const recipes = fieldRecipes(E);
     const guide = recipes.find((recipe) => recipe.key === key);
     _.replaceChildren();
@@ -171,12 +171,16 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
       actions,
       "Craft",
       () => {
-        const recipe = pattern.complete();
-        if (!recipe) return;
-        if (!E.craft(recipe.key, 1, pattern.grid))
-          return K("Make room in your backpack.");
+        const result = pattern.craft();
+        if (!result) return;
         B("perfect");
-        K($(recipe.result).name + " × " + recipe.output + " added to backpack");
+        V();
+        openField(key, result);
+        wq.textContent =
+          $(result.recipe.result).name +
+          " × " +
+          result.total +
+          " added to backpack";
       },
       true,
       true,
@@ -184,7 +188,6 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
     const pattern = bD(
       E,
       guide,
-      1,
       layout,
       section,
       actions,
@@ -195,6 +198,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
       (match) => {
         title.textContent = guide?.name ?? match?.name ?? "Field crafting";
       },
+      previous,
     );
     if (guide) wA(actions, "Free grid", () => openField());
     wA(actions, "Back to recipes", P);
