@@ -45,4 +45,5 @@ assert b'window.room104' not in built
 assert b'window.bell105' not in built
 assert b'window.rations106' not in built
 assert b'window.drowned107' not in built
+assert b'window.silver108' not in built
 print('Originals, exact reassembly, assets, ledgers and development build OK')

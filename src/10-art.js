@@ -1250,6 +1250,15 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === SILVER) {
+        if (U) aw(E, U, w, D, OA, G);
+        else E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
+        E.save();
+        E.translate(w, D);
+        silverArt(E, h);
+        E.restore();
+        continue;
+      }
       if (h === IRON || h === DENSE_IRON) {
         E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
         E.save();
@@ -2731,6 +2740,7 @@ function drawIron(ctx, dense = false) {
   }
 }
 function CB(E, A, V = 16) {
+  if ([SILVER, CONTACTS, SENSOR].includes(A)) return silverArt(E, A);
   if (A === IRON) {
     drawIron(E);
     return true;
@@ -2862,7 +2872,25 @@ function aq(E, A) {
   }
   const h = ["#374055", "#63748b", "#92a9ba", "#d1e8ed", "#ffffff"],
     w = ["#773522", "#b85127", "#ee8040", "#ffb96a", "#ffe8a6"];
-  if ([IRON, COAL, CHARCOAL, dq, Kq, eq, _V, vV, lV, mV, RV, fq].includes(E))
+  if (
+    [
+      SILVER,
+      CONTACTS,
+      SENSOR,
+      IRON,
+      COAL,
+      CHARCOAL,
+      dq,
+      Kq,
+      eq,
+      _V,
+      vV,
+      lV,
+      mV,
+      RV,
+      fq,
+    ].includes(E)
+  )
     B.translate(2, 2), CB(B, E, M - 4);
   else if (E === jV) B.translate(2, 2), yo(B);
   else if (E === RA) {
@@ -3344,6 +3372,19 @@ const pC = {
     "The last mouthful still crunches.",
     "Equip and left-click to recover up to " + drinkHP + " HP.",
   ],
+  silver: [
+    SILVER,
+    "Silver",
+    "The company prefers it in small change.",
+    "Mine with copper. Smelt and press 2 silver with 1 fuel for contacts.",
+  ],
+  "silver contacts": [
+    CONTACTS,
+    "Silver contacts",
+    "For internal communication only.",
+    "Place between two scrap at the bench for a vibration sensor.",
+  ],
+  sensor: [SENSOR, OM.sensor.name, OM.sensor.flavor, OM.sensor.effect],
   sounding: [
     eq,
     "Seismic charge",

@@ -21,5 +21,6 @@ test: check
 	python3 tests/bell105.py
 	python3 tests/rations106.py
 	python3 tests/drowned107.py
+	python3 tests/silver108.py
 backup: test
 	bash tools/backup.sh

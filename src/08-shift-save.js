@@ -942,6 +942,7 @@ class NA extends ti {
           !this.works.built &&
           V.push("workshop"),
         this.network && V.push("checkpoint"),
+        this.amount(SENSOR) && V.push("sensor"),
         this.amount(eq) && V.push("sounding"),
         this.amount(Aq) && V.push("tomato"),
         this.amount(Kq) && V.push("drink"),
@@ -1112,6 +1113,34 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static silverStart() {
+    const game = NA.connected(6);
+    game.skipIntro();
+    game.copperDrill =
+      game.niaCalled =
+      game.career.metNia =
+      game.career.metMos =
+        true;
+    game.works.installStarterLine();
+    game.collected.clear();
+    for (const [id, n] of [
+      [SENSOR, 1],
+      [VA, 2],
+      [COAL, 1],
+      [_V, 12],
+      [Kq, 4],
+    ])
+      game.collected.add(id, n);
+    game.hotbar[6] = "sensor";
+    game.hotbar[7] = "drink";
+    game.tool = "hand";
+    const y = game.tiles.findIndex((row) => row.includes(SILVER)),
+      x = game.tiles[y].indexOf(SILVER);
+    game.network.stops.push({ x: x - 1, y, name: "Silver workings" });
+    game.arrive((x + 0.5) * Y, y);
+    game.beginOuting();
+    return game;
+  }
   static drownedStart(seed = 6) {
     const game = NA.connected(seed);
     game.skipIntro();
@@ -2186,7 +2215,7 @@ class NA extends ti {
     const q = super.blockAt(A, V);
     if (this.solo || this.stage !== "done") return q;
     const g = this.tile(A, V);
-    if (g === IRON || g === DENSE_IRON) return q;
+    if (g === SILVER || g === IRON || g === DENSE_IRON) return q;
     return g === OA ||
       g === IV ||
       g === ng ||
@@ -2209,6 +2238,8 @@ class NA extends ti {
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
       if (this.tile(A, V) === DENSE_IRON)
         this.bitWarning = "Dense iron · Requires a steel drill bit.";
+      else if (this.tile(A, V) === SILVER)
+        this.bitWarning = "Silver · Requires a copper drill.";
       else if (this.tile(A, V) === IRON)
         this.bitWarning = "Iron · Requires a copper drill.";
       else this.needsCopper = true;
@@ -3511,7 +3542,15 @@ class NA extends ti {
         !g.amount(Wq[s]) &&
         (s = "hand"),
       g.stage === "done" &&
-        ["bench", "bucket", "bed", "sounding", "tomato", "drink"].includes(s) &&
+        [
+          "bench",
+          "bucket",
+          "bed",
+          "sensor",
+          "sounding",
+          "tomato",
+          "drink",
+        ].includes(s) &&
         !g.tools.includes(s) &&
         (s = "hand"),
       !g.tools.includes(s))
@@ -3597,6 +3636,7 @@ class NA extends ti {
       restoreGallery(g, q.network?.gallery),
       restoreRoofs(g, q.network?.roofs),
       restoreDrowned(g, q.network?.drowned),
+      restoreSilver(g, q.network?.silverSeams),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

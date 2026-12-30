@@ -76,6 +76,18 @@ const OM = {
       "A lift call button with a very long wire.",
       "Makes 1 reusable checkpoint for the town lift.",
     ),
+    sensor: OE(
+      "Vibration sensor",
+      SENSOR,
+      [
+        [VA, 2],
+        [CONTACTS, 1],
+      ],
+      1,
+      SENSOR,
+      "Picks up everything except calls for help.",
+      "Equip and left-click underground for a bearing. More bars mean closer. Reusable.",
+    ),
     sounding: OE(
       "Seismic charge",
       eq,
@@ -137,7 +149,7 @@ function* HQ(E) {
 }
 function So(E, A, V) {
   if (E.stage !== "done") return "Finish Bea’s job first";
-  if ((A === "bed" || A === "charcoal") && !E.atBench)
+  if ((A === "bed" || A === "charcoal" || A === "sensor") && !E.atBench)
     return "Use the crafting bench";
   const q = OM[A];
   if (q.result === vV && !E.network) return "No checkpoint network";

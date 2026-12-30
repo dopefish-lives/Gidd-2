@@ -824,6 +824,7 @@ function Ra(E, A) {
     case "ladder":
       for (let g = 0; g < 3; g++) for (const M of [1, 2]) q(0, M, g, !1, 1);
       break;
+    case "sensor":
     case "sounding":
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
@@ -1527,6 +1528,7 @@ function Ja(E, A) {
     for (const key of [
       "bed",
       "charcoal",
+      "sensor",
       ...fieldRecipes(E, A)
         .map((r) => r.key)
         .filter((k) => k !== "bench"),

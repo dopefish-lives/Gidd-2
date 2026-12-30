@@ -344,6 +344,7 @@ class GM {
         this.gallery = placeGallery(A, V, this);
         this.roofs = placeRoofs(A, V, this);
         this.drowned = placeDrowned(A, V, this);
+        addSilver(A, V, this);
       }
     }
   }
@@ -426,6 +427,7 @@ class GM {
     return {
       shafts: this.shafts,
       ironSeams: true,
+      silverSeams: true,
       drowned: this.drowned,
       gallery: this.gallery,
       roofs: this.roofs,

@@ -41,6 +41,11 @@ with sync_playwright() as pw:
         current["items"].remove(dict(name=name,id=uid,w=1,h=1,price=0,stack=12))
         assert current["construction"].pop(name.lower())["output"]==count
     assert current["terrain"].pop("66")["name"]=="Pressure hatch"
+    current["items"].remove(dict(name="Silver",id=67,w=1,h=1,price=23,stack=3,tag="ore",product=68,count=2))
+    current["items"].remove(dict(name="Silver contacts",id=68,w=1,h=1,price=56,stack=4))
+    current["items"].remove(dict(name="Vibration sensor",id=69,w=1,h=1,price=0,stack=1))
+    sensor=current["supplies"].pop("sensor")
+    assert sensor["parts"]==[[13,2],[68,1]] and (sensor["result"],sensor["output"])==(69,1)
     charge=current['supplies']['sounding']
     assert charge['effect']=='Equip and left-click underground to map tunnels and reveal deposits within 12 m. Leaves blocks intact.'
     charge['effect']=baseline['supplies']['sounding']['effect']

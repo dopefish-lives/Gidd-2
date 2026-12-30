@@ -59,7 +59,8 @@ const xB = f("saga"),
   roofKey = previousShiftKey + "-roof",
   bellstoneKey = previousShiftKey + "-bellstone",
   rationsKey = previousShiftKey + "-rations",
-  Ei = previousShiftKey + "-drowned";
+  drownedKey = previousShiftKey + "-drowned",
+  Ei = previousShiftKey + "-silver";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -68,6 +69,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(drownedKey) ??
     localStorage.getItem(rationsKey) ??
     localStorage.getItem(bellstoneKey) ??
     localStorage.getItem(roofKey) ??
@@ -792,6 +794,12 @@ MA.canvas.onpointerdown = (E) => {
     return SA(
       (food ? "Tomato" : "Drinking water") + " · +" + (k.hp - before) + " HP",
     );
+  }
+  if (k.tool === "sensor") {
+    SA(readSensor(k));
+    YB = 4;
+    if (k.depth && k.amount(SENSOR)) hA.sounding();
+    return;
   }
   if (k.tool === "sounding") {
     const error = Iw(

@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Silver", "group"),
+        z(
+          "Replace this shift above a silver seam with a copper drill and a vibration sensor in slot 7.",
+          "fine",
+        ),
+        wA(_, "Start at the silver seam", () => {
+          EA.close();
+          M(NA.silverStart());
+        }),
         z("Playtest start · Drowned Works", "group"),
         z(
           "Replace this shift at Pump 04 with a steel drill, pump, pipes, valves and drinks. Drain to 75% to release the service hatch.",

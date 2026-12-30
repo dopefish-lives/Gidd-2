@@ -51,5 +51,4 @@ with sync_playwright() as pw:
     print('Tank depths',page.evaluate('drowned107.verify()'))
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Pressure, buckets, cuts, bench gating, plumbing, valve and reload OK')

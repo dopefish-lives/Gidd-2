@@ -3,6 +3,24 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.108 · Silver and the Vibration Sensor
+
+**Mining and production** · Glass Hollow contains two seams of two or three silver ore at 480–599 m. A copper bit meets the minimum penetration of 10. Each block has 9 HP and drops one ore. The furnace and press turn two silver and one fuel into one pack of silver contacts. Silver stacks to three and sells for 23 ¤ per ore. Contacts occupy one cell, stack to four and sell for 56 ¤ per pack. These values follow the material tables and later drill reference.
+
+**Sensor** · At a folding bench lay scrap, silver contacts and scrap in one row. Equip the reusable vibration sensor and left-click underground. Each reading shows a direction, signal strength and site name. It consumes no charge and reveals no tiles. Outside 240 m the sensor reports no signal.
+
+| Distance to nearest active site | Bars |
+|---|---|
+| Up to 32 m | 3 |
+| Over 32 m through 96 m | 2 |
+| Over 96 m through 240 m | 1 |
+
+**Reconstruction choices** · The sensor uses straight-line distance from the miner’s foot cell and eight compass directions. It selects the nearest live target, including undiscovered sites. A LIVE-A facility goes quiet when both lockers are empty. The Second Drill goes quiet when the bank opens, and Pump 04 when the pressure hatch opens. The chosen anchors are the facility centre, the near edge of the bank and the cistern floor, each one cell above ground. The nearest-site rule, anchors, display, artwork and bench requirement are inferred. Dispatch Yard and later targets remain in their own releases.
+
+**World and save continuity** · One vein per half of Glass Hollow favours exposed ledges and avoids Pump 04. A separate seed sequence preserves existing terrain rolls. The silver slot reads .107 first. Migration skips explored or altered cells and leaves a vein out if no safe site remains. Mined ore stays gone after reload.
+
+**Practice and checks** · The reconstructed seed 6 start puts the miner above three silver at 480 m with a copper drill, fuel, two scrap, a checkpoint and a working starter line. Slot 7 points southwest to Pump 04 with two bars. The second seam is at 577 m. `tests/silver108.py` and `tests/silver108.js` cover seven seeds, migration, drill requirements, production across a reload, crafting, repeated readings, range boundaries and target retirement.
+
 ## Restored v0.0.107 · Drowned Works
 
 **LIVE-B Pump 04** · Follow the cyan arrows on the water main east through Glass Hollow. A pressure gauge overlooks the flooded tank. Jump across the upper platforms to mine gold and azurite or release the two-block service hatch on the right. Carry water to the empty basin, cut through the floor into the channel below or pump water out. The hatch stays open once released, even if the tank refills.
@@ -791,7 +809,7 @@ Follow a water main in Glass Hollow to the flooded cistern and its pressure gaug
 In Glass Hollow at 480–599 m, 2 silver seams have 2–3 ore apiece. Smelt and press contacts. Craft a reusable vibration sensor with scrap, contacts, and scrap in one row. Equip and left-click underground. Bearing strength is 1 bar within 240 m, 2 within 96 m, and 3 within 32 m. Signals include facilities, the sealed gallery, Pump 04, Dispatch Yard, and later hoists and cores.
 
 - [ ] Brace the marked span and cut beside it. Repeat without the brace. Compare rubble, warning, and recovery.
-- [ ] Approach a live target at each sensor boundary and check whether it retires after completion.
+- [x] Approach a live target at each sensor boundary and check whether it retires after completion.
 
 ### 07D · Surveys and Dispatch Yard
 
