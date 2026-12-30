@@ -56,7 +56,8 @@ const xB = f("saga"),
   ironShiftKey = previousShiftKey + "-iron",
   suppliesKey = previousShiftKey + "-supplies",
   galleryKey = previousShiftKey + "-gallery",
-  Ei = previousShiftKey + "-roof";
+  roofKey = previousShiftKey + "-roof",
+  Ei = previousShiftKey + "-bellstone";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -65,6 +66,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(roofKey) ??
     localStorage.getItem(galleryKey) ??
     localStorage.getItem(suppliesKey) ??
     localStorage.getItem(ironShiftKey) ??
@@ -277,7 +279,7 @@ function QK(E) {
     g = AE(k, V);
   if (
     E ||
-    !UC(k) ||
+    (!q.room && !UC(k)) ||
     k.scene ||
     !g ||
     g.room !== q.room ||
@@ -304,7 +306,8 @@ function QK(E) {
       dir: k.facing,
       upwards: !1,
     }),
-    A.hits >= 3 && ((MA.recycling = void 0), hq(V, !1, !0));
+    A.hits >= (q.room ? 15 : 3) &&
+      ((MA.recycling = void 0), hq(V, !1, !0, true));
 }
 function $Q(E) {
   SA(""), Vq(), cV.stop(), (MA.moment = { kind: E, time: 0 }), yA(), gV();
@@ -327,37 +330,15 @@ function Ci() {
     rE(sC(k)),
     yA();
 }
-let hiddenGuide,
-  lastGuide,
-  guideStart = 0;
-function guideRoom() {
-  const r = k.network?.gallery;
-  return r &&
-    k.stage === "done" &&
-    !k.inMine &&
-    !k.atStop &&
-    Math.abs(k.y / Y - r.y) < 3 &&
-    Math.abs(k.x / Y - r.x - bankLeft) < 4 &&
-    !r.opened
-    ? r
-    : null;
-}
 function updateGuide() {
-  const r = guideRoom(),
-    pet = animalNear(k) && k.network.gallery.quest !== "none";
-  if (r !== lastGuide) {
-    lastGuide = r;
-    guideStart = performance.now();
-  }
+  const pet = animalNear(k) && k.network.gallery.quest !== "none";
   const roof = k.network?.roofs.find(
     (p) =>
       !p.fallen && Math.abs(k.x / Y - p.x) < 6 && Math.abs(k.y / Y - p.y) < 4,
   );
-  f("drillGuide").hidden =
-    !(pet || roof || (r && r !== hiddenGuide)) || zA || EA.open;
+  f("drillGuide").hidden = !(pet || roof) || zA || EA.open;
   if (f("drillGuide").hidden) return;
-  let title = "THE SECOND DRILL",
-    detail;
+  let title, detail;
   if (pet) {
     title = "ROOM FOR TWO";
     detail =
@@ -374,20 +355,7 @@ function updateGuide() {
       : braced(k, roof)
         ? "Span supported"
         : "Fit a brace beside the pillar";
-  } else if (r.phase === "idle") {
-    title += "  ·  E replay  /  Q hide";
-    detail = [
-      "Drill the bank",
-      "Release · Listen for two knocks",
-      "Drill again",
-    ][Math.floor(((performance.now() - guideStart) / 1550) % 3)];
-  } else
-    detail =
-      r.phase === "listen"
-        ? r.ticks <= 68
-          ? "Release · Listen for two knocks"
-          : "Two knocks · Drill again"
-        : "Stand clear";
+  }
   kV("guideTitle", title);
   kV("guideStep", detail);
 }
@@ -624,7 +592,9 @@ function ug() {
       (k.tool === "remove" || Eq("ShiftLeft") || Eq("ShiftRight")))
   );
 }
-function hq(E, A = !1, V = ug()) {
+function hq(E, A = !1, V = ug(), finished = false) {
+  if (V && !finished && AE(k, E ?? k.removeTarget() ?? {})?.room)
+    return SA("Hold on the room to recycle.");
   if (zA || MA.moment || k.scene) return;
   if (V || (k.stage === "done" && k.tool === "platform")) {
     const B = V ? (E ?? k.removeTarget()) : void 0,
@@ -762,6 +732,15 @@ MA.canvas.onpointerdown = (E) => {
   const A = MA.cell(E.clientX, E.clientY);
   MA.recycling = void 0;
   const V = AE(k, A);
+  if (V?.room && (E.button === 2 || ug() || UC(k))) {
+    E.preventDefault();
+    const why = HB(V);
+    if (why) return SA(why);
+    if (!hC(k, A)) return SA("Move within 5 blocks to recycle.");
+    MA.canvas.setPointerCapture(E.pointerId);
+    MA.recycling = { target: V, cell: A, pointer: E.pointerId, hits: 0 };
+    return;
+  }
   if (E.button === 2 || (E.shiftKey && V)) {
     E.preventDefault(),
       (V || k.stage === "done" || k.stage === "fold") && hq(A, !1, !0);
@@ -772,6 +751,19 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
+  if (k.tool === "sounding") {
+    const error = Iw(
+      k,
+      k.collected.items.findIndex((p) => p.id === eq),
+    );
+    if (error) return SA(error);
+    if (!k.amount(eq)) k.tool = "hand";
+    MA.sounding(k);
+    hA.sounding();
+    yA();
+    gV();
+    return SA("Survey complete · " + fB + " m · G for map");
+  }
   if (k.tool === "hand") {
     if (animalAt(k, A.x, A.y) && interactAnimal()) return;
     const result = k.harvest(A);
@@ -1043,19 +1035,6 @@ window.addEventListener("keydown", (E) => {
         if (!EA.open) bA("pack");
         else if (field && k.stage === "done") field.click();
         else EA.close();
-        return;
-      }
-      if (
-        !EA.open &&
-        !zA &&
-        !k.scene &&
-        !E.repeat &&
-        guideRoom()?.phase === "idle" &&
-        ["KeyE", "KeyQ"].includes(E.code)
-      ) {
-        E.preventDefault();
-        hiddenGuide = E.code === "KeyQ" ? guideRoom() : undefined;
-        guideStart = performance.now();
         return;
       }
       if (EA.open && E.code === "KeyM" && !E.repeat) {
@@ -1422,6 +1401,7 @@ function qC(E) {
         yA();
       }
       if (
+        !room?.bell &&
         room?.phase === "listen" &&
         room.ticks === 68 &&
         k.events.some((e) => e.type === "knock")

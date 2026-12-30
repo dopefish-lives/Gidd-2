@@ -1,12 +1,24 @@
 // Test hooks are appended only to offline responses.
 window.gallery103 = {
-  practice: () => NA.secondDrillStart().serialize(),
+  // Preserve the actual two-burst regression on a pre-Bellstone gallery.
+  practice() {
+    const s = NA.secondDrillStart(),
+      r = s.network.gallery;
+    delete r.bell;
+    delete r.taps;
+    delete r.gap;
+    for (let i = 8; i < 16; i++)
+      for (let j = 1; j <= 6; j++)
+        if (s.tile(r.x + i, r.y - j) === BELLSTONE)
+          s.tiles[r.y - j][r.x + i] = OA;
+    return s.serialize();
+  },
   state: () => k.network.gallery,
   verify() {
     const check = (ok, message) => {
       if (!ok) throw Error(message);
     };
-    const start = NA.secondDrillStart();
+    const start = NA.restore(this.practice());
     const { x, y } = start.network.gallery;
     check(
       start.zone === "ridge" &&
@@ -142,8 +154,8 @@ window.gallery103 = {
       const { x, y } = s.network.gallery;
       if (Bw(x + 21) !== "ridge" || y < t + 458 || y > t + 599)
         throw Error("wrong zone");
-      for (let i = x; i < x + 22; i++)
-        for (let j = y - 6; j <= y + 1; j++)
+      for (let i = x - 5; i <= x + 24; i++)
+        for (let j = y - 8; j <= y + 2; j++)
           if (s.water.at(i, j) || s.network.facilities.room(i, j))
             throw Error("wet or occupied");
       return y - t;

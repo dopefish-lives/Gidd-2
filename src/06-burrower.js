@@ -6,7 +6,7 @@ function placeGallery(tiles, water, network, shift) {
   const seed = network.seed;
   const roll = LA(seed ^ 0x103);
   const start = seed === 6 ? 2 : roll(142);
-  const width = so - 28;
+  const width = so - 36;
   const offset = roll(width);
   const leads = new Set(
     network.facilities.rooms.flatMap((room) =>
@@ -16,12 +16,20 @@ function placeGallery(tiles, water, network, shift) {
   for (let row = 0; row < 142; row++) {
     const y = t + 458 + ((start + row) % 142);
     site: for (let column = 0; column < width; column++) {
-      const x = 3 + ((column + offset) % width);
-      for (let j = y - 7; j <= y + 2; j++)
-        for (let i = x - 1; i <= x + 22; i++) {
+      const x = 8 + ((column + offset) % width);
+      for (let j = y - 9; j <= y + 3; j++)
+        for (let i = x - 6; i <= x + 25; i++) {
           const id = tiles[j][i];
           if (
-            (id !== OA && id !== IV && id !== 0) ||
+            (i >= x - 5 &&
+              i <= x + 24 &&
+              j >= y - 8 &&
+              j <= y + 2 &&
+              id !== OA &&
+              id !== IV &&
+              id !== PV &&
+              id !== Bq &&
+              id !== 0) ||
             water.at(i, j) ||
             network.facilities.room(i, j) ||
             leads.has(j * CV + i)
@@ -30,8 +38,8 @@ function placeGallery(tiles, water, network, shift) {
         }
       // Never move a visited room to another location during migration.
       if (shift) {
-        for (let j = y - 7; j <= y + 2; j++)
-          for (let i = x - 1; i <= x + 22; i++) {
+        for (let j = y - 9; j <= y + 3; j++)
+          for (let i = x - 6; i <= x + 25; i++) {
             const index = j * shift.cols + i;
             if (
               shift.tile(i, j) !== tiles[j][i] ||
@@ -51,13 +59,22 @@ function placeGallery(tiles, water, network, shift) {
           }
       }
       const map = shift?.tiles ?? tiles;
-      for (let dy = -6; dy <= 1; dy++)
-        for (let dx = 0; dx < 22; dx++) {
-          const rim = dy === -6 || dy >= 0 || dx === 0 || dx === 21;
+      // A low western throat gives access from the mine and a reachable ceiling.
+      for (let dy = -8; dy <= 2; dy++)
+        for (let dx = -5; dx <= 24; dx++) {
+          const rim = dy === -8 || dy === 2 || dx === 24 || dx === -5;
           const bank = dx >= bankLeft && dx < denColumn;
-          map[y + dy][x + dx] = rim || bank ? OA : 0;
+          const throat = dx <= 0 && dy < -2;
+          const entrance = dx === -5 && (dy === -2 || dy === -1);
+          map[y + dy][x + dx] = entrance
+            ? 0
+            : rim || bank || throat || (dy === 0 && dx < bankLeft)
+              ? BELLSTONE
+              : dy >= 0
+                ? OA
+                : 0;
         }
-      for (const dx of [2, 3, 6, 16, 19, 20]) map[y - 6][x + dx] = CE;
+      for (const dx of [2, 3, 6, 16, 19, 20]) map[y - 7][x + dx] = CE;
       for (const dx of [1, 2, 7, 18, 19]) map[y + 1][x + dx] = CE;
       for (const [dx, dy] of [
         [10, -1],
@@ -72,6 +89,9 @@ function placeGallery(tiles, water, network, shift) {
         map[y + dy][x + dx] = IRON;
       map[y + 1][x + 17] = map[y + 1][x + 19] = HA;
       return {
+        bell: true,
+        taps: 0,
+        gap: 0,
         width: 8,
         floor: y,
         fall: 0,
@@ -81,7 +101,7 @@ function placeGallery(tiles, water, network, shift) {
         phase: "idle",
         ticks: 0,
         steps: 0,
-        released: false,
+        released: true,
         opened: false,
       };
     }
@@ -101,6 +121,9 @@ function restoreGallery(game, saved) {
   if (saved === null) return;
   const { x, y, phase, ticks, steps, released, opened } = saved;
   const {
+    bell = false,
+    taps = 0,
+    gap = 0,
     width = 6,
     floor = y,
     fall = 0,
@@ -115,6 +138,20 @@ function restoreGallery(game, saved) {
     ["return", 30],
   ]);
   if (
+    typeof bell !== "boolean" ||
+    !Number.isInteger(taps) ||
+    taps < 0 ||
+    taps > 4 ||
+    !Number.isInteger(gap) ||
+    gap < 0 ||
+    gap >= 240 ||
+    (taps && (!bell || phase !== "idle" || opened)) ||
+    (!taps && gap !== 0) ||
+    (bell &&
+      (width !== 8 ||
+        x < 8 ||
+        x + 25 >= so ||
+        (phase === "listen" && ticks >= 96))) ||
     !Number.isInteger(x) ||
     x < 3 ||
     x + 22 >= so ||
@@ -147,6 +184,9 @@ function restoreGallery(game, saved) {
   )
     throw Error("Invalid burrower");
   game.network.gallery = {
+    bell,
+    taps,
+    gap,
     width,
     floor,
     fall,
@@ -164,7 +204,7 @@ function burrowBlocked(game, col, y, returning) {
   for (const row of [y - 1, y - 2]) {
     const id = game.tile(col, row);
     if (
-      (id && (returning || ![OA, IRON].includes(id))) ||
+      (id && (returning || ![OA, IRON, BELLSTONE].includes(id))) ||
       game.onLadder(col, row) ||
       game.network.occupied(col, row) ||
       game.water.at(col, row) ||
@@ -222,11 +262,46 @@ function tickGallery(game, input) {
   room.fall = 0;
   if (phase === "idle" && room.opened) return;
   const near =
-    Math.abs(game.x / Y - x - 11) < 16 && Math.abs(game.y / Y - y) < 8;
+    Math.abs(game.x / Y - x - 10) < 17 && Math.abs(game.y / Y - y) < 8;
   const change = (next) => {
     room.phase = next;
     room.ticks = 0;
   };
+  if (room.bell && (phase === "idle" || phase === "listen")) {
+    if (phase === "listen") {
+      room.ticks++;
+      if (near && (room.ticks === 24 || room.ticks === 68))
+        game.event("knock", 1, col * Y, (y - 1) * Y);
+      if (room.ticks === 96) change("warning");
+      return;
+    }
+    if (!input.dir && !input.down && !input.up) room.released = true;
+    if (room.taps && (!near || ++room.gap >= 240)) room.taps = room.gap = 0;
+    const hit =
+      game.bellContact ??
+      game.events.find(
+        (e) =>
+          (e.type === "chip" || e.type === "cut") &&
+          e.x >= (x - 5) * Y &&
+          e.x < (x + 25) * Y &&
+          e.y >= (y - 8) * Y &&
+          e.y < (y + 1) * Y &&
+          game.x / Y >= x - 5 &&
+          game.x / Y < x + 24 &&
+          game.y / Y <= y &&
+          game.y / Y > y - 8,
+      );
+    if (!hit || !room.released) return;
+    room.released = false;
+    if (game.bellContact)
+      game.events.push({ type: "chip", force: 0.6, ...hit });
+    room.gap = 0;
+    if (++room.taps === 5) {
+      room.taps = 0;
+      change("listen");
+    }
+    return;
+  }
   const strike =
     near &&
     game.events.some(

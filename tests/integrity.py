@@ -42,4 +42,5 @@ assert b'window.supplies101' not in built
 assert b'window.stacks102' not in built
 assert b'window.gallery103' not in built
 assert b'window.room104' not in built
+assert b'window.bell105' not in built
 print('Originals, exact reassembly, assets, ledgers and development build OK')

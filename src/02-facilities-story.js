@@ -629,7 +629,11 @@ function UC(E) {
   return E.stage !== "done" || E.tool === "hand";
 }
 function yQ(E, A) {
-  const V = UC(E) ? "Hold left click to recycle" : "Use Remove to recycle";
+  const V = A.room
+    ? "Hold to recycle · 15 strikes"
+    : UC(E)
+      ? "Hold left click to recycle"
+      : "Use Remove to recycle";
   return A.name + " · " + (HB(A) || V + " · +" + A.scrap + " scrap");
 }
 function ri(E, A) {

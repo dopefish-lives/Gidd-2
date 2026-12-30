@@ -18,5 +18,6 @@ test: check
 	python3 tests/stacks102.py
 	python3 tests/gallery103.py
 	python3 tests/room104.py
+	python3 tests/bell105.py
 backup: test
 	bash tools/backup.sh

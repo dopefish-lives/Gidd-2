@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.105 · Bellstone
+
+**The Second Drill** · In new worlds a dark blue-green shell surrounds a larger dry gallery in Rootwild. The western entrance has a low ceiling. Even a steel drill cannot breach the shell or bank. Strike any interior wall, floor or reachable ceiling with the drill. Five separate contacts across any combination of surfaces prompt two answering knocks. Dust, vibration and flashes make the answer visible with sound muted. The demonstration, beat labels and E/Q guide are gone. The burrower opens the eight-column passage and Room for Two continues as in .104.
+
+**Reconstruction choices** · The exact dimensions and timing tolerances are unknown. This restoration uses a 30 × 11 footprint, counts one contact per press and resets an unfinished attempt after two seconds without a new hit or when leaving the vicinity. It accepts different tempos. Replies arrive at ticks 24 and 68 after the fifth hit. At tick 96 the original warning and digging sequence begins. The seed 6 practice gallery is at 460 m. The outer rock, amber inclusions and particle effects are reconstructed.
+
+**Changes with uncertain release dates** · The handoff groups these with .105. The existing Verksta routes now colour Feeder outlets and inventory borders to match the destination ports. The sky pass moves a clipped cloud inward. Unrevealed LIVE-A interiors use a ground mask covering structural tiles and decorations. Hand, right-click and Remove require 15 held strikes on an emptied facility. The early landing pod keeps its own rules. Seismic charges use the hotbar and left-click, return to Hand when exhausted and retain the existing non-destructive 12 m scan and repeat protection. Tomato and drinking-water changes remain in the .106 plan.
+
+**Continuity** · A new Bellstone slot reads the .104 slot first without overwriting it. Already generated .103 and .104 galleries keep their terrain and two-burst triggers. Their existing adoption and excavation progress survives. A Bellstone save retains the partial attempt, pause between contacts, reply phase and excavation state.
+
+**Verification** · `tests/bell105.js` and `tests/bell105.py` cover steel resistance, continuous input, timeout, mixed surfaces, saved attempts, both replies, mid-dig reloads, seam integrity, repeat scans and interrupted salvage. The gallery and adoption tests also exercise the previous trigger, seven seeds, a muted keyboard solution and the journey home.
+
 ## Restored v0.0.104 · Room for Two
 
 **The Second Drill** · In new galleries the bank reaches the roof. The animal opens an eight-block passage two blocks high. Two iron tiles lie in its path and six more iron plus two gold lie in the floor beyond. The first burst gets two answering knocks. The second draws the animal through. The prototype guide cycles through the steps, with E to replay and Q to hide it. Sound is optional. The animal occupies two columns and two rows, prevents building through it and falls when both feet lose support.

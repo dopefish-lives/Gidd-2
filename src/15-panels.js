@@ -620,9 +620,9 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           ? {
               use(F) {
                 const e = E.collected.items[F]?.id;
-                if (!(e !== Kq && e !== eq))
+                if (e === Kq)
                   return {
-                    label: e === Kq ? "Filter & drink" : "Fire charge",
+                    label: "Filter & drink",
                     run: () => {
                       const O = E.hp,
                         v = Iw(E, F);
@@ -630,14 +630,12 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
                         wq.textContent = v;
                         return;
                       }
-                      e === eq
-                        ? (V("pulse"), EA.close())
-                        : (B("snack"),
-                          K(
-                            "Recovered " +
-                              (E.hp - O) +
-                              " HP · Empty bucket returned",
-                          ));
+                      B("snack"),
+                        K(
+                          "Recovered " +
+                            (E.hp - O) +
+                            " HP · Empty bucket returned",
+                        );
                     },
                   };
               },
@@ -1150,7 +1148,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         wA(_, "Keep playing", () => EA.close()),
         z("Playtest start · The Second Drill", "group"),
         z(
-          "Replace this shift in a Rootwild gallery with a copper drill. Drill right, let go and listen. When something answers twice, drill again.",
+          "Replace this shift at the Bellstone gallery with a copper drill and supplies for Room for Two.",
           "fine",
         ),
         wA(_, "Start at The Second Drill", () => {

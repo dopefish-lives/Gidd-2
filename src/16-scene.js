@@ -1257,7 +1257,11 @@ class _a {
           F.x * Y > W + D
         )
           continue;
-        WE(A, F) || this.lastDark.set(F, a), Bo(U, F, a, F.bins.map(bI));
+        if (!WE(A, F)) {
+          this.lastDark.set(F, a);
+          continue;
+        }
+        Bo(U, F, a, F.bins.map(bI));
         const e = this.lastDark.get(F);
         if (e !== void 0) {
           const O = tA((a - e) / 0.48);
@@ -1312,6 +1316,31 @@ class _a {
           s(e * Y, F * Y, Y, Y, "#060a1a33");
       }
     if (A.network && A.stage === "done") {
+      // Mask structural tiles drawn in the terrain pass as well as the room art.
+      for (const room of A.network.facilities.rooms) {
+        if (
+          room.recycled ||
+          room.y * Y < m ||
+          (room.y - room.h) * Y > m + G ||
+          WE(A, room)
+        )
+          continue;
+        for (let j = room.y - room.h; j < room.y; j++)
+          for (let i = room.x; i < room.x + room.w; i++) {
+            U.drawImage(
+              UE,
+              (i * Y) % UE.width,
+              (j * Y) % UE.height,
+              Y,
+              Y,
+              i * Y,
+              j * Y,
+              Y,
+              Y,
+            );
+            s(i * Y, j * Y, Y, Y, "#060a1a33");
+          }
+      }
       drawSpans(U, A, a);
       for (const F of A.network.facilities.rooms)
         if (!F.recycled && !((F.y - 2) * Y > m + G || F.y * Y < m))
@@ -1422,7 +1451,13 @@ class _a {
       (U.strokeStyle = "#ffb754"),
         U.strokeRect(F.x * Y + 0.5, v + 0.5, F.w * Y - 1, F.h * Y - 1),
         s(O - 20, v - 8, 40, 6, "#0e1626"),
-        s(O - 19, v - 7, Math.round((38 * e) / 3), 4, "#ffb754");
+        s(
+          O - 19,
+          v - 7,
+          Math.round((38 * e) / (F.room ? 15 : 3)),
+          4,
+          "#ffb754",
+        );
     }
     const y = A.dig,
       J = this.strike,

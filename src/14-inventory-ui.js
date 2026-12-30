@@ -2554,6 +2554,8 @@ function ea(E, A, V, q, g) {
       if (
         ((tV.dataset.bin = String(xA)),
         (tV.className = "rack " + dA),
+        dA === "input" &&
+          (tV.style.borderLeft = "3px solid " + feederColor(M.destination(xA))),
         (tV.innerHTML =
           "<span>" +
           M.label(qA) +

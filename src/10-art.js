@@ -410,6 +410,24 @@ function PQ(E, A, V, q, g, M) {
     o = q * Y,
     i = LA(Math.imul(V * 547 + q * 9223, 1909671853));
   if (A === NV || A === Rq || A === Fq) return po(E, A, I, o, g, i(4));
+  if (A === BELLSTONE) {
+    B(I, o, 16, 16, "#152638");
+    B(I + 1, o + 1, 14, 14, "#284356");
+    const n = i(3);
+    for (let k = 0; k < 3; k++) {
+      const v = o + 3 + k * 4;
+      Q(I + 1, v, I + 6 + n, v - 2, "#467889");
+      Q(I + 6 + n, v - 2, I + 14, v, "#345f73");
+    }
+    if (i(5) === 0) {
+      Q(I + 4, o + 8, I + 8, o + 3, "#a4e7d4");
+      Q(I + 8, o + 3, I + 12, o + 8, "#60bdbb");
+      Q(I + 4, o + 8, I + 8, o + 13, "#50a3a6");
+      Q(I + 8, o + 13, I + 12, o + 8, "#31647b");
+      B(I + 7, o + 7, 2, 3, "#ffc774");
+    }
+    return;
+  }
   if (A === RUBBLE) {
     B(I, o, 16, 16, "#302539");
     for (const [x, y, w] of [
@@ -1239,6 +1257,8 @@ function Rw(E, A, V, q, g, M) {
       }
       if (
         U &&
+        h !== BELLSTONE &&
+        h !== RUBBLE &&
         h !== CE &&
         h !== NV &&
         h !== Rq &&
@@ -3841,6 +3861,15 @@ const QQ = {
   goods: vq,
   store: "#89cfff",
 };
+function feederColor(destination) {
+  return destination === "Fuel"
+    ? QQ.fuel
+    : destination === "Material"
+      ? QQ.ore
+      : destination === "Crusher"
+        ? QQ.rock
+        : QQ.feed;
+}
 function ew(E, A, V, q, g, M, B = !1, Q = -1, C = 0) {
   const { box: I, line: o, glow: i } = X(E);
   function h(s, S, K) {
@@ -3929,7 +3958,10 @@ function ew(E, A, V, q, g, M, B = !1, Q = -1, C = 0) {
       (I(L - 10, 1, 9, 9, aA), I(L - 8, 3, 5, 5, A.online(S) ? vq : "#ff705b"));
     for (const J of T) {
       const { dx: n, dy: d } = J,
-        u = QQ[J.role],
+        u =
+          J.role === "feed" && Z && !K
+            ? feederColor(A.destination(S))
+            : QQ[J.role],
         QA = ["rock", "ore", "fuel", "mould", "store"].includes(J.role);
       E.save();
       const lA = x ? 10 : 12;

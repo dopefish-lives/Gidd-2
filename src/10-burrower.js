@@ -88,7 +88,7 @@ function drawGallery(ctx, game, clock) {
   ]) {
     let u = x;
     for (let n = 0; n < length; n++) {
-      const v = n - 81;
+      const v = n - (room.bell ? 113 : 81);
       if (n % 4 === 0) u += Math.round(Math.cos(n * 0.15 + x) * 2) + dir;
       b(u, v, n < length * 0.55 ? 5 : 3, 2, "#452331");
       b(u + 1, v, 1, 1, "#b86443");
@@ -132,6 +132,17 @@ function drawGallery(ctx, game, clock) {
       if (age < 0 || age >= 33) continue;
       ctx.save();
       ctx.globalAlpha = 1 - age / 33;
+      if (room.bell)
+        for (let k = 0; k < 19; k++) {
+          const u = bankLeft * Y - 2 - ((k * 23) % 97);
+          b(
+            u,
+            -110 + Math.floor(age * age * 0.08) + (k % 4) * 4,
+            2,
+            2,
+            k % 2 ? "#ffe1a3" : "#95ceca",
+          );
+        }
       for (const side of [-1, 1]) {
         const col = (side < 0 ? bankLeft : bankLeft + room.width) * Y;
         const u = col + side * (4 + Math.round(age / 2));

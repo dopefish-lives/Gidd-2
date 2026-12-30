@@ -86,7 +86,7 @@ const OM = {
       1,
       eq,
       "The casing cracks. The whole valley answers.",
-      "Use from your backpack to map tunnels and reveal deposits within " +
+      "Equip and left-click underground to map tunnels and reveal deposits within " +
         fB +
         " m. Leaves blocks intact.",
     ),

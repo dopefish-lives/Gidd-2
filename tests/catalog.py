@@ -36,6 +36,10 @@ with sync_playwright() as pw:
     current['items'].remove(dict(name='Iron brace',id=60,w=1,h=2,price=0,stack=12))
     assert current['terrain'].pop('61')['hp']==2
     assert current['construction'].pop('brace')['parts']==[[45,1],[58,1]]
+    assert current['terrain'].pop('62')['name']=='Bellstone'
+    charge=current['supplies']['sounding']
+    assert charge['effect']=='Equip and left-click underground to map tunnels and reveal deposits within 12 m. Leaves blocks intact.'
+    charge['effect']=baseline['supplies']['sounding']['effect']
     shelf=current['construction']['shelf']
     assert shelf['parts']==[[45,3]] and shelf['output']==4
     shelf['parts']=[[11,1]]

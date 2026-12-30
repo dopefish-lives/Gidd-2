@@ -1,4 +1,7 @@
 window.room104 = {
+  struck: () => !k.network.gallery.released,
+  released: () =>
+    k.network.gallery.released || k.network.gallery.phase !== "idle",
   practice: () => NA.secondDrillStart().serialize(),
   state: () => k.network.gallery.quest,
   visit(where) {
@@ -90,12 +93,11 @@ window.room104 = {
     run(s, 5);
     check(s.network.gallery.floor === y + 1 && animalAt(s, x + 16, y), "fall");
     s = NA.secondDrillStart();
-    for (let n = 0; n < 100 && s.network.gallery.phase === "idle"; n++)
-      run(s, 1, 1);
-    run(s, 80);
-    for (let n = 0; n < 100 && s.network.gallery.phase === "listen"; n++)
-      run(s, 1, 1);
-    run(s, 740);
+    for (let i = 0; i < 5; i++) {
+      run(s, 10, 1);
+      run(s, 10);
+    }
+    run(s, 850);
     s = reload(s);
     check(s.network.gallery.quest === "hungry" && !visitAnimal(s), "range");
     s.arrive((x + 15) * Y, y);

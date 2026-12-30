@@ -481,12 +481,7 @@ function KI(E, { x: A, y: V }) {
   }
   const C = E.visibleTile(A, V);
   if (!C) return E.onLadder(A, V) ? "Ladder" : E.water?.at(A, V) ? "Water" : "";
-  if (
-    C === mA &&
-    !E.inMine &&
-    !E.solo &&
-    E.townFoundation(A,V)
-  )
+  if (C === mA && !E.inMine && !E.solo && E.townFoundation(A, V))
     return "Town foundation";
   if (C === OA) {
     const I = NB(E.inMine, V - t, A, E.groveSeed);
@@ -706,7 +701,7 @@ function sG() {
       );
   }
   for (const [B, Q, C] of [
-    [48, 103, 54],
+    [74, 103, 46],
     [111, 111, 25],
     [300, 90, 44],
     [398, 105, 66],
@@ -714,7 +709,7 @@ function sG() {
     [625, 106, 65],
     [145, 28, 32],
     [356, 12, 56],
-    [84, -60, 54],
+    [84, -60, 52],
     [442, -52, 39],
   ])
     M(B, Q, C);

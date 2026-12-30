@@ -942,6 +942,7 @@ class NA extends ti {
           !this.works.built &&
           V.push("workshop"),
         this.network && V.push("checkpoint"),
+        this.amount(eq) && V.push("sounding"),
         V.push("remove"),
         V
       );
@@ -1123,7 +1124,7 @@ class NA extends ti {
     game.collected.add(jV, 2);
     game.collected.add(_V, 8);
     game.network.stops.push({ x: x + 3, y, name: "The Second Drill" });
-    game.arrive((x + 7.5) * Y, y);
+    game.arrive((x + bankLeft) * Y - YV, y);
     game.beginOuting();
     return game;
   }
@@ -2096,6 +2097,28 @@ class NA extends ti {
       }
       g = { ...g, delay: g.delay * 4, cut: g.cut * 4 };
     }
+    const room = this.network?.gallery;
+    if (
+      room?.bell &&
+      !room.opened &&
+      room.phase === "idle" &&
+      this.x / Y >= room.x - 5 &&
+      this.x / Y < room.x + 24 &&
+      this.y / Y <= room.y &&
+      this.y / Y > room.y - 8 &&
+      A >= room.x - 5 &&
+      A <= room.x + 24 &&
+      V >= room.y - 8 &&
+      V <= room.y &&
+      this.tile(A, V) === BELLSTONE
+    ) {
+      this.bellContact = {
+        x: (A + 0.5 - q * 0.48) * Y,
+        y: (V + (q ? 0.5 : M ? 0.95 : 0.05)) * Y,
+        dir: q,
+        upwards: M,
+      };
+    }
     super.excavate(A, V, q, g, M);
   }
   get drillPenetration() {
@@ -2117,6 +2140,7 @@ class NA extends ti {
       : q;
   }
   canCut(A, V) {
+    if (this.tile(A, V) === BELLSTONE) return false;
     if (
       ["hearth", "brace"].includes(this.construction.at(A, V - 1)?.key) ||
       this.network?.stops.some((q) => q.x === A && q.y === V)
@@ -2339,6 +2363,7 @@ class NA extends ti {
       (this.spilled = 0),
       (this.needsCopper = !1),
       (this.bitWarning = "");
+    this.bellContact = null;
     const q = eB(this.levels.drill, this.career.link);
     this.water &&
       ++this.waterTick >= 8 &&
@@ -3419,7 +3444,7 @@ class NA extends ti {
         !g.amount(Wq[s]) &&
         (s = "hand"),
       g.stage === "done" &&
-        ["bench", "bucket", "bed"].includes(s) &&
+        ["bench", "bucket", "bed", "sounding"].includes(s) &&
         !g.tools.includes(s) &&
         (s = "hand"),
       !g.tools.includes(s))
