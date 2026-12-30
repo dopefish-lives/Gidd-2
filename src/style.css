@@ -209,7 +209,6 @@ body:not(.cinema) #tune span{display:none}}#codexUpdate{position:absolute;right:
 #shelves .quickBar button{width:100%;height:auto;aspect-ratio:1}
 .hotbarHelp{font:11px/1.5 IBM Plex Mono,monospace;color:#bbcede;margin-top:12px}
 .hotbarHelp strong{color:#79e7d2;letter-spacing:1px;margin-right:8px}
-#shelves .cargoInfo{flex-wrap:wrap;gap:6px}
 @media(max-width:600px),(max-height:480px){#hotbar{bottom:5px;gap:2px;padding:3px;--slot: min(9vw, 40px)}
 .quickBar span,.quickBar kbd{font-size:9px;padding:1px}
 .quickBar button:first-child:after{left:0}
@@ -703,9 +702,9 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #counter[data-screen=pack] #shelves{padding:16px 20px}
 .packLayout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
 .cargoPanel{min-width:0}
-.cargoTools,.cargoInfo{display:flex;align-items:center;gap:12px}
+.cargoTools{display:flex;align-items:center;gap:12px}
 .cargoTools{margin-bottom:10px}
-.cargoTools strong,.cargoInfo strong{font:600 22px/1.1 Barlow Condensed,sans-serif}
+.cargoTools strong{font:600 22px/1.1 Barlow Condensed,sans-serif}
 .cargoTools strong{text-transform:uppercase;letter-spacing:1px}
 .cargoTools span{color:#8edfcf;font-size:12px}
 #shelves .cargoPanel button{margin-left:auto;font-size:12px}
@@ -725,12 +724,9 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .cargoPiece canvas{position:absolute;inset:0;margin:auto;pointer-events:none;max-width:100%;max-height:100%;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 2px 0 #03121b80)}
 #shelves .cargoBoard button.cargoPiece[aria-pressed=true],#operations .cargoBoard button.cargoPiece{touch-action:none}
 .cargoPiece b{position:absolute;bottom:3px;right:4px;background:#111927e8;padding:1px 5px;color:#fff4ce;font-size:12px;border-radius:3px}
-#shelves .cargoBoard button.cargoPiece.lifting{z-index:5;cursor:grabbing;box-shadow:0 10px 12px #020913ad,inset 0 0 0 1px #98ffe4;opacity:.88;pointer-events:none}
+#shelves .cargoBoard button.cargoPiece.lifting{opacity:.18;pointer-events:none}
 .cargoGhost{z-index:2;background:#67ffbc42;border:2px solid #83ffbf;pointer-events:none}
 .cargoGhost.blocked{border-color:#ff7f67;background:#ff745752}
-.cargoInfo{background:#15283a;border:1px solid #33495b;border-radius:4px;margin-top:12px;padding:10px 12px;min-height:72px}
-.cargoInfo strong{color:#ace6dc;font-size:19px}
-.cargoInfo small{display:block;color:#c0d0e0;margin-top:4px;font-size:11px;line-height:1.45}
 .packSide{min-width:0;border-left:1px solid #304658;padding-left:20px}
 .packSide .group:first-child{margin-top:0}
 .packSide .stock strong{font-size:19px}
@@ -744,8 +740,7 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #counter[data-screen=pack] #shelves{padding:12px}
 .packLayout{grid-template-columns:minmax(0,1fr);gap:14px}
 .packSide{padding:12px 0 0;border-left:0;border-top:1px solid #304658}
-.cargoInfo{padding:8px;gap:6px}
-.cargoInfo small,.cargoPiece b{font-size:10px}}.packHelp{margin-top:12px;color:#b1c6d8;font-size:12px;line-height:1.55}
+.cargoPiece b{font-size:10px}}.packHelp{margin-top:12px;color:#b1c6d8;font-size:12px;line-height:1.55}
 .packHelp summary{cursor:pointer;color:#a5e8d7}
 #shelves .packSide>button{width:100%;margin-top:8px}
 #bag,.cargoBoard{-webkit-tap-highlight-color:transparent}
@@ -973,7 +968,6 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #shelves .trade .dispatch{width:100%;margin-top:8px}
 @media(max-width:680px){.trade{grid-template-columns:1fr;gap:8px}
 .trade .cargoBoard{max-width:320px;margin:auto}
-.trade .cargoInfo{min-height:44px}
 .trade .chute{min-height:60px;max-height:124px}}.refill{display:flex;align-items:center;gap:7px;min-width:0;padding:4px 3px 1px;color:#aec6d5;font:500 11px/1.3 IBM Plex Mono,monospace;white-space:nowrap}
 .rack .refill{grid-column:1/-1;border-top:1px solid #263d51}
 .refill.enabled{color:#89efd6}
@@ -987,7 +981,7 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 @media(max-width:700px){.sendBar .feedCard{min-width:min(100%,280px)}
 #shelves .sendBar .feedCard button{grid-template-columns:auto 1fr;justify-items:start;gap:6px;padding:7px}
 #shelves .sendBar .feedCard button small{grid-column:2;justify-self:end}}#machineTip{position:fixed;z-index:10;pointer-events:none;max-width:min(272px,80vw);padding:9px 12px;color:#ffe4a3;background:#071423;border:1px solid #d5ab60;border-radius:4px;box-shadow:0 4px 12px #02091680;font:12px/1.5 monospace}
-#operations .cargoTools,#operations .cargoInfo{display:none}
+#operations .cargoTools{display:none}
 #operations .cargoPiece b{font-size:10px;padding:0 2px}
 #packLabel{display:flex;justify-content:space-between;margin-bottom:6px;line-height:16px}
 #packLabel strong{color:#92e4d3;text-transform:uppercase;letter-spacing:1.2px;font-size:11px}
@@ -1035,8 +1029,7 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #operations .partRow{grid-template-columns:32px 1fr}
 #operations #bins .rack [data-slot]:hover{border-color:#f7ce7e}
 @media(min-width:761px)and (max-width:1000px){#plans{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:1000px){#use-remove{grid-column:-2}}#operations .rack button.crate{height:80px;width:50%;justify-self:center}
-@media(pointer:coarse){#operations .cargoInfo:has(.turnCargo:enabled){display:flex;justify-content:end;margin-top:6px}
-#operations .cargoInfo div{display:none}}#airStatus{color:#a7d7e3;font-size:11px;line-height:1.45}
+#airStatus{color:#a7d7e3;font-size:11px;line-height:1.45}
 #operations .rack button.routeOutput{cursor:pointer;white-space:nowrap;font:inherit;font-size:10px;height:auto;color:#bcd3ec;background:#132239;border:1px solid #3b5572;padding:3px 5px;margin-top:3px}
 #operations .rack button.routeOutput[aria-pressed=true]{color:#a0f4dc;background:#12343a;border-color:#427472}
 #operations .rack button.routeOutput:hover{border-color:#ffc156}
@@ -1051,7 +1044,6 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .lockerStock .cargoBoard{outline-color:#927446;background:#181e28}
 .lockerStock .cargoCell{background:linear-gradient(160deg,#34343a,#252b34);border-color:#574e40}
 .lockerStock .cargoCell:after,.lockerStock .cargoCell:before{background:#766853}
-.lockerStock.empty .cargoInfo{display:none}
 .lockerActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .lockerStatus{margin-top:10px;color:#98e3cf;font-size:12px;line-height:1.55}
 .lockerStatus.blocked{color:#ffbf92}
@@ -1064,13 +1056,12 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .lockerLayout{grid-template-columns:minmax(0,1fr);gap:16px}
 .lockerStock .cargoBoard{max-width:290px;margin-inline:auto}
 .lockerLayout .cargoTools{margin-bottom:6px}
-.lockerActions,.lockerLayout .cargoInfo,.lockerStatus{margin-top:8px}}#counter[data-screen=warehouse]{width:min(920px,96vw)}
+.lockerActions,.lockerStatus{margin-top:8px}}#counter[data-screen=warehouse]{width:min(920px,96vw)}
 #counter[data-screen=warehouse] #shelves{padding:14px 20px}
 .stockRoom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
 .stockRoom .cargoPanel{display:flex;flex-direction:column}
 .stockRoom .cargoTools{min-height:34px}
 #shelves .benchSources .rackScroll button.cargoPiece.lifting,#shelves .stockRoom button.cargoPiece.lifting{opacity:0;translate:none!important}
-.movingParcel{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-55%);image-rendering:pixelated;filter:drop-shadow(0 5px 3px #010811aa)}
 #shelves .benchSources .rackScroll button.cargoPiece,#shelves .stockRoom button.cargoPiece{touch-action:none}
 .rackScroll{overflow:auto;max-height:44vh;border:1px solid #536173;border-radius:4px;padding:5px;background:repeating-linear-gradient(-45deg,#0e1928 0 5px,#101f30 5px 10px);touch-action:pan-x pan-y}
 .rackScroll .cargoBoard{margin:auto;outline:0;background:transparent}
@@ -1084,7 +1075,6 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .stockHelp{color:#bbcedf;font-size:12px;line-height:1.55;margin-top:12px}
 @media(max-width:700px){.stockRoom{grid-template-columns:100%;gap:10px}
 #counter[data-screen=warehouse] #shelves{padding:10px}
-.stockRoom .cargoInfo{min-height:50px;margin-top:5px}
 .lineStatus{margin-bottom:5px}
 .stockRoom .cargoTools{margin-bottom:4px}}.sendBar{display:flex;align-items:center;gap:8px;overflow-x:auto;margin-bottom:12px;padding:3px 1px}
 .sendBar strong{font:600 19px/1 Barlow Condensed,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#90ead7;margin-right:6px}
@@ -1099,3 +1089,47 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 .stockRoom .sendBar strong{padding:9px 0}
 @media(max-width:700px){.sendBar{flex-wrap:wrap}
 .sendBar strong{width:100%}}
+/* Backpack and shared cargo interactions, v0.0.93 */
+.cargoPanel { position:relative }
+#shelves .packLayout .cargoTools { gap:6px; min-height:34px }
+#shelves .packLayout .cargoTools button { padding:0 8px; height:32px; font-size:11px; margin:0 }
+#shelves .packLayout .cargoTools span { margin-right:auto }
+#shelves .cargoTools .equipCargo:enabled { color:#8af2d4; border-color:#4a988b }
+.cargoGuide { margin-top:10px; color:#98b3c9; font-size:11px; line-height:1.55 }
+.cargoFeedback:not(:empty) {
+  position:absolute; z-index:8; top:48px; left:50%; transform:translateX(-50%);
+  background:#091827f5; color:#93f5d5; border:1px solid #5ec5ae;
+  padding:6px 9px; font-size:12px; pointer-events:none; width:max-content;
+  max-width:100%; border-radius:4px; box-shadow:0 3px 8px #0007;
+}
+.cargoFeedback.error { color:#ffcb98; border-color:#fe9465 }
+.heldCargo:popover-open,.splitStack:popover-open {
+  margin:0; inset:auto; pointer-events:none; position:fixed; overflow:visible;
+  background:#142a3cf5; border:1px solid #8affdc; border-radius:4px;
+  box-shadow:0 5px 12px #020913ad,inset 0 2px #ffffff18;
+}
+.heldCargo:popover-open { padding:0; display:grid; place-items:center }
+.heldCargo.worldDrop { border-color:#ffbf56 }
+.heldCargo.worldDrop:after {
+  content:"Drop stack"; position:absolute; bottom:calc(100% + 5px); white-space:nowrap;
+  padding:4px 7px; color:#ffda8b; background:#0b1528; font-size:11px; border-radius:3px;
+}
+.heldCargo canvas { image-rendering:pixelated; max-width:100%; max-height:100%; object-fit:contain }
+.heldCargo b { position:absolute; right:3px; bottom:2px; padding:1px 5px; background:#111927e8; color:#fff4ce; font-size:12px; border-radius:3px }
+.packSide .packNav { grid-template-columns:1fr }
+.questLog h3 { margin:0; color:#90f0d7; text-transform:uppercase; font:600 22px/1.5 Barlow Condensed,sans-serif; letter-spacing:1px }
+.questLog ol { list-style:none; margin:10px 0 16px; padding:0; border-top:1px solid #344858 }
+.questLog li { position:relative; border-bottom:1px solid #344858; padding:12px 0 12px 22px }
+.questLog li:before { content:""; position:absolute; left:2px; top:19px; width:8px; height:8px; background:#638794 }
+.questLog li:first-child:before { background:#ffc04a; box-shadow:0 0 0 2px #403328 }
+.questLog strong { color:#eff6fc; font:600 20px/1.15 Barlow Condensed,sans-serif }
+.questLog li:first-child strong { color:#ffda8b }
+.questLog small { display:block; line-height:1.5; margin-top:4px; font-size:12px; color:#afc9df }
+@media(max-width:850px) {
+  #shelves .packLayout .cargoTools span { visibility:hidden; width:0 }
+}
+@media(max-width:400px) {
+  #shelves .packLayout .cargoTools strong { display:none }
+  #shelves .packLayout .cargoTools span { visibility:visible; width:auto }
+  #shelves .packLayout .cargoTools button { padding:0 5px }
+}

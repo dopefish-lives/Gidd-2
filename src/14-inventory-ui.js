@@ -9,24 +9,37 @@ function GQ(E, A, V, q, g) {
   (E.style.gridColumn = A + 1 + " / span " + q),
     (E.style.gridRow = V + 1 + " / span " + g);
 }
-function PD(E) {
-  let A,
-    V = !1;
-  return (q, g, M = q?.turned ?? !1) => {
-    if (!q || !g) {
-      A?.remove(), (A = void 0);
-      return;
-    }
-    (!A || V !== M) &&
-      (A?.remove(),
-      (V = M),
-      (A = aq(q.id, M)),
-      (A.className = "movingParcel"),
-      E.append(A)),
-      (A.style.left = g.clientX + "px"),
-      (A.style.top = g.clientY + "px");
-  };
+// A manual popover escapes the dialog's scroll clip without taking pointer capture.
+function floatingCargo(panel, className) {
+  QM?.remove();
+  const layer = document.createElement("div");
+  layer.className = className;
+  layer.popover = "manual";
+  layer.setAttribute("aria-hidden", "true");
+  panel.append(layer);
+  layer.showPopover();
+  return layer;
 }
+
+function overWorld(panel, event) {
+  const { clientX: x, clientY: y } = event;
+  const inside = (element) => {
+    const rect = element.getBoundingClientRect();
+    return x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom;
+  };
+  if (
+    inside(panel.closest("dialog")) ||
+    !inside(document.querySelector("main > canvas"))
+  )
+    return false;
+  // The modal backdrop hides the hit targets underneath it.
+  return ![
+    ...document.querySelectorAll(
+      "main button, main nav, .stats, #controlsDock, #hotbar, #route, #tutorial, #panel, main header, #vitals, #radio, #note, #codexUpdate",
+    ),
+  ].some(inside);
+}
+
 function fD(E, A) {
   const V = document.createElement("div");
   (V.className = "rackScroll"),
@@ -41,15 +54,12 @@ function ag(E, A, V, q, g, M) {
     (B.innerHTML = `
     <div class="cargoTools">
       <strong>Cargo</strong><span></span>
+      <button type="button" class="equipCargo" disabled>Equip</button>
       <button type="button" class="dropCargo">Drop stack</button>
       <button type="button" class="sortCargo">Auto-sort</button>
     </div>
     <div class="cargoBoard" aria-label="Backpack grid"></div>
-    <div class="cargoInfo">
-      <div aria-live="polite"><strong></strong><small></small></div>
-      <button type="button" class="equipCargo" hidden>Equip</button>
-      <button type="button" class="turnCargo">Rotate</button>
-    </div>`);
+    <div class="cargoFeedback" role="status"></div>`);
   const Q = B.querySelector(".cargoBoard");
   (Q.style.gridTemplateColumns = "repeat(" + E.cols + ",minmax(0,1fr))"),
     (Q.style.gridTemplateRows = "repeat(" + E.rows + ",minmax(0,1fr))"),
@@ -61,7 +71,6 @@ function ag(E, A, V, q, g, M) {
       G >= 0 && (V(E.items[G].id, "land"), q?.release(G));
     });
   const I = B.querySelector(".sortCargo"),
-    o = B.querySelector(".turnCargo"),
     i = B.querySelector(".equipCargo");
   i.onclick = () => {
     const m = g?.use?.(G);
@@ -70,15 +79,53 @@ function ag(E, A, V, q, g, M) {
       Z = c && KB(c.id);
     Z && M?.(Z);
   };
-  const h = B.querySelector(".cargoInfo strong"),
-    w = B.querySelector(".cargoInfo small"),
+  const feedback = B.querySelector(".cargoFeedback"),
     D = document.createElement("div");
+  let feedbackTimer,
+    stackName = "",
+    floating;
+  function notify(message, error = false) {
+    clearTimeout(feedbackTimer);
+    feedback.textContent = message;
+    feedback.classList.toggle("error", error);
+    feedbackTimer = setTimeout(() => {
+      feedback.textContent = "";
+    }, 2400);
+  }
+  function showDrag(event, item) {
+    const { w, h } = hV({ id: item.id, turned: U.turned });
+    const board = Q.getBoundingClientRect();
+    const cellW = board.width / E.cols,
+      cellH = board.height / E.rows;
+    if (!floating) {
+      floating = floatingCargo(B, "heldCargo");
+      floating.append(document.createElement("b"));
+    }
+    if (floating.dataset.turn !== String(U.turned)) {
+      floating.querySelector("canvas")?.remove();
+      floating.prepend(aq(item.id, U.turned));
+      floating.dataset.turn = String(U.turned);
+    }
+    floating.querySelector("b").textContent = "×" + item.count;
+    Object.assign(floating.style, {
+      width: w * cellW - 4 + "px",
+      height: h * cellH - 4 + "px",
+      left: event.clientX - U.offsetX * cellW + 2 + "px",
+      top: event.clientY - U.offsetY * cellH + 2 + "px",
+    });
+    floating.classList.toggle(
+      "worldDrop",
+      !!q?.allowed(U.i) && overWorld(B, event),
+    );
+  }
   D.className = "cargoGhost";
   let G = -1,
     U,
     a = [],
     s;
   function S() {
+    floating?.remove();
+    floating = undefined;
     s?.ghost.remove(), (s = void 0), pq?.panel === B && (pq = void 0);
   }
   function K(m) {
@@ -94,10 +141,8 @@ function ag(E, A, V, q, g, M) {
     const Z = E.items[m];
     if (!Z || U) return;
     pq?.cancel();
-    const r = document.createElement("div");
-    (r.className = "splitStack"),
-      r.append(aq(Z.id, Z.turned), document.createElement("b")),
-      B.append(r),
+    const r = floatingCargo(B, "splitStack");
+    r.append(aq(Z.id, Z.turned), document.createElement("b")),
       (s = { i: m, count: Math.ceil(Z.count / 2), turned: Z.turned, ghost: r }),
       T(m),
       V(Z.id, "grab"),
@@ -152,42 +197,14 @@ function ag(E, A, V, q, g, M) {
           lA && (lA.textContent = "×" + QA.count),
             a[u].classList.toggle("stackLimit", QA.count === $(QA.id).stack);
         }
-        d.classList.add("lifting"), j(Z.i, Z.turned);
+        d.classList.add("lifting"), j(Z.i);
+        if (U.moved) showDrag(U.event, r);
       }
     return !0;
   }
-  function j(m = G, c = E.items[m]?.turned) {
-    const Z = E.items[m];
-    if (!Z) {
-      (h.textContent = E.size
-        ? "Select cargo"
-        : E.slots
-          ? "Empty shelves"
-          : "Empty pack"),
-        (w.textContent = E.size
-          ? g?.quickMove
-            ? "Right-click to load a stack. Shift-drag to load 1."
-            : "Right-click to split. Right-click again to place 1."
-          : E.slots
-            ? "Each shelf holds 1 inventory cell."
-            : "Pickups fill the first space that fits.");
-      return;
-    }
-    const r = $(Z.id),
-      { w: y, h: J } = hV({ id: Z.id, turned: c });
-    h.textContent = r.name + " × " + E.get(Z.id);
-    const n = r.price
-      ? r.price + " ¤ each"
-      : mM(Z.id)
-        ? "Construction kit"
-        : "Supplies";
-    w.textContent =
-      y +
-      " × " +
-      J +
-      " · " +
-      n +
-      (r.stack > 1 ? " · Stack " + Z.count + "/" + r.stack : "");
+  function j(m = G) {
+    const item = E.items[m];
+    stackName = item ? $(item.id).name + " × " + E.get(item.id) : "";
   }
   function T(m) {
     g?.preview(m),
@@ -196,11 +213,10 @@ function ag(E, A, V, q, g, M) {
     const c = E.items[m];
     C.disabled = !c || !q?.allowed(m);
     const Z = c && g?.use?.(m);
-    (i.textContent = Z?.label ?? "Equip"),
-      (i.hidden = !Z && !(M && c && KB(c.id))),
-      (o.hidden = !i.hidden && $(c.id).w === $(c.id).h),
-      (o.disabled = !c || $(c.id).w === $(c.id).h),
-      j();
+    i.textContent = Z?.label ?? "Equip";
+    i.hidden = !M && !g?.use;
+    i.disabled = !Z && !(M && c && KB(c.id));
+    j();
   }
   function x(m, c) {
     const Z = Q.getBoundingClientRect(),
@@ -232,7 +248,8 @@ function ag(E, A, V, q, g, M) {
         { duration: J ? 120 : 180, easing: "ease-out" },
       );
     }
-    J ? A() : (w.textContent = "That space is blocked. Try another cell.");
+    if (J) A();
+    else notify("That space is blocked. Try another cell.", true);
   }
   function P(m) {
     const c = E.items[m],
@@ -242,7 +259,19 @@ function ag(E, A, V, q, g, M) {
     (J.type = "button"),
       (J.className = "cargoPiece"),
       (J.dataset.item = Z.name),
-      sg(J, Z.id),
+      sg(
+        J,
+        Z.id,
+        undefined,
+        [
+          r + " × " + y,
+          "Stack " + c.count + "/" + Z.stack,
+          Z.price && Z.price + " ¤ each",
+          r !== y && "R to rotate",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      ),
       (J.ariaLabel =
         Z.name +
         " × " +
@@ -267,13 +296,22 @@ function ag(E, A, V, q, g, M) {
         c.count === Z.stack && (J.ariaLabel += ", full stack"),
         J.append(u);
     }
+    let lastTap = 0;
     (J.onpointerenter = (u) => {
       !U && G < 0 && u.pointerType === "mouse" && j(m);
     }),
       (J.onpointerleave = () => {
         U || j();
       }),
-      (J.onclick = () => {
+      (J.onclick = (event) => {
+        if (event.pointerType === "touch" && r !== y) {
+          const now = performance.now();
+          if (lastTap && now - lastTap < 400 && G === m) {
+            rotateSelected();
+            return;
+          }
+          lastTap = now;
+        }
         V(c.id, G === m ? "land" : "grab"), T(G === m ? -1 : m);
       }),
       (J.onmousedown = (u) => {
@@ -301,6 +339,8 @@ function ag(E, A, V, q, g, M) {
           y: u.clientY,
           dx: Math.floor(((u.clientX - QA.left) * r) / QA.width),
           dy: Math.floor(((u.clientY - QA.top) * y) / QA.height),
+          offsetX: ((u.clientX - QA.left) * r) / QA.width,
+          offsetY: ((u.clientY - QA.top) * y) / QA.height,
           moved: !1,
         }),
           (pq = {
@@ -318,13 +358,9 @@ function ag(E, A, V, q, g, M) {
         if (Math.hypot(u.clientX - U.x, u.clientY - U.y) < 5) return;
         (U.moved = !0), V(c.id, "grab"), T(m), J.classList.add("lifting");
       }
-      (J.style.translate =
-        Math.round(u.clientX - U.x) +
-        "px " +
-        (Math.round(u.clientY - U.y) - 8) +
-        "px"),
-        (U.event = u),
-        g?.preview(m, u, U.turned);
+      U.event = u;
+      showDrag(u, c);
+      g?.preview(m, u, U.turned);
       const { x: QA, y: lA, w: F, h: e } = x(u, { id: c.id, turned: U.turned });
       if (QA < 0 || lA < 0 || QA + F > E.cols || lA + e > E.rows) {
         D.remove();
@@ -340,7 +376,17 @@ function ag(E, A, V, q, g, M) {
           if ((pq?.panel === B && (pq = void 0), U.dispensed)) H(-1);
           else if (U.moved) {
             const { x: QA, y: lA } = x(u, { id: c.id, turned: U.turned });
-            g?.release(m, u, U.turned) ? H(-1) : L(m, QA, lA, U.turned);
+            if (g?.release(m, u, U.turned)) H(-1);
+            else if (q && overWorld(B, u)) {
+              if (q.allowed(m)) {
+                V(c.id, "land");
+                H(-1);
+                q.release(m);
+              } else {
+                H(m);
+                notify("Keep this stack for the lesson.", true);
+              }
+            } else L(m, QA, lA, U.turned);
           }
           U = void 0;
         }
@@ -385,6 +431,28 @@ function ag(E, A, V, q, g, M) {
     }
     E.items.forEach((c, Z) => P(Z)), T(m);
   }
+  function rotateSelected() {
+    const item = E.items[G];
+    if (!item || U || $(item.id).w === $(item.id).h) return;
+    const turn = !item.turned;
+    const { w, h } = hV({ id: item.id, turned: turn });
+    const old = hV(item);
+    // Keep the pivot on the original footprint where possible.
+    function attempt(x, y) {
+      if (!E.canMove(G, x, y, turn)) return false;
+      L(G, x, y, turn);
+      notify($(item.id).name + " · " + w + " × " + h);
+      return true;
+    }
+    if (attempt(item.x, item.y)) return;
+    for (let dy = 1 - h; dy < old.h; dy++)
+      for (let dx = 1 - w; dx < old.w; dx++)
+        if (attempt(item.x + dx, item.y + dy)) return;
+    for (let y = 0; y <= E.rows - h; y++)
+      for (let x = 0; x <= E.cols - w; x++) if (attempt(x, y)) return;
+    V(item.id, "reject");
+    notify("Clear a " + w + " × " + h + " space to rotate.", true);
+  }
   return (
     vQ.set(B, () => {
       if (s) {
@@ -404,48 +472,21 @@ function ag(E, A, V, q, g, M) {
         c.turned = !c.turned;
         const { w: y, h: J } = hV({ id: Z.id, turned: c.turned });
         (c.dx = Math.floor(y / 2)), (c.dy = Math.floor(J / 2));
-        const n = Q.getBoundingClientRect(),
-          d = n.width / E.cols,
-          u = n.height / E.rows;
+        c.offsetX = y / 2;
+        c.offsetY = J / 2;
         return (
-          (c.x = n.left + (Z.x + c.dx + 0.5) * d),
-          (c.y = n.top + (Z.y + c.dy + 0.5) * u),
-          (r.style.width = d * y - 4 + "px"),
-          (r.style.height = u * J - 4 + "px"),
-          (r.style.alignSelf = "start"),
-          (r.style.justifySelf = "start"),
-          r.querySelector("canvas").replaceWith(aq(Z.id, c.turned)),
           c.moved || ((c.moved = !0), T(c.i), r.classList.add("lifting")),
-          j(c.i, c.turned),
+          j(c.i),
           r.onpointermove?.(c.event),
           !0
         );
       }
       const m = a.findIndex((c) => c.matches(":hover"));
-      return m < 0 ? !1 : (T(m), o.click(), !0);
-    }),
-    (o.title = "Rotate item · R"),
-    (o.onclick = () => {
-      const m = E.items[G];
-      if (!m || U) return;
-      const c = !m.turned,
-        { w: Z, h: r } = hV({ id: m.id, turned: c }),
-        y = hV(m);
-      for (let J = 1 - r; J < y.h; J++)
-        for (let n = 1 - Z; n < y.w; n++) {
-          const d = m.x + n,
-            u = m.y + J;
-          if (E.canMove(G, d, u, c)) return L(G, d, u, c);
-        }
-      for (let J = 0; J <= E.rows - r; J++)
-        for (let n = 0; n <= E.cols - Z; n++)
-          if (E.canMove(G, n, J, c)) return L(G, n, J, c);
-      V(m.id, "reject"),
-        (w.textContent = "Clear a " + Z + " × " + r + " space to rotate.");
+      return m < 0 ? !1 : (T(m), rotateSelected(), !0);
     }),
     (I.onclick = () => {
       if (!E.sort()) {
-        w.textContent = "Keep this layout. A tighter fit was unavailable.";
+        notify("Keep this layout. A tighter fit was unavailable.", true);
         return;
       }
       V(E.items[0].id, "sort"), H(-1), A();
@@ -453,6 +494,9 @@ function ag(E, A, V, q, g, M) {
     H(-1),
     {
       panel: B,
+      get stackName() {
+        return stackName;
+      },
       refresh: (m = -1) => {
         U || H(m);
       },
@@ -941,11 +985,9 @@ function bD(E, A, V, q, g, M, B, Q, C) {
     }
     Q(QA.id, "land"), S();
   }
-  const R = PD(q);
   function j() {
     return ag(i, () => {}, Q, void 0, {
       preview(J, n, d) {
-        i !== o && R(i.items[J], n, d);
         const u = n && K(n),
           QA = i.items[J];
         s.forEach((lA, F) => {
@@ -2668,8 +2710,7 @@ function ea(E, A, V, q, g) {
     );
     const qA = E.collected.items.map((JA) => JA.id + "x" + JA.count).join(",");
     qA !== v && ((v = qA), e.refresh());
-    const xA = e.panel.querySelector(".cargoInfo strong").textContent;
-    a("stackName", xA === "Select cargo" ? "" : xA),
+    a("stackName", e.stackName),
       a(
         "dropHint",
         IA < J ? y : "Drag to transfer · R rotates · Shift moves one",
@@ -3112,8 +3153,7 @@ function na(E, A, V, q) {
       }),
         h();
     }
-    const n = PD(A),
-      d = document.createElement("div");
+    const d = document.createElement("div");
     d.className = "cargoGhost";
     function u(F, e, O, v, sA, FA) {
       const nA = F ? B : m,
@@ -3163,7 +3203,6 @@ function na(E, A, V, q) {
             preview(jA, qV, pA) {
               if (
                 (d.remove(),
-                n(e.items[jA], qV, pA),
                 !qV && jA >= 0 && Z[v]?.selected >= 0 && Z[v].refresh(),
                 A.querySelector(".sendBar .aim")?.classList.remove("aim"),
                 !qV)

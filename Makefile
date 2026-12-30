@@ -6,5 +6,6 @@ check: build
 test: check
 	python3 tests/catalog.py
 	python3 tests/browser.py
+	python3 tests/cargo93.py
 backup: test
 	bash tools/backup.sh

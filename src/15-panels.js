@@ -630,12 +630,17 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           lA.panel.append(F, d),
           r();
       }
+      const controls = document.createElement("div");
+      controls.className = "cargoGuide";
+      controls.textContent =
+        "R rotates · Right-click splits" +
+        (n ? " · Drag outside the pack to drop" : "");
+      lA.panel.append(controls);
       if ((y.append(lA.panel, J), _.append(y), E.stage === "done")) {
         const F = document.createElement("div");
         if (
           ((F.className = "packNav"),
           wA(F, j ? "Back to pack" : "Field crafting", T, !1, !j),
-          wA(F, "Field codex · C", I),
           J.append(F),
           j)
         ) {
@@ -666,94 +671,33 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           _.scrollTop = W;
           return;
         }
-      } else wA(_, "Field codex · C", I);
-      if (E.stage === "done") {
-        z(E.hp + " / 100 HP · " + JQ[E.layer], "group"),
-          E.lostPack && z(E.lostPack, "order"),
-          E.amount(Aq)
-            ? wA(
-                _,
-                "Eat tomato · +30 HP",
-                () => {
-                  E.eatTomato() &&
-                    (Math.random() < 0.25 && B("snack"), K(E.hp + " HP"));
-                },
-                E.hp === 100,
-                !0,
-              )
-            : z(
-                "Tomatoes heal 30 HP. The town lift restores full health.",
-                "fine",
-              );
-        const F = E.inMine ? _A.dive : _A.surface;
-        z(
-          "Vents from " +
-            F.rift +
-            " m · Arcs from " +
-            F.deep +
-            " m. Block with dirt or drill out the source.",
-          "fine",
-        ),
-          z(
-            E.inMine
-              ? "Death retires this cave and loses all packed items and unpaid fees."
-              : "On death, recover your pack where it fell.",
-            "fine",
-          );
       }
-      if (
-        (p(),
-        E.looseCount &&
-          z(
-            E.looseCount +
-              " on the ground · Make room and walk over them to collect." +
-              (E.inMine ? " Lost on extraction." : ""),
-            "order",
-          ),
-        E.stage === "done")
-      ) {
-        if (
-          (z("Equipment", "group"),
-          E.bucket === "none" &&
-            z("Make a bucket at your bench with 1 scrap.", "fine"),
-          E.amount(mV) &&
-            z(
-              "Empty bucket × " +
-                E.amount(mV) +
-                " · Equip and left-click water to fill.",
-              "order",
-            ),
-          E.amount(RV) &&
-            z(
-              "Water bucket × " +
-                E.amount(RV) +
-                " · Water the beds or use a filter.",
-              "order",
-            ),
-          z(
-            "Rig · Drill " +
-              E.levels.drill +
-              " · Scan " +
-              E.radius +
-              " tiles · Legs " +
-              E.levels.drive,
-            "fine",
-          ),
-          E.copperDrill)
-        ) {
-          for (const F of RM)
-            E.protection[F] && z(Ng[F].name + " · " + Ng[F].effect, "fine");
-          E.niaPresent &&
-            RM.some((F) => !E.protection[F]) &&
-            z(
-              "Nia sells protection blueprints. Make the parts in Verksta.",
-              "fine",
-            );
-        }
-        !E.atLift &&
-          (E.inMine || E.y > t * Y) &&
+      J.prepend(questLog(E));
+      if (E.stage === "done") {
+        if (E.amount(Aq))
+          wA(
+            _,
+            "Eat tomato · +30 HP",
+            () => {
+              if (E.eatTomato()) {
+                if (Math.random() < 0.25) B("snack");
+                K(E.hp + " HP");
+              }
+            },
+            E.hp === 100,
+            true,
+          );
+        if (!E.atLift && (E.inMine || E.y > t * Y))
           wA(_, "Stuck? Emergency retrieval", () => D("rescue"));
-      } else z("Finish Bea’s greenhouse to unlock field crafting.", "fine");
+      }
+      p();
+      if (E.looseCount)
+        z(
+          E.looseCount +
+            " on the ground · Make room and walk over them to collect." +
+            (E.inMine ? " Lost on extraction." : ""),
+          "order",
+        );
       for (; y.nextSibling; ) J.append(y.nextSibling);
       if (
         (E.awayReport && z(E.awayReport, "order"),

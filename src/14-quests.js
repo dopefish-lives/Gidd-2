@@ -1,0 +1,62 @@
+// Derive the log from the same world state as the HUD. Nothing new to migrate.
+function packObjectives(shift) {
+  const entries = [];
+  function add(title, detail = "", urgent = false) {
+    if (title && !entries.some((entry) => entry.title === title))
+      entries.push({ title, detail, urgent });
+  }
+  if (shift.lostPack) add("Recover lost cargo", shift.lostPack, true);
+  if (shift.solo || shift.stage !== "done") {
+    const task = ua(shift);
+    if (task) add(task.title, task.action || task.hint);
+    else add("Talk to Bea", "Press E beside Bea.");
+  } else {
+    if (shift.escort) add("Escort Finn", "Return to the town lift.");
+    else if (shift.network?.carried.size || (shift.inMine && shift.logged))
+      add("File survey data", "Return to the lift · " + shift.pending + " ¤");
+    const goal = shift.nextGoal;
+    if (goal && !goal.startsWith("Checkpoint ·")) add(goal);
+    if (
+      !shift.niaCalled &&
+      shift.bucket !== "none" &&
+      !goal.includes("Call Nia")
+    )
+      add("Call Nia", "Request a mechanic at the freight chute.");
+    if (shift.tomatoes && !goal.includes("Tomatoes ready"))
+      add("Harvest tomatoes", "Greenhouse · " + shift.tomatoes + " ready");
+    if (shift.chartAvailable && !shift.escort && !shift.network?.carried.size) {
+      const area =
+        shift.logged && shift.network
+          ? ["ridge", "glass"].find((key) => !shift.hasRecord(key))
+          : !shift.logged && shift.zone;
+      if (area)
+        add(
+          "Survey " + bM[area],
+          area === shift.zone ? shift.bearing : "G · Survey map",
+        );
+    }
+    if (!entries.length)
+      add("Explore Mellanland", shift.chartAvailable ? "G · Survey map" : "");
+  }
+  return entries.slice(0, 3);
+}
+
+function questLog(shift) {
+  const log = document.createElement("section");
+  log.className = "questLog";
+  log.innerHTML = "<h3>Quest Log</h3><ol></ol>";
+  for (const { title, detail, urgent } of packObjectives(shift)) {
+    const row = document.createElement("li");
+    if (urgent) row.className = "urgent";
+    const name = document.createElement("strong");
+    name.textContent = title;
+    row.append(name);
+    if (detail) {
+      const hint = document.createElement("small");
+      hint.textContent = detail;
+      row.append(hint);
+    }
+    log.lastElementChild.append(row);
+  }
+  return log;
+}

@@ -589,6 +589,7 @@ document.addEventListener(
   "keydown",
   (E) => {
     const A = fg();
+    if (A && E.key === "Tab") A.cancel();
     A &&
       E.key === "Escape" &&
       (E.preventDefault(), E.stopImmediatePropagation(), A.cancel());
@@ -601,3 +602,8 @@ document.addEventListener("contextmenu", (E) => {
     (fg() || E.target.closest(".cargoBoard,.pattern")) &&
     E.preventDefault();
 });
+
+document.addEventListener("close", event => {
+  if (pq?.panel.closest("dialog") === event.target) pq.cancel();
+}, true);
+window.addEventListener("blur", () => fg()?.cancel());
