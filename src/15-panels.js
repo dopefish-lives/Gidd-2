@@ -793,121 +793,9 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
             ).id = "copyPlan");
     } else if (A === "map" || A === "relay") {
       const c = E.target;
-      if (A === "map" && E.network) {
-        z("Mellanland · " + E.depth + " m · " + E.bearing, "group");
-        const Z = document.createElement("canvas");
-        (Z.className = "chart"),
-          (Z.ariaLabel = "Mellanland · One continuous mine"),
-          _.append(Z),
-          oI(Z.getContext("2d"), E),
-          z(
-            "Ivory · You   /   Blue · Town lift   /   Pink · Checkpoint   /   Mint · Relay   /   Amber · Wreck   /   Red · Cargo",
-            "fine",
-          ),
-          z(
-            "Follow yellow cables and copper pipes sideways to LIVE-A facilities.",
-            "fine",
-          );
-        const r = (J) => {
-          const n = J - Math.floor(E.x / Y);
-          return n ? Math.abs(n) + " m " + (n > 0 ? "east" : "west") : "Here";
-        };
-        for (const J of $E) {
-          const { relay: n, wreck: d } = E.network.sites[J],
-            u =
-              J === "glass" &&
-              !E.hasRecord("ridge") &&
-              !E.explored.has((n.y - 1) * E.cols + n.x);
-          z(
-            bM[J] +
-              (E.network.surveyed.has(J)
-                ? " · Filed"
-                : E.network.carried.has(J)
-                  ? " · Returning"
-                  : ""),
-            "group",
-          ),
-            z(
-              u
-                ? "Weak signal east of the Rootwild wreck."
-                : "Relay · " + r(n.x) + " · " + (n.y - t) + " m deep",
-            ),
-            z(
-              E.recovered.has(J)
-                ? "Wreck · Plan recovered"
-                : "Wreck · " + r(d.x) + " · " + (d.y - t) + " m deep",
-              "wreckNote",
-            );
-        }
-        const y = E.network.facilities.rooms.filter((J) => WE(E, J));
-        if (y.length) {
-          y.some((J) => !J.recycled) &&
-            z("LIVE-A facilities · Cyan · Grey when cleared", "group");
-          for (const J of y) {
-            const n = E.network.facilities.docket(E, J);
-            if (J.recycled) {
-              n && z(n, "wreckNote");
-              continue;
-            }
-            const d = J.bins.filter((QA) => QA.grid.size).length,
-              u = d
-                ? d + (d === 1 ? " locker" : " lockers")
-                : "Cleared · Remove to recycle";
-            z(
-              wC(J) +
-                " · " +
-                eE[J.kind] +
-                " · " +
-                r(J.x + Math.floor(J.w / 2)) +
-                " · " +
-                (J.y - t) +
-                " m deep · " +
-                u,
-              "fine",
-            ),
-              n && z(n, "wreckNote");
-          }
-        }
-        for (const J of E.network.stops)
-          z(MB(J) + " · " + r(J.x) + " · " + (J.y - t) + " m deep", "order");
-      } else if (A === "map") {
-        z(bM[E.zone] + " · Dive " + E.trip + " · " + E.bearing, "group");
-        const r = E.diveWreck.x < E.cols / 2 ? "west" : "east",
-          y = E.zone === "ridge" ? "25–30" : "44–49";
-        E.recovered.has(E.zone) ||
-          z(
-            E.foundWreck
-              ? "Wreck marked · Search the amber terminal on the deck."
-              : "Wreck signal · " + y + " m deep, " + r + " of the lift.",
-            "wreckNote",
-          );
-        const J = document.createElement("canvas");
-        (J.className = "chart"),
-          (J.ariaLabel = "Survey of the current mine"),
-          _.append(J),
-          oI(J.getContext("2d"), E);
-        const n = document.createElement("p");
-        (n.className = "fine"),
-          (n.innerHTML =
-            '<span style="color:#fff4bc">■ You</span> · <span style="color:#83bdff">■ Lift</span> · <span style="color:#63ffcf">◆ Relay</span> · <span style="color:#ff9b43">◆ Wreck</span> · Grey signals are spent.'),
-          _.append(n),
-          z(
-            "Svavel Rift · " +
-              _A.dive.rift +
-              " m · Heat vents   /   Norrsken Deep · " +
-              _A.dive.deep +
-              " m · Arc nodes",
-            "fine",
-          ),
-          c &&
-            !E.logged &&
-            !E.atStation &&
-            z(
-              E.foundRelay
-                ? "Approach the green console from above. Press E on the platform."
-                : "Signal strength rises near a relay. Keep a ladder route back to the cage.",
-              "order",
-            );
+      if (A === "map") {
+        m.hidden = true;
+        mountSurvey(_, E);
       }
       if (c && E.atStation && E.distress) {
         if (
@@ -1311,21 +1199,10 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
     (E.inMine ? E.returnHome() : E.descend(W)) &&
       (B(E.inMine ? "silence" : "survival"), EA.close(), V());
   }
-  if (
-    (P(),
-    EA.showModal(),
-    EA.querySelector(
-      '#rideHome, #copyPlan, .planGrid [aria-pressed="true"]',
-    )?.focus({ preventScroll: !0 }),
-    (_.scrollTop = 0),
-    A === "map")
-  ) {
-    const W = _.querySelector("canvas.chart");
-    if (W) {
-      const m = _.getBoundingClientRect(),
-        c = W.getBoundingClientRect(),
-        Z = c.top - m.top + (E.y / (Y * E.rows)) * c.height;
-      Z > m.height - 24 && (_.scrollTop = Z - m.height / 2);
-    }
-  }
+  P();
+  EA.showModal();
+  EA.querySelector(
+    '#rideHome, #copyPlan, .planGrid [aria-pressed="true"]',
+  )?.focus({ preventScroll: true });
+  _.scrollTop = 0;
 }

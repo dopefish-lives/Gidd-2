@@ -363,22 +363,75 @@ class NA extends ti {
       Math.abs(this.y / Y - t - 10) <= 2
     );
   }
-  bucketError({ x: A, y: V }) {
-    return this.stage !== "done" ||
+  bucketPlan({ x, y }) {
+    if (
+      this.stage !== "done" ||
       this.tool !== "bucket" ||
       this.bucket === "none"
-      ? "Equip the bucket first."
-      : this.amount(mV)
-        ? Math.hypot(A + 0.5 - this.x / Y, V + 0.5 - (this.y - uq / 2) / Y) > 5
-          ? "Move within 5 blocks."
-          : this.tile(A, V) || !this.water?.at(A, V)
-            ? "Left-click water to fill the bucket."
-            : ""
-        : "Bucket full · Water the beds or filter a drink.";
+    )
+      return { error: "Equip the bucket first." };
+    if (
+      !Number.isInteger(x) ||
+      !Number.isInteger(y) ||
+      Math.hypot(x + 0.5 - this.x / Y, y + 0.5 - (this.y - uq / 2) / Y) > 5
+    )
+      return { error: "Move within 5 blocks." };
+    if (this.bedAt(x, y)) {
+      if (this.beds.size !== uV.length)
+        return { error: "Finish installing the beds." };
+      if (this.tomatoes) return { error: "Harvest the tomatoes with E first." };
+      if (this.growing >= 0) return { error: "The beds are already watered." };
+      if (!this.amount(RV)) return { error: "Fill the bucket first." };
+      return { action: "irrigate" };
+    }
+    if (
+      !this.water ||
+      x < 1 ||
+      x >= this.cols - 1 ||
+      y < 1 ||
+      y >= this.rows - 1 ||
+      this.tile(x, y)
+    )
+      return { error: "Choose an open space." };
+    if (this.water.at(x, y)) {
+      if (!this.amount(mV))
+        return { error: "Bucket full · Click open air or a dry bed." };
+      const draws = this.water.scoopPlan(x, y);
+      return draws
+        ? { action: "scoop", draws }
+        : { error: "Not enough connected water for a full bucket." };
+    }
+    if (
+      this.benchAt(x, y) ||
+      this.network?.occupied(x, y) ||
+      this.construction.at(x, y) ||
+      this.onLadder(x, y)
+    )
+      return { error: "Choose an open space." };
+    if (!this.amount(RV))
+      return { error: "Left-click water to fill the bucket." };
+    return { action: "pour", index: y * this.cols + x };
   }
-  fillBucket(A) {
-    const V = this.bucketError(A);
-    return V || (this.turnBucket(mV, RV), this.event("splash", 0.72), "");
+  useBucket(cell) {
+    const plan = this.bucketPlan(cell);
+    if (plan.error) return plan;
+    if (plan.action === "scoop") {
+      this.turnBucket(mV, RV);
+      for (const [index, amount] of plan.draws)
+        this.water.cells[index] -= amount;
+      plan.message = "Bucket filled · Click open air or a dry bed.";
+    } else {
+      this.turnBucket(RV, mV);
+      if (plan.action === "irrigate") {
+        this.growing = BB;
+        plan.message = "Watered · Ready in " + BB + " seconds";
+      } else {
+        this.water.cells[plan.index] = mB;
+        plan.message = "Water poured · Empty bucket returned";
+      }
+    }
+    this.event("splash", 0.72);
+    return plan;
   }
   get fieldAction() {
     return this.stage !== "done"
@@ -387,14 +440,8 @@ class NA extends ti {
         ? "Dismantle lockers · +2 scrap"
         : this.atBench
           ? "Crafting bench"
-          : this.atBeds
-            ? this.tomatoes
-              ? "Harvest tomatoes × " + this.tomatoes
-              : this.growing > 0
-                ? "Tomatoes · " + Math.ceil(this.growing) + " s"
-                : this.bucket === "full"
-                  ? "Water tomatoes"
-                  : "Tomatoes · Need water"
+          : this.atBeds && this.tomatoes
+            ? "Harvest tomatoes × " + this.tomatoes
             : "";
   }
   useField() {
@@ -410,15 +457,7 @@ class NA extends ti {
           "+" + A + " tomato" + (A > 1 ? "es" : "") + " · Sell to Mos")
         : "Free some pack space to pick tomatoes.";
     }
-    return this.growing > 0
-      ? "Growing · " + Math.ceil(this.growing) + " s left"
-      : this.bucket !== "full"
-        ? this.bucket === "none"
-          ? "Craft a bucket with 1 scrap at the bench."
-          : "Equip the bucket and left-click water east of the greenhouse →"
-        : ((this.bucket = "empty"),
-          (this.growing = BB),
-          "Watered · Ready in " + BB + " seconds");
+    return "";
   }
   advanceField(A) {
     for (const [V, q] of this.stumps) {
@@ -1456,8 +1495,8 @@ class NA extends ti {
             ? "Click to place your bench"
             : "Select Bench on the hotbar";
     if (!this.niaPresent)
-      return this.bucket === "full"
-        ? "Water the beds at Bea’s"
+      return this.bucket === "full" && this.growing < 0
+        ? "Equip the bucket · Left-click a dry bed"
         : this.tool === "bucket" && this.growing < 0 && this.site !== "buyer"
           ? "Left-click water to fill the bucket"
           : A("buyer", "Call Nia at freight");

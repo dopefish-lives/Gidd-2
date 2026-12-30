@@ -58,7 +58,8 @@ with sync_playwright() as pw:
     key('Escape')
     expect(chart).to_be_hidden()
     expect(pause).to_be_hidden()
-    page.locator('#survey').click()
+    assert not page.locator('#survey').count()
+    key('g')
     expect(chart).to_be_visible()
     key('g')
     expect(chart).to_be_hidden()
@@ -75,4 +76,4 @@ with sync_playwright() as pw:
         expect(pause).to_be_hidden()
     assert not errors, errors
     browser.close()
-    print('Map unlock, pause clock, Escape, G, HUD, achievements and touch navigation passed.')
+    print('Map unlock, pause clock, Escape, G, HUD removal, achievements and touch navigation passed.')

@@ -124,7 +124,7 @@ function bA(E) {
 }
 f("leave").onclick = () => EA.close();
 EA.addEventListener("close", gV);
-f("survey").onclick = f("pausedMap").onclick = () => bA("map");
+f("pausedMap").onclick = () => bA("map");
 f("bag").onclick = () => bA("pack");
 const zM = f("skip"),
   pI = 0.78;
@@ -364,7 +364,7 @@ function Kg(E) {
       SA(V),
         V.includes("Lockers dismantled")
           ? hA.mechanism("doors")
-          : (V.startsWith("+") || V.startsWith("Watered")) && hA.chime(),
+          : V.startsWith("+") && hA.chime(),
         yA(),
         gV();
       return;
@@ -464,9 +464,7 @@ function gV() {
     (f("openCodex").hidden = f("pausedCodex").hidden = k.scene),
     kV("balance", k.credits + " ¤"),
     kV("cells", k.load + "/" + k.capacity),
-    f("bag").classList.toggle("full", k.load >= k.capacity),
-    (f("survey").hidden = !k.chartAvailable),
-    k.chartAvailable && kV("survey", "Map · " + k.bearing + " · G");
+    f("bag").classList.toggle("full", k.load >= k.capacity);
   const C = k.nearbyStorage(),
     I = k.atStop
       ? "Checkpoint · Ride up"
@@ -610,9 +608,13 @@ function hq(E, A = !1, V = ug()) {
     return;
   }
   if (k.tool === "bucket") {
-    const B = E ? k.fillBucket(E) : "Left-click water to fill the bucket.";
-    B || (hA.chime(), yA(), gV()),
-      SA(B || "Bucket filled · Water the beds or filter a drink.");
+    if (!E) return SA("Left-click water, open air or a dry bed.");
+    const result = k.useBucket(E);
+    if (result.error) return SA(result.error);
+    hA.chime();
+    yA();
+    gV();
+    SA(result.message);
     return;
   }
   if (k.tool === "bench") {
@@ -673,6 +675,7 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
+  if (k.tool === "bucket") return hq(A);
   const q = k.network?.facilities,
     g = q?.room(A.x, A.y),
     M = g && WE(k, g) && q.locker(A.x, A.y);
@@ -687,7 +690,6 @@ MA.canvas.onpointerdown = (E) => {
     return k.atStop === k.network.occupied(A.x, A.y)
       ? bA("lift")
       : SA("Stand beside the checkpoint.");
-  if (k.tool === "bucket" && k.water?.at(A.x, A.y)) return hq(A);
   const Q = k.benchAt(A.x, A.y);
   if (Q) return k.canUseBench(Q) ? Kg(Q) : SA("Stand beside the bench.");
   if (

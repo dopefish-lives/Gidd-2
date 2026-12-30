@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.95
+
+**Survey Map** · G and Pause → Map retain the .94 chart unlock and return paths. The old HUD button and prose color key are gone. The cross-section shows broad geological layers behind the explored tiles. Depth starts at the surface. The location list pairs pixel symbols with names, depth and horizontal distance. It tracks the player, lift, named checkpoints, lost cargo, relays, wrecks and discovered facilities. The Glass Hollow relay remains a weak signal until exploration or the Rootwild record reveals it.
+
+Drag or use arrows on the focused chart to pan. Use the wheel, pinch or +/− to zoom. Select a marker or location to focus it. Center returns to the player. Show all fits the world without revealing unexplored passages.
+
+**Tools and water** · Slots 1–8 precede Hand and Remove. After the lesson, equip a bucket and left-click water to take exactly 8 units. Left-click open space to put 8 units back. A shallow scoop draws from connected wet cells. A short supply, invalid target or out-of-range click leaves the water and inventory unchanged. Dirt still displaces water.
+
+Left-click either column of an installed dry bed with a full bucket to water all three starter beds. One empty bucket comes back and no water enters the room. After 45 seconds, press E at the plot to harvest three tomatoes. The shared timer and existing save format remain in place. Independent grow beds begin in .96.
+
+**Reconstruction choices** · The .95 executable is unavailable. The map layout, pixel symbols, zoom levels and gestures are reconstructed. Bucket reach uses five blocks from the character midpoint to the target cell center. The shallow scoop searches nearest cells first through shared edges. A diagonal contact alone does not connect pools.
+
+**Verification** · `tests/survey95.py` checks map discovery and focus, rotation, hotbar order, exact transfers, pond save and reload, left-click watering and E harvesting. `tests/map94.py` retains the pause and unlock checks and now expects the HUD shortcut to be absent. The .92 evidence and comparison ledgers remain frozen.
+
 ## Restored v0.0.94
 
 **Pause menu map** · The existing Survey map is available through Pause → Map or G once the chart is unlocked. The button uses the same eligibility as the world shortcut, including legacy dives. The opening and greenhouse lesson keep it hidden. Achievements temporarily replaces the pause controls.

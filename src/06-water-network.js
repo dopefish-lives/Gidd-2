@@ -9,6 +9,32 @@ class Cg {
   at(A, V) {
     return this.cells[V * this.width + A] || 0;
   }
+  // Find one tile of connected liquid without mutating the simulation.
+  scoopPlan(x, y) {
+    const start = y * this.width + x;
+    const queue = [start],
+      seen = new Set(queue),
+      draws = [];
+    let needed = mB;
+    for (const index of queue) {
+      const amount = Math.min(needed, this.cells[index]);
+      if (!amount) continue;
+      draws.push([index, amount]);
+      needed -= amount;
+      if (!needed) return draws;
+      const column = index % this.width;
+      const neighbors = [index - this.width, index + this.width];
+      if (column > 0) neighbors.push(index - 1);
+      if (column + 1 < this.width) neighbors.push(index + 1);
+      for (const next of neighbors) {
+        if (this.cells[next] && !seen.has(next)) {
+          seen.add(next);
+          queue.push(next);
+        }
+      }
+    }
+    return null;
+  }
   step(A) {
     const V = this.width,
       q = this.cells,

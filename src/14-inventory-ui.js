@@ -1307,7 +1307,7 @@ function Ja(E, A) {
       g(
         "bucket",
         "Empty bucket",
-        "Equip the bucket and left-click water. Use it at the beds.",
+        "Left-click water to fill. Left-click open air or a dry bed to pour.",
         VA,
         1,
       ),

@@ -152,7 +152,7 @@ function dB(E, A, V = E.tools) {
   return V.includes(A) && (!q || E.amount(q) > 0);
 }
 function _i(E) {
-  return ["hand", ...SC(E).filter((V) => V !== null), "remove"].filter((V) =>
+  return [...SC(E).filter((V) => V !== null), "hand", "remove"].filter((V) =>
     dB(E, V),
   );
 }

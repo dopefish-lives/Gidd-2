@@ -1872,8 +1872,7 @@ function tw(E, A, V, q, g = !1) {
   }
   if (A.tool === "bucket" && !g) {
     q &&
-      A.water?.at(q.x, q.y) &&
-      C(q.x, q.y, A.bucketError(q) ? "#ff785f" : "#72faff", "#69eeff33");
+      C(q.x, q.y, A.bucketPlan(q).error ? "#ff785f" : "#72faff", "#69eeff33");
     return;
   }
   if (A.tool === "bench" && !g) {
@@ -3173,7 +3172,7 @@ const pC = {
     RV,
     "Water bucket",
     "A very small reservoir.",
-    "Waters the beds or makes 1 filtered drink.",
+    "Left-click open air to pour or a dry bed to water. Can also make 1 filtered drink.",
   ],
   checkpoint: [
     vV,

@@ -359,7 +359,7 @@ function eD(E, A, V, q = !1) {
     M = A.tools,
     B = g.map((I, o) => ({ t: I, i: o }));
   q ||
-    (M.includes("hand") && B.unshift({ t: "hand", i: -1 }),
+    (M.includes("hand") && B.push({ t: "hand", i: -1 }),
     M.includes("remove") && B.push({ t: "remove", i: -2 }));
   const Q = B.filter(({ t: I }) => A.stage === "done" || I).map(
       ({ t: I, i: o }) => {
@@ -544,6 +544,10 @@ function hG(E, A, V, q = 1 / 0) {
   if (E.bedAt(g, M)) {
     for (let D = 0; D < Math.min(E.tomatoes, uV.length); D++)
       if (B(uV[D] * Y + 16, Q + 46, 6, 12)) return "Ripe tomato";
+    if (E.stage === "done" && !E.tomatoes)
+      return E.growing >= 0
+        ? "Growing · " + Math.ceil(E.growing) + " s"
+        : "Dry bed · Left-click with a full bucket";
     return "Hydroponic bed";
   }
   const o = E.network?.facilities.lead(g, M);
