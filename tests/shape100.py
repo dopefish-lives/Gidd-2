@@ -65,6 +65,10 @@ with sync_playwright() as pw:
     item('Wood').hover()
     key("r")
     put("Wood",3)
+    expect(craft).to_be_disabled()
+    button("Reset").click()
+    for n in [5,6,7]:
+        put("Planks",n)
     expect(hint).to_contain_text("shelf")
     button("Reset").click()
     put('Scrap',11)
@@ -110,5 +114,5 @@ with sync_playwright() as pw:
     assert page.evaluate('shape100.result()')==['fold',0,6,6]
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
+
 print('Bucket, tubes, lanterns, rotation, field recipes, mixed storage, cancellation and commit OK')

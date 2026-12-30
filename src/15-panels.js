@@ -642,7 +642,13 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         const F = document.createElement("div");
         if (
           ((F.className = "packNav"),
-          wA(F, j ? "Back to pack" : "Field crafting", T, !1, !j),
+          (wA(
+            F,
+            j ? "Back to pack" : "Field crafting",
+            T,
+            !1,
+            !j,
+          ).dataset.packAction = j ? "back" : "field"),
           J.append(F),
           j)
         ) {

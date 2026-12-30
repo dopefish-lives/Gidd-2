@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.101 · Backpack Shortcuts and Supplies
+
+**Shortcuts** · After Bea’s lesson Tab cycles from play to backpack to field crafting and back to play. Holding Tab skips no steps. During the lesson Tab closes the backpack directly. Escape dismisses the active menu. If carrying cargo, Escape cancels the drag first and Tab cancels and closes the pack. The generic underground checkpoint reminder is gone. Selecting Checkpoint shows how to place a kit or prompts you to make one.
+
+**Town foundations** · After the lesson, only the six tiles immediately beneath the three fixed tomato beds are protected in the greenhouse. Drilling there shows “Town foundations · No digging”. The ladder column, opposite edge and row below are diggable. The original town footprint elsewhere, the tutorial gold and patch sequence, and the support rules for portable beds remain unchanged.
+
+**Supplies** · Dirt stacks to 400, wood to 80 and scrap to 20. The recovered inventory already filled partial stacks before opening another. Three adjacent planks in a horizontal row now produce four wooden shelves at the bench. One horizontal log still yields three planks. The guided batch picker stays until .102.
+
+**Reconstruction choices** · With no surviving .101 executable, continuation follows visual order left to right, then top to bottom, wrapping within the active inventory. After the selected or held stack runs out during placement, the next matching item with the same footprint is selected. Wood keeps the surviving horizontal default and rotates to vertical. Existing stacks retain their saved positions and orientations. A separate supplies autosave protects earlier builds from counts above their limits.
+
+**Verification** · `tests/supplies101.py` imports the bench practice save, checks the Tab cycle and key repeat, confirms large stacks survive reload, and tests both selected and held placement using four stacks stored out of visual order. It also checks checkpoint guidance, all six protected cells, actual excavation beside and below them, and the lesson’s gold exception. The .100 tests cover the updated shelf recipe and the older split-log lesson inventory.
+
 ## Restored v0.0.100 · Craft by Shape
 
 **Play** · The folding bench opens on a blank 4 × 3 grid after Bea’s lesson. Place ingredients in any order. The game compares their relative positions, item IDs, footprints, orientation and quantities. A translated shape works anywhere it fits. Extra items and ambiguous matches disable confirmation. Select a recipe to show outlines and remaining quantities. Press R to rotate a stack. Free grid leaves the guide and clears its reservations. Tab → Field crafting also offers a free grid. Every portable recipe is available at the bench.

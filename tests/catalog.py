@@ -29,6 +29,13 @@ with sync_playwright() as pw:
     current['items'].remove(dict(name='Iron ingot',id=58,w=2,h=1,price=26,stack=3))
     assert current['supplies']['bucket']['desc']=='3 scrap · Reusable'
     current['supplies']['bucket']['desc']='1 scrap · Reusable'
+    for uid,old,new in [(8,99,400),(11,3,80),(13,8,20)]:
+        item=next(i for i in current['items'] if i['id']==uid)
+        assert item['stack']==new
+        item['stack']=old
+    shelf=current['construction']['shelf']
+    assert shelf['parts']==[[45,3]] and shelf['output']==4
+    shelf['parts']=[[11,1]]
     assert current==baseline
     browser.close()
     snapshot=Path('docs/catalog-92.json')

@@ -444,15 +444,24 @@ class ti extends Si {
   stair(A, V, q) {
     return (V < t && V === rA(A, this.groveSeed)) || super.stair(A, V, q);
   }
+  townFoundation(x, y) {
+    return (
+      (x >= iA && x <= tQ && y >= rA(x) && y < t + oC) ||
+      (this.stage === "done" &&
+        y === ZA &&
+        uV.some((left) => x === left || x === left + 1))
+    );
+  }
   canCut(A, V) {
-    return A >= iA && A <= tQ && V >= rA(A) && V < t + oC
+    return this.townFoundation(A, V)
       ? ((this.townHint = this.stage === "dig" ? 1.5 : YA), !1)
       : this.stage !== "done" && (A < KA || A > DA || V < t || V > ZA)
         ? !1
         : A < KA || A > DA || V < t || V > ZA
           ? !0
           : V === ZA
-            ? A === this.goldX && this.stage === "gold"
+            ? this.stage === "done" ||
+              (A === this.goldX && this.stage === "gold")
             : this.stage === "dig"
               ? V < SE || this.upperClear
               : this.stage === "done";

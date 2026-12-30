@@ -17,7 +17,7 @@ function packObjectives(shift) {
     const goal = shift.nextGoal;
     const harvestGoal =
       goal.includes("Tomatoes ready") || goal.includes("Left-click ripe beds");
-    if (goal && !goal.startsWith("Checkpoint ·"))
+    if (goal)
       add(
         goal,
         goal.includes("Tomatoes ready") ? "Select Hand and left-click" : "",

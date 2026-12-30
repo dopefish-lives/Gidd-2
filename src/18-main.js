@@ -53,7 +53,8 @@ function kq(E) {
 const xB = f("saga"),
   previousShiftKey = "gidd-2/restored/connected-" + uQ,
   coalShiftKey = previousShiftKey + "-coal",
-  Ei = previousShiftKey + "-iron";
+  ironShiftKey = previousShiftKey + "-iron",
+  Ei = previousShiftKey + "-supplies";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -62,6 +63,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(ironShiftKey) ??
     localStorage.getItem(coalShiftKey) ??
     localStorage.getItem(previousShiftKey);
   E &&
@@ -957,7 +959,12 @@ window.addEventListener("keydown", (E) => {
         f("panel").hidden &&
         (!EA.open || EA.dataset.screen === "pack")
       ) {
-        E.preventDefault(), E.repeat || (EA.open ? EA.close() : bA("pack"));
+        E.preventDefault();
+        if (E.repeat) return;
+        const field = EA.querySelector('[data-pack-action="field"]');
+        if (!EA.open) bA("pack");
+        else if (field && k.stage === "done") field.click();
+        else EA.close();
         return;
       }
       if (EA.open && E.code === "KeyM" && !E.repeat) {

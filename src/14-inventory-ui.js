@@ -48,6 +48,17 @@ function fD(E, A) {
     E.setAttribute("aria-label", "Warehouse shelves"),
     (E.style.width = "clamp(" + A * 36 + "px,100%," + A * 64 + "px)");
 }
+// Inventory arrays keep insertion order. Follow the visible cells instead,
+// wrapping to earlier stacks only after the last compatible one.
+function nextCraftStack(grid, source) {
+  const pos = (item) => item.y * grid.cols + item.x;
+  const choices = grid.items
+    .filter((item) => item.id === source.id && hV(item).w === hV(source).w)
+    .sort((a, b) => pos(a) - pos(b));
+  return grid.items.indexOf(
+    choices.find((item) => pos(item) > pos(source)) ?? choices[0],
+  );
+}
 function ag(E, A, V, q, g, M) {
   const B = document.createElement("section");
   (B.className = "cargoPanel"),
@@ -181,6 +192,9 @@ function ag(E, A, V, q, g, M) {
     const r = E.items[Z.i];
     if (!r) return !1;
     const y = r.count;
+    const onPattern =
+      g?.crafting &&
+      document.elementFromPoint(m.clientX, m.clientY)?.closest(".pattern");
     if (!p(m, Z.i, Z.turned, c)) return !1;
     const J = E.items[Z.i] === r ? r.count : 0,
       n = y - J;
@@ -188,8 +202,19 @@ function ag(E, A, V, q, g, M) {
       (s.count -= n),
         s.count <= 0 || !J || (!n && m.button === 0) ? H(-1) : (W(s.i), K(m));
     else if (U)
-      if (((U.dispensed = !0), !J)) (U = void 0), H(-1);
-      else {
+      if (((U.dispensed = !0), !J)) {
+        const next = onPattern ? nextCraftStack(E, r) : -1;
+        if (next < 0) {
+          U = undefined;
+          H(-1);
+        } else {
+          U.i = next;
+          W(next);
+          a[next].classList.add("lifting");
+          a[next].setPointerCapture(U.pointer);
+          showDrag(U.event, E.items[next]);
+        }
+      } else {
         const d = a[Z.i];
         for (const [u, QA] of E.items.entries()) {
           a[u] || P(u);
@@ -402,7 +427,7 @@ function ag(E, A, V, q, g, M) {
             J.setPointerCapture(u.pointerId), d(u);
             return;
           }
-          U?.i === m && ((U = void 0), H(G));
+          J.isConnected && U?.i === m && ((U = void 0), H(G));
         }),
       Q.append(J),
       a.push(J);
@@ -837,7 +862,7 @@ function Ra(E, A) {
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
     case "shelf":
-      q(0, 1, 0, true);
+      for (let x = 0; x < 3; x++) q(0, x, 1, false, 1);
       break;
     case "terminal":
       q(0, 0, 1, !1, 1), q(0, 2, 1, !1, 1), q(1, 1, 1), q(2, 1, 2);
@@ -1078,8 +1103,9 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
     } else button.className = "emptySocket";
     button.onclick = () => {
       if (T.selected >= 0) {
+        const source = i.items[T.selected];
         put(T.selected, target);
-        T.refresh();
+        T.refresh(i.items.includes(source) ? -1 : nextCraftStack(i, source));
       } else if (piece) undo(piece);
       else U.textContent = "Select a stack in your inventory first.";
     };
@@ -1089,7 +1115,7 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
       const n = T.selected,
         source = i.items[n];
       put(n, target, source.turned, 1);
-      T.refresh(i.items[n] === source ? n : -1);
+      T.refresh(i.items[n] === source ? n : nextCraftStack(i, source));
     };
     w.append(button);
   }
@@ -1138,6 +1164,7 @@ function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
   }
   function j() {
     return ag(i, () => S(), Q, undefined, {
+      crafting: true,
       preview(index, event, turned) {
         w.querySelectorAll(".match,.wrong").forEach((el) =>
           el.classList.remove("match", "wrong"),

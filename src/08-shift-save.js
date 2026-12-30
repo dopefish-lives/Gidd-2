@@ -1699,10 +1699,7 @@ class NA extends ti {
       return this.network.kits
         ? "Click a dry floor · 2 m or deeper"
         : "Make a checkpoint in your pack";
-    if (this.network && this.depth >= 6)
-      return !this.network.stops.length && !this.atStation && !this.atWreck
-        ? "Checkpoint · Hotbar or backpack"
-        : "";
+    if (this.network && this.depth >= 6) return "";
     const A = (g, M) =>
         this.site === g ? "" : this.x < AA[g].x ? M + " →" : "← " + M,
       V = this.bench;

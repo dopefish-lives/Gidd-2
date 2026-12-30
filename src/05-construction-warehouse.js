@@ -548,7 +548,7 @@ const qw = 0.4,
   Ew = 2,
   PB = {
     shelf: {
-      parts: [[RA, 1]],
+      parts: [[jV, 3]],
       output: 4,
       flavor: "Some assembly required. Mostly by gravity.",
       effect:

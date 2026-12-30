@@ -75,7 +75,11 @@ window.shape100 = {
   },
   lesson() {
     k.collected.clear();
-    k.collected.add(RA, 4);
+    // Older saves can still supply the lesson logs in two stacks.
+    k.collected.restore([
+      { id: RA, count: 3, x: 0, y: 0, turned: false },
+      { id: RA, count: 1, x: 0, y: 1, turned: false },
+    ]);
     k.stage = "saw";
     gV();
   },

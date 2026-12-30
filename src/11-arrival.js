@@ -484,10 +484,7 @@ function KI(E, { x: A, y: V }) {
     C === mA &&
     !E.inMine &&
     !E.solo &&
-    A >= iA &&
-    A <= tQ &&
-    V >= rA(A) &&
-    V < t + oC
+    E.townFoundation(A,V)
   )
     return "Town foundation";
   if (C === OA) {

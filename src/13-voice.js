@@ -589,7 +589,14 @@ document.addEventListener(
   "keydown",
   (E) => {
     const A = fg();
-    if (A && E.key === "Tab") A.cancel();
+    if (A && E.key === "Tab") {
+      A.cancel();
+      if (EA.open && EA.dataset.screen === "pack" && !E.shiftKey && !E.altKey && !E.ctrlKey && !E.metaKey) {
+        E.preventDefault();
+        E.stopImmediatePropagation();
+        EA.close();
+      }
+    }
     A &&
       E.key === "Escape" &&
       (E.preventDefault(), E.stopImmediatePropagation(), A.cancel());
