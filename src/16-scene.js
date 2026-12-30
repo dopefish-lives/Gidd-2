@@ -932,6 +932,8 @@ class _a {
   }
   effects(A) {
     for (const V of A.events) {
+      if (V.type === "knock" || V.type === "burrow")
+        this.shake = V.type === "knock" ? 2.2 : 1.3;
       if (V.type === "chop" || V.type === "timber") {
         const M = V.type === "timber";
         M &&
@@ -1237,6 +1239,7 @@ class _a {
           $g(U, (A.target.x + 2.55) * Y, A.target.y * Y, a, !1);
     }
     if (A.network && A.stage === "done") {
+      drawGallery(U, A, a);
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&

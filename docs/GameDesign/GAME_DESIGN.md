@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.103 · The Second Drill
+
+**Encounter** · A blind armored burrower waits beyond a bank in a dry Rootwild gallery at 458–599 m. Old roots hang above glowing fungi. Drill into the gallery rock, release the controls and wait for two knocks. Flashes, screen shake and a message carry the reply with sound muted. Drill again after the second knock to draw the animal through the bank. Holding the drill continuously counts as one burst. Jumping over the bank is still possible.
+
+**Timing** · At 120 simulation ticks per second the animal goes from idle to listening, then warns for 1.5 seconds, digs one column every 19 ticks, feeds for 1.3 seconds and returns one column every 30 ticks. It nudges Bosse clear and waits at obstructions. Iron falls as collectible ore. The animal earns no mining credit for the player. The passage remains open.
+
+**Save continuity** · The new gallery slot reads the previous supplies slot on first use and leaves it intact. For an older world, reconstruct the original terrain for its seed and check the intended gallery site plus a border. Skip the encounter permanently if the site has been explored, edited, flooded or occupied. Save the phase, elapsed ticks, drill release, progress and completed opening so reloading resumes the excavation.
+
+**Reconstruction choices** · The exact .103 layout, reward, sprite, effects, cue text and listening interval are unknown. This version uses a 22-tile-wide chamber, a six-column passage two tiles high, two iron in the bank and four more in the far floor. Replies come at ticks 24 and 68 with a six-second window from the first hit. Seed 6 places the copper practice start at 462 m. The animal can still hover if undermined. Falling, full body occupancy, the sealed bank, larger reward and Room for Two belong to .104. Bellstone belongs to .105.
+
+**Verification** · `tests/gallery103.py` and `tests/gallery103.js` cover seven seeds, dry placement, the upper bypass, drill bursts, muted play, phase timing, saving between knocks and mid-dig, returning, protected blocks and ladders, gentle displacement, ore collection, mining totals, migration, invalid progress and both practice entry points.
+
 ## Restored v0.0.102 · Craft from Stacks
 
 **Placement** · Drag a stack or select it and click a position in the field or bench grid. Right-click while holding or selecting a stack to place one unit, including on an occupied position with the same item and orientation. Shift-drag places one. Right-click an unheld inventory stack to split it. R rotates. Select a guide or use the free grid. The batch picker is retired.

@@ -307,7 +307,8 @@ class GM {
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
   shafts = [];
-  carve(A, V, includeCoal = true) {
+  gallery = null;
+  carve(A, V, includeCoal = true, includeGallery = true) {
     const q = A[0].map((g, M) => kg(!1, M, this.seed));
     for (let g = 18; g < _A.surface.deep + nM; g++) {
       const M = A[t + g];
@@ -336,6 +337,7 @@ class GM {
     if (includeCoal) {
       this.shafts = coalRun(A, V, this.seed, this.facilities);
       addIronSeams(A, this.shafts, this.seed);
+      if (includeGallery) this.gallery = placeGallery(A, V, this);
     }
   }
   occupied(A, V) {
@@ -416,6 +418,7 @@ class GM {
     return {
       shafts: this.shafts,
       ironSeams: true,
+      gallery: this.gallery,
       facilities: this.facilities.snapshot(),
       loose: [...this.loose],
       fossil: this.fossil,

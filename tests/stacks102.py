@@ -116,5 +116,4 @@ with sync_playwright() as pw:
     assert totals()[:2]==[2,8]
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('4/2/3 shelf run, refill, undo, capacity, field batches, buckets and mixed storage OK')

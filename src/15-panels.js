@@ -1122,6 +1122,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · The Second Drill", "group"),
+        z(
+          "Replace this shift in a Rootwild gallery with a copper drill. Drill right, let go and listen. When something answers twice, drill again.",
+          "fine",
+        ),
+        wA(_, "Start at The Second Drill", () => {
+          EA.close();
+          M(NA.secondDrillStart());
+        }),
         z("Playtest start · Buried facilities", "group"),
         z(
           "Replace this shift beside a LIVE-A utility line. Follow its arrows into the mess hall. Press E beside a locker to search it.",

@@ -355,6 +355,24 @@ class AK {
   play(A) {
     if (!(!this.context || this.muted))
       for (const V of A) {
+        if (V.type === "knock" || V.type === "burrow") {
+          const reply = V.type === "knock";
+          this.tone(
+            "sine",
+            reply ? 195 : 123,
+            46,
+            reply ? 0.2 : 0.11,
+            reply ? 0.4 : 0.18,
+          );
+          this.tone(
+            "triangle",
+            reply ? 780 : 430,
+            96,
+            0.046,
+            reply ? 0.145 : 0.08,
+          );
+          continue;
+        }
         if (V.type === "chip" || V.type === "cut") {
           this.drillHit(V.type === "cut", V.force);
           continue;

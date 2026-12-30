@@ -16,5 +16,6 @@ test: check
 	python3 tests/shape100.py
 	python3 tests/supplies101.py
 	python3 tests/stacks102.py
+	python3 tests/gallery103.py
 backup: test
 	bash tools/backup.sh

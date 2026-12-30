@@ -1105,6 +1105,20 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static secondDrillStart() {
+    const game = NA.connected(6);
+    game.skipIntro();
+    const { x, y } = game.network.gallery;
+    game.copperDrill = true;
+    game.niaCalled = true;
+    game.career.metNia = game.career.metMos = true;
+    game.collected.delete(vV);
+    game.collected.add(_V, 8);
+    game.network.stops.push({ x: x + 3, y, name: "The Second Drill" });
+    game.arrive((x + 7.5) * Y, y);
+    game.beginOuting();
+    return game;
+  }
   static copperStart(A) {
     const V = NA.connected(A);
     V.skipIntro();
@@ -2376,6 +2390,7 @@ class NA extends ti {
       (this.depth >= 6 && this.beginOuting(),
       this.depth === 0 && this.grounded && (this.network.underground = !1),
       this.atLift && this.network.carried.size && this.deliver());
+    tickGallery(this, A);
     const Q = this.settleDrops();
     this.deliverSteelPlan();
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
@@ -3464,6 +3479,7 @@ class NA extends ti {
       g.network &&
         !q.network.ironSeams &&
         addIronSeams(g.tiles, g.network.shafts, g.groveSeed, g),
+      restoreGallery(g, q.network?.gallery),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

@@ -54,7 +54,8 @@ const xB = f("saga"),
   previousShiftKey = "gidd-2/restored/connected-" + uQ,
   coalShiftKey = previousShiftKey + "-coal",
   ironShiftKey = previousShiftKey + "-iron",
-  Ei = previousShiftKey + "-supplies";
+  suppliesKey = previousShiftKey + "-supplies",
+  Ei = previousShiftKey + "-gallery";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -63,6 +64,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(suppliesKey) ??
     localStorage.getItem(ironShiftKey) ??
     localStorage.getItem(coalShiftKey) ??
     localStorage.getItem(previousShiftKey);
@@ -1271,6 +1273,7 @@ function qC(E) {
         const L = k.quickTarget(!0);
         L.y >= t && hq(L, !0), (LB = 0.16);
       }
+      const lastPhase = k.network?.gallery?.phase;
       const hadSteelPlan = k.hasPlan("steel"),
         a = k.finds,
         s = k.rigSalvaged,
@@ -1302,6 +1305,24 @@ function qC(E) {
           bA("death");
         break;
       }
+      const room = k.network?.gallery;
+      if (room && room.phase !== lastPhase) {
+        if (
+          Math.abs(k.x / Y - room.x - 11) < 16 &&
+          Math.abs(k.y / Y - room.y) < 8
+        ) {
+          if (room.phase === "warning")
+            SA("Something’s digging back. Step aside!");
+          if (room.phase === "feed") SA("The Second Drill · A way through");
+        }
+        yA();
+      }
+      if (
+        room?.phase === "listen" &&
+        room.ticks === 68 &&
+        k.events.some((e) => e.type === "knock")
+      )
+        SA("Two knocks from the other side…");
       ((R > 2.7 && k.crash <= 2.7) || (T > JM && k.niaFlight <= JM)) &&
         hA.boost(),
         ((R > Eg && k.crash <= Eg) ||
