@@ -55,7 +55,8 @@ const xB = f("saga"),
   coalShiftKey = previousShiftKey + "-coal",
   ironShiftKey = previousShiftKey + "-iron",
   suppliesKey = previousShiftKey + "-supplies",
-  Ei = previousShiftKey + "-gallery";
+  galleryKey = previousShiftKey + "-gallery",
+  Ei = previousShiftKey + "-roof";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -64,6 +65,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(galleryKey) ??
     localStorage.getItem(suppliesKey) ??
     localStorage.getItem(ironShiftKey) ??
     localStorage.getItem(coalShiftKey) ??
@@ -325,8 +327,81 @@ function Ci() {
     rE(sC(k)),
     yA();
 }
+let hiddenGuide,
+  lastGuide,
+  guideStart = 0;
+function guideRoom() {
+  const r = k.network?.gallery;
+  return r &&
+    k.stage === "done" &&
+    !k.inMine &&
+    !k.atStop &&
+    Math.abs(k.y / Y - r.y) < 3 &&
+    Math.abs(k.x / Y - r.x - bankLeft) < 4 &&
+    !r.opened
+    ? r
+    : null;
+}
+function updateGuide() {
+  const r = guideRoom(),
+    pet = animalNear(k) && k.network.gallery.quest !== "none";
+  if (r !== lastGuide) {
+    lastGuide = r;
+    guideStart = performance.now();
+  }
+  const roof = k.network?.roofs.find(
+    (p) =>
+      !p.fallen && Math.abs(k.x / Y - p.x) < 6 && Math.abs(k.y / Y - p.y) < 4,
+  );
+  f("drillGuide").hidden =
+    !(pet || roof || (r && r !== hiddenGuide)) || zA || EA.open;
+  if (f("drillGuide").hidden) return;
+  let title = "THE SECOND DRILL",
+    detail;
+  if (pet) {
+    title = "ROOM FOR TWO";
+    detail =
+      k.network.gallery.quest === "fed"
+        ? "Build a nest in the cabin"
+        : "Hand · Click or E to " +
+          (k.network.gallery.quest === "nest"
+            ? "invite home"
+            : "give a tomato");
+  } else if (roof) {
+    title = "FRACTURED CEILING";
+    detail = roof.ticks
+      ? "Rockfall! Clear the striped span"
+      : braced(k, roof)
+        ? "Span supported"
+        : "Fit a brace beside the pillar";
+  } else if (r.phase === "idle") {
+    title += "  ·  E replay  /  Q hide";
+    detail = [
+      "Drill the bank",
+      "Release · Listen for two knocks",
+      "Drill again",
+    ][Math.floor(((performance.now() - guideStart) / 1550) % 3)];
+  } else
+    detail =
+      r.phase === "listen"
+        ? r.ticks <= 68
+          ? "Release · Listen for two knocks"
+          : "Two knocks · Drill again"
+        : "Stand clear";
+  kV("guideTitle", title);
+  kV("guideStep", detail);
+}
+function interactAnimal() {
+  const message = visitAnimal(k);
+  if (!message) return false;
+  yA();
+  gV();
+  SA(message);
+  return true;
+}
 function Kg(E) {
   if (zA) return;
+  if (!k.scene && !MA.moment && interactAnimal()) return;
   if (MA.moment) {
     MA.moment.kind === "cabin" && Ci();
     return;
@@ -698,6 +773,7 @@ MA.canvas.onpointerdown = (E) => {
   )
     return hq(A, !1, !0);
   if (k.tool === "hand") {
+    if (animalAt(k, A.x, A.y) && interactAnimal()) return;
     const result = k.harvest(A);
     if (result?.error) return SA(result.error);
     if (result) {
@@ -967,6 +1043,19 @@ window.addEventListener("keydown", (E) => {
         if (!EA.open) bA("pack");
         else if (field && k.stage === "done") field.click();
         else EA.close();
+        return;
+      }
+      if (
+        !EA.open &&
+        !zA &&
+        !k.scene &&
+        !E.repeat &&
+        guideRoom()?.phase === "idle" &&
+        ["KeyE", "KeyQ"].includes(E.code)
+      ) {
+        E.preventDefault();
+        hiddenGuide = E.code === "KeyQ" ? guideRoom() : undefined;
+        guideStart = performance.now();
         return;
       }
       if (EA.open && E.code === "KeyM" && !E.repeat) {
@@ -1305,6 +1394,21 @@ function qC(E) {
           bA("death");
         break;
       }
+      for (const event of k.events)
+        if (event.type === "crack" || event.type === "collapse") {
+          if (
+            Math.abs(k.x - event.x) < 9 * Y &&
+            Math.abs(k.y - event.y) < 6 * Y
+          ) {
+            SA(
+              event.type === "crack"
+                ? "Cracked support · Get clear!"
+                : "Rockfall!",
+            );
+            k.event("burrow", 1, event.x, event.y);
+          }
+          yA();
+        }
       const room = k.network?.gallery;
       if (room && room.phase !== lastPhase) {
         if (
@@ -1393,6 +1497,7 @@ function qC(E) {
         hA.play(k.events),
         (sE -= YA);
     }
+    updateGuide();
     const w = k.network?.facilities.signal(k);
     w && (hA.serviceSignal(w.kind, w.dir), SA(XI(w)));
     const D = k.construction.warehouse.waiting(KV);

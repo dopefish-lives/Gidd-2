@@ -1,8 +1,7 @@
-// The Second Drill, before the larger sealed chamber. Coordinates are relative
+// Room for Two. Retain the six-column layout in existing .103 shifts. Coordinates are relative
 // to the left edge and the floor. A separate seed stream preserves old rolls.
 const bankLeft = 8,
-  denColumn = 14,
-  bankWidth = denColumn - bankLeft;
+  denColumn = 16;
 function placeGallery(tiles, water, network, shift) {
   const seed = network.seed;
   const roll = LA(seed ^ 0x103);
@@ -55,7 +54,7 @@ function placeGallery(tiles, water, network, shift) {
       for (let dy = -6; dy <= 1; dy++)
         for (let dx = 0; dx < 22; dx++) {
           const rim = dy === -6 || dy >= 0 || dx === 0 || dx === 21;
-          const bank = dx >= bankLeft && dx < denColumn && dy >= -3;
+          const bank = dx >= bankLeft && dx < denColumn;
           map[y + dy][x + dx] = rim || bank ? OA : 0;
         }
       for (const dx of [2, 3, 6, 16, 19, 20]) map[y - 6][x + dx] = CE;
@@ -65,11 +64,18 @@ function placeGallery(tiles, water, network, shift) {
         [12, -2],
         [16, 0],
         [17, 0],
-        [18, 1],
+        [18, 0],
         [19, 0],
+        [20, 0],
+        [18, 1],
       ])
         map[y + dy][x + dx] = IRON;
+      map[y + 1][x + 17] = map[y + 1][x + 19] = HA;
       return {
+        width: 8,
+        floor: y,
+        fall: 0,
+        quest: "none",
         x,
         y,
         phase: "idle",
@@ -94,6 +100,12 @@ function restoreGallery(game, saved) {
   }
   if (saved === null) return;
   const { x, y, phase, ticks, steps, released, opened } = saved;
+  const {
+    width = 6,
+    floor = y,
+    fall = 0,
+    quest = opened && phase === "idle" ? "hungry" : "none",
+  } = saved;
   const limits = new Map([
     ["idle", 1],
     ["listen", 720],
@@ -115,17 +127,38 @@ function restoreGallery(game, saved) {
     ticks >= limits.get(phase) ||
     !Number.isInteger(steps) ||
     steps < 0 ||
-    steps > bankWidth ||
-    (phase === "dig" && steps >= bankWidth) ||
+    ![6, 8].includes(width) ||
+    steps > width ||
+    !Number.isInteger(floor) ||
+    floor < y ||
+    floor >= game.rows ||
+    !Number.isInteger(fall) ||
+    fall < 0 ||
+    fall >= 10 ||
+    !["none", "hungry", "fed", "nest", "home"].includes(quest) ||
+    (quest !== "none") !== (opened && phase === "idle") ||
+    (phase === "dig" && steps >= width) ||
     (phase === "return" && !steps) ||
-    (phase === "feed" && steps !== bankWidth) ||
+    (phase === "feed" && steps !== width) ||
     (["idle", "listen", "warning"].includes(phase) && steps !== 0) ||
     typeof released !== "boolean" ||
     typeof opened !== "boolean" ||
     (phase !== "idle" && opened !== ["feed", "return"].includes(phase))
   )
     throw Error("Invalid burrower");
-  game.network.gallery = { x, y, phase, ticks, steps, released, opened };
+  game.network.gallery = {
+    width,
+    floor,
+    fall,
+    quest,
+    x,
+    y,
+    phase,
+    ticks,
+    steps,
+    released,
+    opened,
+  };
 }
 function burrowBlocked(game, col, y, returning) {
   for (const row of [y - 1, y - 2]) {
@@ -164,7 +197,29 @@ function burrowBlocked(game, col, y, returning) {
 function tickGallery(game, input) {
   const room = game.network?.gallery;
   if (!room || game.stage !== "done" || game.inMine) return;
-  const { phase, x, y, steps } = room;
+  if (room.quest === "home") return;
+  const { phase, x, y, steps, width } = room;
+  const col = x + bankLeft + width - steps;
+  // The body occupies two columns. A single supported foot is enough.
+  if (
+    room.floor < game.rows - 1 &&
+    [col, col + 1].every(
+      (i) =>
+        !game.tile(i, room.floor) &&
+        !game.construction.at(i, room.floor) &&
+        !game.network.occupied(i, room.floor) &&
+        !game.benchAt(i, room.floor) &&
+        !game.bedAt(i, room.floor) &&
+        !game.onLadder(i, room.floor),
+    )
+  ) {
+    if (++room.fall === 10) {
+      room.floor++;
+      room.fall = 0;
+    }
+    return;
+  }
+  room.fall = 0;
   if (phase === "idle" && room.opened) return;
   const near =
     Math.abs(game.x / Y - x - 11) < 16 && Math.abs(game.y / Y - y) < 8;
@@ -190,7 +245,7 @@ function tickGallery(game, input) {
     return;
   }
   room.ticks++;
-  const col = x + denColumn - steps;
+
   if (phase === "listen") {
     if (!input.dir && !input.down && !input.up) room.released = true;
     if (near && (room.ticks === 24 || room.ticks === 68))
@@ -211,16 +266,19 @@ function tickGallery(game, input) {
   const duration = returning ? 30 : 19;
   if (room.ticks < duration) return;
   const next = col + (returning ? 1 : -1);
-  if (burrowBlocked(game, next, y, returning)) {
+  if (burrowBlocked(game, returning ? next + 1 : next, room.floor, returning)) {
     room.ticks = duration - 1;
     return;
   }
   room.ticks = 0;
   if (returning) {
-    if (!--room.steps) change("idle");
+    if (!--room.steps) {
+      change("idle");
+      room.quest = "hungry";
+    }
     return;
   }
-  for (const row of [y - 1, y - 2]) {
+  for (const row of [room.floor - 1, room.floor - 2]) {
     const id = game.tile(next, row);
     if (!id) continue;
     if (id === IRON) game.drops.push({ id: IRON, count: 1, x: next, y: row });
@@ -229,8 +287,52 @@ function tickGallery(game, input) {
   }
   if (game.dig?.x === next) game.dig = null;
   if (near) game.event("burrow", 0.75, (next + 0.5) * Y, (y - 1) * Y);
-  if (++room.steps === bankWidth) {
+  if (++room.steps === width) {
     room.opened = true;
     change("feed");
   }
+}
+function animalAt(game, x, y) {
+  const room = game.network?.gallery;
+  if (!room || game.inMine || room.quest === "home") return false;
+  const left = room.x + bankLeft + room.width - room.steps;
+  return x >= left && x <= left + 1 && y >= room.floor - 2 && y < room.floor;
+}
+function animalNear(game) {
+  const r = game.network?.gallery;
+  return (
+    r &&
+    !game.inMine &&
+    r.quest !== "home" &&
+    Math.hypot(
+      game.x / Y - r.x - bankLeft - r.width - 1 + r.steps,
+      game.y / Y - r.floor,
+    ) <= 3
+  );
+}
+function visitAnimal(game) {
+  const r = game.network?.gallery;
+  if (!animalNear(game) || game.tool !== "hand" || r.quest === "none") return;
+  if (r.quest === "hungry") {
+    if (!game.amount(Aq)) return "Room for Two · Bring a tomato.";
+    game.collected.set(Aq, game.amount(Aq) - 1);
+    r.quest = "fed";
+    return "Room for Two · Build a nest in the Stuga.";
+  }
+  if (r.quest === "fed") return "Nest · 2 planks and 2 biomass at the cabin.";
+  r.quest = "home";
+  return "Room for Two · See you at home.";
+}
+function buildNest(game) {
+  const r = game.network?.gallery;
+  if (
+    game.site !== "quarters" ||
+    r?.quest !== "fed" ||
+    game.amount(jV) < 2 ||
+    game.amount(oA) < 2
+  )
+    return false;
+  for (const id of [jV, oA]) game.collected.set(id, game.amount(id) - 2);
+  r.quest = "nest";
+  return true;
 }

@@ -23,6 +23,21 @@ function Ro(E, A) {
 function dQ(E, A, V, q, g = !0) {
   const { box: M, line: B } = X(E);
   switch (A) {
+    case "brace":
+      M(4, 2, 8, 29, EV);
+      M(6, 3, 4, 25, Jg);
+      for (let y = 5; y < 15; y += 3) M(6, y, 4, 1, _g);
+      M(1, 0, 14, 5, EV);
+      M(2, 1, 12, 3, "#ae592b");
+      M(2, 1, 12, 1, "#ffcb79");
+      M(3, 14, 10, 5, EV);
+      M(4, 15, 8, 3, "#c65c2c");
+      M(4, 15, 8, 1, "#ffb446");
+      M(5, 19, 6, 10, _g);
+      M(6, 19, 1, 9, "#a9c5cc");
+      M(1, 28, 14, 4, EV);
+      M(2, 29, 12, 2, Jg);
+      break;
     case "tube":
       Ro(E, [!0, !1, !0, !1]);
       break;
@@ -170,6 +185,7 @@ function dQ(E, A, V, q, g = !0) {
 }
 function Fo(E, A) {
   E.save(),
+    A === "brace" && (E.translate(4, 0), E.scale(0.5, 0.5)),
     A === "hearth" && E.scale(0.5, 0.5),
     A === "walkway" && (E.translate(0, 3), dQ(E, A, 0, 0), E.translate(0, 5)),
     dQ(E, A, 0, 0),
@@ -177,7 +193,8 @@ function Fo(E, A) {
 }
 function Jo(E, A, V, q) {
   const { x: g, y: M, key: B } = V;
-  E.save(), E.translate(g * Y, (B === "hearth" ? M - 1 : M) * Y);
+  E.save(),
+    E.translate(g * Y, (B === "hearth" || B === "brace" ? M - 1 : M) * Y);
   const Q = B !== "hearth" || (!A.water?.at(g, M) && !A.water?.at(g + 1, M));
   if (B === "tube") {
     const o = [
@@ -393,6 +410,20 @@ function PQ(E, A, V, q, g, M) {
     o = q * Y,
     i = LA(Math.imul(V * 547 + q * 9223, 1909671853));
   if (A === NV || A === Rq || A === Fq) return po(E, A, I, o, g, i(4));
+  if (A === RUBBLE) {
+    B(I, o, 16, 16, "#302539");
+    for (const [x, y, w] of [
+      [1, 2, 7],
+      [9, 0, 6],
+      [6, 7, 9],
+      [0, 9, 5],
+      [4, 13, 9],
+    ]) {
+      B(I + x, o + y, w, Math.min(5, 16 - y), "#766481");
+      B(I + x + 1, o + y, w - 2, 1, "#c0a08d");
+    }
+    return;
+  }
   if (A === zV) return To(E, I, o, i(5));
   if (A === CE) {
     let G = function (S, K, l, p) {
@@ -1946,9 +1977,14 @@ function tw(E, A, V, q, g = !1) {
       D
         ? ((E.strokeStyle = HB(D) ? "#ff5e55" : "#ffae73"),
           E.strokeRect(D.x * Y + 0.5, D.y * Y + 0.5, D.w * Y - 1, D.h * Y - 1))
-        : w?.key === "hearth"
+        : w?.key === "hearth" || w?.key === "brace"
           ? ((E.strokeStyle = "#ff9271"),
-            E.strokeRect(w.x * Y + 0.5, (w.y - 1) * Y + 0.5, 31, 31))
+            E.strokeRect(
+              w.x * Y + 0.5,
+              (w.y - 1) * Y + 0.5,
+              w.key === "brace" ? 15 : 31,
+              31,
+            ))
           : C(i.x, i.y, "#ff9271", "#ff704955");
     }
     return;
@@ -1967,13 +2003,18 @@ function tw(E, A, V, q, g = !1) {
     if (IE(A.tool) && q) {
       const { x: i, y: h } = q,
         w = A.targetError(i, h),
-        D = A.tool === "hearth" ? 2 : 1;
+        D = A.tool === "hearth" || A.tool === "brace" ? 2 : 1;
       E.save(),
         (E.globalAlpha = w ? 0.34 : 0.72),
         Jo(E, A, { x: i, y: h, key: A.tool }, V),
         E.restore(),
         (E.strokeStyle = w ? "#ff785f" : Q),
-        E.strokeRect(i * Y + 0.5, (h - D + 1) * Y + 0.5, D * Y - 1, D * Y - 1);
+        E.strokeRect(
+          i * Y + 0.5,
+          (h - D + 1) * Y + 0.5,
+          A.tool === "brace" ? 15 : D * Y - 1,
+          D * Y - 1,
+        );
       return;
     }
     if (

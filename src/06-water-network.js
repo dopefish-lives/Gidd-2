@@ -262,6 +262,7 @@ class GM {
           !((M !== AV && M !== JV) || A.tile(q, g + 1)) &&
             !(
               this.stops.some((B) => B.x === q && B.y === g) ||
+              animalAt(A, q, g + 1) ||
               this.occupied(q, g + 1) ||
               this.facilities.locker(q, g + 1) ||
               A.onLadder(q, g + 1) ||
@@ -308,6 +309,7 @@ class GM {
   }
   shafts = [];
   gallery = null;
+  roofs = [];
   carve(A, V, includeCoal = true, includeGallery = true) {
     const q = A[0].map((g, M) => kg(!1, M, this.seed));
     for (let g = 18; g < _A.surface.deep + nM; g++) {
@@ -337,7 +339,10 @@ class GM {
     if (includeCoal) {
       this.shafts = coalRun(A, V, this.seed, this.facilities);
       addIronSeams(A, this.shafts, this.seed);
-      if (includeGallery) this.gallery = placeGallery(A, V, this);
+      if (includeGallery) {
+        this.gallery = placeGallery(A, V, this);
+        this.roofs = placeRoofs(A, V, this);
+      }
     }
   }
   occupied(A, V) {
@@ -393,6 +398,7 @@ class GM {
       this.supported(A, V) &&
       [g - 1, g - 2].every(
         (M) =>
+          !animalAt(A, q, M) &&
           !this.facilities.locker(q, M) &&
           !A.construction.at(q, M) &&
           !A.water?.at(q, M) &&
@@ -419,6 +425,7 @@ class GM {
       shafts: this.shafts,
       ironSeams: true,
       gallery: this.gallery,
+      roofs: this.roofs,
       facilities: this.facilities.snapshot(),
       loose: [...this.loose],
       fossil: this.fossil,

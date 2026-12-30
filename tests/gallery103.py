@@ -43,5 +43,4 @@ with sync_playwright() as pw:
     assert not page.evaluate('gallery103.state().opened')
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Two bursts, bypass, timing, iron drops, property, migration and playtest start OK')

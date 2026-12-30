@@ -355,6 +355,8 @@ class AK {
   play(A) {
     if (!(!this.context || this.muted))
       for (const V of A) {
+        // Nearby rockfalls already emit a positional burrow impact.
+        if (V.type === "crack" || V.type === "collapse") continue;
         if (V.type === "knock" || V.type === "burrow") {
           const reply = V.type === "knock";
           this.tone(

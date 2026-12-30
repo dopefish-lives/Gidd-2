@@ -861,6 +861,9 @@ function Ra(E, A) {
     case "walkway":
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
+    case "brace":
+      q(0, 1, 0), q(1, 1, 1, true);
+      break;
     case "shelf":
       for (let x = 0; x < 3; x++) q(0, x, 1, false, 1);
       break;

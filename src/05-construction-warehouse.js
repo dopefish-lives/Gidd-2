@@ -547,6 +547,16 @@ const qw = 0.4,
   vg = 3,
   Ew = 2,
   PB = {
+    brace: {
+      parts: [
+        [jV, 1],
+        [IRON_INGOT, 1],
+      ],
+      output: 1,
+      flavor: "Warranty void in the event of a cave-in.",
+      effect:
+        "Fit under a cracked span before cutting the pillar. Click the lower cell.",
+    },
     shelf: {
       parts: [[jV, 3]],
       output: 4,
@@ -638,6 +648,7 @@ function gw(E, A, V = 1, q) {
   );
 }
 const Yo = (E) =>
+  E === "brace" ||
   E === "hearth" ||
   E === "lantern" ||
   E === "shelf" ||
@@ -645,7 +656,7 @@ const Yo = (E) =>
   E === "tube";
 function* wM({ key: E, x: A, y: V }) {
   const q = E === "hearth" ? 2 : 1;
-  for (let g = 0; g < q; g++)
+  for (let g = 0; g < (E === "brace" ? 2 : q); g++)
     for (let M = 0; M < q; M++) yield { x: A + M, y: V - g };
 }
 class YM {

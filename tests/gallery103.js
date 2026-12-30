@@ -28,12 +28,12 @@ window.gallery103 = {
       throw Error("missing " + phase);
     };
     const reload = (s) => NA.restore(s.serialize());
-    // Actually jump across the unsealed top, without mining.
+    // Replay the .103 bypass attempt. The .104 bank now meets the ceiling.
     const bypass = reload(start);
-    for (let i = 0; i < 170 && bypass.x / Y < x + 15; i++)
+    for (let i = 0; i < 45; i++)
       bypass.tick({ dir: 1, jump: i < 55, pressed: i === 0 }, ZV);
     check(
-      bypass.x / Y >= x + 15 &&
+      bypass.x / Y < x + 8 &&
         !bypass.network.gallery.opened &&
         bypass.mined === start.mined,
       "jump bypass " + (bypass.x / Y - x) + " " + (bypass.y / Y - y),
@@ -61,11 +61,11 @@ window.gallery103 = {
       s.network.gallery.phase === "dig" && s.network.gallery.steps === 0,
       "dig timing",
     );
-    times(s, 1 + 19 + 8);
+    times(s, 1 + 3 * 19 + 8);
     s = reload(s);
     const saved = s.network.gallery;
     check(
-      saved.steps === 2 && saved.ticks === 8 && s.drops.length === 1,
+      saved.steps === 4 && saved.ticks === 8 && s.drops.length === 1,
       "dig resume",
     );
     const blocked = reload(s),
@@ -73,14 +73,14 @@ window.gallery103 = {
     blocked.tiles[y - 1][col] = mA;
     times(blocked, 50);
     check(
-      blocked.tile(col, y - 1) === mA && blocked.network.gallery.steps === 2,
+      blocked.tile(col, y - 1) === mA && blocked.network.gallery.steps === 4,
       "placed dirt",
     );
     blocked.tiles[y - 1][col] = blocked.tiles[y - 2][col] = 0;
     blocked.ladders.add((y - 1) * blocked.cols + col);
     times(blocked, 30);
     check(
-      blocked.network.gallery.steps === 2 && blocked.onLadder(col, y - 1),
+      blocked.network.gallery.steps === 4 && blocked.onLadder(col, y - 1),
       "ladder",
     );
     blocked.ladders.clear();
@@ -89,7 +89,7 @@ window.gallery103 = {
     times(blocked, 1);
     check(
       blocked.x !== before &&
-        blocked.network.gallery.steps === 2 &&
+        blocked.network.gallery.steps === 4 &&
         blocked.hp === 100,
       "gentle push",
     );
@@ -98,7 +98,7 @@ window.gallery103 = {
       saved.phase === "feed" && saved.opened && s.drops.length === 2,
       "shortcut and loose iron",
     );
-    for (let dx = 8; dx < 14; dx++)
+    for (let dx = 8; dx < 16; dx++)
       check(
         !s.tile(x + dx, y - 1) &&
           !s.tile(x + dx, y - 2) &&
@@ -108,9 +108,9 @@ window.gallery103 = {
     times(s, 155);
     check(saved.phase === "feed", "feed timing");
     times(s, 1 + 30);
-    check(saved.phase === "return" && saved.steps === 5, "return timing");
+    check(saved.phase === "return" && saved.steps === 7, "return timing");
     s = reload(s);
-    times(s, 150);
+    times(s, 210);
     check(
       s.network.gallery.phase === "idle" &&
         s.network.gallery.opened &&

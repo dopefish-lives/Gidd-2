@@ -282,6 +282,7 @@ class NA extends ti {
         if (M) return M;
         if (
           this.construction.at(q, g) ||
+          animalAt(this, q, g) ||
           this.network?.occupied(q, g) ||
           this.tile(q, g) ||
           this.onLadder(q, g) ||
@@ -379,6 +380,7 @@ class NA extends ti {
           this.benchAt(col, row) ||
           this.bedAt(col, row) ||
           this.construction.at(col, row) ||
+          animalAt(this, col, row) ||
           this.network?.occupied(col, row)
         )
           return "Clear 3 blocks above both supports.";
@@ -435,6 +437,7 @@ class NA extends ti {
             tiles[row][col] ||
             (!this.inMine &&
               (this.onLadder(col, row) ||
+                animalAt(this, col, row) ||
                 this.network?.occupied(col, row) ||
                 this.construction.at(col, row) ||
                 this.network?.facilities.locker(col, row))) ||
@@ -602,6 +605,7 @@ class NA extends ti {
     }
     if (
       this.benchAt(x, y) ||
+      animalAt(this, x, y) ||
       this.network?.occupied(x, y) ||
       this.construction.at(x, y) ||
       this.onLadder(x, y)
@@ -1112,11 +1116,25 @@ class NA extends ti {
     game.copperDrill = true;
     game.niaCalled = true;
     game.career.metNia = game.career.metMos = true;
-    game.collected.delete(vV);
+    game.tool = "hand";
+    game.collected.set(vV, 1);
+    game.collected.add(Aq, 1);
+    game.collected.add(oA, 2);
+    game.collected.add(jV, 2);
     game.collected.add(_V, 8);
     game.network.stops.push({ x: x + 3, y, name: "The Second Drill" });
     game.arrive((x + 7.5) * Y, y);
     game.beginOuting();
+    return game;
+  }
+  static roofStart() {
+    const game = NA.secondDrillStart();
+    game.network.stops.length = 0;
+    const { x, y } = game.network.roofs[0];
+    game.network.stops.push({ x: x - 4, y, name: "Fractured ceiling" });
+    game.collected.add(XV.brace, 2);
+    game.hotbar[6] = "brace";
+    game.arrive((x - 2.5) * Y, y);
     return game;
   }
   static copperStart(A) {
@@ -1970,6 +1988,8 @@ class NA extends ti {
       if (B) return B;
       if (this.water?.at(g.x, g.y)) return "Build in a dry space.";
     }
+    if (A === "brace" && [0, JV, AV, PV, Bq, iV].includes(this.tile(V, q + 1)))
+      return "Anchor the brace on solid ground.";
     if (A === "hearth") {
       for (const g of [V, V + 1])
         if (
@@ -2036,7 +2056,8 @@ class NA extends ti {
         : !1;
   }
   canBuild(A, V, q = !1, g = !1) {
-    return this.network?.facilities.locker(A, V) ||
+    return animalAt(this, A, V) ||
+      this.network?.facilities.locker(A, V) ||
       this.network?.occupied(A, V) ||
       (!q && this.construction.at(A, V))
       ? !1
@@ -2097,7 +2118,7 @@ class NA extends ti {
   }
   canCut(A, V) {
     if (
-      this.construction.at(A, V - 1)?.key === "hearth" ||
+      ["hearth", "brace"].includes(this.construction.at(A, V - 1)?.key) ||
       this.network?.stops.some((q) => q.x === A && q.y === V)
     )
       return !1;
@@ -2353,6 +2374,7 @@ class NA extends ti {
           ? ++this.restTicks >= Math.round(1 / (YA * Ew)) &&
             (this.hp++, (this.restTicks = 0))
           : (this.restTicks = 0);
+      tickRoofs(this);
       const C = this.threat;
       if (
         (C &&
@@ -2391,6 +2413,7 @@ class NA extends ti {
       this.depth === 0 && this.grounded && (this.network.underground = !1),
       this.atLift && this.network.carried.size && this.deliver());
     tickGallery(this, A);
+
     const Q = this.settleDrops();
     this.deliverSteelPlan();
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
@@ -3480,6 +3503,7 @@ class NA extends ti {
         !q.network.ironSeams &&
         addIronSeams(g.tiles, g.network.shafts, g.groveSeed, g),
       restoreGallery(g, q.network?.gallery),
+      restoreRoofs(g, q.network?.roofs),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

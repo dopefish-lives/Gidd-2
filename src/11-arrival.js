@@ -442,6 +442,7 @@ function KI(E, { x: A, y: V }) {
         tube: " · Links terminals, workbenches, and Verksta",
         wall: "",
         window: "",
+        brace: " · Supports a fractured ceiling",
         hearth: " · Rest here for 2 HP/s",
         lantern: " · 4-block light radius",
         walkway: " · +40% running speed",

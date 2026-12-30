@@ -1186,3 +1186,6 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 }
 #shelves .pattern button.emptySocket{background:#0b1a29;border:1px solid #26415a;margin:1px}#shelves .pattern button.emptySocket:hover{border-color:#87dbce;background:#173137}
 #shelves .cargoBoard .cargoPiece.crafted{outline:2px solid #86ffcd;outline-offset:-3px;background-color:#19473e}
+#drillGuide{position:absolute;left:50%;transform:translateX(-50%);bottom:17%;text-align:center;pointer-events:none;background:#101b2af2;padding:8px 15px;border:1px solid #996938;border-radius:5px;color:#ffe8b1;font-size:13px;width:max-content;max-width:90%}
+#drillGuide strong{display:block;color:#ffba51;font-size:11px;letter-spacing:1px;margin-bottom:4px}
+main:has(#paused:not([hidden])) #drillGuide,main:has(#note:not([hidden])) #drillGuide{visibility:hidden}

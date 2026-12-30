@@ -1312,6 +1312,7 @@ class _a {
           s(e * Y, F * Y, Y, Y, "#060a1a33");
       }
     if (A.network && A.stage === "done") {
+      drawSpans(U, A, a);
       for (const F of A.network.facilities.rooms)
         if (!F.recycled && !((F.y - 2) * Y > m + G || F.y * Y < m))
           for (const e of F.leads)

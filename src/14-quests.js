@@ -11,6 +11,13 @@ function packObjectives(shift) {
     if (task) add(task.title, task.action || task.hint);
     else add("Talk to Bea", "Press E beside Bea.");
   } else {
+    const room = shift.network?.gallery;
+    const task = {
+      hungry: "Hand · Give a tomato to the burrower",
+      fed: "Cabin · Build a nest with 2 planks and 2 biomass",
+      nest: "Hand · Invite the burrower home",
+    }[room?.quest];
+    if (task) add("Room for Two · " + (room.y - t) + " m", task);
     if (shift.escort) add("Escort Finn", "Return to the town lift.");
     else if (shift.network?.carried.size || (shift.inMine && shift.logged))
       add("File survey data", "Return to the lift · " + shift.pending + " ¤");

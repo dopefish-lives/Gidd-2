@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.104 · Room for Two
+
+**The Second Drill** · In new galleries the bank reaches the roof. The animal opens an eight-block passage two blocks high. Two iron tiles lie in its path and six more iron plus two gold lie in the floor beyond. The first burst gets two answering knocks. The second draws the animal through. The prototype guide cycles through the steps, with E to replay and Q to hide it. Sound is optional. The animal occupies two columns and two rows, prevents building through it and falls when both feet lose support.
+
+**Optional adoption** · The quest progresses through `none → hungry → fed → nest → home`. The animal becomes hungry after it settles on the far side. Approach within three blocks with Hand and click or press E to give one tomato. Build a nest in the Stuga with two planks and two biomass. Return to the gallery to invite the animal. The passage remains open. Pet the burrower under the cabin desk lamp to see three fading hearts. The backpack tracks unfinished steps.
+
+**Fractured ceilings** · Search each horizontal quarter of the world at 335–394 m for a dry pocket with a striped central pillar. The three marked roof blocks turn red and shed dust when the support is cut. Unprotected rockfall deals 15 HP on contact and leaves 2 HP rubble that yields Stone. The roof can collapse only once. A brace underneath the span turns the markings green and prevents collapse. Recovering the last brace after cutting the pillar starts the warning again.
+
+**Iron brace** · After building Verksta, place one plank over a vertical iron ingot at the folding bench. The 1 × 2 kit rotates in inventory and stacks to 12. Click the lower cell above a stable floor to install it, including over a rear brick wall. Dismantle either half to recover the jack. Its wooden cap and copper collar distinguish it from a ladder.
+
+**Continuity** · A separate autosave reads .103 first. Existing six-column galleries retain their terrain, width and excavation progress, and settled animals can be adopted there. Older worlds receive roof pockets only at untouched, unexplored sites. The practice shift includes a copper drill, checkpoint, tomato and nest supplies. The separate fractured ceiling start provides two braces at 375 m.
+
+**Reconstruction choices** · The surviving notes specify the passage and reward totals, adoption costs and hazard damage. Ore placement, chamber art, guide wording, key assignments, two-foot support, ten ticks per falling tile and the 1.5-second roof warning are reconstructions. The bank is ordinary drillable rock. Bellstone and the revised knock puzzle belong to .105. The proposed wider roof puzzle remains separate.
+
+**Verification** · `tests/gallery103.js` checks the sealed bank and revised timings alongside the original two-burst, save and ore tests. `tests/room104.js` and `tests/room104.py` cover seven seeds, falling, blocked construction, the quest and checkpoint trips, reloads, single payment, cabin rendering, the brace recipe, both dismantling points, a rear wall, the warning, rubble and damage.
+
 ## Restored v0.0.103 · The Second Drill
 
 **Encounter** · A blind armored burrower waits beyond a bank in a dry Rootwild gallery at 458–599 m. Old roots hang above glowing fungi. Drill into the gallery rock, release the controls and wait for two knocks. Flashes, screen shake and a message carry the reply with sound muted. Drill again after the second knock to draw the animal through the bank. Holding the drill continuously counts as one burst. Jumping over the bank is still possible.

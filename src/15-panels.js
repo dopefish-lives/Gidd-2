@@ -373,6 +373,32 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           wA(_, "Keep my current terms", () => D(null));
         return;
       }
+      const quest = E.network?.gallery?.quest;
+      if (quest === "fed") {
+        z("Room for Two · Stuga", "group");
+        wA(
+          _,
+          "Build nest · 2 planks + 2 biomass",
+          () => {
+            if (buildNest(E)) K("Nest ready · Invite the burrower home.");
+          },
+          E.amount(jV) < 2 || E.amount(oA) < 2,
+        );
+      }
+      if (quest === "nest" || quest === "home") {
+        nestArt(Z, E);
+        if (quest === "nest")
+          z(
+            "Room for Two · Return to the gallery with Hand to invite your guest.",
+            "order",
+          );
+        else {
+          const pet = () => nestArt(Z, E, true);
+          wA(_, "Pet the burrower", pet);
+          Z.onclick = pet;
+          Z.ariaLabel = "Pet the burrower under the desk lamp";
+        }
+      }
       if (w === "photo") {
         z(
           "This will permanently remove the photograph from your desk.",
@@ -1130,6 +1156,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         wA(_, "Start at The Second Drill", () => {
           EA.close();
           M(NA.secondDrillStart());
+        }),
+        z("Playtest start · Fractured ceiling", "group"),
+        z(
+          "Replace this shift beneath a marked ceiling with two iron braces. Fit one beside the pillar or stand clear.",
+          "fine",
+        ),
+        wA(_, "Start at the fractured ceiling", () => {
+          EA.close();
+          M(NA.roofStart());
         }),
         z("Playtest start · Buried facilities", "group"),
         z(
