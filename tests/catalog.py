@@ -27,6 +27,8 @@ with sync_playwright() as pw:
     assert len(steel)==1 and 'price' not in steel[0] and steel[0]['parts']==[[58,2],[55,1],[13,1]]
     current['items'].remove(dict(name='Iron',id=57,w=1,h=1,price=9,stack=4,tag='ore',product=58,count=2))
     current['items'].remove(dict(name='Iron ingot',id=58,w=2,h=1,price=26,stack=3))
+    assert current['supplies']['bucket']['desc']=='3 scrap · Reusable'
+    current['supplies']['bucket']['desc']='1 scrap · Reusable'
     assert current==baseline
     browser.close()
     snapshot=Path('docs/catalog-92.json')

@@ -82,7 +82,7 @@ with sync_playwright() as pw:
     board=p.locator('.cargoBoard')
     initial=board.bounding_box()
     assert not p.locator('.cargoInfo,.turnCargo').count()
-    assert 'Gather 1 scrap' in p.locator('.questLog').inner_text()
+    assert 'Gather 3 scrap' in p.locator('.questLog').inner_text()
     assert not p.locator('#shelves').get_by_text('Field codex · C').count()
     for name in ['Dirt','Gold','Checkpoint kit']:
         item(name).click()

@@ -9,7 +9,7 @@ const tE = 10,
   BB = 45,
   hM = DA + 11,
   Pq = {
-    bucket: { name: "Water bucket", desc: "1 scrap · Reusable", output: 1 },
+    bucket: { name: "Water bucket", desc: "3 scrap · Reusable", output: 1 },
     split: { name: "Split wood", desc: "1 wood → 3 planks", output: 3 },
     ...OM,
     ladder: {
@@ -1710,13 +1710,13 @@ class NA extends ti {
       return !V && !this.carryingBench
         ? "Make a folding bench in Field crafting"
         : V
-          ? this.amount(VA)
+          ? this.amount(VA) >= 3
             ? this.atBench
-              ? "Craft a bucket · 1 scrap"
+              ? "Craft a bucket · 3 scrap"
               : this.x < (V.x + 1) * Y
                 ? "Craft a bucket →"
                 : "← Craft a bucket"
-            : "Gather 1 scrap for a bucket"
+            : "Gather 3 scrap for a bucket"
           : this.tool === "bench"
             ? "Click to place your bench"
             : "Select Bench on the hotbar";
@@ -2521,9 +2521,9 @@ class NA extends ti {
               ? DI(A)
                 ? So(this, A, V)
                 : A === "bucket"
-                  ? tq(this, VA, V)
+                  ? tq(this, VA, V) >= 3
                     ? ""
-                    : "Need 1 scrap"
+                    : "Need 3 scrap"
                   : A === "split"
                     ? tq(this, RA, V)
                       ? ""
@@ -2548,7 +2548,7 @@ class NA extends ti {
     if (A === "split") return this.sawWood(V, q);
     if (!Number.isSafeInteger(V) || V < 1 || this.craftError(A, q)) return !1;
     if (DI(A)) return V === 1 && Cw(this, A, q);
-    if (A === "bucket") return V === 1 && fE(this, [[VA, 1]], q, mV, 1);
+    if (A === "bucket") return V === 1 && fE(this, [[VA, 3]], q, mV, 1);
     const g = this.stage === "assemble";
     return (g && V !== 1) ||
       !fE(this, [[jV, Pq.ladder.cost * V]], q, _V, Pq.ladder.output * V)

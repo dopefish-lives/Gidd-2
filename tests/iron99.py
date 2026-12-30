@@ -58,5 +58,4 @@ with sync_playwright() as pw:
         assert page.evaluate('iron99.totals()')==expected,mode
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Migration, copper and steel gates, iron smelting, installation, dense yield and copper rungs OK')

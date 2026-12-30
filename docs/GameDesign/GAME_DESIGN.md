@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.100 · Craft by Shape
+
+**Play** · The folding bench opens on a blank 4 × 3 grid after Bea’s lesson. Place ingredients in any order. The game compares their relative positions, item IDs, footprints, orientation and quantities. A translated shape works anywhere it fits. Extra items and ambiguous matches disable confirmation. Select a recipe to show outlines and remaining quantities. Press R to rotate a stack. Free grid leaves the guide and clears its reservations. Tab → Field crafting also offers a free grid. Every portable recipe is available at the bench.
+
+**Distinct shapes** · One scrap makes a salvaged ladder. Two vertically adjacent scrap make a checkpoint. Place three scrap in a V for an empty bucket. The quest, material check and transaction now agree on the new cost. Glass goes to the right of copper for eight tubes and below copper for a lantern. Bea’s lesson takes four logs in one horizontal socket, filled from two stacks, then six planks in a 2 × 3 rectangle.
+
+**Inventory** · A placed ingredient is reserved from the backpack or a connected warehouse wall. Click the piece with an empty hand to undo. Reset, switching guides and leaving discard uncommitted changes. The .99 capacity check runs before confirmation. The .99 autosave format and slot are unchanged. Export personal saves before importing the practice shift.
+
+**Reconstruction choices** · No .100 executable survives. The Free grid controls, visual feedback and exact guide behaviour are reconstructed. The shelf still costs one log until .101, so a vertical log makes shelves and a horizontal log makes planks. The free grid takes one unit per position. Guided recipes retain the existing batch controls where available. The old checkpoint prompt remains. The later Tab cycle, new stack limits, three-plank shelf and automatic multi-set crafting remain separate.
+
+**Verification** · `tests/shape100.py` imports the bench practice save, checks all 33 ordinary layouts for geometry, costs and uniqueness, and tests deliberately ambiguous matches. Browser checks cover a rejected straight line, a shifted V, rotation, drag and click placement, portable recipes, undo, mixed-source cancellation and spending, and the greenhouse lesson.
+
 ## Restored v0.0.99 · Iron, steel, and crafting space
 
 **Progression** · Look beneath the tracks in Topsoil workings from 200 m down. Copper cuts ordinary iron (6 HP, penetration 10, one ore). Bring iron back to town with copper installed to receive Nia’s free steel drill bit plan. Smelt four ore in two batches using one fuel per batch. At the folding bench spend two iron ingots, one coal and one scrap. Steel raises penetration to 20 without changing motor speed. Dense iron takes 9 hits and yields two ore. Ore sells for 9 ¤ and ingots for 26 ¤.
@@ -350,7 +362,7 @@ Right-click an unheld stack to split it. While carrying a stack, right-click pla
 - [x] Reproduce the 24/24 Copper rungs report with 4 copper in one cell. Spending 1 leaves 3 in that cell. If no kit fits, preserve the materials and explain the blockage.
 - [x] Repeat with a freed 1 × 2 strip and with an existing kit stack. Check output totals.
 - [ ] Check undo behavior after a partial run with later batch crafting.
-- [ ] Fill a pattern from 2 storage sources, exhaust one stack, then cancel. Recover every unused item once.
+- [x] Fill a pattern from 2 storage sources, exhaust one stack, then cancel. Recover every unused item once.
 
 ### 04B · Recipe reference and item use
 

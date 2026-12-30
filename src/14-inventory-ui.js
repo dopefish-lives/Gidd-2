@@ -794,8 +794,7 @@ function Ra(E, A) {
       for (const g of [0, 2]) q(1, g, 1, !1, 1);
       break;
     case "split":
-      q(0, 0, 1, !1, Math.min(E.parts[0][1], 3)),
-        E.parts[0][1] > 3 && q(0, 0, 2, !1, E.parts[0][1] - 3);
+      q(0, 0, 1);
       break;
     case "ladder":
       for (let g = 0; g < 3; g++) for (const M of [1, 2]) q(0, M, g, !1, 1);
@@ -815,8 +814,11 @@ function Ra(E, A) {
       break;
     case "salvage":
     case "rungs":
-    case "bucket":
       q(0, 1, 1);
+      break;
+    case "bucket":
+      for (const x of [0, 2]) q(0, x, 0, false, 1);
+      q(0, 1, 1, false, 1);
       break;
     case "steel":
       q(0, 0, 0, false, 1);
@@ -835,12 +837,15 @@ function Ra(E, A) {
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
     case "shelf":
-      q(0, 0, 1);
+      q(0, 1, 0, true);
       break;
     case "terminal":
       q(0, 0, 1, !1, 1), q(0, 2, 1, !1, 1), q(1, 1, 1), q(2, 1, 2);
       break;
     case "tube":
+      q(1, 0, 1);
+      q(0, 1, 1);
+      break;
     case "lantern":
       q(1, 1, 0), q(0, 1, 1);
       break;
@@ -907,142 +912,263 @@ function outputError(pack, recipe, batches) {
     " space or merge stacks."
   );
 }
-function bD(E, A, V, q, g, M, B, Q, C) {
-  const I = Ra(A, V),
-    o = C ?? new $q(() => E.collected.rows);
-  let i = o;
-  const h = new Map(),
-    w = document.createElement("div");
+// Only translation is free. The player supplies the orientation and the counts.
+function shapeKey(parts) {
+  const left = Math.min(...parts.map((p) => p.x)),
+    top = Math.min(...parts.map((p) => p.y));
+  return parts
+    .map((p) => {
+      const { w, h } = hV(p);
+      return [p.x - left, p.y - top, p.id, w, h, p.placed ?? p.need].join(",");
+    })
+    .sort()
+    .join("|");
+}
+function matchShape(parts, recipes, batches = 1) {
+  if (!parts.length) return;
+  const key = shapeKey(parts);
+  const hits = recipes.filter((recipe) => {
+    if (recipe.locked) return false;
+    const pattern = Ra(recipe, batches);
+    return key === shapeKey(pattern.map((p) => ({ ...p, placed: p.need })));
+  });
+  return hits.length === 1 ? hits[0] : undefined;
+}
+function fieldRecipes(shift, stock) {
+  return [
+    "bench",
+    "sounding",
+    "filter",
+    "salvage",
+    "rungs",
+    ...(shift.network ? ["checkpoint", "ballast"] : []),
+  ].map((key) => ({
+    ...OM[key],
+    key,
+    ready: !shift.craftError(key, stock),
+  }));
+}
+function bD(E, A, V, q, g, M, B, Q, C, recipes, onMatch) {
+  const guide = A ? Ra(A, V) : [];
+  const o = C ?? new $q(() => E.collected.rows);
+  let i = o,
+    T,
+    match;
+  const parts = [];
+  const w = document.createElement("div");
   w.className = "pattern";
-  for (let J = 0; J < 12; J++) {
-    const n = document.createElement("div");
-    (n.className = "cargoCell"),
-      (n.style.gridArea = 1 + Math.floor(J / 4) + " / " + ((J % 4) + 1)),
-      w.append(n);
-  }
   const D = document.createElement("h3");
-  D.textContent = "Pattern";
+  D.textContent = A ? "Pattern" : "Craft by shape";
   const G = document.createElement("button");
-  (G.textContent = "Reset"), D.append(G);
+  G.textContent = "Reset";
+  D.append(G);
   const U = document.createElement("div");
-  (U.className = "patternHint"),
-    (U.ariaLive = "polite"),
-    g.insertBefore(D, M),
-    g.insertBefore(w, M),
-    g.insertBefore(U, M);
-  const a = () => I.every((J) => J.placed === J.need),
-    s = I.map((J, n) => {
-      const d = document.createElement("button"),
-        { w: u, h: QA } = hV({ id: J.id, turned: J.turned });
-      return (
-        (d.style.gridColumn = J.x + 1 + " / span " + u),
-        (d.style.gridRow = J.y + 1 + " / span " + QA),
-        (d.dataset.pattern = String(n)),
-        sg(
-          d,
-          J.id,
-          void 0,
-          "Need " + J.need + " · " + u + " × " + QA + " cells",
-        ),
-        d.append(aq(J.id, J.turned), document.createElement("b")),
-        (d.onclick = () => {
-          if (T.selected >= 0) p(T.selected, J), T.refresh();
-          else if (J.placed) {
-            for (const [lA, F] of h.get(J) ?? []) {
-              const e = lA.add(J.id, F);
-              (J.placed -= e), h.get(J).set(lA, F - e);
-            }
-            T.refresh(), S();
-          } else
-            U.textContent =
-              "Select " +
-              $(J.id).name.toLowerCase() +
-              (C?.walls.length
-                ? " in either inventory."
-                : " in your backpack.");
-        }),
-        (d.onmousedown = (lA) => {
-          if (lA.button !== 2 || T.holding || T.selected < 0) return;
-          lA.preventDefault();
-          const F = T.selected,
-            e = i.items[F];
-          p(F, J, e.turned, 1), T.refresh(i.items[F] === e ? F : -1);
-        }),
-        w.append(d),
-        d
-      );
-    });
-  function S() {
-    const blocked = a() && A.ready ? outputError(o, A, V) : "";
-    Z(),
-      I.forEach((J, n) => {
-        const d = s[n];
-        d.classList.toggle("filled", J.placed === J.need),
-          d.classList.remove("match", "wrong"),
-          (d.querySelector("b").textContent =
-            J.placed === J.need ? "✓" : J.placed + "/" + J.need),
-          (d.ariaLabel = $(J.id).name + " · " + J.placed + " of " + J.need);
-      }),
-      (G.disabled = !I.some((J) => J.placed)),
-      (B.disabled = !A.ready || !a() || !!blocked),
-      (U.textContent = a()
-        ? blocked || "Pattern complete"
-        : A.key === "ladder"
-          ? "Hold planks and right-click each outline to place 1."
-          : I.some((J) => $(J.id).w !== $(J.id).h)
-            ? "Drag items onto the outlines. Press R to rotate."
-            : "Drag to fill, or hold a stack and right-click to place 1.");
-  }
-  function K(J) {
-    const n = document
-      .elementFromPoint(J.clientX, J.clientY)
-      ?.closest("[data-pattern]");
-    if (n && w.contains(n)) return I[Number(n.dataset.pattern)];
-  }
-  function l(J, n, d) {
+  U.className = "patternHint";
+  U.ariaLive = "polite";
+  M.before(D, w, U);
+  function overlaps(a, b) {
+    const size = hV(a),
+      other = hV(b);
     return (
-      J.placed < J.need && J.id === n && (J.turned === d || $(n).w === $(n).h)
+      a.x < b.x + other.w &&
+      b.x < a.x + size.w &&
+      a.y < b.y + other.h &&
+      b.y < a.y + size.h
     );
   }
-  function p(J, n, d = i.items[J]?.turned, u = 1 / 0) {
-    const QA = i.items[J];
-    if (!QA) return;
-    if (!l(n, QA.id, d)) {
-      Q(QA.id, "reject"),
-        (U.textContent =
-          n.id !== QA.id
-            ? "This outline needs " + $(n.id).name.toLowerCase() + "."
-            : n.placed === n.need
-              ? "Already filled."
-              : "Press R to rotate the item to match.");
+  function fits(piece) {
+    const { w, h } = hV(piece);
+    return (
+      piece.x + w <= 4 &&
+      piece.y + h <= 3 &&
+      !parts.some((p) => overlaps(p, piece))
+    );
+  }
+  function undo(piece) {
+    for (const loan of [...piece.loans].reverse()) {
+      const { grid, original, count } = loan;
+      const stack = grid.items.find(
+        (p) => p.x === original.x && p.y === original.y && p.id === piece.id,
+      );
+      if (stack && stack.count + count <= $(piece.id).stack)
+        stack.count += count;
+      else if (
+        grid.open(original.x, original.y, hV(original).w, hV(original).h)
+      )
+        grid.restore([...grid.items, { ...original, count }]);
+      else {
+        const restored = grid.add(piece.id, count);
+        if (restored < count) {
+          loan.count -= restored;
+          piece.placed -= restored;
+          break;
+        }
+      }
+      piece.placed -= count;
+      piece.loans.pop();
+    }
+    if (!piece.placed) parts.splice(parts.indexOf(piece), 1);
+    T.refresh();
+    S();
+  }
+  function put(
+    index,
+    target,
+    turned = i.items[index]?.turned,
+    limit = Infinity,
+  ) {
+    const source = i.items[index];
+    if (!source) return;
+    let piece = parts.find((p) => p.x === target.x && p.y === target.y);
+    const candidate = { id: source.id, turned, x: target.x, y: target.y };
+    const slot = guide.find((p) => p.x === target.x && p.y === target.y);
+    const expected = piece ?? slot;
+    if (
+      expected &&
+      (source.id !== expected.id || hV(candidate).w !== hV(expected).w)
+    ) {
+      Q(source.id, "reject");
+      U.textContent =
+        source.id !== expected.id
+          ? "This space needs " + $(expected.id).name + "."
+          : "Press R to rotate the item to match.";
       return;
     }
-    const lA = Math.min(u, QA.count, n.need - n.placed);
-    if (i.consume(J, lA)) {
-      const F = h.get(n) ?? new Map();
-      F.set(i, (F.get(i) ?? 0) + lA), h.set(n, F), (n.placed += lA);
+    if (!piece) {
+      if (!fits(candidate) || (A && !slot)) {
+        Q(source.id, "reject");
+        U.textContent = A
+          ? "Use the outlines or switch to Free grid."
+          : "This item needs more space. Press R to rotate.";
+        return;
+      }
+      piece = { ...candidate, placed: 0, loans: [], need: slot?.need ?? 1 };
+      parts.push(piece);
     }
-    Q(QA.id, "land"), S();
+    const count = Math.min(limit, source.count, piece.need - piece.placed);
+    if (!count) return;
+    const original = { ...source };
+    if (i.consume(index, count)) {
+      piece.loans.push({ grid: i, original, count });
+      piece.placed += count;
+      Q(source.id, "land");
+    }
+    S();
+  }
+  function cell(target, index) {
+    const button = document.createElement("button");
+    const { x, y } = target,
+      piece = parts.find((p) => p.x === x && p.y === y);
+    const item = piece ?? target;
+    const { w: width, h: height } =
+      item.id === undefined ? { w: 1, h: 1 } : hV(item);
+    button.style.gridColumn = x + 1 + " / span " + width;
+    button.style.gridRow = y + 1 + " / span " + height;
+    button.dataset.cell = String(y * 4 + x);
+    button.ariaLabel = "Column " + (x + 1) + ", row " + (y + 1);
+    if (index !== undefined) button.dataset.pattern = String(index);
+    if (item.id !== undefined) {
+      const amount = piece?.placed ?? 0;
+      const badge = document.createElement("b");
+      badge.textContent = amount === item.need ? "✓" : amount + "/" + item.need;
+      button.classList.toggle("filled", amount === item.need);
+      button.ariaLabel = $(item.id).name + " · " + amount + " of " + item.need;
+      sg(button, item.id, undefined, width + " × " + height + " cells");
+      button.append(aq(item.id, item.turned), badge);
+    } else button.className = "emptySocket";
+    button.onclick = () => {
+      if (T.selected >= 0) {
+        put(T.selected, target);
+        T.refresh();
+      } else if (piece) undo(piece);
+      else U.textContent = "Select a stack in your inventory first.";
+    };
+    button.onmousedown = (e) => {
+      if (e.button !== 2 || T.holding || T.selected < 0) return;
+      e.preventDefault();
+      const n = T.selected,
+        source = i.items[n];
+      put(n, target, source.turned, 1);
+      T.refresh(i.items[n] === source ? n : -1);
+    };
+    w.append(button);
+  }
+  function S() {
+    Z();
+    w.replaceChildren();
+    if (A) guide.forEach(cell);
+    for (let n = 0; n < 12; n++) {
+      const target = { x: n % 4, y: Math.floor(n / 4) };
+      const item = (A ? guide : parts).find(
+        (p) =>
+          target.x >= p.x &&
+          target.x < p.x + hV(p).w &&
+          target.y >= p.y &&
+          target.y < p.y + hV(p).h,
+      );
+      if (!item) cell(target);
+      else if (!A && item.x === target.x && item.y === target.y) cell(item);
+    }
+    match = matchShape(parts, recipes, V);
+    if (A && match !== A) match = undefined;
+    const blocked = match?.ready ? outputError(o, match, V) : "";
+    G.disabled = !parts.length;
+    B.disabled = !match?.ready || !!blocked;
+    U.textContent =
+      blocked ||
+      (match
+        ? match.name + " × " + match.output * V + " · Pattern complete"
+        : A
+          ? "Fill the outlines. R rotates. Click a placed item to return it."
+          : parts.length
+            ? "No matching pattern. Click a placed item to return it."
+            : "Place items anywhere. R rotates. Select a recipe for a guide.");
+    onMatch?.(match);
+  }
+  function socket(event) {
+    const button =
+      event &&
+      document
+        .elementFromPoint(event.clientX, event.clientY)
+        ?.closest("[data-cell]");
+    if (button && w.contains(button)) {
+      const n = Number(button.dataset.cell);
+      return { x: n % 4, y: Math.floor(n / 4), button };
+    }
   }
   function j() {
-    return ag(i, () => {}, Q, void 0, {
-      preview(J, n, d) {
-        const u = n && K(n),
-          QA = i.items[J];
-        s.forEach((lA, F) => {
-          const e = u === I[F] && !!QA,
-            O = e && l(I[F], QA.id, d ?? QA.turned);
-          lA.classList.toggle("match", O),
-            lA.classList.toggle("wrong", e && !O);
-        });
+    return ag(i, () => S(), Q, undefined, {
+      preview(index, event, turned) {
+        w.querySelectorAll(".match,.wrong").forEach((el) =>
+          el.classList.remove("match", "wrong"),
+        );
+        const target = socket(event),
+          source = i.items[index];
+        if (!source || !target) return;
+        const candidate = {
+          ...target,
+          id: source.id,
+          turned: turned ?? source.turned,
+        };
+        const slot = guide.find(
+          (p) => p.x === candidate.x && p.y === candidate.y,
+        );
+        const ok = A
+          ? slot &&
+            slot.id === candidate.id &&
+            hV(slot).w === hV(candidate).w &&
+            !target.button.classList.contains("filled")
+          : fits(candidate);
+        target.button.classList.add(ok ? "match" : "wrong");
       },
-      release(J, n, d, u) {
-        const QA = K(n);
-        return QA ? (p(J, QA, d, u ?? (n.shiftKey ? 1 : 1 / 0)), !0) : !1;
+      release(index, event, turned, limit) {
+        const target = socket(event);
+        if (!target) return false;
+        put(index, target, turned, limit ?? (event.shiftKey ? 1 : Infinity));
+        return true;
       },
     });
   }
-  let T;
   const x = document.createElement("div");
   (x.className = "benchSources"), q.append(x);
   const L = C?.walls ?? [],
@@ -1056,7 +1182,7 @@ function bD(E, A, V, q, g, M, B, Q, C) {
     P.append(W, m), x.append(P);
     for (const n of L.keys()) H.add(new Option("", String(n)));
     const J = L.findIndex((n) =>
-      A.parts.some(([d, u]) => o.get(d) < u * V && n.grid.get(d)),
+      A?.parts.some(([d, u]) => o.get(d) < u * V && n.grid.get(d)),
     );
     (H.selectedIndex = Math.max(0, J)),
       J >= 0 && (i = L[J].grid),
@@ -1068,7 +1194,7 @@ function bD(E, A, V, q, g, M, B, Q, C) {
   (c.className = "benchLink"), (L.length || C?.busy) && x.append(c);
   function Z() {
     for (const [J, n] of L.entries()) {
-      const d = A.parts
+      const d = (A?.parts ?? [])
         .map(([u]) => (n.grid.get(u) ? $(u).name + " × " + n.grid.get(u) : ""))
         .filter(Boolean);
       H.options[J].text =
@@ -1108,11 +1234,12 @@ function bD(E, A, V, q, g, M, B, Q, C) {
   }
   r(i), (G.onclick = () => y());
   function y() {
-    h.clear(), C ? C.reset() : o.restore([...E.collected.items]);
-    for (const J of I) J.placed = 0;
-    T.refresh(), S();
+    parts.length = 0;
+    C ? C.reset() : o.restore(E.collected.items);
+    T.refresh();
+    S();
   }
-  return y(), { grid: o, complete: a };
+  return y(), { grid: o, complete: () => !B.disabled && match };
 }
 const AB = og.flatMap((E) =>
   nV[E].flatMap((A, V) =>
@@ -1347,14 +1474,20 @@ function Ja(E, A) {
       g(
         "bucket",
         "Empty bucket",
-        "Left-click water to fill. Left-click open air or a dry bed to pour.",
+        "Place 3 scrap in a V. Left-click water to fill.",
         VA,
-        1,
+        3,
       ),
     V ||
       q.push({ ...Pq.bench, key: "bench", ready: !E.craftError("bench", A) });
   if (!V)
-    for (const key of ["bed", "charcoal"])
+    for (const key of [
+      "bed",
+      "charcoal",
+      ...fieldRecipes(E, A)
+        .map((r) => r.key)
+        .filter((k) => k !== "bench"),
+    ])
       q.push({ ...Pq[key], key, ready: !E.craftError(key, A) });
   const M = [];
   if (!V) {
@@ -1412,17 +1545,18 @@ function ca(E, A, V, q, g, M, B) {
     const w = E.benchAccess ?? E.bench,
       D = !I && w ? new KC(E, w) : void 0,
       { basics: G, gear: U, extras: a, kits: s } = Ja(E, D),
-      l =
-        [...G, ...U, ...a, ...s].find(
-          (y) => y.key === Q?.key && y.name === Q.name,
-        ) ??
-        U.find((y) => y.ready) ??
-        s.find((y) => y.ready) ??
-        a.find((y) => y.ready) ??
-        G.find((y) => y.key === "bucket" && y.ready && E.bucket === "none") ??
-        G.find((y) => y.ready) ??
-        G.find((y) => !y.locked);
-    Q = l;
+      recipes = [...G, ...U, ...a, ...s],
+      selected =
+        recipes.find((y) => y.key === Q?.key && y.name === Q.name) ??
+        (I ? G.find((y) => !y.locked) : undefined),
+      l = selected ?? {
+        key: "free",
+        name: "Free grid",
+        flavor: "No requisition required.",
+        effect: "Arrange ingredients to discover a recipe.",
+        output: 1,
+      };
+    Q = selected;
     const p = !I && (!!l.kit || l.key === "split" || l.key === "ladder"),
       R = l.kit
         ? lC(E, l.kit, D)
@@ -1438,6 +1572,14 @@ function ca(E, A, V, q, g, M, B) {
     T.className = "benchBook";
     const x = document.createElement("section");
     (x.className = "benchRecipe"), o.append(T, x);
+    if (!I) {
+      const free = wA(T, "Free grid", () => {
+        Q = undefined;
+        C = 1;
+        h();
+      });
+      free.ariaPressed = String(!selected);
+    }
     function L(y, J) {
       const n = document.createElement("h3");
       n.textContent = y;
@@ -1467,7 +1609,7 @@ function ca(E, A, V, q, g, M, B) {
                     ? E.craftError("bench", D)
                     : "Missing parts"),
           (QA.className = u.ready ? "ready" : ""),
-          QA.append(JB(u.key), lA, F),
+          QA.append(JB(u.icon ?? u.key), lA, F),
           (QA.onclick = () => {
             (C = 1),
               (i.textContent = ""),
@@ -1519,7 +1661,7 @@ function ca(E, A, V, q, g, M, B) {
       l.name +
       (l.output * C > 1 ? " × " + l.output * C : "") +
       "</strong>"),
-      P.append(JB(l.key), H);
+      P.append(JB(l.icon ?? (selected ? l.key : "bench")), H);
     const W = l.fitting
       ? zg[l.fitting].change(E)
       : l.rig
@@ -1573,17 +1715,28 @@ function ca(E, A, V, q, g, M, B) {
                       ? "Saw " + Z + " planks"
                       : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
         : "Missing materials");
-    const r = bD(E, l, C, o, x, m, c, M, D);
-    (c.onclick = () => {
-      if (r.complete()) {
+    const r = bD(E, selected, C, o, x, m, c, M, D, recipes, (match) => {
+      if (selected) {
         if (
-          l.key === "split" ||
-          l.key === "ladder" ||
-          l.key === "bucket" ||
-          l.key === "charcoal" ||
-          l.key === "bed" ||
-          l.key === "bench"
-        ) {
+          DI(l.key) &&
+          l.ready &&
+          !["bench", "bed", "charcoal"].includes(l.key)
+        )
+          c.textContent = "Craft";
+        return;
+      }
+      H.querySelector("strong").textContent = match
+        ? match.name + " × " + match.output
+        : "Free grid";
+      P.firstChild.replaceWith(JB(match?.icon ?? match?.key ?? "bench"));
+      c.textContent =
+        match?.rig || match?.fitting ? "Craft & install" : "Craft";
+    });
+    c.onclick = () => {
+      const l = r.complete();
+      if (l) {
+        const Z = l.output * C;
+        if (DI(l.key) || ["split", "ladder", "bucket"].includes(l.key)) {
           if (!E.craft(l.key, C, r.grid)) {
             i.textContent =
               l.key === "ladder"
@@ -1615,10 +1768,7 @@ function ca(E, A, V, q, g, M, B) {
         (i.textContent =
           l.key === "charcoal"
             ? "2 charcoal packed · Feed to the furnace"
-            : l.kit ||
-                l.key === "bed" ||
-                l.key === "bench" ||
-                l.key === "bucket"
+            : l.kit || DI(l.key) || l.key === "bucket"
               ? l.name + " × " + Z + " packed · Equip from your backpack"
               : l.rig || l.fitting
                 ? l.name + " installed"
@@ -1632,9 +1782,8 @@ function ca(E, A, V, q, g, M, B) {
           (C = 1),
           h();
       }
-    }),
-      m.append(c),
-      (T.scrollTop = j);
+    };
+    m.append(c), (T.scrollTop = j);
   }
   h();
 }

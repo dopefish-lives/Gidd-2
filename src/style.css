@@ -1187,3 +1187,4 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
   #counter[data-screen=map] .bar{padding:5px 12px}
   #counter[data-screen=map] #eyebrow{display:none}
 }
+#shelves .pattern button.emptySocket{background:#0b1a29;border:1px solid #26415a;margin:1px}#shelves .pattern button.emptySocket:hover{border-color:#87dbce;background:#173137}

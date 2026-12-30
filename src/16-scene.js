@@ -307,7 +307,7 @@ function ua(E) {
       case "done":
         return {
           title: "Water the tomatoes",
-          hint: "Select Bench on the hotbar, place it, then craft a bucket with 1 scrap.",
+          hint: "Select Bench on the hotbar, place it, then craft a bucket with 3 scrap in a V.",
         };
     }
   }

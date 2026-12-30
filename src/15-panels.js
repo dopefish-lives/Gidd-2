@@ -152,58 +152,60 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
   function T() {
     (j = !j), (wq.textContent = ""), P(), (_.scrollTop = 0);
   }
+  function openField(key) {
+    const recipes = fieldRecipes(E);
+    const guide = recipes.find((recipe) => recipe.key === key);
+    _.replaceChildren();
+    wq.textContent = "";
+    const layout = document.createElement("div");
+    layout.className = "packLayout benchLayout fieldCraft";
+    const section = document.createElement("section");
+    section.className = "benchRecipe";
+    const title = document.createElement("strong");
+    const actions = document.createElement("div");
+    actions.className = "benchActions";
+    section.append(title, actions);
+    layout.append(section);
+    _.append(layout);
+    const craft = wA(
+      actions,
+      "Craft",
+      () => {
+        const recipe = pattern.complete();
+        if (!recipe) return;
+        if (!E.craft(recipe.key, 1, pattern.grid))
+          return K("Make room in your backpack.");
+        B("perfect");
+        K($(recipe.result).name + " × " + recipe.output + " added to backpack");
+      },
+      true,
+      true,
+    );
+    const pattern = bD(
+      E,
+      guide,
+      1,
+      layout,
+      section,
+      actions,
+      craft,
+      Q,
+      undefined,
+      recipes,
+      (match) => {
+        title.textContent = guide?.name ?? match?.name ?? "Field crafting";
+      },
+    );
+    if (guide) wA(actions, "Free grid", () => openField());
+    wA(actions, "Back to recipes", P);
+    _.scrollTop = 0;
+  }
   function x(W) {
     const m = OM[W],
       c = VB(m.icon, m.name, m.desc);
     tB(c.querySelector("span"), m.desc, E);
     const Z = E.craftError(W),
-      r = wA(
-        c,
-        "Pattern",
-        () => {
-          _.replaceChildren();
-          const y = document.createElement("div");
-          y.className = "packLayout benchLayout fieldCraft";
-          const J = document.createElement("section");
-          J.className = "benchRecipe";
-          const n = document.createElement("strong");
-          (n.textContent = m.name), (wq.textContent = "");
-          const d = document.createElement("div");
-          (d.className = "benchActions"),
-            J.append(n, aM(m.flavor, m.effect), d),
-            y.append(J),
-            _.append(y);
-          const u = wA(
-              d,
-              Z || "Craft",
-              () => {
-                if (QA.complete()) {
-                  if (!E.craft(W, 1, QA.grid)) {
-                    K(
-                      m.result === _V
-                        ? "Make room for a 1 × 2 ladder stack."
-                        : "Make room in your backpack.",
-                    );
-                    return;
-                  }
-                  B("perfect"),
-                    K(
-                      $(m.result).name +
-                        " × " +
-                        m.output +
-                        " added to backpack",
-                    );
-                }
-              },
-              !0,
-              !0,
-            ),
-            QA = bD(E, { ...m, key: W, ready: !Z }, 1, y, J, d, u, Q);
-          wA(d, "Back to recipes", P), (_.scrollTop = 0);
-        },
-        !1,
-        !Z,
-      );
+      r = wA(c, "Pattern", () => openField(W), false, !Z);
     if (Z && !/^Need \d/.test(Z)) {
       const y = document.createElement("small");
       (y.className = "fieldReason"),
@@ -644,6 +646,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           J.append(F),
           j)
         ) {
+          wA(J, "Free grid", () => openField(), false, true);
           for (
             z(
               "Field crafting · " +

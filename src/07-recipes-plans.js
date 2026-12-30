@@ -137,12 +137,7 @@ function So(E, A, V) {
   const q = OM[A];
   if (q.result === vV && !E.network) return "No checkpoint network";
   for (const [g, M] of q.parts)
-    if (
-      (A === "bench" || A === "bed" || A === "charcoal"
-        ? tq(E, g, V)
-        : E.amount(g)) < M
-    )
-      return "Need " + M + " " + $(g).name.toLowerCase();
+    if (tq(E, g, V) < M) return "Need " + M + " " + $(g).name.toLowerCase();
   return "";
 }
 function Cw(E, A, V) {

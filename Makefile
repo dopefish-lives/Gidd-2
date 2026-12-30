@@ -13,5 +13,6 @@ test: check
 	python3 tests/coal97.py
 	python3 tests/harvest98.py
 	python3 tests/iron99.py
+	python3 tests/shape100.py
 backup: test
 	bash tools/backup.sh
