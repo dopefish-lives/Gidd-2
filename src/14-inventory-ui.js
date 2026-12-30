@@ -779,6 +779,10 @@ function Ra(E, A) {
     });
   }
   switch (E.key) {
+    case "charcoal":
+      q(0, 0, 0, false, 1);
+      q(0, 0, 1, false, 1);
+      break;
     case "bed":
       q(0, 1, 0);
       q(1, 0, 1, false, 1);
@@ -1319,7 +1323,9 @@ function Ja(E, A) {
       ),
     V ||
       q.push({ ...Pq.bench, key: "bench", ready: !E.craftError("bench", A) });
-  if (!V) q.push({ ...Pq.bed, key: "bed", ready: !E.craftError("bed", A) });
+  if (!V)
+    for (const key of ["bed", "charcoal"])
+      q.push({ ...Pq[key], key, ready: !E.craftError(key, A) });
   const M = [];
   if (!V) {
     for (const C of og) {
@@ -1525,15 +1531,17 @@ function ca(E, A, V, q, g, M, B) {
           ? "Make " + Z + " kit" + (Z > 1 ? "s" : "")
           : l.rig || l.fitting
             ? "Craft & install"
-            : l.key === "bed"
-              ? "Craft grow bed"
-              : l.key === "bench"
-                ? "Craft folding bench"
-                : l.key === "bucket"
-                  ? "Craft bucket"
-                  : l.key === "split"
-                    ? "Saw " + Z + " planks"
-                    : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
+            : l.key === "charcoal"
+              ? "Make 2 charcoal"
+              : l.key === "bed"
+                ? "Craft grow bed"
+                : l.key === "bench"
+                  ? "Craft folding bench"
+                  : l.key === "bucket"
+                    ? "Craft bucket"
+                    : l.key === "split"
+                      ? "Saw " + Z + " planks"
+                      : "Make " + Z + " ladder kit" + (Z > 1 ? "s" : "")
         : "Missing materials");
     const r = bD(E, l, C, o, x, m, c, M, D);
     (c.onclick = () => {
@@ -1542,6 +1550,7 @@ function ca(E, A, V, q, g, M, B) {
           l.key === "split" ||
           l.key === "ladder" ||
           l.key === "bucket" ||
+          l.key === "charcoal" ||
           l.key === "bed" ||
           l.key === "bench"
         ) {
@@ -1574,16 +1583,21 @@ function ca(E, A, V, q, g, M, B) {
           return;
         }
         (i.textContent =
-          l.kit || l.key === "bed" || l.key === "bench" || l.key === "bucket"
-            ? l.name + " × " + Z + " packed · Equip from your backpack"
-            : l.rig || l.fitting
-              ? l.name + " installed"
-              : Z +
-                " " +
-                (l.key === "split"
-                  ? "planks"
-                  : "ladder kit" + (Z > 1 ? "s" : "")) +
-                " made"),
+          l.key === "charcoal"
+            ? "2 charcoal packed · Feed to the furnace"
+            : l.kit ||
+                l.key === "bed" ||
+                l.key === "bench" ||
+                l.key === "bucket"
+              ? l.name + " × " + Z + " packed · Equip from your backpack"
+              : l.rig || l.fitting
+                ? l.name + " installed"
+                : Z +
+                  " " +
+                  (l.key === "split"
+                    ? "planks"
+                    : "ladder kit" + (Z > 1 ? "s" : "")) +
+                  " made"),
           (I || l.rig || l.fitting) && (Q = void 0),
           (C = 1),
           h();
@@ -1880,7 +1894,7 @@ function ra(E) {
   const q = new Map(),
     g = (M) =>
       E === "Fuel"
-        ? M === oA || M === RA
+        ? qQ(M)
         : E === "Material"
           ? !!qM(M)
           : E === "Crusher" && (M === zV || M === AV);
@@ -1951,7 +1965,7 @@ function ya(E, A) {
   const Q = g("section", A, "partsGroup");
   (g("div", Q, "partsHeading").textContent = "Building blocks"),
     (g("div", Q, "smallprint").textContent =
-      "Feed material and 1 wood or biomass separately. Use the finished blocks for fittings at the crafting bench.");
+      "Feed material and 1 fuel separately. Use the finished blocks for fittings at the crafting bench.");
   for (const o of WM) {
     const i = g("div", Q, "partRow"),
       h = g("canvas", i, "");
@@ -2060,7 +2074,7 @@ const wB = {
   _Q = {
     crusher: "Stone → Gravel → Sand. 1 step per crusher. No fuel required.",
     furnace:
-      "Heats ore, sand, clay, or gravel with wood or biomass. Keep the 2 supplies separate.",
+      "Heats ore, sand, clay, or gravel with wood, biomass, coal or charcoal. Keep the 2 supplies separate.",
     conveyor:
       "Belts join at touching edges. Branch to share a supply. Mixed lines jam.",
     press:

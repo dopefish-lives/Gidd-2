@@ -67,6 +67,7 @@ function surveyTerrain(A) {
 
 // Identical symbols in the index and on the chart.
 const surveyIcons = {
+  shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
   player: ["#ffe595", [28, 62, 127, 54, 28, 62, 99]],
   lift: ["#8cc6ff", [127, 65, 73, 93, 73, 65, 127]],
   relay: ["#66fbd3", [34, 73, 93, 73, 34, 8, 28]],
@@ -144,6 +145,21 @@ function surveyLocations(game) {
         game.recovered.has(game.zone),
       );
     return places;
+  }
+  for (const shaft of net.shafts) {
+    if (shaftSeen(game, shaft)) {
+      const remaining = 2 - (shaft.opened & 1) - (shaft.opened >> 1);
+      add(
+        "shaft",
+        "Old coal run",
+        shaft.x + 8,
+        shaft.y,
+        remaining
+          ? remaining + (remaining === 1 ? " cart" : " carts")
+          : "Carts searched",
+        !remaining,
+      );
+    }
   }
   for (const stop of net.stops) add("stop", MB(stop), stop.x, stop.y);
   for (const zone of $E) {

@@ -133,5 +133,5 @@ with sync_playwright() as pw:
     assert state()[1:3]==[1,0] and state()[5]==2 and len(state()[-1])==1,state()
     assert not errors, errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
+
 print('Bench pattern, hotbar, independent beds, persistence, support loss, harvest and recovery OK')

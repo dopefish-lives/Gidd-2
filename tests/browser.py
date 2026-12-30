@@ -61,5 +61,7 @@ with sync_playwright() as pw:
     for rule in set(css).difference(styles):
         assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel')), rule[:150]
     assert any('.questLog' in rule for rule in styles)
-    run(browser,original,result)
+    # Coal tiles are unknown to the evidence build. Verify both native round trips.
+    run(browser,original,save)
+    run(browser,built,result)
     browser.close()

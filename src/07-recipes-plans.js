@@ -15,6 +15,15 @@ function OE(E, A, V, q, g, M, B) {
   };
 }
 const OM = {
+    charcoal: OE(
+      "Charcoal",
+      CHARCOAL,
+      [[RA, 2]],
+      2,
+      CHARCOAL,
+      "Wood with the paperwork burned off.",
+      "Each piece fuels one furnace batch.",
+    ),
     bed: OE(
       "Grow bed",
       "bed",
@@ -123,11 +132,16 @@ function* HQ(E) {
 }
 function So(E, A, V) {
   if (E.stage !== "done") return "Finish Bea’s job first";
-  if (A === "bed" && !E.atBench) return "Use the crafting bench";
+  if ((A === "bed" || A === "charcoal") && !E.atBench)
+    return "Use the crafting bench";
   const q = OM[A];
   if (q.result === vV && !E.network) return "No checkpoint network";
   for (const [g, M] of q.parts)
-    if ((A === "bench" || A === "bed" ? tq(E, g, V) : E.amount(g)) < M)
+    if (
+      (A === "bench" || A === "bed" || A === "charcoal"
+        ? tq(E, g, V)
+        : E.amount(g)) < M
+    )
       return "Need " + M + " " + $(g).name.toLowerCase();
   return "";
 }

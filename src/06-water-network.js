@@ -306,7 +306,8 @@ class GM {
     };
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
-  carve(A, V) {
+  shafts = [];
+  carve(A, V, includeCoal = true) {
     const q = A[0].map((g, M) => kg(!1, M, this.seed));
     for (let g = 18; g < _A.surface.deep + nM; g++) {
       const M = A[t + g];
@@ -332,6 +333,7 @@ class GM {
       $E.flatMap((g) => Object.values(this.sites[g])),
     )),
       (this.facilities = ZE.generate(A, V, this.seed));
+    if (includeCoal) this.shafts = coalRun(A, V, this.seed, this.facilities);
   }
   occupied(A, V) {
     return this.stops.find(
@@ -409,6 +411,7 @@ class GM {
   }
   snapshot() {
     return {
+      shafts: this.shafts,
       facilities: this.facilities.snapshot(),
       loose: [...this.loose],
       fossil: this.fossil,

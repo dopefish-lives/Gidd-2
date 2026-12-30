@@ -587,7 +587,40 @@ class NA extends ti {
     this.event("splash", 0.72);
     return plan;
   }
+  get nearbyCart() {
+    if (!this.network || this.stage !== "done" || !this.grounded) return;
+    const x = Math.floor(this.x / Y),
+      y = Math.round(this.y / Y) - 1;
+    for (const dx of [0, -1, 1]) {
+      const cart = cartAt(this, x + dx, y);
+      if (cart && !cart.empty) return cart;
+    }
+  }
+  searchCart(cart) {
+    const { shaft, side, col } = cart;
+    if (shaft.opened & (1 << side)) return "Empty cart";
+    shaft.opened |= 1 << side;
+    const loot = side
+      ? [
+          [COAL, 3],
+          [VA, 1],
+        ]
+      : [
+          [dq, 1],
+          [VA, 2],
+        ];
+    let overflow = false;
+    for (const [id, count] of loot)
+      for (let i = 0; i < count; i++)
+        if (!this.collect(id, col, shaft.y - 1)) overflow = true;
+    return (
+      "+" +
+      loot.map(([id, n]) => n + " " + $(id).name.toLowerCase()).join(" · +") +
+      (overflow ? " · Overflow beside cart" : "")
+    );
+  }
   get fieldAction() {
+    if (this.nearbyCart) return "Search mine cart";
     if (this.ripeGrowBed) return "Harvest tomato";
     return this.stage !== "done"
       ? ""
@@ -600,6 +633,8 @@ class NA extends ti {
             : "";
   }
   useField() {
+    const cart = this.nearbyCart;
+    if (cart) return this.searchCart(cart);
     const bed = this.ripeGrowBed;
     if (bed) {
       if (!this.collected.add(Aq))
@@ -1765,14 +1800,14 @@ class NA extends ti {
     ) {
       if (this.works.hot && this.works.press)
         return A("foundry", "Belt from furnace to press");
-      if (!this.works.hot && this.amount(RA) + this.amount(oA) > 0)
+      if (!this.works.hot && packFuel(this) > 0)
         return A("foundry", "Fuel furnace");
     }
     return this.network && !this.trip
       ? "Explore east of Bea · G for map →"
       : !this.trip && !this.hasFreight
         ? A("lift", "Mine lift")
-        : this.load && this.amount(RA) + this.amount(oA) + this.amount(VA) > 0
+        : this.load && packFuel(this) + this.amount(VA) > 0
           ? A("buyer", "Sell salvage")
           : this.amount(CA) >= 2 && !this.deliveries
             ? A("foundry", "Verksta · Smelt copper")
@@ -2909,7 +2944,7 @@ class NA extends ti {
       if (!l && q.network) {
         const x = new Cg(j);
         if (
-          (new GM(q.groveSeed, g.collected).carve(j, x),
+          (new GM(q.groveSeed, g.collected).carve(j, x, false),
           Array.isArray(q.water?.wet))
         )
           for (const L of x.snapshot().wet)
@@ -3381,6 +3416,7 @@ class NA extends ti {
             ? ZE.migrate(g)
             : ZE.restore(g, q.network.facilities)),
       g.restoreGrowBeds(q.growBeds),
+      restoreCoalRun(g, q.network?.shafts),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

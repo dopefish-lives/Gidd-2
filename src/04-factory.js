@@ -119,7 +119,11 @@ const Jq = Math.round(3 / YA),
     E.kind === "input" ? Math.max(Bg(E.route), Bg(E.fuelRoute)) : Bg(E.route),
   NE = (E, A) => E.slots.reduce((V, q) => V + (q?.id === A ? q.count : 0), 0),
   Fg = (E) => E.slots.find((A) => A)?.id,
-  qQ = (E) => E === RA || E === oA;
+  furnaceFuels = [RA, oA, COAL, CHARCOAL],
+  qQ = (E) => furnaceFuels.includes(E);
+function packFuel(game) {
+  return furnaceFuels.reduce((sum, id) => sum + game.amount(id), 0);
+}
 function EQ(E, A, V = 0) {
   return A + (E === "input" ? [1, kA + 1, kA, 0] : [0, 1, kA + 1, kA])[V];
 }
@@ -337,7 +341,7 @@ class lB {
     return this.stored(CA);
   }
   get fuel() {
-    return this.stored(oA) + this.stored(RA);
+    return furnaceFuels.reduce((sum, id) => sum + this.stored(id), 0);
   }
   inProgress(A) {
     return [
@@ -563,7 +567,8 @@ class lB {
           A.ports.some((M) => M.role === "fuel") &&
             !qQ(g) &&
             (V ||=
-              $(g).name + " cannot fuel the furnace. Use wood or biomass.");
+              $(g).name +
+              " cannot fuel the furnace. Use wood, biomass, coal or charcoal.");
       if (V)
         for (const g of [...A.cells, ...A.ports.map((M) => M.at)])
           this.#q.set(g, V);
@@ -950,7 +955,7 @@ class lB {
       const o = M.find(
         (h) => h.to.role === "fuel" && Fg(this.bin(h.from.at)) !== void 0,
       );
-      if (!o) return "Needs wood or biomass";
+      if (!o) return "Needs wood, biomass, coal or charcoal";
       const i = this.bin(o.from.at);
       return I?.product === Sq && NE(i, oA) < (Fg(i) === oA ? 2 : 1)
         ? "Needs biomass binder"

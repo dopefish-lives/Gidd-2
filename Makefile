@@ -10,5 +10,6 @@ test: check
 	python3 tests/map94.py
 	python3 tests/survey95.py
 	python3 tests/beds96.py
+	python3 tests/coal97.py
 backup: test
 	bash tools/backup.sh

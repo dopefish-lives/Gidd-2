@@ -19,6 +19,10 @@ with sync_playwright() as pw:
     current=probe(browser,Path('dist')/f'Gidd-2-{Path("VERSION").read_text().strip()}.html')
     bed=current['supplies'].pop('bed')
     assert bed['result']==51 and bed['output']==1 and bed['name']=='Grow bed'
+    fuel=current['supplies'].pop('charcoal')
+    assert fuel['parts']==[[11,2]] and fuel['result']==56 and fuel['output']==2
+    for name,uid,stack,price in [('Coal',55,12,4),('Charcoal',56,6,3)]:
+        current['items'].remove(dict(name=name,id=uid,w=1,h=1,stack=stack,price=price))
     assert current==baseline
     browser.close()
     snapshot=Path('docs/catalog-92.json')

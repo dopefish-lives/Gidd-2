@@ -1189,8 +1189,18 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === COAL) {
+        if (U) aw(E, U, w, D, OA, G);
+        else E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
+        E.save();
+        E.translate(w, D);
+        drawFuel(E, h);
+        E.restore();
+        continue;
+      }
       if (
         U &&
+        h !== CE &&
         h !== NV &&
         h !== Rq &&
         h !== Fq &&
@@ -2599,6 +2609,10 @@ function yo(E) {
 function CB(E, A, V = 16) {
   const { box: q, line: g } = X(E),
     M = "#101627";
+  if (A === COAL || A === CHARCOAL) {
+    drawFuel(E, A);
+    return true;
+  }
   if (A === dq)
     return (
       q(2, 0, 12, 16, M),
@@ -2724,7 +2738,7 @@ function aq(E, A) {
   }
   const h = ["#374055", "#63748b", "#92a9ba", "#d1e8ed", "#ffffff"],
     w = ["#773522", "#b85127", "#ee8040", "#ffb96a", "#ffe8a6"];
-  if ([dq, Kq, eq, _V, vV, lV, mV, RV, fq].includes(E))
+  if ([COAL, CHARCOAL, dq, Kq, eq, _V, vV, lV, mV, RV, fq].includes(E))
     B.translate(2, 2), CB(B, E, M - 4);
   else if (E === jV) B.translate(2, 2), yo(B);
   else if (E === RA) {
@@ -2929,7 +2943,16 @@ function JB(E) {
   return (
     (A.width = A.height = 16),
     (A.ariaHidden = "true"),
-    DE(A.getContext("2d"), E === "split" ? "plank" : E === "bed" ? fq : E),
+    DE(
+      A.getContext("2d"),
+      E === "split"
+        ? "plank"
+        : E === "bed"
+          ? fq
+          : E === "charcoal"
+            ? CHARCOAL
+            : E,
+    ),
     A
   );
 }
@@ -3297,10 +3320,22 @@ const pC = {
     "A soft mass of plant fibres.",
     "Fuels furnaces, binds rubber seals, and powers seismic charges.",
   ],
+  coal: [
+    COAL,
+    "Coal",
+    "The old shift left the lights on.",
+    "One furnace batch per lump. Found in old workings and deep roots.",
+  ],
+  charcoal: [
+    CHARCOAL,
+    "Charcoal",
+    "Wood with the paperwork burned off.",
+    "Make 2 at a folding bench from 2 wood. Burns once per batch.",
+  ],
   fuel: [
     "fuel",
     "Fuel",
-    "Wood or compressed biomass.",
+    "Wood, biomass, coal or charcoal.",
     "Supplies heat to the furnace.",
   ],
   "copper coil": [
@@ -3436,7 +3471,7 @@ function yw(E, A, V) {
   return A === mA
     ? E.dirt
     : A === "fuel"
-      ? E.amount(RA) + E.amount(oA) + (V ? E.works.fuel : 0)
+      ? packFuel(E) + (V ? E.works.fuel : 0)
       : E.amount(Number(A)) + (V ? E.works.stored(Number(A)) : 0);
 }
 function cB(E, A, V) {
@@ -3470,6 +3505,8 @@ function tB(E, A, V, q = !1) {
       V.amount(VA),
       V.amount(CA),
       V.amount(oA),
+      V.amount(COAL),
+      V.amount(CHARCOAL),
       V.amount(RA),
       V.amount(HA),
       V.works.stored(HA),
@@ -3484,7 +3521,7 @@ function tB(E, A, V, q = !1) {
   const M = A.indexOf("→");
   let B = 0;
   for (const Q of A.matchAll(
-    /\b(\d+) (planks?|wood|scrap|gold ingots?|gold|copper ingots?|copper coil|wolfram plate|rubber seal|ceramic sleeve|copper|biomass|dirt|sand|gravel|clay|stone|fuel|sulphur|malachite|wolfram|fluorite)\b/gi,
+    /\b(\d+) (planks?|wood|scrap|gold ingots?|gold|copper ingots?|copper coil|wolfram plate|rubber seal|ceramic sleeve|copper|biomass|coal|charcoal|dirt|sand|gravel|clay|stone|fuel|sulphur|malachite|wolfram|fluorite)\b/gi,
   )) {
     const [C, I, , o] =
         pC[

@@ -1237,6 +1237,14 @@ class _a {
           $g(U, (A.target.x + 2.55) * Y, A.target.y * Y, a, !1);
     }
     if (A.network && A.stage === "done") {
+      for (const shaft of A.network.shafts)
+        if (
+          shaft.x * Y < W + D &&
+          (shaft.x + 17) * Y > W &&
+          shaft.y * Y > m &&
+          (shaft.y - 6) * Y < m + G
+        )
+          drawCoalRun(U, A, shaft, a);
       for (const F of A.network.facilities.rooms) {
         if (
           F.recycled ||

@@ -51,14 +51,15 @@ function kq(E) {
     ((E === "rant" || E === "shout") && TM.recovered(), cV.play(E));
 }
 const xB = f("saga"),
-  Ei = "gidd-2/restored/connected-" + uQ;
+  previousShiftKey = "gidd-2/restored/connected-" + uQ,
+  Ei = previousShiftKey + "-coal";
 let k = NA.landing(),
   rC = !0,
   oM,
   ZM = !0,
   sQ = 0;
 try {
-  const E = localStorage.getItem(Ei);
+  const E = localStorage.getItem(Ei) ?? localStorage.getItem(previousShiftKey);
   E &&
     ((k = NA.restore(E, Date.now())), (rC = !1), (jM = !!k.awayReport), yA());
 } catch {
@@ -344,7 +345,7 @@ function Kg(E) {
     return (k.storageAccess = A), bA("warehouse");
   if (
     k.atBench &&
-    (E || !k.ripeGrowBed) &&
+    (E || (!k.ripeGrowBed && !k.nearbyCart)) &&
     (["saw", "assemble"].includes(k.stage) || (!DV && k.stage === "done"))
   )
     return (k.benchAccess = E ?? k.bench), bA("bench");

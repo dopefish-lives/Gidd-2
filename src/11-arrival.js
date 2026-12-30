@@ -448,6 +448,9 @@ function KI(E, { x: A, y: V }) {
       };
     return OV[q.key] + o[q.key];
   }
+  const cart = cartAt(E, A, V);
+  if (cart)
+    return cart.empty ? "Empty mine cart" : "Old mine cart · E to search";
   const g = E.network?.occupied(A, V);
   if (g) return MB(g) + " · Town lift";
   if (E.lockerCell({ x: A, y: V }))

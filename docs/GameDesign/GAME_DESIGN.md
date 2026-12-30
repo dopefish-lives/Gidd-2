@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.97 · The Old Coal Run
+
+**Historical scope** · The release ledger records abandoned mineshafts, coal, seed finds and fuel choices. The later design chapters describe hoists, carts, salvage, 4–7 coal near deep roots and the charcoal recipe. The .97 executable is unavailable. The exact placement, appearance, interactions and loot below are reconstructed. E still harvests tomatoes. Hand harvesting, iron and steel remain separate .98 and .99 changes.
+
+**Exploration** · In the connected world, a separate seeded pass looks for up to eight empty sites in Topsoil from 32 to 290 m. Each working spans 17 columns and has a raised hoist chamber, timber props, tracks, lamps and two carts. The first search favours ground east of town. Walk beside a cart and press E. The left cart holds a tomato seed packet and two scrap. The right holds three coal and one scrap. Excess cargo drops beside the cart. Each cart can be searched once. The Survey Map marks discovered workings and reports how many carts remain.
+
+**Mining and fuel** · Seven mineable coal blocks lie in and below the track bed. Between 450 and 599 m, the generator also looks for ten ancient root sites, each with 4–7 coal. The original deep-rock penetration rule applies. Coal uses one cargo cell per 12 and sells for 4 ¤ each. Charcoal stacks to six and sells for 3 ¤. These values follow the early capacity and price notes. Including bench charcoal in .97 is an interpretation of the recorded fuel choices.
+
+At the folding bench, put two horizontal logs in consecutive rows to make two charcoal. The furnace burns one Wood, Biomass, Coal or Charcoal per batch. Biomass for rubber seals remains an additional ingredient. The new seed finds feed the .96 grow-bed recipe without altering Bea’s lesson.
+
+**Persistence** · The save stores shaft positions and two cart flags under `network.shafts`. The terrain holds mined and unmined seams. Older connected saves receive a one-time placement pass against the reference terrain. Sites with edits, exploration, water, structures or cargo are skipped. The new autosave key ends in `-coal` so older builds keep their readable copy. The .97 practice shift starts beside the seed cart at 34 m in world 6 with a return checkpoint under the hoist, two Wood and a full bucket.
+
+**Verification** · `tests/coal97.py` and `tests/coal97.js` cover seven world seeds, passable galleries, cart rewards, overflow, the survey marker, mining and reloading, deep roots, four fuel types, bench crafting and migration. The old catalog comparison allows the two new cargo entries and charcoal recipe. The original .92 evidence is unchanged.
+
 ## Restored v0.0.96
 
 **Independent grow beds** · After Bea’s lesson, the folding bench offers Grow bed under Supplies. The player places one Tomato seeds packet above a piece of Scrap with a Plank on each side of the Scrap. The completed pattern consumes those four items and yields one seeded kit. Three kits stack in a single cell. The recipe uses the original item and the greenhouse drawing routine.
