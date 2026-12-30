@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.93
+
+**Release scope** · Backpack, Quest Log and drag controls. The .92 baseline is available at Git tag `recovered-0.0.92`. This is a reconstruction from 01B and 03A–B. The exact .93 artwork, copy and quest ordering were unavailable. The comparison CSVs remain frozen at .92 for historical reference.
+
+- The cargo grid stays in place when selecting an item. Equip, Drop stack and Auto-sort share its toolbar. Filters and seismic charges still use their contextual actions. The selected-item panel and Rotate button are gone. Hover for details. Press R while hovering or holding, or double-tap a rotatable item. Failed rotation leaves every cell intact.
+- A drag begins at 5 screen pixels. The held stack keeps its art, footprint and count above the dialog. An amber Drop stack cue appears over exposed world space. Releasing there drops the whole eligible stack at the player's feet. Stepping away enables collection. Releasing over the hotbar binds stock. Other controls, blocked cells, split stacks and protected lesson materials cannot trigger a world drop. Esc cancels an active drag. Tab cancels and closes the backpack.
+- The Quest Log shows up to three current objectives. Lost cargo comes first, followed by lesson or return objectives, local goals and survey leads as space permits. The log reads existing shift state. It adds no save fields. Field crafting, food, rescue, plans, records and save transfer remain accessible. C opens the Codex.
+- The original game retains its own autosave. The restored branch uses `gidd-2/restored/connected-45`. Import an exported .92 JSON copy to continue. Format 1, build 45 and inventory version 2 are unchanged.
+- Automated coverage includes grid stability, hover and held rotation, blocked rotation, touch input, stack splitting, hotbar assignment, quest priority, lesson protection, cancellation, pickup after reload, the freight chute and Verksta. The test fixtures are isolated from the standalone. The .92 comparison suite checks original assets, catalog, audio and two-way save transfer.
+
+**Remaining releases** · Pause map navigation starts in .94. Interactive map and bucket conservation belong to .95. Independent beds belong to .96. The .101 caps and Tab cycle, later story, puzzle proposals and future lore remain separate.
+
 ## Recovery edition · playable baseline v0.0.92
 
 This book reconstructs the historical v0.0.140 target. The surviving .92 standalone has now been inspected and run. The later executable and original project remain unavailable. The chapters below preserve the handoff’s historical wording, including its original uncertainty markers. Use the [assessment](../RECOVERY.md), [release ledger](RELEASES.csv), [acceptance findings](REBUILD_CHECKS.csv) and [runtime catalog](../catalog-92.json) alongside them. The checkboxes remain the historical checklist. Track new findings in the CSVs.

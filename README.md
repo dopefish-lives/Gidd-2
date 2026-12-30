@@ -1,14 +1,14 @@
 # Gidd 2 · Short Rations
 
-Recovered v0.0.92. [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+Restored v0.0.93 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v0093) · [GitHub](https://github.com/dopefish-lives/Gidd-2) [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
 ## Play and edit
 
-Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.92.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.92.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.93.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.93.html). Rebuild and reload after edits. No dependencies or network needed for the build.
 
 E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab opens the backpack, G the unlocked map, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
 
-**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. R contains destructive playtest starts. Export first. Storage is per browser origin and shared with builds using the same key. Neither backup format captures browser storage.
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. The restoration uses gidd-2/restored/connected-45. It leaves the original gidd-2/connected-45 slot alone. Transfer progress by JSON export/import. Achievements and voice preferences still share the original keys on the same origin. Neither backup format captures browser storage.
 
 ## Source boundaries
 
@@ -26,7 +26,7 @@ E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab opens the ba
 ## Recover independently
 
 1. Download the source ZIP, Git bundle, HTML and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
-2. Unzip the source and enter gidd, or run `git clone Gidd-2-<id>.bundle gidd` for full history. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
-3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. No remote or automatic external replication is configured.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.93-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. Push commits and tags to origin after testing. No automatic external replication is configured.
 
-The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The historical .140 target is still outstanding.
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The first restoration tag is `restored-0.0.93`. The historical .140 target is still outstanding.

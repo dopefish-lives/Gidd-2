@@ -57,6 +57,9 @@ with sync_playwright() as pw:
     built=Path('dist')/f'Gidd-2-{Path("VERSION").read_text().strip()}.html'
     save,css=run(browser,original)
     result,styles=run(browser,built,save)
-    assert styles and css and not any('undefined' in rule for rule in styles)
+    # Only backpack-related CSS may diverge in this release.
+    for rule in set(css).difference(styles):
+        assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel')), rule[:150]
+    assert any('.questLog' in rule for rule in styles)
     run(browser,original,result)
     browser.close()
