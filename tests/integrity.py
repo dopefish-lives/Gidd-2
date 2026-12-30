@@ -32,5 +32,5 @@ with tempfile.TemporaryDirectory() as temp:
 built=game.output.read_bytes()
 assert game.assemble(Path('src'))==built
 assert f'<small>v{game.version}</small>'.encode() in built
-assert b'{{asset:' not in built and b'window.cargoTest' not in built
+assert b'{{asset:' not in built and b'window.cargoTest' not in built and b'window.readClock' not in built
 print('Originals, exact reassembly, assets, ledgers and development build OK')

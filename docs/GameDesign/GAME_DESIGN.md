@@ -3,6 +3,16 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.94
+
+**Pause menu map** · The existing Survey map is available through Pause → Map or G once the chart is unlocked. The button uses the same eligibility as the world shortcut, including legacy dives. The opening and greenhouse lesson keep it hidden. Achievements temporarily replaces the pause controls.
+
+Opening the map from Pause leaves the simulation clock and pause state intact. Escape or the close button returns focus to Map. A second Escape resumes. Opening with G or the HUD button during play returns directly to play on dismissal. The existing map, relay interactions, save format and .93 autosave key are unchanged.
+
+The folded-map pixel icon, placement beneath Resume, G shortcut while paused and compact landscape layout are reconstruction choices. World prompts are hidden while paused to keep the menu legible. The .92 static chart, color key and gameplay HUD shortcut remain until the .95 map pass.
+
+**Verification** · `tests/map94.py` exercises both sides of the unlock, the simulation clock, focus return, achievements, direct gameplay navigation and touch controls in portrait and landscape. The .92 comparison ledgers remain historical snapshots.
+
 ## Restored v0.0.93
 
 **Release scope** · Backpack, Quest Log and drag controls. The .92 baseline is available at Git tag `recovered-0.0.92`. This is a reconstruction from 01B and 03A–B. The exact .93 artwork, copy and quest ordering were unavailable. The comparison CSVs remain frozen at .92 for historical reference.
@@ -13,7 +23,7 @@ Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoil
 - The original game retains its own autosave. The restored branch uses `gidd-2/restored/connected-45`. Import an exported .92 JSON copy to continue. Format 1, build 45 and inventory version 2 are unchanged.
 - Automated coverage includes grid stability, hover and held rotation, blocked rotation, touch input, stack splitting, hotbar assignment, quest priority, lesson protection, cancellation, pickup after reload, the freight chute and Verksta. The test fixtures are isolated from the standalone. The .92 comparison suite checks original assets, catalog, audio and two-way save transfer.
 
-**Remaining releases** · Pause map navigation starts in .94. Interactive map and bucket conservation belong to .95. Independent beds belong to .96. The .101 caps and Tab cycle, later story, puzzle proposals and future lore remain separate.
+**Sequence after .93** · Pause map navigation starts in .94. Interactive map and bucket conservation belong to .95. Independent beds belong to .96. The .101 caps and Tab cycle, later story, puzzle proposals and future lore remain separate.
 
 ## Recovery edition · playable baseline v0.0.92
 

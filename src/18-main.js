@@ -74,7 +74,12 @@ function yA() {
 }
 window.addEventListener("pagehide", yA);
 function bA(E) {
-  if (zA || EA.open || MA.moment) return;
+  if (EA.open || MA.moment) return;
+  // Leave the simulation paused underneath the existing survey dialog.
+  if (E === "map") {
+    if (!k.chartAvailable || (zA && !f("trophies").hidden)) return;
+    if (zA) f("pausedMap").focus();
+  } else if (zA) return;
   if ((Vq(), f("panel").hidden || dg(), SA(""), E === "locker")) {
     const g = k.openLocker();
     if (!g) return;
@@ -119,7 +124,7 @@ function bA(E) {
 }
 f("leave").onclick = () => EA.close();
 EA.addEventListener("close", gV);
-f("survey").onclick = () => bA("map");
+f("survey").onclick = f("pausedMap").onclick = () => bA("map");
 f("bag").onclick = () => bA("pack");
 const zM = f("skip"),
   pI = 0.78;
@@ -858,6 +863,7 @@ function NC(E) {
       f("showStatistics").hidden =
       f("showTrophies").hidden =
         E),
+    (f("pausedMap").hidden = E || !k.chartAvailable),
     (f("pausedCodex").hidden = E || k.scene);
 }
 f("showStatistics").onclick = () => zG(k, ZV);

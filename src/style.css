@@ -112,6 +112,13 @@
 #openCodex.unread:after,#codex .unread:after{content:"";width:8px;height:8px;border-radius:50%;background:#ffbf40;box-shadow:0 0 7px #ffae4166;position:absolute;right:9px;top:calc(50% - 4px)}
 #openCodex.unread:after{right:3px;top:3px}
 #pausedCodex{margin-top:8px}
+#pausedMap{margin-top:8px}
+main:has(#paused:not([hidden])) :is(#route,#note,#call,#survey){visibility:hidden}
+@media(max-height:380px){
+  #paused{align-content:safe center;padding-block:6px}
+  #paused h1{font-size:30px;margin-bottom:6px}
+  #paused>button{min-height:34px;height:34px}
+}
 #codex{width:min(862px,96vw);height:min(644px,92dvh);background:#101a29;color:#dbe7f0;padding:0;border:1px solid #587482;border-radius:10px;box-shadow:0 18px 85px #030816be}
 #codex[open]{display:flex;flex-direction:column}
 #codex::backdrop{background:#071021a8;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
