@@ -3,6 +3,26 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.107 · Drowned Works
+
+**LIVE-B Pump 04** · Follow the cyan arrows on the water main east through Glass Hollow. A pressure gauge overlooks the flooded tank. Jump across the upper platforms to mine gold and azurite or release the two-block service hatch on the right. Carry water to the empty basin, cut through the floor into the channel below or pump water out. The hatch stays open once released, even if the tank refills.
+
+**Reconstructed layout and balance** · The handoff describes the routes but leaves their geometry and tuning open. This build uses the inferred 12 × 4 tank from the later puzzle notes. Its floor lies at 498–589 m. On seed 6 the divider is at 494 m. The gauge reads the volume remaining inside the tank. Removing 12 of 48 bucketfuls releases the hatch at 75%. The main, instrument panel, plumbing sprites, catch basin, lower channel and reward placements are reconstructions. The proposed restriction on filling wet cells stays separate from the historical target.
+
+**Folding bench** · Build Verksta to unlock all three kits. Costs, patterns, yields and flow rate are reconstruction choices.
+
+| Kit | Pattern | Output |
+|---|---|---|
+| Pump | Scrap, copper, scrap in a row with scrap below the copper | 1 |
+| Pipe | Copper, scrap, copper in a row | 6 |
+| Valve | Scrap above copper | 2 |
+
+Install the pump above water. It draws up to four cells down and transfers up to a quarter of a bucket per water step. Join pipes and valves edge to edge. An end pipe discharges downward into open space. A blocked outlet leaves the source intact. Left-click a valve with Hand to toggle flow. Right-click recovers the part.
+
+**Practice and continuity** · The seed 6 start includes the recorded steel drill, one pump, twelve pipes, two valves and four drinks. A bucket, planks, ladders and a checkpoint support the alternate routes. The new save slot reads .106 first. Migration searches for undisturbed ground and skips the installation if no safe site remains. On dense seeds displaced ore moves to the channel floor. Earlier save slots remain intact.
+
+**Verification** · `tests/drowned107.js` and `tests/drowned107.py` exercise the three drainage methods, the pressure lock, seven seeds, crafting gates, valve operation, reloads and the playtest start. The next release introduces silver and the vibration sensor.
+
 ## Restored v0.0.106 · Tomatoes on the Hotbar
 
 **Eating and drinking** · Equip a tomato or drinking water in the backpack. Select its hotbar slot and left-click in the world. One tomato restores 30 HP. A drink restores **5 HP provisionally**. The handoff leaves that value open. The old filter used water and healed up to 25 HP in one action. Each new use counts toward its own lifetime total, plays the existing snack reaction with the original odds and saves immediately. Health stops at 100. At full health the player keeps the item. Finishing the last one selects Hand. Feeding the burrower still uses Hand.

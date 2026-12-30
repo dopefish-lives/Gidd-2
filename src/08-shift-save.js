@@ -1112,6 +1112,43 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static drownedStart(seed = 6) {
+    const game = NA.connected(seed);
+    game.skipIntro();
+    const { x, y } = game.network.drowned;
+    game.copperDrill =
+      game.steelDrill =
+      game.niaCalled =
+      game.works.built =
+        true;
+    game.career.metNia = game.career.metMos = true;
+    game.collected.clear();
+    for (const [id, count] of [
+      [XV.pump, 1],
+      [XV.pipe, 12],
+      [XV.valve, 2],
+      [Kq, 4],
+      [mV, 1],
+      [jV, 16],
+      [_V, 12],
+    ])
+      game.collected.add(id, count);
+    game.hotbar = [
+      "pump",
+      "pipe",
+      "valve",
+      "drink",
+      "bucket",
+      "platform",
+      "ladder",
+      null,
+    ];
+    game.tool = "hand";
+    game.network.stops.push({ x: x - 13, y: y - 4, name: "Pump 04" });
+    game.arrive((x - 6.5) * Y, y - 4);
+    game.beginOuting();
+    return game;
+  }
   static rationsStart() {
     const game = NA.connected(6);
     game.skipIntro();
@@ -2161,7 +2198,8 @@ class NA extends ti {
       : q;
   }
   canCut(A, V) {
-    if (this.tile(A, V) === BELLSTONE) return false;
+    if (this.tile(A, V) === HATCH || this.tile(A, V) === BELLSTONE)
+      return false;
     if (
       ["hearth", "brace"].includes(this.construction.at(A, V - 1)?.key) ||
       this.network?.stops.some((q) => q.x === A && q.y === V)
@@ -2397,6 +2435,7 @@ class NA extends ti {
       ++this.waterTick >= 8 &&
       (this.network?.settle(this),
       this.water.step(this.tiles),
+      tickDrowned(this),
       (this.waterTick = 0));
     const g = this.amount(VA),
       M = this.wading,
@@ -3557,6 +3596,7 @@ class NA extends ti {
         addIronSeams(g.tiles, g.network.shafts, g.groveSeed, g),
       restoreGallery(g, q.network?.gallery),
       restoreRoofs(g, q.network?.roofs),
+      restoreDrowned(g, q.network?.drowned),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

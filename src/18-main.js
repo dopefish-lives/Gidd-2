@@ -58,7 +58,8 @@ const xB = f("saga"),
   galleryKey = previousShiftKey + "-gallery",
   roofKey = previousShiftKey + "-roof",
   bellstoneKey = previousShiftKey + "-bellstone",
-  Ei = previousShiftKey + "-rations";
+  rationsKey = previousShiftKey + "-rations",
+  Ei = previousShiftKey + "-drowned";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -67,6 +68,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(rationsKey) ??
     localStorage.getItem(bellstoneKey) ??
     localStorage.getItem(roofKey) ??
     localStorage.getItem(galleryKey) ??
@@ -338,10 +340,22 @@ function updateGuide() {
     (p) =>
       !p.fallen && Math.abs(k.x / Y - p.x) < 6 && Math.abs(k.y / Y - p.y) < 4,
   );
-  f("drillGuide").hidden = !(pet || roof) || zA || EA.open;
+  const station = k.network?.drowned;
+  const near =
+    station &&
+    Math.abs(k.x / Y - station.x) < 15 &&
+    Math.abs(k.y / Y - station.y) < 10;
+  f("drillGuide").hidden = !(pet || roof || near) || zA || EA.open;
   if (f("drillGuide").hidden) return;
   let title, detail;
-  if (pet) {
+  if (near) {
+    title = "LIVE-B · PUMP 04";
+    detail = station.opened
+      ? "Service hatch open"
+      : "Pressure " +
+        Math.ceil((tankVolume(k, station) * 100) / tankCapacity) +
+        "% · Drain to 75%";
+  } else if (pet) {
     title = "ROOM FOR TWO";
     detail =
       k.network.gallery.quest === "fed"
@@ -753,6 +767,13 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
+  const valve = k.construction.at(A.x, A.y);
+  if (k.tool === "hand" && valve?.key === "valve") {
+    if (!hC(k, A)) return SA("Move within 5 blocks.");
+    valve.closed = !valve.closed;
+    yA();
+    return SA(valve.closed ? "Valve closed" : "Valve open");
+  }
   if (k.tool === "tomato" || k.tool === "drink") {
     const food = k.tool === "tomato",
       id = food ? Aq : Kq,

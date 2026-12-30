@@ -1240,6 +1240,7 @@ class _a {
     }
     if (A.network && A.stage === "done") {
       drawGallery(U, A, a);
+      drawDrowned(U, A);
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&

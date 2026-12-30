@@ -167,8 +167,11 @@ window.gallery103 = {
     const { x, y } = s.network.gallery;
     const raw = JSON.parse(s.serialize());
     const tiles = pQ(6, true);
-    new GM(6, s.collected).carve(tiles, wI(tiles), true, false);
+    const water = wI(tiles);
+    new GM(6, s.collected).carve(tiles, water, true, false);
     raw.ground.tiles = tiles;
+    raw.water = water.snapshot();
+    delete raw.network.drowned;
     delete raw.network.gallery;
     const fresh = NA.restore(JSON.stringify(raw));
     if (fresh.network.gallery?.x !== x || fresh.tile(x + 10, y - 1) !== IRON)

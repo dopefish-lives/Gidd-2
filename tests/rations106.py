@@ -84,5 +84,4 @@ with sync_playwright() as pw:
     assert state()==[45,'hand',2,2,1,0,0,0]
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Hotbar, health caps, statistics, legacy stock, water crafting and full-pack rollback OK')

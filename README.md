@@ -1,10 +1,10 @@
 # Gidd 2 · Short Rations
 
-Restored v0.0.106 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00106--tomatoes-on-the-hotbar) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+Restored v0.0.107 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00107--drowned-works) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
 ## Play and edit
 
-Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.106.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.106.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.107.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.107.html). Rebuild and reload after edits. No dependencies or network needed for the build.
 
 E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab cycles through backpack, field crafting and play after Bea’s lesson. G opens the unlocked map, P the pause menu, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
 
@@ -12,11 +12,19 @@ Once the chart unlocks, use Pause → Map. Escape returns to Pause. Opening the 
 
 After the greenhouse lesson, equip a bucket (default slot 5). Left-click water to scoop, open air to pour or a dry starter bed to water all three. Wait 45 seconds, select Hand with Escape or the hotbar and left-click a ripe bed within five blocks.
 
-**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .106 uses `gidd-2/restored/connected-45-rations`. When empty it reads .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .106 exports in .106 or later. Achievements and voice preferences still share the original keys on the same origin. Neither backup format captures browser storage.
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .107 uses `gidd-2/restored/connected-45-drowned`. When empty it reads .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .107 exports in .107 or later. Achievements and voice preferences still share the original keys on the same origin. Neither backup format captures browser storage.
+
+## Try Drowned Works
+
+Press E, skip to settlement and use Tab → Import save → `Gidd-2-0.0.107-practice.json` → Load this shift. Alternatively press R outside the pack and select **Start at Pump 04**. Both replace the active .107 shift. The practice file ships with the release and `make test` regenerates it.
+
+1. Stand still on the divider. Select 1 and place the pump immediately right of your boots, one cell above the water.
+2. Working left from the pump along that same row, place two pipes (2), a valve (3) and one more pipe (2). The outlet pours into the empty basin. Press Escape and left-click the valve with Hand to stop or resume flow.
+3. At 75% pressure the hatch opens on the right. You can also use the bucket (5) to move twelve loads into the empty basin, drill through the tank floor or jump onto the crossing for gold and azurite.
 
 ## Try Tomatoes on the Hotbar
 
-Press E, skip to settlement and use Tab → Import save → `Gidd-2-0.0.106-practice.json` → Load this shift. Alternatively press R outside the pack and select **Start with short rations**. Both replace the active .106 shift. The practice file ships with the release and `make test` regenerates it.
+Export your shift before using R → **Start with short rations**.
 
 1. Start beside the bench at 45 HP. Press 7 and left-click in the world to eat a tomato (+30 HP). Press 8 and left-click to drink (+5 HP provisionally).
 2. Press Tab twice for field crafting. Select the Drinking water pattern. Right-click to place one sand in each top cell of a 2 × 2 square, gravel below the left and a water bucket below the right.
@@ -55,7 +63,7 @@ Equip a seismic charge in the pack and left-click underground to scan 12 m. A re
 ## Recover independently
 
 1. Download the source ZIP, Git bundle, HTML, practice JSON and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
-2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.106-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.107-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
 3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. Push commits and tags to origin after testing. No automatic external replication is configured.
 
-The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105` and `restored-0.0.106`. The historical .140 target is still outstanding.
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106` and `restored-0.0.107`. The historical .140 target is still outstanding.

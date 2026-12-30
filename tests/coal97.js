@@ -112,8 +112,11 @@ window.coalTest = {
     delete raw.network.shafts;
     delete raw.network.ironSeams;
     const tiles = pQ(6, true);
-    new GM(6, s.collected).carve(tiles, wI(tiles), false);
+    const water = wI(tiles);
+    new GM(6, s.collected).carve(tiles, water, false);
     raw.ground.tiles = tiles;
+    raw.water = water.snapshot();
+    delete raw.network.drowned;
     tiles[dug.y][dug.x] = 0;
     raw.explored.push((seen.y - 1) * s.cols + seen.x);
     const legacy = JSON.stringify(raw);

@@ -547,6 +547,35 @@ const qw = 0.4,
   vg = 3,
   Ew = 2,
   PB = {
+    pump: {
+      parts: [
+        [VA, 3],
+        [CA, 1],
+      ],
+      output: 1,
+      flavor: "Water must submit a transfer request.",
+      effect:
+        "Place above water. Draws from up to 4 blocks below. Run pipes to an open drop.",
+    },
+    pipe: {
+      parts: [
+        [CA, 2],
+        [VA, 1],
+      ],
+      output: 6,
+      flavor: "Leak allowance included.",
+      effect:
+        "Join edge to edge. The last pipe pours down into an empty space.",
+    },
+    valve: {
+      parts: [
+        [VA, 1],
+        [CA, 1],
+      ],
+      output: 2,
+      flavor: "Approved for opening and closing.",
+      effect: "Fit in a pipe run. Left-click with Hand to open or close.",
+    },
     brace: {
       parts: [
         [jV, 1],
@@ -648,6 +677,7 @@ function gw(E, A, V = 1, q) {
   );
 }
 const Yo = (E) =>
+  plumbing(E) ||
   E === "brace" ||
   E === "hearth" ||
   E === "lantern" ||
@@ -691,7 +721,14 @@ class YM {
       throw Error("Invalid construction");
     const Q = new Set(q);
     for (const C of V) {
-      if (!C || !IE(C.key) || !Number.isInteger(C.x) || !Number.isInteger(C.y))
+      if (
+        !C ||
+        (C.closed !== undefined &&
+          (C.key !== "valve" || typeof C.closed !== "boolean")) ||
+        !IE(C.key) ||
+        !Number.isInteger(C.x) ||
+        !Number.isInteger(C.y)
+      )
         throw Error("Invalid construction");
       for (const { x: I, y: o } of wM(C)) {
         const i = B.at(I, o),

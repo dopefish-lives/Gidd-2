@@ -864,6 +864,21 @@ function Ra(E, A) {
     case "walkway":
       q(0, 0, 1, !1, 1), q(1, 1, 1), q(0, 2, 1, !1, 1);
       break;
+    case "pump":
+      q(0, 0, 0, false, 1);
+      q(1, 1, 0);
+      q(0, 2, 0, false, 1);
+      q(0, 1, 1, false, 1);
+      break;
+    case "pipe":
+      q(0, 0, 1, false, 1);
+      q(1, 1, 1);
+      q(0, 2, 1, false, 1);
+      break;
+    case "valve":
+      q(0, 1, 0);
+      q(1, 1, 1);
+      break;
     case "brace":
       q(0, 1, 0), q(1, 1, 1, true);
       break;

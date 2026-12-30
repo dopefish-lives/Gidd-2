@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Drowned Works", "group"),
+        z(
+          "Replace this shift at Pump 04 with a steel drill, pump, pipes, valves and drinks. Drain to 75% to release the service hatch.",
+          "fine",
+        ),
+        wA(_, "Start at Pump 04", () => {
+          EA.close();
+          M(NA.drownedStart());
+        }),
         z("Playtest start · Short rations", "group"),
         z(
           "Replace this shift at the bench with 45 HP, tomatoes, drinks and water supplies. Slots 7 and 8 are ready.",

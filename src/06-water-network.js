@@ -308,6 +308,7 @@ class GM {
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
   shafts = [];
+  drowned = null;
   gallery = null;
   roofs = [];
   carve(A, V, includeCoal = true, includeGallery = true) {
@@ -342,6 +343,7 @@ class GM {
       if (includeGallery) {
         this.gallery = placeGallery(A, V, this);
         this.roofs = placeRoofs(A, V, this);
+        this.drowned = placeDrowned(A, V, this);
       }
     }
   }
@@ -424,6 +426,7 @@ class GM {
     return {
       shafts: this.shafts,
       ironSeams: true,
+      drowned: this.drowned,
       gallery: this.gallery,
       roofs: this.roofs,
       facilities: this.facilities.snapshot(),

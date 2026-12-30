@@ -23,6 +23,11 @@ function Ro(E, A) {
 function dQ(E, A, V, q, g = !0) {
   const { box: M, line: B } = X(E);
   switch (A) {
+    case "pump":
+    case "pipe":
+    case "valve":
+      plumbingArt(E, A);
+      break;
     case "brace":
       M(4, 2, 8, 29, EV);
       M(6, 3, 4, 25, Jg);
@@ -196,7 +201,13 @@ function Jo(E, A, V, q) {
   E.save(),
     E.translate(g * Y, (B === "hearth" || B === "brace" ? M - 1 : M) * Y);
   const Q = B !== "hearth" || (!A.water?.at(g, M) && !A.water?.at(g + 1, M));
-  if (B === "tube") {
+  if (plumbing(B)) {
+    const ports = pipeSteps.map(([x, y]) =>
+      plumbing(A.construction.at(g + x, M + y)?.key),
+    );
+    if (B === "pipe" && ports.filter(Boolean).length === 1) ports[1] = true;
+    plumbingArt(E, B, ports.some(Boolean) ? ports : undefined, V.closed);
+  } else if (B === "tube") {
     const o = [
       [1, 0],
       [0, 1],
@@ -410,6 +421,7 @@ function PQ(E, A, V, q, g, M) {
     o = q * Y,
     i = LA(Math.imul(V * 547 + q * 9223, 1909671853));
   if (A === NV || A === Rq || A === Fq) return po(E, A, I, o, g, i(4));
+  if (A === HATCH) return B(I, o, 16, 16, EV);
   if (A === BELLSTONE) {
     B(I, o, 16, 16, "#152638");
     B(I + 1, o + 1, 14, 14, "#284356");
@@ -1257,6 +1269,7 @@ function Rw(E, A, V, q, g, M) {
       }
       if (
         U &&
+        h !== HATCH &&
         h !== BELLSTONE &&
         h !== RUBBLE &&
         h !== CE &&

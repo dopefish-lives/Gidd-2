@@ -37,6 +37,10 @@ with sync_playwright() as pw:
     assert current['terrain'].pop('61')['hp']==2
     assert current['construction'].pop('brace')['parts']==[[45,1],[58,1]]
     assert current['terrain'].pop('62')['name']=='Bellstone'
+    for uid,name,count in [(63,"Pump",1),(64,"Pipe",6),(65,"Valve",2)]:
+        current["items"].remove(dict(name=name,id=uid,w=1,h=1,price=0,stack=12))
+        assert current["construction"].pop(name.lower())["output"]==count
+    assert current["terrain"].pop("66")["name"]=="Pressure hatch"
     charge=current['supplies']['sounding']
     assert charge['effect']=='Equip and left-click underground to map tunnels and reveal deposits within 12 m. Leaves blocks intact.'
     charge['effect']=baseline['supplies']['sounding']['effect']
