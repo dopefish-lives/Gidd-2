@@ -1283,6 +1283,7 @@ class _a {
       drawDrowned(U, A);
       drawDispatch(U, A);
       drawKilometre(U, A);
+      if (A.depth >= 1280) drawReturnBackdrop(U, A, a, W, m, D, G);
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&
@@ -1304,7 +1305,8 @@ class _a {
           this.lastDark.set(F, a);
           continue;
         }
-        Bo(U, F, a, F.bins.map(bI));
+        if (F.works) drawReturnRoom(U, A, F, a);
+        else Bo(U, F, a, F.bins.map(bI));
         const e = this.lastDark.get(F);
         if (e !== void 0) {
           const O = tA((a - e) / 0.48);
@@ -1392,7 +1394,7 @@ class _a {
               (e.x + 1) * Y < W ||
               !zB(A, e) ||
               A.construction.at(e.x, e.y) ||
-              Wi(U, e, a, !!A.tile(e.x, e.y));
+              (F.works ? drawReturnLead : Wi)(U, e, a, !!A.tile(e.x, e.y));
     }
     if (A.inMine && A.zone === "glass") {
       U.save(), (U.globalCompositeOperation = "screen");

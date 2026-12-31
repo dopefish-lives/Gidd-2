@@ -22,9 +22,17 @@ function packObjectives(shift) {
     else if (shift.network?.carried.size || (shift.inMine && shift.logged))
       add("File survey data", "Return to the lift · " + shift.pending + " ¤");
     const goal = shift.nextGoal;
+    if (returnQuest(shift)) {
+      const bearing = shift.network.facilities.rooms
+        .filter((r) => r.works)
+        .map((r) => shift.network.facilities.docket(shift, r))
+        .filter(Boolean).at(-1);
+      add("Still on the clock", bearing ||
+        "Below 1,300 m, follow violet cables. The vibration sensor picks up hoists.");
+    }
     const harvestGoal =
       goal.includes("Tomatoes ready") || goal.includes("Left-click ripe beds");
-    if (goal)
+    if (goal && !(shift.depth >= 1300 && returnQuest(shift)))
       add(
         goal,
         goal.includes("Tomatoes ready") ? "Select Hand and left-click" : "",

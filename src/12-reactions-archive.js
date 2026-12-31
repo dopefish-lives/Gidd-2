@@ -1035,7 +1035,8 @@ function zG(E, A) {
     ["Ladders placed", V.ladders],
     ["Trees felled", V.trees],
     ["Mine trips", E.trip],
-    ["LIVE-A facilities found", h.length],
+    ["LIVE-A facilities found", h.filter((room) => !room.works).length],
+    ["LIVE-D stations found", h.filter((room) => room.works).length],
     [
       "Salvage lockers searched",
       h.reduce((G, U) => G + U.bins.filter((a) => a.opened).length, 0),

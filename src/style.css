@@ -636,7 +636,7 @@ body:has(#tutorial:not([hidden])) #tune{padding:0 10px}
 #lifebar{display:block;height:100%;background:repeating-linear-gradient(90deg,#ff7863 0 7px,#b64045 7px 8px)}
 #vitals strong{color:#b4d7e5;padding-left:9px;border-left:1px solid #465765}
 #vitals[data-layer="3"] strong{color:#ffb057}
-#vitals[data-layer="4"] strong{color:#78ffed}
+#vitals[data-layer="4"] strong,#vitals[data-layer="7"] strong{color:#78ffed}
 #danger:not(:empty){position:absolute;top:calc(100% + 6px);left:0;background:#661f27;color:#fff4af;padding:6px 9px;border:1px solid #ff9963;white-space:nowrap;border-radius:4px}
 #danger.benefit{background:#103c3b;color:#b6ffe2;border-color:#75dbb7}
 #danger:empty{display:none}

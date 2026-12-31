@@ -3,8 +3,11 @@ const eE = {
     pump: "Pump room",
     repair: "Repair bay",
     dispatch: "Dispatch office",
+    time: "Time office",
+    air: "Compressor hall",
+    cold: "Cold store",
   },
-  wC = (E) => "A-" + String(E.id + 1).padStart(2, "0"),
+  wC = (E) => (E.works ? "D-" : "A-") + String(E.id + 1).padStart(2, "0"),
   bI = (E) =>
     E.removed
       ? "removed"
@@ -14,6 +17,18 @@ const eE = {
           : "empty"
         : "sealed",
   fC = {
+    time: [
+      "The card says IN on both sides. Somebody’s tried turning it upside down.",
+      "If you hear the bell, your break is over. We’re still waiting for a start bell.",
+    ],
+    air: [
+      "Fan 2 is rattling again. The spanner’s in the other locker.",
+      "The spanner’s holding Fan 1 together.",
+    ],
+    cold: [
+      "The little red bulb means it’s safe to open. It went out in March.",
+      "Found a mitten frozen to the switch. Left it there. It’s the only insulation.",
+    ],
     mess: [
       "Your lunch break began at dispatch.",
       "Leave the kettle on. The last lift is still down there.",
@@ -55,6 +70,15 @@ function bC(E, A) {
         if (Q.add(o, i) !== i) throw Error("Locker manifest exceeds capacity");
       }
       switch (A.kind) {
+        case "time":
+          B ? (C(VA, 3), C(_V, 4)) : (C(Kq, 2), C(jV, 4));
+          break;
+        case "air":
+          B ? (C(CA, 3), C(VA, 2)) : (C(eq), C(XV.tube, 3));
+          break;
+        case "cold":
+          B ? (C(yq, 2), C(Kq, 2)) : (C(SILVER, 2), C(VA, 3));
+          break;
         case "mess":
           B
             ? (C(XV.lantern), C(jV, 2 + V(3)))
@@ -102,6 +126,8 @@ function zB(E, A) {
   return E.discovered.has(V) || (!E.tile(A.x, A.y) && E.explored.has(V));
 }
 function XI(E) {
+  if (E.kind === "violet")
+    return E.dir > 0 ? "LIVE-D · Violet cable →" : "← LIVE-D · Violet cable";
   const A = E.kind === "pipe" ? "LIVE-A service pipe" : "LIVE-A power cable";
   return E.dir > 0 ? A + " →" : "← " + A;
 }
@@ -134,6 +160,7 @@ class ZE {
   static generate(A, V, q, g) {
     const M = new ZE();
     for (const B of Ti(A, V, q, g)) M.index(bC(q, B));
+    for (const room of returnLayout(q)) M.index(bC(q, room));
     return M;
   }
   static migrate(A) {
@@ -153,8 +180,9 @@ class ZE {
     });
   }
   docket(A, V) {
+    if (V.works) return returnBearing(this.rooms, V);
     if (!V.bins.every((B) => B.opened)) return "";
-    const q = this.rooms.find((B) => B.id > V.id);
+    const q = this.rooms.find((B) => !B.works && B.id > V.id);
     if (!q || WE(A, q)) return "";
     const g = q.x + q.w / 2 - V.x - V.w / 2,
       M = Math.abs(g) < 6 ? "below " : g < 0 ? "west of " : "east of ";
@@ -196,7 +224,8 @@ class ZE {
   }
   sounded = new Set();
   signal(A) {
-    if (A.stage !== "done" || A.scene || A.depth < 45 || A.depth > 300) return;
+    if (A.stage !== "done" || A.scene || A.depth < 45 ||
+        (A.depth > 300 && A.depth < 1300)) return;
     const V = Math.floor(A.x / Y),
       q = Math.floor(A.y / Y - 0.5);
     for (let g = q - 2; g <= q + 2; g++) {
@@ -223,9 +252,11 @@ class ZE {
       }),
     );
   }
-  static restore(A, V) {
-    if (!Array.isArray(V) || V.length > TQ) throw Error("Invalid facilities");
+  static restore(A, V, upgrade) {
+    if (!Array.isArray(V) || V.length > TQ + 3) throw Error("Invalid facilities");
     const q = new ZE();
+    const works = returnLayout(A.groveSeed);
+    let restored = 0;
     let g = -1,
       M = 0;
     for (const {
@@ -237,18 +268,16 @@ class ZE {
       bins: i,
       recycled: h = !1,
     } of V) {
+      const station = works.find((r) => r.kind === Q);
+      if (station && (station.id !== restored++ || station.id !== B ||
+          station.x !== C || station.y !== I || station.w !== o))
+        throw Error("Invalid return station");
       if (
         ![B, C, I, o].every(Number.isInteger) ||
-        B <= g ||
-        B >= TQ ||
-        typeof Q != "string" ||
-        !Object.hasOwn(eE, Q) ||
-        o < 13 ||
-        o > 16 ||
+        (!station && (restored || B <= g || B >= TQ || !_B.includes(Q) ||
+          o < 13 || o > 16 || I < t + 55 || I > t + 290)) ||
         C < 1 ||
         C + o >= A.cols ||
-        I < t + 55 ||
-        I > t + 290 ||
         I < M + 9 ||
         typeof h != "boolean" ||
         !Array.isArray(i) ||
@@ -256,7 +285,7 @@ class ZE {
       )
         throw Error("Invalid facility");
       (g = B), (M = I);
-      const w = bC(A.groveSeed, iC(A.groveSeed, B, Q, C, I, o, A.cols));
+      const w = bC(A.groveSeed, station ?? iC(A.groveSeed, B, Q, C, I, o, A.cols));
       (w.recycled = h),
         w.bins.forEach((D, G) => {
           const { opened: U, removed: a, items: s } = i[G];
@@ -291,6 +320,9 @@ class ZE {
         }),
         q.index(w);
     }
+    if (upgrade && !restored) {
+      for (const room of works) q.index(bC(A.groveSeed, room));
+    } else if (restored !== works.length) throw Error("Missing return stations");
     return q;
   }
 }
@@ -604,7 +636,7 @@ function AE(E, { x: A, y: V }) {
         y: q.y - q.h,
         w: q.w,
         h: q.h,
-        name: "LIVE-A · " + eE[q.kind],
+        name: (q.works ? "LIVE-D · " : "LIVE-A · ") + eE[q.kind],
         scrap: 4 + q.bins.filter((M) => !M.removed).length,
         room: q,
       };

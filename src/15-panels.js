@@ -544,6 +544,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         Z = E.network.facilities,
         r = Z.room(c.x, c.y - 1),
         y = Z.docket(E, r);
+      if (r.works) SV("eyebrow").textContent = "LIVE-D · Maintenance";
       Wa(
         E,
         _,
@@ -1126,6 +1127,16 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Still on the clock", "group"),
+        z(
+          "Replace this shift in the return works with a wolfram tip. Follow the violet cable. Press E at each locker. Hold S over the striped hatch to release the service ladder.",
+          "fine",
+        ),
+        ["time", "air", "cold"].forEach((kind, index) =>
+          wA(_, "Start at D-0" + (index + 1) + " · " + eE[kind], () => {
+            EA.close();
+            M(deepWorksStart(kind));
+          })),
         z("Playtest start · Sleeper to Åsby", "group"),
         z(
           "Replace this shift at the lift with channel 18 on air. Watch the viaduct and listen for the night train. Press E to try the other broadcasts.",

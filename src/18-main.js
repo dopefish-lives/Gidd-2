@@ -40,6 +40,7 @@ function pM() {
   relayBird.sync(hA.context, k, enabled, speaking);
   millSound.sync(hA.context, k, enabled, speaking);
   remoteSound.sync(hA.context, k, enabled, speaking, E && !k.scene);
+  worksSound.sync(hA.context, k, enabled, speaking, relayBird.warningUntil, E && !k.scene);
   systemSound.sync(hA.context, k, enabled && E);
   // Bo's landing can break the feed before the score or meadow starts.
   if (audible && hA.context && ((k.crash && !k.inOrbit) || k.beaFlight))
@@ -107,7 +108,8 @@ const xB = f("saga"),
   systemKey = previousShiftKey + "-system",
   airKey = previousShiftKey + "-air",
   surfKey = previousShiftKey + "-surf",
-  Ei = previousShiftKey + "-sleeper";
+  sleeperKey = previousShiftKey + "-sleeper",
+  Ei = previousShiftKey + "-clock";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -116,6 +118,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(sleeperKey) ??
     localStorage.getItem(surfKey) ??
     localStorage.getItem(airKey) ??
     localStorage.getItem(systemKey) ??
@@ -1251,6 +1254,7 @@ function oi(E) {
   relayBird.reset();
   millSound.reset();
   remoteSound.reset();
+  worksSound.reset();
   systemSound.reset();
   meadowBirds.reset();
   birdRepeat.reset();
@@ -1729,6 +1733,7 @@ function qC(E) {
       const lastTree = k.fallingTree;
       const lastPhase = k.network?.gallery?.phase;
       const crossed = k.network?.kilometre,
+        second = k.network?.second,
         hadTip = k.hasPlan("tip");
       const hadSteelPlan = k.hasPlan("steel"),
         a = k.finds,
@@ -1761,7 +1766,13 @@ function qC(E) {
           bA("death");
         break;
       }
-      if (!crossed && k.network?.kilometre) {
+      if (!second && k.network?.second) {
+        SA("2,000 m · Crossing charted · C for The lighting crew");
+        YB = 4;
+        hA.chime();
+        yA();
+        gV();
+      } else if (!crossed && k.network?.kilometre) {
         SA("1,000 m · Crossing charted · Violet cores in sensor range");
         YB = 4;
         hA.chime();

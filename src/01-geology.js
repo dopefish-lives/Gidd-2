@@ -6,7 +6,8 @@ const nM = 20,
       deep: 544,
       fault: 704,
       lower: 1000,
-      bottom: 1304,
+      cold: 2000,
+      bottom: 2104,
     },
     dive: { rock: 69, rift: 176, deep: 292, bottom: 420 },
   },
@@ -18,6 +19,7 @@ const nM = 20,
     "Norrsken Deep",
     "Faulted rock",
     "Lower Svavel Rift",
+    "Lower Norrsken",
   ];
 function kg(E, A, V) {
   const q = E ? _A.dive : _A.surface,
@@ -38,13 +40,14 @@ function kg(E, A, V) {
     rock: M(q.rock, 0),
     rift: M(q.rift, 2),
     deep: M(q.deep, 4),
-    ...(!E ? { fault: M(q.fault, 6), lower: M(q.lower, 8) } : {}),
+    ...(!E ? { fault: M(q.fault, 6), lower: M(q.lower, 8), cold: M(q.cold, 10) } : {}),
     bottom: q.bottom,
   };
 }
 function NB(E, A, V, q) {
   if (A < (E ? _A.dive : _A.surface).rift) return 0;
   const g = kg(E, V, q);
+  if (!E && A >= g.cold) return 7;
   if (!E && A >= g.fault) return A >= g.lower ? 6 : 5;
   return A >= g.deep ? 4 : A >= g.rift ? 3 : 0;
 }
@@ -347,6 +350,7 @@ function pQ(E = 0, A = !1) {
     for (let y = t; y < t + 704; y++)
       for (let x = 0; x < CV; x++) if (g[y][x] === yq) g[y][x] = rq;
   extendKilometre(g, E);
+  extendReturn(g, E);
   return g;
 }
 class ti extends Si {

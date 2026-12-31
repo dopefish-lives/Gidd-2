@@ -159,6 +159,8 @@ const Y = 16,
   SENSOR = 69,
   DENSE_WOLFRAM = 70,
   VIOLET_CORE = 71,
+  RETURN_CASE = 72,
+  RETURN_HATCH = 73,
   XV = {
     pump: 63,
     pipe: 64,
@@ -217,6 +219,8 @@ const nB = (E) => MC.find((A) => Wq[A] === E),
     terminal: "Pneumatic terminal",
   },
   yE = new Map([
+    [RETURN_CASE, { name: "LIVE-D casing", hp: 6, minPenetration: 30, color: "#9286ac", drop: VA }],
+    [RETURN_HATCH, { name: "Service hatch", hp: 3, minPenetration: 30, color: "#ffbb5e", drop: VA }],
     [HATCH, { name: "Pressure hatch", color: "#ecad4c", hp: Infinity }],
     [BELLSTONE, { name: "Bellstone", color: "#5ea8b3", hp: Infinity }],
     [RUBBLE, { name: "Rubble", hp: 2, color: "#92869b", drop: zV }],
@@ -807,6 +811,7 @@ class Si {
             this.collect(K, A, s) && UV.has(K) && a.set(K, (a.get(K) ?? 0) + 1);
         this.placedSolids.delete(s * this.cols + A);
         this.tiles[s][A] = 0;
+        if (S === RETURN_HATCH) deployServiceLadder(this, A, s);
       }
       q && Q.hits < Xq && (this.vx = this.dirtSpeed),
         (this.dirtSpeed = 0),

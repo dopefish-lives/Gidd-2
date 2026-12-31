@@ -287,6 +287,36 @@ function XB(E) {
       "The vibration sensor can now pick up violet cores.",
     ],
   );
+  for (const room of E.network?.facilities.rooms ?? []) {
+    if (!room.works || !room.bins.some((bin) => bin.opened)) continue;
+    const notes = [
+      [
+        "The clock punches the same card every twelve seconds. There’s a neat little square of daylight where the name used to be.",
+        "Payroll returned the last batch. One employee had worked every shift since the office closed.",
+        "Under REASON FOR OVERTIME, somebody wrote “Still here.”",
+      ],
+      [
+        "Fan 1 draws air from the time office. Fan 2 sends it back.",
+        "The engineer put a paper windmill on the railing to check the draught. The paperwork lists it as a third fan.",
+        "It’s due for a service on Monday.",
+      ],
+      [
+        "The compressor cuts in whenever the room gets warmer than the lunch inside it.",
+        "There’s one tin on the shelf. The label says THAW BEFORE OPENING.",
+        "Someone’s added “I tried. It switches itself back on.”",
+      ],
+    ];
+    const bearing = returnBearing(E.network.facilities.rooms, room);
+    V("Expedition", "works-" + room.kind, wC(room) + " " + eE[room.kind],
+      "LIVE-D · Maintenance slip", true, "",
+      bearing ? [...notes[room.id], bearing] : notes[room.id]);
+  }
+  if (E.network?.second)
+    V("Expedition", "second-kilometre", "The lighting crew",
+      "Survey register · 2,000 m", true, "", [
+        "The lighting crew bolted a sign to the ice. Their cable ends here, wound around a nail.",
+        "The curtains of light keep moving. Whatever is lighting this place, it isn’t plugged in.",
+      ]);
   if (E.broadcast?.inspected)
     V(
       "Expedition",

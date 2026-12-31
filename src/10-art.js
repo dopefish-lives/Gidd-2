@@ -807,7 +807,8 @@ function Kw(E, A, V, q, g, M) {
           ["rift", "deep", true],
           ["deep", "fault", false],
           ["fault", "lower", false],
-          ["lower", "bottom", true],
+          ["lower", "cold", true],
+          ["cold", "bottom", false],
         ]) {
       const fault = low === "fault";
       const o = Math.max(0, (t + C[low]) * Y - q);
@@ -1261,6 +1262,10 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === RETURN_CASE || h === RETURN_HATCH) {
+        drawReturnTile(E, h, i, o);
+        continue;
+      }
       if (h === DENSE_WOLFRAM || h === VIOLET_CORE) {
         aw(E, U, w, D, OA, G);
         drawCore(E, h, w, D);

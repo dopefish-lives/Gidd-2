@@ -18,6 +18,7 @@ function surveyTerrain(A) {
         : [
             [layers.fault, "#322336"],
             [layers.lower, "#412136"],
+            [layers.cold, "#192744"],
           ]),
       [layers.bottom, "#080f1c"],
     ]) {
@@ -52,7 +53,7 @@ function surveyTerrain(A) {
                     ? Q
                       ? "#854339"
                       : "#301b22"
-                    : I === 4
+                    : I === 4 || I === 7
                       ? Q
                         ? "#3e5283"
                         : "#121631"
@@ -68,7 +69,8 @@ function surveyTerrain(A) {
       if (room.recycled) continue;
       for (const lead of room.leads)
         if (zB(A, lead)) {
-          E.fillStyle = lead.kind === "cable" ? "#ffd65e" : "#dc8c61";
+          E.fillStyle = lead.kind === "violet" ? "#c08bff" :
+            lead.kind === "cable" ? "#ffd65e" : "#dc8c61";
           E.fillRect(lead.x * 5, lead.y * 5, 5, 3);
         }
     }
@@ -78,6 +80,8 @@ function surveyTerrain(A) {
 // Identical symbols in the index and on the chart.
 const surveyIcons = {
   kilometre: ["#ffdb75", [8, 8, 127, 62, 28, 54, 65]],
+  second: ["#87ffea", [8, 8, 127, 62, 28, 54, 65]],
+  works: ["#c08bff", [65, 65, 85, 127, 127, 119, 119]],
   shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
   player: ["#ffe595", [28, 62, 127, 54, 28, 62, 99]],
   lift: ["#8cc6ff", [127, 65, 73, 93, 73, 65, 127]],
@@ -165,6 +169,8 @@ function surveyLocations(game) {
       net.kilometre.y,
       "1,000 m · First crossing",
     );
+  if (net.second)
+    add("second", "Second kilometre", net.second.x, net.second.y, "2,000 m · First crossing");
   for (const shaft of net.shafts) {
     if (shaftSeen(game, shaft)) {
       const remaining = 2 - (shaft.opened & 1) - (shaft.opened >> 1);
@@ -214,7 +220,7 @@ function surveyLocations(game) {
     if (room.recycled || !WE(game, room)) continue;
     const lockers = room.bins.filter((bin) => bin.grid.size).length;
     add(
-      "facility",
+      room.works ? "works" : "facility",
       wC(room) + " " + eE[room.kind],
       room.x + Math.floor(room.w / 2),
       room.y,

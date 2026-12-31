@@ -2981,10 +2981,11 @@ function Wa(E, A, V, q, g, M) {
     (A.querySelector(".lockerPlate span").textContent = q.code),
     (A.querySelector(".lockerPlate strong").textContent = q.title),
     (A.querySelector(".lockerPlate p").textContent = q.note),
-    q.docket)
+    q.docket || q.room.works)
   ) {
     const S = document.createElement("small");
-    (S.textContent = q.docket), A.querySelector(".lockerPlate").append(S);
+    S.textContent = q.docket;
+    A.querySelector(".lockerPlate").append(S);
   }
   const Q = A.querySelector(".lockerStock"),
     [C, I] = Q.querySelectorAll("button"),
@@ -2992,6 +2993,9 @@ function Wa(E, A, V, q, g, M) {
     i = document.createElement("div");
   i.className = "cargoGhost";
   function h(S = "", K = !1) {
+    if (q.room.works)
+      A.querySelector(".lockerPlate small").textContent =
+        E.network.facilities.docket(E, q.room) || "Empty both lockers for the service docket.";
     (I.disabled = !V.size),
       Q.classList.toggle("empty", !V.size),
       o.classList.toggle("blocked", K),

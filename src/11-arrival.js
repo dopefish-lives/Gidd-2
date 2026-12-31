@@ -508,7 +508,7 @@ function KI(E, { x: A, y: V }) {
     const o = AE(E, { x: A, y: V });
     if (o) return yQ(E, o);
     if (!E.tile(A, V) && !E.onLadder(A, V) && !E.water?.at(A, V))
-      return "LIVE-A · " + eE[Q.kind];
+      return (Q.works ? "LIVE-D · " : "LIVE-A · ") + eE[Q.kind];
   }
   const C = E.visibleTile(A, V);
   if (!C && E.onLadder(A, V)) {
@@ -523,12 +523,15 @@ function KI(E, { x: A, y: V }) {
     const I = NB(E.inMine, V - t, A, E.groveSeed);
     if (I === 3 || I === 6) return "Basalt";
     if (I === 5) return "Faulted rock";
-    if (I === 4) return "Gneiss";
+    if (I === 4 || I === 7) return "Gneiss";
   }
   if (C === VIOLET_CORE)
     return E.wolframDrill
       ? "Violet core · 3 wolfram"
       : "Violet core · Requires wolfram tip";
+  if (C === RETURN_CASE || C === RETURN_HATCH)
+    return yE.get(C).name + (!E.wolframDrill ? " · Requires wolfram tip" :
+      C === RETURN_CASE ? " · 6 strikes · 1 scrap" : " · 3 strikes · Release ladder");
   if (C === DENSE_WOLFRAM)
     return E.steelDrill
       ? "Dense wolfram · 2 wolfram"

@@ -1941,6 +1941,9 @@ class NA extends ti {
       return this.network.kits
         ? "Click a dry floor · 2 m or deeper"
         : "Make a checkpoint in your pack";
+    if (this.depth >= 1300 && returnQuest(this))
+      return this.depth >= 1996 ? "2 km · Survey the first crossing" :
+        "Violet cables · Use the vibration sensor";
     if (this.network && this.depth >= 6) return "";
     const A = (g, M) =>
         this.site === g ? "" : this.x < AA[g].x ? M + " →" : "← " + M,
@@ -2375,7 +2378,9 @@ class NA extends ti {
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
-      if (this.tile(A, V) === VIOLET_CORE)
+      if ([RETURN_CASE, RETURN_HATCH].includes(this.tile(A, V)))
+        this.bitWarning = "LIVE-D · Requires a wolfram tip.";
+      else if (this.tile(A, V) === VIOLET_CORE)
         this.bitWarning = "Violet core · Requires a wolfram tip.";
       else if (this.tile(A, V) === DENSE_WOLFRAM)
         this.bitWarning = "Dense wolfram · Requires steel.";
@@ -2722,6 +2727,7 @@ class NA extends ti {
     this.deliverSteelPlan();
     this.deliverTipPlan();
     markKilometre(this);
+    markSecondCrossing(this);
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
       !M && this.wading && this.event("splash", 0.72),
       (this.wetTime = M || this.wading ? 3 : Math.max(0, this.wetTime - YA)),
@@ -3355,12 +3361,19 @@ class NA extends ti {
         K.ladders.every((R) => M(R) && R < l * p) &&
         Array.isArray(K.seen) &&
         K.seen.every((R) => M(R) && R < l * p);
-    q.explored = unpackSurvey(q.explored, Q * C);
-    if (q.ground) q.ground.seen = unpackSurvey(q.ground.seen, Q * C);
-    if (q.surface) q.surface.seen = unpackSurvey(q.surface.seen, CV * EM);
+    // Decode the original bitsets before replacing a seal. With the same
+    // column count, every existing index still refers to the same square.
+    const activeSize = Q * q.ground?.tiles?.length;
+    q.explored = unpackSurvey(q.explored, activeSize);
+    if (q.ground) q.ground.seen = unpackSurvey(q.ground.seen, activeSize);
+    if (q.surface)
+      q.surface.seen = unpackSurvey(q.surface.seen, CV * q.surface.tiles?.length);
     const oldGround = q.surface ?? q.ground;
+    const upgradeWorks = oldGround?.tiles?.length < t + 2106;
     if (o(oldGround, CV, t + 704 + 2))
       extendKilometre(oldGround.tiles, q.groveSeed);
+    if (o(oldGround, CV, t + 1304 + 2))
+      extendReturn(oldGround.tiles, q.groveSeed);
     function i(K, l) {
       const p = l ? cq : CV,
         R = t + (l ? 120 : 214);
@@ -3439,6 +3452,9 @@ class NA extends ti {
       typeof q.logged != "boolean"
     )
       throw Error("Incompatible shift");
+    // While on a separate dive the surface is saved directly, bypassing ground().
+    if (q.surface && q.surface.seen.length > CV * EM / 20)
+      q.surface.seen = packSurvey(new Set(q.surface.seen), CV * EM);
     (g.zone = q.zone), (g.logs = q.logs), (g.logged = q.logged);
     const w = [];
     g.works = lB.restore(q.works, w);
@@ -3642,7 +3658,7 @@ class NA extends ti {
       throw Error("Invalid landing");
     if (
       !M(q.declines) ||
-      ![1, 2, 3, 4, 5, 6].includes(q.deepestLayer) ||
+      ![1, 2, 3, 4, 5, 6, 7].includes(q.deepestLayer) ||
       !Array.isArray(q.codexRead) ||
       q.codexRead.length > 100 ||
       q.codexRead.some((K) => typeof K != "string" || K.length > 50)
@@ -3875,7 +3891,7 @@ class NA extends ti {
         (g.network.facilities =
           q.network.facilities === void 0
             ? ZE.migrate(g)
-            : ZE.restore(g, q.network.facilities)),
+            : ZE.restore(g, q.network.facilities, upgradeWorks)),
       g.restoreGrowBeds(q.growBeds),
       restoreCoalRun(g, q.network?.shafts),
       g.network &&
@@ -3887,6 +3903,7 @@ class NA extends ti {
       restoreSilver(g, q.network?.silverSeams),
       restoreDispatch(g, q.network?.dispatchYard),
       restoreKilometre(g, q.network?.kilometre),
+      restoreSecondCrossing(g, q.network?.second),
       restoreForks(g, q.outcrops),
       restoreBroadcast(g, q.broadcast),
       (g.grounded = g.supported()),

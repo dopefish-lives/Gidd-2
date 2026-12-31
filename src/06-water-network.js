@@ -437,6 +437,7 @@ class GM {
       shafts: this.shafts,
       ironSeams: true,
       kilometre: this.kilometre,
+      second: this.second,
       dispatchYard: this.dispatchYard,
       silverSeams: true,
       drowned: this.drowned,

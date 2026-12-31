@@ -56,8 +56,8 @@ function vibrationTargets(net) {
   for (const room of net.facilities.rooms) {
     if (!room.recycled && room.bins.some((b) => b.grid.size))
       list.push({
-        name: wC(room) + " " + eE[room.kind],
-        x: room.x + Math.floor(room.w / 2),
+        name: wC(room) + " " + eE[room.kind] + (room.works ? " · Hoist" : ""),
+        x: room.hatch ?? room.x + Math.floor(room.w / 2),
         y: room.y - 1,
       });
   }

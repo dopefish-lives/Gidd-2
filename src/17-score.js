@@ -29,7 +29,7 @@ const scoreRotations = {
 };
 // Indexed by the same layer number as the HUD. This follows the rolling
 // contacts at the player's column, including the shallower legacy dives.
-const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
+const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core", "aurora"];
 
 function descentRegion(game, current) {
   if (game.depth >= 9) return layerThemes[game.layer];
