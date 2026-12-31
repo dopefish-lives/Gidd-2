@@ -1126,6 +1126,19 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · The little boat", "group"),
+        z(
+          "Replace this shift beside Bea as the lake disappears. Look for a yellow !, press F to talk, and use E to advance. Walk west to the freight handset.",
+          "fine",
+        ),
+        wA(_, "Start by Bea · Finn home", () => {
+          EA.close();
+          M(boatTrialStart());
+        }),
+        wA(_, "Start by Bea · Recorder only", () => {
+          EA.close();
+          M(boatTrialStart(false));
+        }),
         z("Playtest start · Stuck on repeat", "group"),
         z(
           "Replace this shift under the tree with Finn. Listen for a bird, then walk right to the lift. Watch the sky and count the repeats.",

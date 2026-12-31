@@ -1661,6 +1661,8 @@ function ro(E) {
 }
 function Jw(E, A, V) {
   const { box: q, line: g, oval: M } = xo(E);
+  const look = boatMotion(A, 1.7, 2.45);
+  const cover = boatMotion(A, 2.85, 3.75);
   E.save(),
     E.translate(Math.round(A.beaX), rA(Math.floor(A.beaX / Y)) * Y),
     (A.beaFlight || (A.wreck && A.stage === "offer" && A.x < A.beaX)) &&
@@ -1705,13 +1707,15 @@ function Jw(E, A, V) {
     q(-2, -13, 4, 2, "#57b38c"),
     q(-4, -10, 9, 1, "#153e43");
   for (const Q of [-3, 4]) q(Q, -14, 1, 2, sM);
+  E.save();
+  E.translate(0, -Math.round(look * 2));
   M(1, -23, 6, 6, WA),
     M(1, -23, 5, 5, Fw),
     M(2, -23, 4, 5, vM),
     q(0, -24, 7, 4, "#ffd9a1");
   for (const Q of [1, 5])
-    q(Q - 1, -23, 3, 1, WA),
-      V % 4 > 0.15 && q(Q, -22, 2, 1, "#18473d"),
+    q(Q - 1, look > 0.5 ? -25 : -23, 3, 1, WA),
+      V % 4 > 0.15 && q(Q, look > 0.5 ? -24 : -22, 2, look > 0.5 ? 2 : 1, "#18473d"),
       q(Q - 1, -21, 2, 1, "#fc9072");
   q(2, -20, 3, 1, "#bd3c41"),
     q(2, -20, 1, 1, "#fff4cd"),
@@ -1728,6 +1732,7 @@ function Jw(E, A, V) {
     q(-5, -30, 3, 5, "#fffac1"),
     q(-6, -29, 5, 3, "#fffac1"),
     q(-5, -29, 2, 2, "#ed8032"),
+    E.restore(),
     g(-8, -11, -5, -9, WA, 3),
     g(-7, -12, -4, -10, vM, 2),
     M(-6, -15, 3, 3, WA),
@@ -1742,10 +1747,11 @@ function Jw(E, A, V) {
       : A.nearBea
         ? Math.sin(V * 5) * 2 - 20
         : -10;
-  g(6, -13, 9, B, WA, 4),
+  if (cover) coverMouth(E, cover);
+  else g(6, -13, 9, B, WA, 4),
     g(7, -13, 10, B, vM, 2),
-    M(6, -15, 2, 2, "#fff4cb"),
-    E.save(),
+    M(6, -15, 2, 2, "#fff4cb");
+  E.save(),
     A.walking && E.translate(20, -7),
     q(-19, -8, 13, 8, WA);
   for (const Q of [-17, -13, -9])
@@ -2317,7 +2323,7 @@ function pw(E) {
       A(q - 2, g - M + 2, 5, 1, LV);
   A(36, 14, 2, 3, qq);
 }
-function Tw(E, A) {
+function Tw(E, A, reaction) {
   const { box: V, line: q } = X(E),
     g = Math.round(Math.sin(A * 2) * 0.6);
   for (const M of [-6, 1])
@@ -2341,15 +2347,16 @@ function Tw(E, A) {
     V(-8, -17, 4, 1, Wg),
     V(-7, -14, 3, 3, zq),
     V(5, -19, 6, 6, UA),
-    V(5, -18, 5, 3, BE),
-    q(8, -11, 13, -23, UA, 3),
+    V(5, -18, 5, 3, BE);
+  if (reaction) lowerWrench(E, reaction);
+  else q(8, -11, 13, -23, UA, 3),
     q(9, -11, 14, -23, qq, 1),
     V(12, -24, 5, 4, UA),
     V(12, -24, 4, 3, kE),
     V(14, -24, 1, 2, UA),
     V(8, -17, 4, 4, yV),
-    V(8, -17, 3, 2, QE),
-    TV(E, -4, -31, 6, UA),
+    V(8, -17, 3, 2, QE);
+  TV(E, -4, -31, 6, UA),
     TV(E, -5, -32, 4, yV),
     V(-7, -35, 4, 1, QB),
     V(-7, -32, 15, 11, UA),
@@ -2362,15 +2369,26 @@ function Tw(E, A) {
     V(-9, -31, 16, 2, eg),
     V(-9, -31, 9, 1, Zg),
     V(-10, -29, 4, 2, eg);
+  const drop = Math.round(5 * tA((reaction - 0.56) * 5));
+  if (drop) {
+    V(-5, -34, 11, 3, yV);
+    V(-6, -32 + drop, 13, 2, UA);
+  }
+  E.save();
+  E.translate(0, drop);
   for (const M of [-1, 5])
     V(M - 1, -34, 6, 6, UA),
       V(M, -33, 4, 4, Zq),
       V(M, -32, 4, 2, BE),
-      V(M + 1, -32, 2, 1, LV),
-      V(M + 1, -27, 1, A % 4 < 0.13 ? 1 : 2, UA);
-  V(3, -24, 3, 1, yV), V(7, -26, 2, 2, zq), E.restore();
+      V(M + 1, -32, 2, 1, LV);
+  E.restore();
+  if (!drop)
+    for (const M of [-1, 5]) V(M + 1, -27, 1, A % 4 < 0.13 ? 1 : 2, UA);
+  V(3, -24, 3, 1, yV), V(7, -26, 2, 2, zq);
+  pullGoggles(E, reaction);
+  E.restore();
 }
-function jw(E, A, V) {
+function jw(E, A, V, reaction) {
   const { box: q, line: g, glow: M } = X(E),
     B = "#af352c",
     Q = "#ec5633",
@@ -2462,7 +2480,7 @@ function jw(E, A, V) {
   V &&
     (E.save(),
     E.translate(Math.round(31 - 47 * V), Math.round(-7 * (1 - V))),
-    Tw(E, A),
+    Tw(E, A, reaction),
     E.restore());
 }
 function Zw(E, A, V) {
@@ -4374,7 +4392,7 @@ function TC(E, A) {
   for (let q = 0; q < 36; q += 6) V(q, 0, 3, 36, "#ffffff19");
   E.save(), E.translate(17, 35), nw(E), E.restore();
 }
-function Wo(E, A) {
+function Wo(E, A, game) {
   const { box: V, line: q, glow: g } = X(E);
   E.save(),
     E.translate(AA.buyer.x, rA(Math.floor(AA.buyer.x / Y)) * Y),
@@ -4396,6 +4414,7 @@ function Wo(E, A) {
     V(-24, -29, 7, 16, cA),
     V(-23, -28, 5, 14, "#925033"),
     V(-23, -27, 5, 5, Iq),
+    game && lightHandset(E, game),
     E.restore();
 }
 function Nw(E, A, V) {
@@ -4415,7 +4434,7 @@ function Nw(E, A, V) {
           q(I - 2, -7, 4, 16, "#fff7b2"),
           g(I, 0, 23, "#ffc448aa"));
     }
-  jw(E, V, tA((-M - 0.25) / 0.85)), E.restore();
+  jw(E, V, tA((-M - 0.25) / 0.85), boatMotion(A, 2.2, 5.3)), E.restore();
 }
 function hI(E, A, V) {
   const { box: q, line: g, glow: M } = X(E);
@@ -4626,7 +4645,7 @@ function uw(E, A, V) {
         q(g, t * Y - 9, 16, 1, "#ffcf81");
   if (
     (A.niaPresent && Nw(E, A, V),
-    A.stage === "done" && Wo(E, V),
+    A.stage === "done" && Wo(E, V, A),
     A.trip || (A.network && A.stage === "done")
       ? hI(E, AA.lift.x, V)
       : Ow(E, A),
@@ -4772,7 +4791,7 @@ const Pw = [
     "..#mh##dss#yY#d#hm#.",
     "...##.#########.##..",
   ];
-function $g(E, A, V, q, g) {
+function $g(E, A, V, q, g, spill = 0) {
   const { box: M, glow: B } = X(E),
     Q = Math.round(A) - 10,
     C = Math.round(V) - 32 - Math.round((1 + Math.cos(q * 2)) * 0.5);
@@ -4782,8 +4801,9 @@ function $g(E, A, V, q, g) {
       M(Q + 1, C + 15, 3, 7, dE.r),
       M(Q + 1, C + 15, 2, 2, "#ff7261"),
       B(Q + 1, C + 16, 9, "#ff493775")),
-    fQ(E, fw, Q, C),
-    g
+    fQ(E, fw, Q, C);
+  if (spill) return spillCoffee(E, A, V, spill);
+  g
       ? (M(Q + 13, C + 20, 6, 4, dE["#"]),
         M(Q + 12, C + 19, 5, 4, dE.w),
         M(Q + 12, C + 19, 5, 1, dE.h),

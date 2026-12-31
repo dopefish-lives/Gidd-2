@@ -753,6 +753,7 @@ class NA extends ti {
   heard = new Set();
   story;
   beginStory(A) {
+    if (Object.hasOwn(boatStories, A) && boatNearby(this) !== A) return false;
     return !A || this.scene || this.heard.has(A)
       ? !1
       : (this.heard.add(A),
@@ -2606,7 +2607,7 @@ class NA extends ti {
     this.loosePickup = false;
     if (this.story) {
       (this.events.length = 0),
-        (this.story.time += YA),
+        !fV[this.story.id].manual && (this.story.time += YA),
         (this.vx *= 0.84),
         (this.stepLift = Math.max(0, this.stepLift - 1)),
         (this.squash *= 0.85),
@@ -3844,6 +3845,8 @@ class NA extends ti {
         throw Error("Invalid conversations");
       for (const K of q.heard) {
         if (!S.has(K)) throw Error("Invalid encounter");
+        if (Object.hasOwn(boatStories, K) && !boatAvailable(g, K))
+          throw Error("Invalid town conversation");
         g.heard.add(K);
       }
     }
@@ -3854,6 +3857,7 @@ class NA extends ti {
         typeof K != "string" ||
         !Object.hasOwn(fV, K) ||
         !g.heard.has(K) ||
+        (fV[K].manual && (!Number.isInteger(q.story.time) || !boatInReach(g, K))) ||
         !Number.isFinite(q.story.time) ||
         q.story.time < 0 ||
         q.story.time >= fV[K].end

@@ -1330,7 +1330,7 @@ class _a {
     }
     !A.inMine &&
       A.career.outcome === "home" &&
-      $g(U, (iA + 60.3) * Y, t * Y, a, !0),
+      $g(U, (iA + 60.3) * Y, t * Y, a, !0, boatMotion(A, 3.45, 4.65)),
       Rw(
         U,
         A,
@@ -1725,6 +1725,7 @@ class _a {
           s(F.x, F.y - e, 1, e * 2 + 1, F.color),
           s(F.x, F.y, 1, 1, "#ffffff");
       } else s(F.x, F.y, F.life > 0.2 ? 2 : 1, 1, F.color);
+    drawBoatMarkers(U, A, a);
     if (
       ((this.particles = this.particles.filter((F) => F.life > 0)),
       U.restore(),

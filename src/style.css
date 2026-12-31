@@ -1240,3 +1240,26 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #drillGuide{position:absolute;left:50%;transform:translateX(-50%);bottom:17%;text-align:center;pointer-events:none;background:#101b2af2;padding:8px 15px;border:1px solid #996938;border-radius:5px;color:#ffe8b1;font-size:13px;width:max-content;max-width:90%}
 #drillGuide strong{display:block;color:#ffba51;font-size:11px;letter-spacing:1px;margin-bottom:4px}
 main:has(#paused:not([hidden])) #drillGuide,main:has(#note:not([hidden])) #drillGuide{visibility:hidden}
+
+/* Unread town conversations sit alongside the usual E action. */
+#townActions:has(#boatCall:not([hidden])) {
+  position:absolute;
+  bottom:84px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  width:max-content;
+  max-width:96%;
+}
+#townActions:has(#boatCall:not([hidden])) #call {position:static;transform:none}
+#boatCall {height:42px;font-size:17px}
+main:has(#paused:not([hidden])) #townActions {visibility:hidden}
+@media(max-width:600px),(max-height:480px) {
+  #townActions:has(#boatCall:not([hidden])) {bottom:58px}
+  #boatCall {font-size:15px}
+  #townActions:has(#boatCall:not([hidden])) #call {padding-inline:7px;font-size:11px}
+}

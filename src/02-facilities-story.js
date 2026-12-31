@@ -695,6 +695,7 @@ function oV(E, ...A) {
   };
 }
 const fV = {
+    ...boatStories,
     promotion: oV("Live-D", [
       "47-promotion-1",
       2.3,
@@ -859,7 +860,8 @@ function VI({ id: E, time: A }) {
   const V = fV[E];
   let q = V.lines[0];
   for (const g of V.lines) g.start <= A && (q = g);
-  return { speaker: q.speaker, line: q.line, reply: "Skip" };
+  const reply = V.manual ? (q === V.lines.at(-1) ? "Done" : "Next") : "Skip";
+  return { speaker: q.speaker, line: q.line, reply };
 }
 function sC(E) {
   if (!(!E.solo || E.scene || E.chopping)) {

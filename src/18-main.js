@@ -53,7 +53,7 @@ function pM() {
   }
   k.beaFlight
     ? FE.sync(hA.context, xi, k.beaTime, cV.volume)
-    : k.story
+    : k.story && !fV[k.story.id].manual
       ? FE.sync(hA.context, fV[k.story.id].sounds, k.story.time, cV.volume)
       : k.crash && !k.inOrbit
         ? FE.sync(hA.context, fV.promotion.sounds, JE - k.crash, cV.volume)
@@ -99,7 +99,8 @@ const xB = f("saga"),
   mothsKey = previousShiftKey + "-moths",
   millKey = previousShiftKey + "-mill",
   lakeKey = previousShiftKey + "-lake",
-  Ei = previousShiftKey + "-repeat";
+  repeatKey = previousShiftKey + "-repeat",
+  Ei = previousShiftKey + "-boat";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -108,6 +109,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(repeatKey) ??
     localStorage.getItem(lakeKey) ??
     localStorage.getItem(millKey) ??
     localStorage.getItem(mothsKey) ??
@@ -287,18 +289,19 @@ const LC = document.querySelectorAll("[data-key]"),
 let TI = 0,
   jI = !1;
 function MK(E) {
-  if (((hE.hidden = E !== "Bea" && E !== "Nia" && E !== "Bosse"), hE.hidden))
-    return;
+  hE.hidden = !["Bea", "Nia", "Bosse", "Finn", "Mos"].includes(E);
+  if (hE.hidden) return;
   const A = hE.dataset.speaker !== E;
+  const size = E === "Mos" || E === "Finn" ? 36 : 56;
   if (
-    (A && ((hE.dataset.speaker = E), (hE.width = hE.height = 56), (TI = MA.t)),
+    (A && ((hE.dataset.speaker = E), (hE.width = hE.height = size), (TI = MA.t)),
     E === "Bosse")
   ) {
     const V = (MA.t - TI) % 3.1 > 2.96;
     (A || V !== jI) && jC(hE.getContext("2d"), V), (jI = V);
   } else if (A) {
     const V = hE.getContext("2d");
-    E === "Nia" ? TC(V, !0) : ro(V);
+    No(V, E);
   }
 }
 let DV = k.stage !== "done",
@@ -625,6 +628,18 @@ function interactAnimal() {
   SA(message);
   return true;
 }
+function offerBoatCall() {
+  if (zA || DV || MA.moment || MA.recycling || buildRun || removeRun ||
+      EA.open || nE.open || sV.open || !f("panel").hidden) return;
+  return boatNearby(k);
+}
+function startBoatCall() {
+  const id = offerBoatCall();
+  if (!id) return;
+  rE(id);
+  gV();
+}
+f("boatCall").onclick = startBoatCall;
 function Kg(E) {
   if (zA) return;
   if (!k.scene && !MA.moment && interactAnimal()) return;
@@ -836,6 +851,9 @@ function gV() {
     (DV && (!k.atDesk || !!V?.action || k.nearBea)) ||
     !i),
     kV("call", i + " · E");
+  const id = offerBoatCall();
+  f("boatCall").hidden = !id;
+  if (id) kV("boatCall", (id === "boatMos" ? "Call Mos" : "Ask " + fV[id].speaker) + " · F");
   const h = k.lostPack || k.nextGoal;
   (f("route").hidden = k.scene || DV || !h),
     kV("route", h),
@@ -1484,6 +1502,7 @@ window.addEventListener("keydown", (E) => {
           } else
             E.repeat ||
               (E.code === "KeyG" && k.chartAvailable && bA("map"),
+              E.code === "KeyF" && startBoatCall(),
               E.code === "KeyE" &&
                 !zA &&
                 (E.preventDefault(),
