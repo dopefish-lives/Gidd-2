@@ -3,6 +3,24 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.122 · Dead Air
+
+**Follow the cable** · Once the lake has completely failed, listen underground. The bird sounds just like the one at the landing. Follow the violet cable sideways to a [bank of monitors](captures-122/Station.png). Twenty-four towns see the same lake, the same boat and the same three birds in exactly the same places. The red screen in the middle belongs to Mellanland.
+
+**Inspect the desk** · Press E near the centre to read [Line 13](captures-122/Line13.png). “24 of 25 skies delivered. Service target met.” Someone has left a handwritten note. “Leave the birds on.” Inspection adds Line 13 to Expedition in the Codex and copies the receiver to the town lift. The picture over the valley stays broken. Restoring it, tuning to remote channels and hearing their local sounds belong to .132–.134.
+
+**Salvage** · After inspection, hold right-click or use Hand on a nearby monitor. Releasing early cancels the 15 strikes. The pack must accept all 10 scrap at once. Recycling removes the equipment, its cable and the sound. The room stays open, and the lift keeps the receiver copy. Opening it again pays nothing and leaves the surveys, Finn and the worksite score alone.
+
+**Siting and saves** · At the last tick of the six-second failure, look for a 19 × 9 site with its floor 65–295 m down. Cut eight rows of untouched dirt above the floor. Keep clear of water, ore, explored ground, shafts, galleries, service lines, loose items and player structures. Prefer a dirt rim and a buried cable. In crowded terrain the rim and cable can also cross dry, untouched air. If no site fits, leave the map alone and retry on the next load. Protect the central 13 × 7 bank and its footing until recycling. Leave access at both ends.
+
+Build 45 keeps the site coordinates, cable side, inspection and salvage in `broadcast`. An empty `-broadcast` slot reads `-piece` first and preserves earlier saves. A completed failure in an older shift qualifies on load. A temporary mine in a legacy shift leaves the station on the permanent map. The receiver stays silent and hidden during that trip.
+
+**Practice** · Export first. R → **Start at the broadcast station** or the .122 practice JSON puts Bosse at the [89 m cable junction](captures-122/Junction.png) after Finn’s return. Walk right about 25 m and stop under the failed screen. The short approach tunnel and checkpoint belong to this practice shift. Walk left to ride back to town.
+
+**Evidence and choices** · Sections 08C and 12E give the dimensions, destination order, first two calls, note, salvage terms and practice depth. The station artwork, most report text, 32 m cable, placement search, Codex entry and read-only lift copy are reconstructions. The original station tape is missing. The [tape recipe](../../tools/receiver.sh) repeats the surviving .92 arrival bird in an exact ten-second loop. Calls start at 0.35 and 2.42 seconds. We placed the double call at 5.20 and 5.62 seconds and left the last four seconds quiet. We used the proposed 24-tile hearing radius beyond the walls. Distance lowers the volume and filters out high frequencies. Voices and warnings reduce the current level to a quarter. The music fader leaves the recording alone.
+
+**Checks** · Compare both cable directions and migrate a collapsed .121 shift. Test the temporary mine, blocked imports, attempted construction, falling blocks, a full pack, an interrupted hold and a second salvage attempt. Compare the 24 live pictures and all 25 labels at desktop and phone widths. Listen on both sides, mute, pause, hide the tab, then reload after salvage and reopen the lift copy.
+
 ## Restored v0.0.121 · Piece Rate
 
 **Watch the clouds** · [Bo’s crash](captures-121/Bo.png) shifts a sliver of cloud above the pit. [Bea’s landing](captures-121/Bea.png) tears a different cloud just left of the treetop. Both slips last 0.18 seconds. The captures show the game scene without the HUD. The landing countdowns drive the picture, so a skip bypasses the glitch and a save during the impact preserves its timing. Reduced motion dims the same patch. Nia still gets the stronger defect and a brief music dip.
@@ -1160,7 +1178,8 @@ Banks of monitors show the same view down to the birds’ positions. The MELLANL
 
 Select 13 to restore the lake or **Mill** to cut the feed. The 24 remote destinations share 6 musical arrangements, with local sounds such as gulls. A train passes on 18, Åsby. Verify the remaining artwork and sound assignments. Distinguish the repeated monitor imagery from later selectable views.
 
-- [ ] Follow the recorded bird, inspect and recycle the room, and tune from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, score, local sounds, and persistent story state.
+- [x] Follow the recorded bird, inspect Line 13, recycle the bank and reopen the receiver at the town lift after reloading.
+- [ ] Tune from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, score, local sounds, and persistent story state.
 
 ### 08D · Soundscape and timing
 
