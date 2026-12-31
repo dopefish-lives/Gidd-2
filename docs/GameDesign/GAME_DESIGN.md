@@ -3,6 +3,38 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.133 · Channel Surfing
+
+**Twenty-five skies, one tape** · Every working monitor shows the lake. Even the birds are in the same place. Select **18 Åsby** and watch the separate [output monitor](captures-133/Live.png). The wall keeps playing the tape while a moonlit railway appears over [Verksta](captures-133/Asby.png).
+
+[Browse the 25 destinations](captures-133/Guide.png) · [Watch the 20-second tour](captures-133/ChannelSurfing.mp4)
+
+**Tuning** · Inspect Line 13 at the [underground station](captures-133/DeskLive.png) to enable the receiver there and at the town lift. Click or tap a named screen. When the bank has focus, ← and → tune by one, and ↑ and ↓ tune by five. The ends wrap. The green outline follows the selection. A green light under the selected set also appears on the [physical cabinet](captures-133/Cabinet.png). Each switch takes effect and saves immediately. Press Escape to return to play. **13 · Lake** restores Mellanland, and **Mill** cuts the transmission.
+
+**Practice** · Export first. R → **Start channel surfing** starts at the lift with the lake on air, both surveys filed, Finn home, 45 ¤, and all four conversations available. Press E → **Broadcast receiver · Line 13**. For the longer route, use R → **Start at the broadcast station** and follow the cable east. Choose Åsby at the desk, recycle the bank, and ride home. The [lift copy](captures-133/Recycled.png) still works after a reload. Only the desk recording is gone.
+
+**What survived** · The release record establishes the 24 remote choices. Section 08C gives their numbers and spellings. The .134 record places a train at Åsby. The original pictures, control layout, and precise assignment of scenery to towns remain unknown. The following views are reconstructions. The railway is empty in .133.
+
+| Line | Look for | Line | Look for |
+|---|---|---|---|
+| 01 Sundvik | [A lighthouse at sunset](captures-133/Sundvik.png) | 14 Österdal | Chapel in the evening fields |
+| 02 Berghem | Telescope above snowy hills | 15 Kallvik | Snow on the lighthouse island |
+| 03 Haga | Church among city rooftops | 16 Myrheden | Balloon above a wooded lake |
+| 04 Svanholm | A castle on the water | 17 Lövsta | Castle against a copper sky |
+| 05 Tjärnö | Schooner among the islands | 18 Åsby | Stone viaduct and overhead wires |
+| 06 Solbacka | [Windmill above ripe fields](captures-133/Solbacka.png) | 19 Skogås | Watchtower below the peaks |
+| 07 Ängsby | Red balloon over farmland | 20 Sandudden | Schooner on the open sea |
+| 08 Ljusdal | [A dish under the northern lights](captures-133/Ljusdal.png) | 21 Nyhamn | Harbour crane at dusk |
+| 09 Västervik | Suspension bridge at sunset | 22 Fårö | Windmill on a rocky island |
+| 10 Bruket | Sawtooth roofs and stacks | 23 Kopparvik | Mine headframe and pump house |
+| 11 Granlid | Forest watchtower | 24 Tallnäs | Observatory under the aurora |
+| 12 Norrhamn | Arctic cargo quay | 25 Söderled | City suspension bridge |
+| 13 Mellanland | The original lake | Mill | Bare branches, ash, and the worksite |
+
+**Picture and sound** · The sky, ridges, and shore scroll at different speeds. Reduced motion holds the distant animation still as the camera moves. The lake birds stop when leaving 13. Remote views share the surface score and .132’s quieter machinery until the six remote arrangements and local sounds arrive in .134. The underground desk keeps its own directional recording and layer music. The tour uses the game’s ambience with music at zero. Its corner captions identify the channels for the recording.
+
+**Saves and checks** · An empty `-surf` slot reads .132’s `-air` slot first and leaves it untouched. Build 45 accepts the numbers 1–25 only after inspection. Zero still records a deliberate cut, and a missing selection keeps the original failure. The completed collapse, collected scrap, Codex entry, crew conversations, and survey outcome survive tuning. Test the [phone controls](captures-133/Live320.png), both Finn outcomes, the 13 → Mill → 18 sequence, and the return to a saved station after salvage. Compare all 24 distant output previews with the matching pixels over the valley.
+
 ## Restored v0.0.132 · Back on the Air
 
 **“Leave the birds on.”** The note on the desk finally has a use. [Watch the switch at the lift](captures-132/BackOnTheAir.mp4). At two seconds, the lake comes back. Listen for the stamp press between the birds. At eight seconds, the operator cuts the feed again. Watch the conversation markers above Verksta throughout.
@@ -1368,7 +1400,8 @@ Select 13 to restore the lake or **Mill** to cut the feed. The 24 remote destina
 
 - [x] Follow the recorded bird, inspect Line 13, recycle the bank, and reopen the receiver at the town lift after reloading.
 - [x] Switch between 13 and Mill at the station and lift. Verify that the lake survives salvage and reload, the desk loop stops after salvage, and the surface machinery stays audible with music at zero.
-- [ ] Tune from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, score, local sounds, and persistent story state.
+- [x] In .133, tune all 25 sets from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, the selected line, and persistent story state after salvage.
+- [ ] In .134, verify the six remote arrangements, local sounds, and the passing train on 18. Check the mix after switching and reloading.
 
 ### 08D · Soundscape and timing
 
