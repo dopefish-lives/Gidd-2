@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Channel 13", "group"),
+        z(
+          "Replace this shift beside Finn at Verksta as the lake disappears. Watch the sky, then press F to talk to him. Use E to advance.",
+          "fine",
+        ),
+        wA(_, "Start at Channel 13", () => {
+          EA.close();
+          M(channelTrialStart());
+        }),
         z("Playtest start · The little boat", "group"),
         z(
           "Replace this shift beside Bea as the lake disappears. Look for a yellow !, press F to talk, and use E to advance. Walk west to the freight handset.",

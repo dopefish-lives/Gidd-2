@@ -1,4 +1,4 @@
-// The .129 record preserves subjects, but no takes or transcript. These
+// The .129 and .130 records preserve subjects, but no takes or transcript. These
 // scenes use the existing story cursor as a line number and wait for E.
 function boatStory(speaker, ...parts) {
   return {
@@ -39,9 +39,9 @@ const boatStories = {
   ),
   boatFinn: boatStory(
     "Finn",
-    "All the way up, I kept thinking about that first cup of coffee by the lake.",
-    { bosse: "I can get you another cup." },
-    "What about the lake?",
+    "That pounding. I could hear it all the way down in Glass Hollow.",
+    { bosse: "It’s the mill." },
+    "I know that now. I used to knock back. I thought they’d come to get me.",
   ),
 };
 const boatIds = Object.keys(boatStories);

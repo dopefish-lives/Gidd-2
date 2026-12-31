@@ -100,7 +100,8 @@ const xB = f("saga"),
   millKey = previousShiftKey + "-mill",
   lakeKey = previousShiftKey + "-lake",
   repeatKey = previousShiftKey + "-repeat",
-  Ei = previousShiftKey + "-boat";
+  boatKey = previousShiftKey + "-boat",
+  Ei = previousShiftKey + "-channel13";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -109,6 +110,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(boatKey) ??
     localStorage.getItem(repeatKey) ??
     localStorage.getItem(lakeKey) ??
     localStorage.getItem(millKey) ??

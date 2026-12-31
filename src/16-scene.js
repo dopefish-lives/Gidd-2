@@ -1165,7 +1165,10 @@ class _a {
           e + EE.height > 0 && U.drawImage(EE, F, e);
       s(0, 0, D, G, "rgba(8,10,35," + (0.07 + c * 0.18) + ")");
     }
-    if (!A.inMine) drawSurfaceSignal(U, A, W, m, D, a);
+    if (!A.inMine) {
+      drawSurfaceSignal(U, A, W, m, D, a);
+      drawChannelDiagnostics(U, A, D, G, m);
+    }
     if (!A.inMine && m + G > t * Y) {
       const F = (t + _A.surface.rock + nM) * Y - m;
       U.save(), U.beginPath();
