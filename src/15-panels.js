@@ -1117,14 +1117,22 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         wA(_, "Keep playing", () => EA.close()),
         z("Playtest starts · Surface signal", "group"),
         z(
-          "Either start replaces this shift. Export first to keep a copy. Watch the lake from the town lift. Each event begins after three seconds on the surface. Hold S to descend the ladder and W to return.",
+          "Either start replaces this shift. Export first to keep a copy. Walk right with Finn to the town lift to file the surveys. Hold S at the ladder to descend and W to return.",
+          "fine",
+        ),
+        z(
+          "Rootwild is already filed. Bring the Glass Hollow survey home and watch the lake.",
           "fine",
         ),
         wA(_, "Start at the signal fault", () => {
           EA.close();
           M(signalTrialStart());
         }),
-        wA(_, "Start at the signal crash", () => {
+        z(
+          "Carry both surveys to the lift together. The warning plays before the signal fails.",
+          "fine",
+        ),
+        wA(_, "Start at both surveys", () => {
           EA.close();
           M(signalTrialStart(true));
         }),

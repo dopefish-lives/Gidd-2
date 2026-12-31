@@ -84,7 +84,8 @@ const xB = f("saga"),
   freightKey = previousShiftKey + "-freight",
   buildingKey = previousShiftKey + "-building",
   reclaimKey = previousShiftKey + "-reclaim",
-  Ei = previousShiftKey + "-signal";
+  signalKey = previousShiftKey + "-signal",
+  Ei = previousShiftKey + "-surface";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -93,6 +94,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(signalKey) ??
     localStorage.getItem(reclaimKey) ??
     localStorage.getItem(buildingKey) ??
     localStorage.getItem(freightKey) ??

@@ -3,6 +3,29 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.120 · Surface Signal
+
+**The lake follows the story** · The shift clock can pass 30 or 50 minutes without disturbing the view. Watch the sky when Nia lands and when Bosse files surveys at the town lift.
+
+| Event | Picture and sound |
+|---|---|
+| [Nia’s truck lands](captures-120/Nia.png) | A narrow slip in the sky and a brief dip in music. The score continues in place. The radio call and the mechanic’s first line are separate cues. Skipping past the landing skips the defect. |
+| First distinct survey filed | A [three-second warning](captures-120/Warning.png). A band of factory windows cuts across the mountains. Then the lake comes back. |
+| Second distinct survey filed | The [picture breaks up](captures-120/Breaking.png) over six seconds. The [working valley](captures-120/Mill.png) remains. Bosse can move throughout. |
+| Both filed together | Run the warning once, then the full failure. Filing the second record during a warning lets the warning finish. |
+
+**Who gets paid** · Rootwild earns 45 ¤. Bringing Finn back from Glass Hollow counts as a filing and earns no recorder fee. Bringing the recorder instead earns 95 ¤ and leaves Finn assigned below. Either order reaches the same valley. The lift commits each distinct record once. Collecting a report, escorting Finn, accepting a contract, producing an ingot or losing unfiled cargo cannot substitute for a filing. In the older separate mines, Glass Hollow opens after Rootwild. Finn’s recorded outcome distinguishes a Glass Hollow filing from repeat Rootwild payments.
+
+**Continuity** · Use the existing flight countdown for Nia. The survey records themselves queue the other two events. Advance them at 120 ticks per second of active play through 1 m below the surface. Pause, the pack, deeper travel, separate mine trips and time away hold the current frame of the failure. Reduced motion uses a dim band and a dissolve. Resuming a shift or revisiting the lift gives no extra payment or repeat performance.
+
+**Saves** · Build 45 now stores `scenery.warning` from 0 to 360 and `scenery.collapse` from 0 to 720. The new `-surface` slot reads `-signal` first when empty and leaves the original intact. Drop .119 exposure. If the timer had already started a collapse, retain its progress with `inherited` and mark the warning spent. This grants no survey credit. For older shifts still showing the lake, play any unseen events earned by filed records on the next eligible surface visit.
+
+**Practice** · Export first. R → **Start at the signal fault** or the .120 practice save puts [Bosse and Finn](captures-120/Finn.png) west of the lift with Rootwild already filed and its warning spent. Walk right to file Glass Hollow. R → **Start at both surveys** carries both reports and Finn to test the full sequence. The ladder at either start descends 14 m.
+
+**Evidence and choices** · Sections 01D, 07D, 08A and 12E identify the milestones, lengths, lift and practice route. The precise visual pulses and gain are reconstructed. The touchdown defect lasts 0.4 s and targets 40% of the current music level. The first three warning stutters take their timing from the later 08E notes. The migration rules and combined practice start are restoration choices. The handoff mentions an automatic exchange superseded in .129 but gives no earlier script or introduction date. The reveal stays uninterrupted. Bo and Bea’s landing effects and industrial tracks belong to .121. The .119 tag preserves the timed prototype.
+
+**Checks** · Simulation tests exercise six filing routes, exact payouts, both Finn outcomes, repeated lift visits, lost cargo, legacy trips, touchdown, skipped dialogue, the music level, old saves and malformed counters. Pixel tests compare the healthy view to all three surviving career views. Offline Chromium drives both starts, descends during failure, checks pause and pack, reloads with reduced motion and walks under mute through the reveal.
+
 ## Restored v0.0.119 · Signal Clip
 
 **Historical scope** · Sections 01D and 08A record three numbers for this prototype. Faults start at 30 minutes. The picture fails at 50 minutes with 60 seconds of surface exposure. This build preserves the short-lived timer. In .120, Nia and the survey filings take its place.
@@ -1022,7 +1045,7 @@ At 620–675 m in Glass Hollow, the optional 37-block yard has a flooded trench,
 All routes reach the archive at the east office. Completing the pallet trip earns the separate departure-board clue. The final 17 occupied seats on Shuttle 17 are assigned to AZURITE. A tiny house is scratched beside seat 17. Copy the archive and park the loader before dismantling. Allow room for 10 scrap and require 15 strikes. The track then becomes removable platforms.
 
 - [x] Try all 3 routes, jump off before the end, and complete a full ride. Keep the clue tied to the ride and the archive accessible independently.
-- [ ] Complete the 2 surveys in both orders, with each Finn choice. Verify distinct records and the same final revelation.
+- [x] Complete the 2 surveys in both orders, with each Finn choice. Verify distinct records and the same final revelation. The .120 checks also compare the 45 ¤ and 140 ¤ totals.
 
 ### 07E · The first kilometre
 
@@ -1073,8 +1096,9 @@ Either filing order works. Either outcome for Finn counts. If both are filed tog
 
 The collapse advances during active surface play down to 1 m. Suspend it underground, while paused, in the backpack, or while away. Save a partial transition. Keep movement available. Reduced motion substitutes a dim band and dissolve for tearing. Afterward, the failure remains part of the story even if the player tunes a working feed.
 
-- [ ] File each survey first, file both together, and test both Finn outcomes. Confirm exactly one warning and one final failure.
-- [ ] Walk below 1 m during the collapse, reload mid-transition, and compare paused, muted, and reduced-motion play. Returning to a scenic channel must not reset story credit.
+- [x] File each survey first, file both together, and test both Finn outcomes. Confirm exactly one warning and one final failure.
+- [x] Walk below 1 m during the collapse, reload mid-transition, and compare paused, muted, and reduced-motion play. Verified in .120.
+- [ ] After the broadcast station is restored, verify that returning to a scenic channel preserves story credit.
 
 ### 08B · What breaks, and who notices
 

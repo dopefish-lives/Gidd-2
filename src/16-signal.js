@@ -1,28 +1,29 @@
 const signalMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const faultSchedule = [0, 11, 26, 40, 52];
 
 function signalFrame(game, reduced = signalMotion.matches) {
-  const { faultTicks, collapse } = game.scenery;
+  const { warning, collapse } = game.scenery;
   if (collapse === collapseLength) return { kind: "mill", reduced };
   if (collapse)
     return { kind: "collapse", reduced, seconds: collapse / signalRate };
-  // Give the player long, uneven stretches of clear reception. The first
-  // dropout is a slip in the lake image. Later slips expose the mill.
-  if (faultTicks) {
-    const elapsed = faultTicks - 1;
-    const withinMinute = elapsed % (60 * signalRate);
-    for (const start of faultSchedule) {
-      const ticks = withinMinute - start * signalRate;
-      if (ticks >= 0 && ticks < 0.4 * signalRate)
-        return {
-          kind: "fault",
-          reduced,
-          seconds: ticks / signalRate,
-          burst: Math.floor(elapsed / signalRate),
-        };
-    }
-  }
+  if (warning && warning < warningLength)
+    return { kind: "warning", reduced, seconds: (warning - 1) / signalRate };
+  if (niaSignal(game))
+    return { kind: "nia", reduced, seconds: cE - game.niaFlight };
   return { kind: "lake", reduced };
+}
+
+// During the first filing the feed keeps recovering. Save the longest
+// break for the last stutter, when a strip of factory windows cuts through.
+function signalSlip(frame) {
+  const { seconds } = frame;
+  if (frame.kind === "nia") return { y: 84, height: 8, industry: false };
+  if (seconds < 0.2) return { y: 91, height: 6, industry: false };
+  if (seconds >= 0.58 && seconds < 0.9)
+    return { y: 68, height: 11, industry: true };
+  if (seconds >= 1.22 && seconds < 1.8)
+    return { y: 116, height: 20, industry: true };
+  if (seconds >= 2.45 && seconds < 2.8)
+    return { y: 93, height: 4, industry: false };
 }
 
 // Composite only the distant picture. The player's layer, terrain, trees,
@@ -50,13 +51,15 @@ function drawSurfaceSignal(
   if (frame.kind === "lake" || height <= 0) return;
 
   const { box } = X(ctx);
-  const fault = frame.kind === "fault";
-  const { seconds, burst } = frame;
-  const band = 78 + ((burst * 13) % 49) - camY;
+  const { seconds } = frame;
+  const fault = frame.kind !== "collapse";
   if (reduced && fault) {
-    box(0, band, width, 9, "#291b43aa");
+    const y = frame.kind === "nia" ? 84 : 102;
+    box(0, y - camY, width, frame.kind === "nia" ? 8 : 13, "#291b43aa");
     return;
   }
+  const slip = fault && signalSlip(frame);
+  if (fault && !slip) return;
 
   // Never read a previous frame. Re-render the mill at this camera, so a
   // saved transition can resume in a different window or motion mode.
@@ -66,7 +69,8 @@ function drawSurfaceSignal(
     millBuffer.canvas.height !== ctx.canvas.height
   )
     millBuffer = oq(width, ctx.canvas.height);
-  if (!fault || burst) drawMill(millBuffer, camX, camY, width, time, reduced);
+  if (!fault || slip.industry)
+    drawMill(millBuffer, camX, camY, width, time, reduced);
   const mill = millBuffer.canvas;
   const loss = tA((seconds - 1.15) / 3.9);
   if (reduced || loss === 1) {
@@ -103,10 +107,10 @@ function drawSurfaceSignal(
         i % 2 ? "#efffffc2" : "#261c4877",
       );
   }
-  if (fault) {
-    const y = band + noise(4);
-    tear(y, burst ? 9 + noise(10) : 6, 5 + noise(7), burst ? mill : ctx.canvas);
-    if (burst) tear(y + 28, 3, 7, ctx.canvas);
+  if (slip) {
+    const y = slip.y - camY + noise(4);
+    tear(y, slip.height, 5 + noise(9), slip.industry ? mill : ctx.canvas);
+    if (slip.industry) tear(y + slip.height + 5, 3, 7, ctx.canvas);
   } else {
     // Broad strips fail in a fixed order. Only their fringes still slip.
     const order = LA(119119);

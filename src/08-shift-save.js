@@ -2475,7 +2475,7 @@ class NA extends ti {
   hp = Yq;
   deaths = 0;
   clock = 0;
-  scenery = new TimedScenery();
+  scenery = new SurfaceSignal();
   advanceClock() {
     this.clock += YA;
     this.scenery.tick(this);
@@ -3281,7 +3281,6 @@ class NA extends ti {
     (g.hp = q.hp),
       (g.deaths = q.deaths),
       (g.clock = q.clock),
-      (g.scenery = TimedScenery.restore(q.scenery, q.clock)),
       (g.immunity = q.immunity),
       (g.protection = q.protection);
     const B = !!q.surface,
@@ -3787,6 +3786,7 @@ class NA extends ti {
     )
       throw Error("Invalid arrival");
     g.arrival = q.arrival;
+    g.scenery = SurfaceSignal.restore(q.scenery, g);
     const S = new Set(Object.keys(fV));
     if (
       (Array.isArray(q.heard) &&
