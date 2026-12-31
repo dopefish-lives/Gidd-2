@@ -8,6 +8,7 @@ function _D(E) {
   if (E.solo) {
     if (!E.sheltered) {
       if (E.amount(RA) < 4) {
+        if (E.fallingTree) return;
         if (!E.heard.has("wood") && !E.atCabin) return A(AA.quarters.x, t * Y);
         const g = (B) => Math.abs(B + 0.5 - E.x / Y),
           M = E.trees
@@ -133,6 +134,7 @@ function ua(E) {
       if (!E.sheltered) {
         const q = E.amount(RA),
           g = "STUGA · " + Math.min(q, 4) + "/4 wood";
+        if (q < 4 && E.fallingTree) return { title: g };
         return q >= 4
           ? {
               title: g,

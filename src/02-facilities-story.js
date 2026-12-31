@@ -863,6 +863,9 @@ function VI({ id: E, time: A }) {
 }
 function sC(E) {
   if (!(!E.solo || E.scene || E.chopping)) {
+    // Let the pending wood and its impact cue arrive before a cutscene
+    // takes over the simulation and clears its events.
+    if (E.fallingTree || E.events.some((event) => event.landed)) return;
     if (!E.sheltered && E.atCabin && !E.heard.has("wood")) return "wood";
     if (E.broadcasting) {
       if (E.pantry === "sealed")

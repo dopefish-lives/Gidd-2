@@ -185,8 +185,17 @@ window.deadwood123 = {
     const starter = solo.trees.find((item) => item.starter);
     solo.arrive((starter.column - 0.5) * Y, starter.row);
     check(solo.startChop() && solo.nearbyTree === starter, "solo start");
-    tick(solo, 210);
+    solo.heard.add("wood");
+    tick(solo, 120);
+    check(!_D(solo) && !ua(solo).hint, "asked for another tree");
+    solo.heard.delete("wood");
+    solo.arrive(AA.quarters.x);
+    check(!sC(solo), "cutscene interrupted the fall");
+    tick(solo, 90);
     check(solo.amount(RA) === 4 && solo.lifetime.trees === 1, "starter yield");
+    check(!sC(solo), "cutscene suppressed the reward");
+    tick(solo, 1);
+    check(sC(solo) === "wood", "missing cabin conversation");
     const mill = broadcastTrialStart();
     const credit = mill.credits;
     for (const wood of [4, 6]) {
