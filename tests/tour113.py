@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     start = listen("meadow")
     assert start["town"]
     origin = start["clock"]
-    save = page.evaluate("tour113.practice()")
+    page.evaluate("tour113.practice()")
     for index, (name, depth, track) in enumerate(stops):
         key("e")
         page.locator("#counter").get_by_text(name, exact=True).wait_for()
@@ -54,8 +54,20 @@ with sync_playwright() as pw:
         assert current["name"] == current["biome"] == name, current
         assert current["depth"] == depth, current
         if index == len(stops) - 1:
+            # Resume the same build 45 tour from .113 and leave that slot intact.
+            page.add_init_script("""{
+                const key = "gidd-2/restored/connected-45-";
+                window.oldTour = localStorage.getItem(key + "town");
+                localStorage.setItem(key + "biomes", window.oldTour);
+                localStorage.removeItem(key + "town");
+            }""")
             page.reload()
             page.locator("#hotbar").wait_for()
+            assert page.evaluate("""() => {
+                const key = "gidd-2/restored/connected-45-";
+                return localStorage.getItem(key + "biomes") === window.oldTour &&
+                    JSON.parse(localStorage.getItem(key + "town")).network.stops.length === 6;
+            }""")
             # Unlock audio in browsers that require a gesture after reload.
             key("e")
             resumed = listen(track)
@@ -68,5 +80,4 @@ with sync_playwright() as pw:
         assert returned["town"] and returned["clock"] == origin
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Biome tour, six checkpoint rides, regional music and reload passed")

@@ -29,5 +29,6 @@ test: check
 	python3 tests/mixer112.py
 	python3 tests/biomes113.py
 	python3 tests/tour113.py
+	python3 tests/town114.py
 backup: test
 	bash tools/backup.sh

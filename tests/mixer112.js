@@ -62,7 +62,8 @@ window.mixer112 = {
     }
     // Drive the real state machine at exact times independent of frame rate.
     const clock = { state: "running", currentTime: 0 };
-    const logic = new DescentScore();
+    const logic = new DescentScore(() => 0);
+    logic.origin = 0;
     logic.bus = {};
     logic.level = musicSettings.volume;
     logic.active = {};

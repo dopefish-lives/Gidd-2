@@ -69,8 +69,9 @@ window.biomes113 = async () => {
   const game = NA.connected(6);
   game.skipIntro();
   const clock = { state: "running" },
-    mix = new DescentScore(),
+    mix = new DescentScore(() => 0),
     changes = [];
+  mix.origin = 0;
   mix.bus = mix.active = {};
   mix.level = musicSettings.volume;
   mix.region = "stone";

@@ -3,7 +3,7 @@ window.tour113 = {
   checkLoop() {
     const source = score.active.source;
     const buffer = source.buffer;
-    if (score.buffers.size > 2 || score.buffers.get(score.region) !== buffer)
+    if (score.buffers.size > 2 || score.buffers.get(score.track) !== buffer)
       throw Error("Unexpected cache contents for " + score.region);
     if (
       !source.loop ||

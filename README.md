@@ -1,10 +1,10 @@
 # Gidd 2 · Short Rations
 
-Restored v0.0.113 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00113--a-theme-for-every-biome) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+Restored v0.0.114 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00114--town-and-topsoil) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
 ## Play and edit
 
-Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.113.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.113.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.114.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.114.html). Rebuild and reload after edits. No dependencies or network needed for the build.
 
 E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab cycles through backpack, field crafting and play after Bea’s lesson. G opens the unlocked map, P the pause menu, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
 
@@ -12,13 +12,22 @@ Once the chart unlocks, use Pause → Map. Escape returns to Pause. Opening the 
 
 After the greenhouse lesson, equip a bucket (default slot 5). Left-click water to scoop, open air to pour or a dry starter bed to water all three. Wait 45 seconds, select Hand with Escape or the hotbar and left-click a ripe bed within five blocks.
 
-**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .113 uses `gidd-2/restored/connected-45-biomes`. When empty it reads .112 (`-descent`), then .111 (`-outcrops`), then .110 (`-kilometre`), then .109 (`-dispatch`), then .108 (`-silver`), then .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .113 exports in .113 or later. Achievements and audio preferences are shared between shifts on the same origin. Neither backup format captures browser storage.
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .114 uses `gidd-2/restored/connected-45-town`. When empty it reads .113 (`-biomes`), then .112 (`-descent`), then .111 (`-outcrops`), then .110 (`-kilometre`), then .109 (`-dispatch`), then .108 (`-silver`), then .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .114 exports in .114 or later. Achievements and audio preferences are shared between shifts on the same origin. Neither backup format captures browser storage.
+
+## Try Town and Topsoil
+
+Press E, skip to settlement and export your shift. Press R outside the backpack and choose **Start at the soundcheck ladder**. You can also use Tab → Import save → `Gidd-2-0.0.114-practice.json` → Load this shift. Either option replaces your active shift. Run `make test` to regenerate the practice file.
+
+1. Listen for picked strings on *Meadow*, the skipping mandolin on *Orchard* or a rocking guitar and accordion on *Jetty*.
+2. Hold S until **Checkpoint · Ride up · E** appears at 14 m. Give the music a few seconds to change. Topsoil can play *Shale*, *Root Cellar* or *Seepwater*.
+3. Press E twice to return to town. Wait for the new surface theme. Press E again and choose **Ride down**. Each region remembers its own last track and picks a different one. Staying in one region for two minutes of playback also changes its arrangement.
+4. P pauses and M mutes. Both hold your place. The music and voice levels are in the pause menu.
 
 ## Try A Theme for Every Biome
 
-Press E, skip to settlement and export your shift. Press R outside the backpack and choose **Start the biome tour**. You can also use Tab → Import save → `Gidd-2-0.0.113-practice.json` → Load this shift. Either option replaces your active shift. Run `make test` to regenerate the practice file.
+Export your shift before using R → **Start the biome tour**.
 
-1. Listen to *Meadow* at the town lift. Press E and choose **Ride down** beside any of the six layers. Wait a few seconds for the music to change. The incoming theme picks up at the same point in its two-minute loop.
+1. Listen to the surface theme at the town lift. Press E and choose **Ride down** beside any of the six layers. Wait a few seconds for the music to change. The incoming theme picks up at the same point in its two-minute loop.
 2. Try Norrsken Deep at 650 m for *A Sky Underground*. Press E twice at the checkpoint to return to town. Press E again and try the Lower Svavel Rift at 1,115 m.
 3. In a normal shift, the music follows the layer shown beside your health bar. Even walking sideways can cross a sloping boundary.
 
@@ -26,7 +35,7 @@ Press E, skip to settlement and export your shift. Press R outside the backpack 
 
 Export your shift before using R → **Start at the soundcheck ladder**.
 
-1. Listen to *Meadow* beside the lift. Hold S until **Checkpoint · Ride up · E** appears at the foot of the ladder. Stay there to hear *Shale* take over. Hold W to climb back up. The score changes after 1.25 seconds at 9 m or deeper on the way down and 5 m or shallower on the way up.
+1. Listen to the surface theme beside the lift. Hold S until **Checkpoint · Ride up · E** appears at the foot of the ladder. Stay there to hear the Topsoil arrangement take over. Hold W to climb back up. The score changes after 1.25 seconds at 9 m or deeper on the way down and 5 m or shallower on the way up.
 2. For an instant change of location, press E at the bottom and ride to town. Press E at the lift and choose **Ride down** to return one column right of the ladder.
 3. Press P to set music and voice levels or toggle **Quiet music during speech**. Set Music to zero to keep voices and effects. M mutes everything.
 
@@ -113,7 +122,7 @@ Equip a seismic charge in the pack and left-click underground to scan 12 m. A re
 ## Recover independently
 
 1. Download the source ZIP, Git bundle, HTML, practice JSON, soundtrack ZIP and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
-2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.113-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.114-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
 3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. Push commits and tags to origin after testing. No automatic external replication is configured.
 
-The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107`, `restored-0.0.108`, `restored-0.0.109`, `restored-0.0.110`, `restored-0.0.111`, `restored-0.0.112` and `restored-0.0.113`. The historical .140 target is still outstanding.
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107`, `restored-0.0.108`, `restored-0.0.109`, `restored-0.0.110`, `restored-0.0.111`, `restored-0.0.112`, `restored-0.0.113` and `restored-0.0.114`. The historical .140 target is still outstanding.

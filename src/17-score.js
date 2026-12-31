@@ -1,6 +1,10 @@
 const descentMusic = {
   meadow: "{{asset:score/meadow.mp3}}",
+  orchard: "{{asset:score/orchard.mp3}}",
+  jetty: "{{asset:score/jetty.mp3}}",
   shale: "{{asset:score/shale.mp3}}",
+  shale2: "{{asset:score/shale2.mp3}}",
+  shale3: "{{asset:score/shale3.mp3}}",
   stone: "{{asset:score/stone.mp3}}",
   rift: "{{asset:score/rift.mp3}}",
   aurora: "{{asset:score/aurora.mp3}}",
@@ -8,6 +12,12 @@ const descentMusic = {
   core: "{{asset:score/core.mp3}}",
 };
 const scoreSeconds = 40 * 4 * (60 / 80);
+// The .112 names still identify regions. Only the player and decoder need
+// to distinguish the individual recordings within them.
+const earlyThemes = {
+  meadow: ["meadow", "orchard", "jetty"],
+  shale: ["shale", "shale2", "shale3"],
+};
 // Indexed by the same layer number as the HUD. This follows the rolling
 // contacts at the player's column, including the shallower legacy dives.
 const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
@@ -27,20 +37,34 @@ class DescentScore {
   sources = new Set();
   active;
   region;
+  track;
   candidate;
-  entered;
+  lastPlayed = new Map();
+  rotateAt = Infinity;
   bus;
   level;
   origin;
   offset = 0;
 
+  constructor(random = Math.random) {
+    this.random = random;
+  }
+
+  choose(region) {
+    const themes = earlyThemes[region];
+    if (!themes) return region;
+    const last = this.lastPlayed.get(region);
+    const choices = themes.filter((key) => key !== last);
+    return choices[Math.floor(this.random() * choices.length)];
+  }
+
   // Decode on demand. A decode finishing after mute, pause, or a change of
   // shift can only populate the cache. Only sync() can start playback.
-  async prepare(context, region) {
-    if (this.buffers.has(region) || this.loading.has(region)) return;
-    this.loading.add(region);
+  async prepare(context, track) {
+    if (this.buffers.has(track) || this.loading.has(track)) return;
+    this.loading.add(track);
     try {
-      const encoded = descentMusic[region].split(",")[1];
+      const encoded = descentMusic[track].split(",")[1];
       let bytes;
       if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(encoded);
       else {
@@ -55,34 +79,38 @@ class DescentScore {
           ? context
           : (this.decoder ??= new OfflineAudioContext(2, 1, 48000));
       const buffer = await decoder.decodeAudioData(bytes.buffer);
-      this.buffers.set(region, buffer);
+      this.buffers.set(track, buffer);
       // Each decoded loop occupies about 44 MiB at 48 kHz. Keep two for
       // boundary reversals. Fading sources retain their own buffer references.
       // A late decode must never evict a pending destination.
       for (const key of this.buffers.keys()) {
         if (this.buffers.size <= 2) break;
-        if (key !== this.region && key !== this.candidate)
+        if (key !== this.track && key !== this.candidate?.track)
           this.buffers.delete(key);
       }
     } catch (error) {
       // Do not retry an unsupported codec every animation frame.
-      this.buffers.set(region, null);
-      console.warn("Could not decode score", region, error);
+      this.buffers.set(track, null);
+      console.warn("Could not decode score", track, error);
     } finally {
-      this.loading.delete(region);
+      this.loading.delete(track);
     }
   }
 
+  // Count only time with the score running. Tracks share the phrase clock,
+  // but a variation plays a full cycle even if entered mid-phrase.
+  elapsed(now) {
+    return this.origin === undefined ? this.offset : now - this.origin;
+  }
+
   position(now) {
-    return this.origin === undefined
-      ? this.offset
-      : (now - this.origin) % scoreSeconds;
+    return this.elapsed(now) % scoreSeconds;
   }
 
   stop() {
     this.candidate = undefined;
     if (!this.bus) return;
-    this.offset = this.position(this.bus.context.currentTime);
+    this.offset = this.elapsed(this.bus.context.currentTime);
     this.origin = undefined;
     for (const voice of this.sources) {
       voice.source.stop();
@@ -96,11 +124,12 @@ class DescentScore {
 
   reset() {
     this.stop();
-    this.region = undefined;
+    this.region = this.track = undefined;
+    this.rotateAt = Infinity;
     this.offset = 0;
   }
 
-  enter(context, region, buffer, now) {
+  enter(context, region, buffer, now, track = region) {
     const source = context.createBufferSource();
     const gain = context.createGain();
     source.buffer = buffer;
@@ -123,8 +152,17 @@ class DescentScore {
     };
     this.origin ??= now - this.offset;
     source.start(now, this.position(now));
+    if (track !== this.track) {
+      // Only a recording that actually started counts as a play. A canceled
+      // crossing, a late decode or resuming after pause changes no history.
+      this.rotateAt = earlyThemes[region]
+        ? this.elapsed(now) + scoreSeconds
+        : Infinity;
+      if (earlyThemes[region]) this.lastPlayed.set(region, track);
+    }
     this.active = voice;
     this.region = region;
+    this.track = track;
     this.candidate = undefined;
   }
 
@@ -151,17 +189,26 @@ class DescentScore {
     }
 
     const next = descentRegion(game, this.region);
-    if (this.active && next === this.region) {
+    const elapsed = this.elapsed(now);
+    const staying = this.active && next === this.region;
+    // Prefetch the next variation one bar ahead. A boundary crossing always
+    // takes priority, including during this bar.
+    if (staying && elapsed < this.rotateAt - 3) {
       this.candidate = undefined;
       return;
     }
-    if (next !== this.candidate) {
-      this.candidate = next;
-      this.entered = now;
-      this.prepare(context, next);
+    if (next !== this.candidate?.region) {
+      const resume = !this.active && this.region === next;
+      const track = resume ? this.track : this.choose(next);
+      const start = staying
+        ? this.rotateAt
+        : elapsed + (this.active ? 1.25 : 0);
+      this.candidate = { region: next, track, start };
+      this.prepare(context, track);
     }
-    if (this.active && now - this.entered < 1.25) return;
-    const buffer = this.buffers.get(next);
-    if (buffer) this.enter(context, next, buffer, now);
+    const { track, start } = this.candidate;
+    if (elapsed < start) return;
+    const buffer = this.buffers.get(track);
+    if (buffer) this.enter(context, next, buffer, now, track);
   }
 }

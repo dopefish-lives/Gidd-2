@@ -21,3 +21,7 @@ render_track rift "Svavel Rift" -5.5
 render_track aurora "A Sky Underground" -3
 render_track fault "Faulted Rock" -1.5
 render_track core "Lower Svavel Rift" -6.3
+render_track orchard Orchard 0.9
+render_track jetty Jetty -5.4
+render_track shale2 "Root Cellar" -8.1
+render_track shale3 Seepwater -5.2

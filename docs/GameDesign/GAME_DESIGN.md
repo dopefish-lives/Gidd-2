@@ -3,6 +3,25 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.114 · Town and Topsoil
+
+**Rotation** · The surface and Topsoil now have three arrangements apiece. The first draw in each region can select any of its three tracks. Subsequent plays choose between the other two with equal probability. Each region remembers its own last play. For example, after *Jetty* → *Shale* → town, the surface choice is *Meadow* or *Orchard*. The five deeper themes continue to loop individually. The score now contains eleven tracks.
+
+| Region | Arrangements | Listening cues |
+|---|---|---|
+| Town and surface | Meadow, Orchard, Jetty | Picked strings, skipping mandolin and clarinet, then rocking guitar and accordion |
+| Topsoil | Shale, Root Cellar, Seepwater | Glass mallets, plucked low strings and shaker, then vibraphone and electric piano |
+
+**Timing** · Entering a different region still takes 1.25 seconds of residence. The recording joins at the current phrase. A short reversal leaves the last-played list intact. After 120 seconds of playback in the same early region, another arrangement comes in at the same beat. The game prepares that choice during the final three-second bar. Crossing into a different region takes priority. The two-track cache, exponential crossfade and five-second cutoff carry over from .113.
+
+**Playback and saves** · Pause, master mute, zero music volume and hiding the tab freeze both clocks. Resuming in place keeps the recording and time left before rotation. Speech can lower the music without interrupting it. Starting a new shift resets the phrase clock. The two last-played choices live in memory until the page reloads. Build 45 is unchanged. The new `-town` slot reads `-biomes` first when empty and preserves the .113 shift.
+
+**Practice** · Export the current shift. Choose R → **Start at the soundcheck ladder** or import the .114 practice save. Listen in town, then hold S to the checkpoint at 14 m. Wait for the underground track. Press E twice to ride back and let the next town track start. Press E and choose **Ride down** to revisit Topsoil. The ladder and checkpoint come from .112.
+
+**Evidence and choices** · The handoff specifies three arrangements per region, no immediate repetition, the three surface names and the Shale family. The original music files and the two other Topsoil names are missing. *Root Cellar* and *Seepwater* are new titles. We generated four new instrumentals with Sound for this restoration. Rotation on return and after a full play, equal odds and the lifetime of the selection history are reconstruction choices. The [score archive](../../music/README.md) records the masters and loop edits. The .115 ladder changes remain separate.
+
+**Checks** · Tests exercise all first draws and permitted follow-ups, independent histories, short visits, a crossing during the final bar, a mid-phrase start, pauses and long stays underground. Browser checks compare six distinct stereo recordings, ride the checkpoint four times, verify playback after mute and pause, and migrate a .113 tour.
+
 ## Restored v0.0.113 · A Theme for Every Biome
 
 **Music follows the rock** · The score reads the same layer as the HUD at Gidd’s column and depth. Walking sideways across a sloping boundary can change the music. Rootwild and Glass Hollow are survey areas. Each contains several layers. On the seed 6 kilometre approach, the survey registers at 1,000 m while *Faulted Rock* continues until the local Lower Svavel contact at 1,009 m. Legacy dives keep their shallower boundaries, including the thin Topsoil in Glass Hollow.
@@ -1027,6 +1046,7 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 
 - [x] In restored .112, cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind. Repeat for new regions as they are restored.
 - [x] In restored .113, follow the local layer across vertical and lateral contacts. Ride to all six underground themes and back, check the loop clock and reload in the Lower Svavel Rift.
+- [x] In restored .114, check all three choices per early region and every non-repeating follow-up. Stay through a complete cycle, cancel a short visit and pause during a rotation countdown.
 
 ### 08E · Voices, birds, and the people behind them
 
