@@ -153,6 +153,28 @@ class NA extends ti {
   }
   copperDrill = !1;
   steelDrill = false;
+  wolframDrill = false;
+  deliverTipPlan() {
+    if (
+      !this.steelDrill ||
+      this.wolframDrill ||
+      this.hasPlan("tip") ||
+      this.stage !== "done" ||
+      this.inMine ||
+      !this.grounded ||
+      this.depth !== 0 ||
+      (!this.site && (this.x < iA * Y || this.x > (DA + 1) * Y))
+    )
+      return false;
+    if (
+      !this.amount(Gg) &&
+      !this.works.ready(Gg) &&
+      !this.construction.warehouse.stock.items.some((p) => p.id === Gg)
+    )
+      return false;
+    this.blueprints.add("tip");
+    return true;
+  }
   deliverSteelPlan() {
     if (
       !this.copperDrill ||
@@ -1113,6 +1135,47 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static kilometreStart(seam = false) {
+    const game = NA.connected(6);
+    game.skipIntro();
+    game.copperDrill =
+      game.steelDrill =
+      game.niaCalled =
+      game.career.metNia =
+      game.career.metMos =
+        true;
+    game.recovered.add("glass");
+    game.levels.drill = 2;
+    game.levels.scanner = 1;
+    game.works.installStarterLine();
+    game.collected.clear();
+    for (const [id, n] of [
+      [SENSOR, 1],
+      [Kq, 4],
+      [_V, 24],
+      [jV, 12],
+      [vV, 2],
+      [CONTACTS, 1],
+      [VA, 1],
+      [COAL, 2],
+    ])
+      game.collected.add(id, n);
+    game.hotbar[6] = "sensor";
+    game.hotbar[7] = "drink";
+    game.tool = "hand";
+    const layout = kilometreLayout(game.groveSeed),
+      x = seam ? layout.veins[3].x : layout.x,
+      y = t + (seam ? 1265 : 996);
+    game.network.stops.push({
+      x: x - 4,
+      y,
+      name: seam ? "Wolfram seam" : "Kilometre approach",
+    });
+    if (seam) game.network.kilometre = { x: layout.x + 8, y: t + 1000 };
+    game.arrive((x + 0.5) * Y, y);
+    game.beginOuting();
+    return game;
+  }
   static dispatchStart() {
     const game = NA.connected(6);
     game.skipIntro();
@@ -1883,6 +1946,11 @@ class NA extends ti {
       const g = "Craft " + this.nextPlan(q).name;
       return this.atBench ? g : this.x < (V.x + 1) * Y ? g + " →" : "← " + g;
     }
+    if (this.hasPlan("tip")) {
+      if (this.works.ready(Gg)) return A("foundry", "Collect wolfram plates");
+      if (this.amount(yq)) return A("foundry", "Press wolfram plates");
+      if (!this.amount(CONTACTS)) return "Press silver contacts";
+    }
     if (this.hasPlan("steel")) {
       if (this.works.ready(IRON_INGOT))
         return A("foundry", "Collect iron ingots");
@@ -2237,12 +2305,13 @@ class NA extends ti {
     super.excavate(A, V, q, g, M);
   }
   get drillPenetration() {
-    return this.steelDrill ? 20 : nI(this.copperDrill);
+    return this.wolframDrill ? 30 : this.steelDrill ? 20 : nI(this.copperDrill);
   }
   blockAt(A, V) {
     const q = super.blockAt(A, V);
     if (this.solo || this.stage !== "done") return q;
     const g = this.tile(A, V);
+    if (g === DENSE_WOLFRAM || g === VIOLET_CORE || g === yq) return q;
     if (g === SILVER || g === IRON || g === DENSE_IRON) return q;
     return g === OA ||
       g === IV ||
@@ -2265,7 +2334,11 @@ class NA extends ti {
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
-      if (this.tile(A, V) === DENSE_IRON)
+      if (this.tile(A, V) === VIOLET_CORE)
+        this.bitWarning = "Violet core · Requires a wolfram tip.";
+      else if (this.tile(A, V) === DENSE_WOLFRAM)
+        this.bitWarning = "Dense wolfram · Requires steel.";
+      else if (this.tile(A, V) === DENSE_IRON)
         this.bitWarning = "Dense iron · Requires a steel drill bit.";
       else if (this.tile(A, V) === SILVER)
         this.bitWarning = "Silver · Requires a copper drill.";
@@ -2585,6 +2658,8 @@ class NA extends ti {
 
     const Q = this.settleDrops();
     this.deliverSteelPlan();
+    this.deliverTipPlan();
+    markKilometre(this);
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
       !M && this.wading && this.event("splash", 0.72),
       (this.wetTime = M || this.wading ? 3 : Math.max(0, this.wetTime - YA)),
@@ -2647,6 +2722,7 @@ class NA extends ti {
   }
   blueprints = new Set();
   levelOf(A) {
+    if (A === "tip") return Number(this.wolframDrill);
     if (A === "steel") return Number(this.steelDrill);
     return A === "copper"
       ? Number(this.copperDrill)
@@ -2699,13 +2775,15 @@ class NA extends ti {
       !fE(this, this.nextPlan(A).parts, V)
       ? !1
       : (this.blueprints.delete(A),
-        A === "steel"
-          ? (this.steelDrill = true)
-          : A === "copper"
-            ? (this.copperDrill = !0)
-            : A === "heat" || A === "arc"
-              ? (this.protection[A] = !0)
-              : this.levels[A]++,
+        A === "tip"
+          ? (this.wolframDrill = true)
+          : A === "steel"
+            ? (this.steelDrill = true)
+            : A === "copper"
+              ? (this.copperDrill = !0)
+              : A === "heat" || A === "arc"
+                ? (this.protection[A] = !0)
+                : this.levels[A]++,
         !0);
   }
   craftError(A, V) {
@@ -2925,7 +3003,7 @@ class NA extends ti {
       ladders: [...this.ladders],
       structures: [...this.construction.pieces],
       stock: this.construction.warehouse.stock,
-      seen: [...this.discovered],
+      seen: packSurvey(this.discovered, this.cols * this.rows),
     };
   }
   loadGround(A) {
@@ -2941,7 +3019,8 @@ class NA extends ti {
       (this.restTicks = 0),
       (this.warming = !1),
       this.discovered.clear();
-    for (const V of A.seen) this.discovered.add(V);
+    for (const V of unpackSurvey(A.seen, this.cols * this.rows))
+      this.discovered.add(V);
   }
   arrive(A, V) {
     const yard = this.network?.dispatchYard;
@@ -3058,6 +3137,7 @@ class NA extends ti {
       stumps: [...this.stumps],
       copperDrill: this.copperDrill,
       steelDrill: this.steelDrill,
+      wolframDrill: this.wolframDrill,
       blueprints: [...this.blueprints],
       recovered: [...this.recovered],
       niaCalled: this.niaCalled,
@@ -3087,7 +3167,7 @@ class NA extends ti {
       dispatch: this.dispatch,
       water: this.water?.snapshot(),
       waterTick: this.waterTick,
-      explored: [...this.explored],
+      explored: packSurvey(this.explored, this.cols * this.rows),
       finds: this.finds,
       lastFind: this.lastFind,
       beaX: this.beaX,
@@ -3187,6 +3267,12 @@ class NA extends ti {
         K.ladders.every((R) => M(R) && R < l * p) &&
         Array.isArray(K.seen) &&
         K.seen.every((R) => M(R) && R < l * p);
+    q.explored = unpackSurvey(q.explored, Q * C);
+    if (q.ground) q.ground.seen = unpackSurvey(q.ground.seen, Q * C);
+    if (q.surface) q.surface.seen = unpackSurvey(q.surface.seen, CV * EM);
+    const oldGround = q.surface ?? q.ground;
+    if (o(oldGround, CV, t + 704 + 2))
+      extendKilometre(oldGround.tiles, q.groveSeed);
     function i(K, l) {
       const p = l ? cq : CV,
         R = t + (l ? 120 : 214);
@@ -3467,7 +3553,7 @@ class NA extends ti {
       throw Error("Invalid landing");
     if (
       !M(q.declines) ||
-      ![1, 2, 3, 4].includes(q.deepestLayer) ||
+      ![1, 2, 3, 4, 5, 6].includes(q.deepestLayer) ||
       !Array.isArray(q.codexRead) ||
       q.codexRead.length > 100 ||
       q.codexRead.some((K) => typeof K != "string" || K.length > 50)
@@ -3540,6 +3626,8 @@ class NA extends ti {
     if (
       typeof q.copperDrill != "boolean" ||
       (q.steelDrill !== undefined && typeof q.steelDrill !== "boolean") ||
+      (q.wolframDrill !== undefined && typeof q.wolframDrill !== "boolean") ||
+      (q.wolframDrill && !q.steelDrill) ||
       (q.steelDrill && !q.copperDrill) ||
       (g.inMine && !q.copperDrill) ||
       !(
@@ -3554,6 +3642,7 @@ class NA extends ti {
       throw Error("Invalid surface progress");
     if (
       ((g.copperDrill = q.copperDrill),
+      (g.wolframDrill = q.wolframDrill ?? false),
       (g.steelDrill = q.steelDrill ?? false),
       !Array.isArray(q.recovered) || q.recovered.length > UM.length)
     )
@@ -3572,9 +3661,11 @@ class NA extends ti {
       if (
         !og.includes(K) ||
         g.blueprints.has(K) ||
-        (K === "steel"
-          ? !g.copperDrill || g.steelDrill
-          : g.nextPlan(K)?.price === void 0)
+        (K === "tip"
+          ? !g.steelDrill || g.wolframDrill
+          : K === "steel"
+            ? !g.copperDrill || g.steelDrill
+            : g.nextPlan(K)?.price === void 0)
       )
         throw Error("Invalid blueprint");
       g.blueprints.add(K);
@@ -3689,6 +3780,7 @@ class NA extends ti {
       restoreDrowned(g, q.network?.drowned),
       restoreSilver(g, q.network?.silverSeams),
       restoreDispatch(g, q.network?.dispatchYard),
+      restoreKilometre(g, q.network?.kilometre),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

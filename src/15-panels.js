@@ -1112,6 +1112,23 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · The first kilometre", "group"),
+        z(
+          "Replace this shift at 996 m. Walk right to cross the survey line. Slot 7 holds the vibration sensor.",
+          "fine",
+        ),
+        wA(_, "Start at 996 m", () => {
+          EA.close();
+          M(NA.kilometreStart());
+        }),
+        z(
+          "Replace this shift at 1,265 m with steel, Motor II, contacts and a prepared line. Return with plates for Nia’s plan.",
+          "fine",
+        ),
+        wA(_, "Start at the wolfram seam", () => {
+          EA.close();
+          M(NA.kilometreStart(true));
+        }),
         z("Playtest start · Dispatch Yard", "group"),
         z(
           "Replace this shift at the west pigeonhole with a steel drill and vibration sensor. Press E to travel as freight.",

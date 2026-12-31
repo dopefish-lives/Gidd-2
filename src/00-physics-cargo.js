@@ -156,6 +156,8 @@ const Y = 16,
   SILVER = 67,
   CONTACTS = 68,
   SENSOR = 69,
+  DENSE_WOLFRAM = 70,
+  VIOLET_CORE = 71,
   XV = {
     pump: 63,
     pipe: 64,
@@ -238,7 +240,15 @@ const nB = (E) => MC.find((A) => Wq[A] === E),
     [COAL, { name: "Coal", color: "#95afce", hp: 3 }],
     [iE, { name: "Coil shell", color: "#ffe0aa", hp: 3 }],
     [rq, { name: "Sulphur", color: "#ffe753", hp: 6 }],
-    [yq, { name: "Wolfram", color: "#acc9f7", hp: 10 }],
+    [yq, { name: "Wolfram", color: "#acc9f7", hp: 10, minPenetration: 10 }],
+    [
+      DENSE_WOLFRAM,
+      { name: "Dense wolfram", color: "#d4d7fe", hp: 12, minPenetration: 20 },
+    ],
+    [
+      VIOLET_CORE,
+      { name: "Violet core", color: "#e99aff", hp: 1, minPenetration: 30 },
+    ],
     [Lq, { name: "Malachite", color: "#4af4ab", hp: 8 }],
     [qE, { name: "Fluorite", color: "#e4a0ff", hp: 11 }],
     [CA, { name: "Copper", color: "#ffa267", hp: 8 }],
@@ -744,11 +754,22 @@ class Si {
         if (!S) continue;
         this.mined++, this.lifetime.blocks++;
         const K =
-          S === DENSE_IRON
-            ? IRON
-            : (yE.get(S)?.drop ?? (S === OA || S === IV ? zV : S));
+          S === VIOLET_CORE || S === DENSE_WOLFRAM
+            ? yq
+            : S === DENSE_IRON
+              ? IRON
+              : (yE.get(S)?.drop ?? (S === OA || S === IV ? zV : S));
         if (nB(K) || UV.has(K))
-          for (let l = 0; l < (S === WB || S === DENSE_IRON ? 2 : 1); l++)
+          for (
+            let l = 0;
+            l <
+            (S === VIOLET_CORE
+              ? 3
+              : S === WB || S === DENSE_IRON || S === DENSE_WOLFRAM
+                ? 2
+                : 1);
+            l++
+          )
             this.collect(K, A, s) && UV.has(K) && a.set(K, (a.get(K) ?? 0) + 1);
         this.tiles[s][A] = 0;
       }

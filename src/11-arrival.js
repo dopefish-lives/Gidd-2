@@ -485,9 +485,18 @@ function KI(E, { x: A, y: V }) {
     return "Town foundation";
   if (C === OA) {
     const I = NB(E.inMine, V - t, A, E.groveSeed);
-    if (I === 3) return "Basalt";
+    if (I === 3 || I === 6) return "Basalt";
+    if (I === 5) return "Faulted rock";
     if (I === 4) return "Gneiss";
   }
+  if (C === VIOLET_CORE)
+    return E.wolframDrill
+      ? "Violet core · 3 wolfram"
+      : "Violet core · Requires wolfram tip";
+  if (C === DENSE_WOLFRAM)
+    return E.steelDrill
+      ? "Dense wolfram · 2 wolfram"
+      : "Dense wolfram · Requires steel bit";
   if (C === SILVER && !E.copperDrill) return "Silver · Requires copper bit";
   if (C === IRON && !E.copperDrill) return "Iron · Requires copper bit";
   if (C === DENSE_IRON)

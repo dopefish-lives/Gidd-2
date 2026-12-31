@@ -274,6 +274,19 @@ function XB(E) {
         "On the night LIVE-C was switched off, more than two million people reported a death in the family.",
       ],
     );
+  V(
+    "Expedition",
+    "kilometre",
+    "The first kilometre",
+    "Survey register · 1,000 m",
+    !!E.network?.kilometre,
+    "Reach 1,000 m in the connected mine.",
+    [
+      "The survey crew put up a brass plaque at one kilometre. Payroll asked them to move it four metres higher.",
+      "At 996 metres, the journey still counted as a short commute.",
+      "The vibration sensor can now pick up violet cores.",
+    ],
+  );
   const yard = E.network?.dispatchYard;
   V(
     "Expedition",

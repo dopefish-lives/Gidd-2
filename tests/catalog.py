@@ -58,6 +58,11 @@ with sync_playwright() as pw:
     shelf=current['construction']['shelf']
     assert shelf['parts']==[[45,3]] and shelf['output']==4
     shelf['parts']=[[11,1]]
+    assert current["seed6"]["rows"]==1318
+    current["seed6"]["rows"]=baseline["seed6"]["rows"]
+    assert current["layers"]["surface"]==dict(rock=300,rift=404,deep=544,fault=704,lower=1000,bottom=1304)
+    current["layers"]["surface"]=baseline["layers"]["surface"]
+    assert current["plans"].pop("tip")[0]["parts"]==[[21,2],[13,1],[68,1]]
     assert current==baseline
     browser.close()
     snapshot=Path('docs/catalog-92.json')

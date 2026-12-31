@@ -53,5 +53,4 @@ with sync_playwright() as pw:
     print('Yard depths',page.evaluate('dispatch109.verify()'))
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Loader, ride timing, jumping, push, archive, isolator, Codex and salvage OK')

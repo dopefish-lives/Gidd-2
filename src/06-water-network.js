@@ -308,6 +308,7 @@ class GM {
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
   shafts = [];
+  kilometre = null;
   dispatchYard = null;
   drowned = null;
   gallery = null;
@@ -430,6 +431,7 @@ class GM {
     return {
       shafts: this.shafts,
       ironSeams: true,
+      kilometre: this.kilometre,
       dispatchYard: this.dispatchYard,
       silverSeams: true,
       drowned: this.drowned,

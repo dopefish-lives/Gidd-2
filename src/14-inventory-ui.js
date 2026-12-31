@@ -849,6 +849,7 @@ function Ra(E, A) {
       for (const x of [0, 2]) q(0, x, 0, false, 1);
       q(0, 1, 1, false, 1);
       break;
+    case "tip":
     case "steel":
       q(0, 0, 0, false, 1);
       q(1, 0, 1);

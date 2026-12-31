@@ -1,6 +1,8 @@
 // Small stencil used on the gantry and east office.
 function yardStencil(ctx, text, cx, y, color) {
   const letters = {
+    0: "75557",
+    M: "57755",
     A: "25755",
     B: "65656",
     C: "34443",

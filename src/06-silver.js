@@ -102,7 +102,10 @@ function readSensor(game) {
   if (!game.amount(SENSOR)) return "No vibration sensor";
   if (!game.network || !game.chartAvailable || !game.depth)
     return "Use underground";
-  const hit = vibrationReading(Ko(game), vibrationTargets(game.network));
+  const hit = vibrationReading(Ko(game), [
+    ...vibrationTargets(game.network),
+    ...coreTargets(game),
+  ]);
   if (!hit) return "No vibration within 240 m";
   return (
     hit.direction +

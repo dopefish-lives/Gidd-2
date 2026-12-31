@@ -1242,6 +1242,7 @@ class _a {
       drawGallery(U, A, a);
       drawDrowned(U, A);
       drawDispatch(U, A);
+      drawKilometre(U, A);
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&
@@ -1538,7 +1539,7 @@ class _a {
           a,
           A.levels,
           A.career.link,
-          A.steelDrill ? "steel" : A.copperDrill,
+          A.wolframDrill ? "tip" : A.steelDrill ? "steel" : A.copperDrill,
           A.chopping && {
             elapsed: A.chopping.elapsed,
             reach: Math.abs((A.chopping.tree.column + 0.5) * Y - A.x),

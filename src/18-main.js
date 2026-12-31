@@ -61,7 +61,8 @@ const xB = f("saga"),
   rationsKey = previousShiftKey + "-rations",
   drownedKey = previousShiftKey + "-drowned",
   silverKey = previousShiftKey + "-silver",
-  Ei = previousShiftKey + "-dispatch";
+  dispatchKey = previousShiftKey + "-dispatch",
+  Ei = previousShiftKey + "-kilometre";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -70,6 +71,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(dispatchKey) ??
     localStorage.getItem(silverKey) ??
     localStorage.getItem(drownedKey) ??
     localStorage.getItem(rationsKey) ??
@@ -1412,6 +1414,8 @@ function qC(E) {
       }
       const lastBoard = k.network?.dispatchYard?.board;
       const lastPhase = k.network?.gallery?.phase;
+      const crossed = k.network?.kilometre,
+        hadTip = k.hasPlan("tip");
       const hadSteelPlan = k.hasPlan("steel"),
         a = k.finds,
         s = k.rigSalvaged,
@@ -1442,6 +1446,20 @@ function qC(E) {
           yA(),
           bA("death");
         break;
+      }
+      if (!crossed && k.network?.kilometre) {
+        SA("1,000 m · Crossing charted · Violet cores in sensor range");
+        YB = 4;
+        hA.chime();
+        yA();
+        gV();
+      }
+      if (!hadTip && k.hasPlan("tip")) {
+        SA("Nia · Wolfram tip blueprint delivered · Craft at your bench");
+        YB = 4;
+        hA.chime();
+        yA();
+        gV();
       }
       if (!lastBoard && k.network?.dispatchYard?.board) {
         SA("Departure board copied · C for Seat 17");

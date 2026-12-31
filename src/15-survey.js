@@ -13,6 +13,12 @@ function surveyTerrain(A) {
       [layers.rock, "#242b3d"],
       [layers.rift, "#362536"],
       [layers.deep, "#192744"],
+      ...(A.inMine
+        ? []
+        : [
+            [layers.fault, "#322336"],
+            [layers.lower, "#412136"],
+          ]),
       [layers.bottom, "#080f1c"],
     ]) {
       E.fillStyle = shade;
@@ -38,17 +44,21 @@ function surveyTerrain(A) {
               ? "#90a4b9"
               : Q === IV
                 ? "#485479"
-                : I === 3
+                : I === 5
                   ? Q
-                    ? "#854339"
-                    : "#301b22"
-                  : I === 4
+                    ? "#755664"
+                    : "#211629"
+                  : I === 3 || I === 6
                     ? Q
-                      ? "#3e5283"
-                      : "#121631"
-                    : Q
-                      ? "#313956"
-                      : "#121f2b")),
+                      ? "#854339"
+                      : "#301b22"
+                    : I === 4
+                      ? Q
+                        ? "#3e5283"
+                        : "#121631"
+                      : Q
+                        ? "#313956"
+                        : "#121f2b")),
         E.fillRect(B * 5, M * 5, 5, 5),
         A.onLadder(B, M) &&
           ((E.fillStyle = "#ba854a"), E.fillRect(B * 5 + 1, M * 5, 3, 5));
@@ -67,6 +77,7 @@ function surveyTerrain(A) {
 
 // Identical symbols in the index and on the chart.
 const surveyIcons = {
+  kilometre: ["#ffdb75", [8, 8, 127, 62, 28, 54, 65]],
   shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
   player: ["#ffe595", [28, 62, 127, 54, 28, 62, 99]],
   lift: ["#8cc6ff", [127, 65, 73, 93, 73, 65, 127]],
@@ -146,6 +157,14 @@ function surveyLocations(game) {
       );
     return places;
   }
+  if (net.kilometre)
+    add(
+      "kilometre",
+      "First kilometre",
+      net.kilometre.x,
+      net.kilometre.y,
+      "1,000 m · First crossing",
+    );
   for (const shaft of net.shafts) {
     if (shaftSeen(game, shaft)) {
       const remaining = 2 - (shaft.opened & 1) - (shaft.opened >> 1);

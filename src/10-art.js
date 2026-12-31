@@ -697,13 +697,15 @@ function JC(E, A, V, q) {
         g(o, i - I + 2, 1, 2, "#fffaff");
     }
 }
-function sw(E) {
+function sw(E, fault = false) {
   const A = oq(512, 512),
     { box: V, line: q, glow: g } = X(A),
     M = LA(E ? 815 : 445),
     B = E
       ? ["#442331", "#522935", "#613039", "#703436", "#8d4036"]
-      : ["#20204c", "#232955", "#263461", "#304171", "#375182"];
+      : fault
+        ? ["#362536", "#452e40", "#57384a", "#664657", "#78524d"]
+        : ["#20204c", "#232955", "#263461", "#304171", "#375182"];
   V(0, 0, 512, 512, B[1]);
   for (let Q = 0; Q < 3700; Q++) {
     const C = M(540) - 24,
@@ -737,8 +739,8 @@ function sw(E) {
 const MQ = new Map();
 function aw(E, A, V, q, g, M) {
   const { box: B, glow: Q, line: C } = X(E),
-    I = A === 3;
-  MQ.has(A) || MQ.set(A, sw(I)),
+    I = A === 3 || A === 6 || g === PV;
+  MQ.has(A) || MQ.set(A, sw(A === 3 || A === 6, A === 5)),
     E.drawImage(MQ.get(A), V % 512, q % 512, Y, Y, V, q, Y, Y);
   const o = I ? "#fb8350" : "#6dc8d9",
     i = I ? "#ffce83" : "#baffef",
@@ -793,26 +795,31 @@ function Kw(E, A, V, q, g, M) {
   const { box: B, glow: Q } = X(E),
     C = A.inMine ? _A.dive : _A.surface;
   if (!(q + M < (C.rift + t) * Y))
-    for (const I of [!0, !1]) {
-      const o = Math.max(0, (t + (I ? C.rift : C.deep)) * Y - q);
-      if (Math.min(M, (t + (I ? C.deep + nM : C.bottom)) * Y - q) <= o)
-        continue;
+    for (const [low, high, I] of A.inMine
+      ? [
+          ["rift", "deep", true],
+          ["deep", "bottom", false],
+        ]
+      : [
+          ["rift", "deep", true],
+          ["deep", "fault", false],
+          ["fault", "lower", false],
+          ["lower", "bottom", true],
+        ]) {
+      const fault = low === "fault";
+      const o = Math.max(0, (t + C[low]) * Y - q);
+      if (Math.min(M, (t + C[high] + nM) * Y - q) <= o) continue;
       E.save(), E.beginPath();
       for (let G = Math.floor(V / Y); G * Y < V + g; G++) {
         const U = kg(A.inMine, G, A.groveSeed),
-          a = I ? U.rift : U.deep;
-        E.rect(
-          G * Y - V,
-          (t + a) * Y - q,
-          Y,
-          ((I ? U.deep : U.bottom) - a) * Y,
-        );
+          a = U[low];
+        E.rect(G * Y - V, (t + a) * Y - q, Y, (U[high] - a) * Y);
       }
       E.clip();
       const h = E.createLinearGradient(0, 0, 0, M);
-      h.addColorStop(0, I ? "#210e25" : "#0d0e35"),
-        h.addColorStop(0.58, I ? "#ad3924" : "#125276"),
-        h.addColorStop(1, I ? "#ff9c36" : "#373473"),
+      h.addColorStop(0, fault ? "#181729" : I ? "#210e25" : "#0d0e35"),
+        h.addColorStop(0.58, fault ? "#54404d" : I ? "#ad3924" : "#125276"),
+        h.addColorStop(1, fault ? "#995038" : I ? "#ff9c36" : "#373473"),
         (E.fillStyle = h),
         E.fillRect(0, 0, g, M);
       const w = Math.floor(V * 0.18);
@@ -820,7 +827,7 @@ function Kw(E, A, V, q, g, M) {
         const U = LA(Math.imul(G, 2654435761) + (I ? 52 : 294)),
           a = G * 9 - w,
           s = Math.floor(Math.sin(G * 0.45 + V * 0.01) * 14);
-        if (!I)
+        if (!I && !fault)
           for (let p = 0; p < 8; p++) {
             const R =
               s +
@@ -1250,6 +1257,11 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === DENSE_WOLFRAM || h === VIOLET_CORE) {
+        aw(E, U, w, D, OA, G);
+        drawCore(E, h, w, D);
+        continue;
+      }
       if (h === SILVER) {
         if (U) aw(E, U, w, D, OA, G);
         else E.drawImage(UE, w % UE.width, D % UE.height, Y, Y, w, D, Y, Y);
@@ -1278,6 +1290,8 @@ function Rw(E, A, V, q, g, M) {
       }
       if (
         U &&
+        h !== HA &&
+        h !== CA &&
         h !== HATCH &&
         h !== BELLSTONE &&
         h !== RUBBLE &&
@@ -2662,6 +2676,8 @@ function FB(E, A, V, q) {
       );
     case "scanner":
       return g("Scan distance", "blocks", (M) => WI(M) + E.scanBonus);
+    case "tip":
+      return g("Penetration", "", (level) => (level ? 30 : 20));
     case "steel":
       return g("Penetration", "", (level) => (level ? 20 : 10));
     case "copper":
@@ -3270,7 +3286,7 @@ function DE(E, A) {
         V(3, 4, 11, 4, "#ffb145"),
         V(4, 9, 9, 4, "#ec8046"),
         V(7, 7, 3, 3, M);
-    else if (A === "copper" || A === "steel") {
+    else if (A === "copper" || A === "steel" || A === "tip") {
       V(0, 4, 5, 9, g), V(1, 5, 4, 7, "#668698"), V(1, 6, 3, 2, "#d7f0ff");
       for (let Q = 0; Q < 6; Q++) {
         const C = 4 + 2 * Q;
@@ -3293,7 +3309,13 @@ function DE(E, A) {
             4 + Q,
             2,
             Math.min(3, 10 - 2 * Q),
-            A === "steel" ? "#ecffff" : Q % 2 ? "#ffb35c" : "#ffeba1",
+            A === "tip"
+              ? "#eaadff"
+              : A === "steel"
+                ? "#ecffff"
+                : Q % 2
+                  ? "#ffb35c"
+                  : "#ffeba1",
           );
       }
     } else if (A === "drill") {
@@ -5102,18 +5124,34 @@ function _w(
         1,
         x * 2 + 1,
         (T + Math.floor(M ? C * (24 + 8 * I.drill) : 0)) % 3
-          ? i === "steel"
-            ? "#a2cde1"
-            : i
-              ? "#dd763e"
-              : gE
-          : i === "steel"
-            ? "#547898"
-            : i
-              ? "#924331"
-              : $M,
+          ? i === "tip"
+            ? "#cb87ff"
+            : i === "steel"
+              ? "#a2cde1"
+              : i
+                ? "#dd763e"
+                : gE
+          : i === "tip"
+            ? "#cb87ff"
+            : i === "steel"
+              ? "#547898"
+              : i
+                ? "#924331"
+                : $M,
       ),
-      s(8 + T, -x, 1, 1, i === "steel" ? "#f1ffff" : i ? "#ffd992" : nq);
+      s(
+        8 + T,
+        -x,
+        1,
+        1,
+        i === "tip"
+          ? "#cb87ff"
+          : i === "steel"
+            ? "#f1ffff"
+            : i
+              ? "#ffd992"
+              : nq,
+      );
   }
   E.restore();
 }

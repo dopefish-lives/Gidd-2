@@ -1,9 +1,24 @@
 const nM = 20,
   _A = {
-    surface: { rock: 300, rift: 404, deep: 544, bottom: 704 },
+    surface: {
+      rock: 300,
+      rift: 404,
+      deep: 544,
+      fault: 704,
+      lower: 1000,
+      bottom: 1304,
+    },
     dive: { rock: 69, rift: 176, deep: 292, bottom: 420 },
   },
-  JQ = ["", "Topsoil", "Grey rock", "Svavel Rift", "Norrsken Deep"];
+  JQ = [
+    "",
+    "Topsoil",
+    "Grey rock",
+    "Svavel Rift",
+    "Norrsken Deep",
+    "Faulted rock",
+    "Lower Svavel Rift",
+  ];
 function kg(E, A, V) {
   const q = E ? _A.dive : _A.surface,
     g = ((Math.imul(E ? 0 : V, 2654435761) >>> 0) / 4294967296) * Math.PI * 2;
@@ -23,19 +38,25 @@ function kg(E, A, V) {
     rock: M(q.rock, 0),
     rift: M(q.rift, 2),
     deep: M(q.deep, 4),
+    ...(!E ? { fault: M(q.fault, 6), lower: M(q.lower, 8) } : {}),
     bottom: q.bottom,
   };
 }
 function NB(E, A, V, q) {
   if (A < (E ? _A.dive : _A.surface).rift) return 0;
   const g = kg(E, V, q);
+  if (!E && A >= g.fault) return A >= g.lower ? 6 : 5;
   return A >= g.deep ? 4 : A >= g.rift ? 3 : 0;
 }
 function Pg(E) {
   return E === rq || E === yq || E === Lq || E === qE;
 }
 function PI(E, A, V) {
-  const { rift: q, deep: g, bottom: M } = A ? _A.dive : _A.surface,
+  const {
+      rift: q,
+      deep: g,
+      bottom: M,
+    } = A ? _A.dive : { ..._A.surface, bottom: 704 },
     B = LA(V ^ 4291763),
     Q = E[0].length,
     C = Array.from({ length: Q }, (I, o) => kg(A, o, V));
@@ -46,8 +67,7 @@ function PI(E, A, V) {
     let o = function (D, G, U = 0) {
         const a = C[D];
         return (
-          G >= t + (I ? a.deep : a.rift) + U &&
-          G < t + (I ? a.bottom : a.deep) - U
+          G >= t + (I ? a.deep : a.rift) + U && G < t + (I ? M : a.deep) - U
         );
       },
       i = function (D, G, U, a) {
@@ -226,7 +246,7 @@ const ci = [
 function pQ(E = 0, A = !1) {
   const V = LA(E ^ 735017),
     q = Array.from({ length: CV }, (M, B) => t + jE(B, E)),
-    g = Array.from({ length: EM }, (M, B) =>
+    g = Array.from({ length: t + 704 + 2 }, (M, B) =>
       Array.from({ length: CV }, (Q, C) =>
         B >= t + _A.surface.rift - 2
           ? bV
@@ -322,7 +342,12 @@ function pQ(E = 0, A = !1) {
   ])
     g[t + B][DA + M] = VA;
   for (const M of [8, 9, 10, 11]) g[t + 14][DA + M] = CA;
-  return PI(g, !1, E), g;
+  PI(g, false, E);
+  if (A)
+    for (let y = t; y < t + 704; y++)
+      for (let x = 0; x < CV; x++) if (g[y][x] === yq) g[y][x] = rq;
+  extendKilometre(g, E);
+  return g;
 }
 class ti extends Si {
   solo = !1;

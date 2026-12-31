@@ -317,6 +317,20 @@ class RB {
   }
 }
 const nV = {
+    tip: [
+      {
+        name: "Wolfram tip",
+        flavor:
+          "Nia stamped her initials on the tip. It cost her a perfectly good stamp.",
+        effect:
+          "Cuts violet cores. Penetration 30. Motor speed stays the same.",
+        parts: [
+          [Gg, 2],
+          [VA, 1],
+          [CONTACTS, 1],
+        ],
+      },
+    ],
     steel: [
       {
         name: "Steel drill bit",

@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.110 · The First Kilometre
+
+**Connected mine** · The old seal opens at 704 m. Faulted rock begins at 704–724 m, with sloping cracks and branches of copper, gold and iron. Hot tubes and vents mark the Lower Svavel Rift at 1,000–1,020 m. The two bedrock rows now start at 1,304 m. The HUD, terrain and map read the contact at each column. Legacy dives still end at 420 m.
+
+**Survey** · The first descent to 1,000 m permanently marks the crossing column on the chart and unlocks The first kilometre in Expedition. The brass plaque hangs from a cavern wall. Crossing elsewhere counts. The vibration sensor adds the six remaining violet cores to its usual targets within 240 m and drops each mined core from the list.
+
+**Wolfram** · Fresh connected worlds place ordinary wolfram below 1,040 m. Copper can cut it in ten strikes for one ore. Two dense seams below 1,200 m contain two and three blocks. Each takes twelve steel strikes and yields two ore. Two earlier pairs of cores and one at each dense seam end require penetration 30. One strike yields three ore.
+
+**Nia’s plan** · Return to town with steel installed and a finished plate in the pack, Verksta Outputs or warehouse. Nia supplies the plan free. Frame scrap on the left and silver contacts on the right between two horizontal wolfram plates. The bench recognises the 2 × 3 shape directly or through the recipe. The tip increases penetration from 20 to 30 while retaining the motor speed. The stamp line in 07E appears on the plan.
+
+**Practice and checks** · R offers a 996 m approach with the crossing to the right and a 1,265 m seam with the survey recorded. Both seed 6 starts provide a checkpoint to the left, steel, a geological scanner, Motor II with the Glass Hollow wreck flag, a prepared line and a vibration sensor in slot 7. The offline tests walk the approach, check the chart and Codex, smelt dense ore, place the pattern freely and revisit the core after reloading.
+
+**Continuity** · Build 45 reads the .109 slot into a separate kilometre slot. The extension replaces the old seal while retaining earlier digs, structures and deposits, including any earlier wolfram. New worlds reuse the upper random sequence and replace upper wolfram with sulphur. Above 5% coverage each discovery set uses a bitset. Sparse arrays remain readable. The 5 MB import cap, 1.5 s autosave interval and three-pixel map raster remain in place.
+
+**Reconstruction choices** · The terrain algorithm, vein coordinates, plaque design, Codex prose, practice supplies and exact trigger feedback are reconstructed. The two new layer contacts roll independently of the fixed survey depth. Later music, return works, proposed puzzle changes and future lore remain outside this release.
+
 ## Restored v0.0.109 · Dispatch Yard
 
 **Glass Hollow** · The optional LIVE-B yard spans 37 blocks at 620–675 m in the connected 704 m world. A 17-block conveyor crosses a flooded trench. The loader waits 300 ticks at each terminal and travels 16 blocks in 540 ticks. Boarding and leaving each take 78 ticks. The pallet can push a miner without dealing damage.
@@ -739,7 +755,7 @@ Contacts roll independently with relief of 20 blocks. Query the actual column fo
 **History.** Separate 420 m dives remain a compatibility case. The connected mine ended at 704 m through .109, then 1,304 m in .110. The older screenshot showing Svavel at 131 m predates the distance expansion. Do not mix those scales. New return works start at 1,304 m. The later ice extension starts at 2,104 m.
 
 - [ ] Trace one boundary across multiple columns. Compare terrain, HUD, and soundtrack. Verify crossing the survey line away from its sign.
-- [ ] Compare an upgraded world and a new world with the same seed. Check the original dig, player structures, and old bedrock join.
+- [x] Compare an upgraded world and a new world with the same seed. Check the original dig, player structures, and old bedrock join.
 
 ### 06D · Physical feedback and hazards
 
@@ -867,8 +883,8 @@ Return with steel installed and a finished plate in the pack, Verksta Outputs, o
 
 **Wolfram seam practice.** The .110 fixture starts at 1,265 m with steel, scanner, Motor II, a checkpoint on the left, and a prepared line. The save must include the wreck flag that makes Motor II legal.
 
-- [ ] Locate a core with steel, fail the penetration check, bring a plate home, and install the tip using the pattern without choosing a recipe.
-- [ ] Cut the same core in 1 strike. Check for 3 wolfram, unchanged motor rate, and the correct remaining sensor targets.
+- [x] Locate a core with steel, fail the penetration check, bring a plate home, and install the tip using the pattern without choosing a recipe.
+- [x] Cut the same core in 1 strike. Check for 3 wolfram, unchanged motor rate, and the correct remaining sensor targets.
 
 ## Scenery and sound
 
