@@ -50,5 +50,4 @@ with sync_playwright() as pw:
     expect(page.locator('#note')).to_have_text('Use underground')
     assert not errors,errors
     browser.close()
-    Path(f'dist/Gidd-2-{version}-practice.json').write_text(save)
 print('Silver mining, migration, contacts, bench, sensor ranges and retirement OK')

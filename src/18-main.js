@@ -60,7 +60,8 @@ const xB = f("saga"),
   bellstoneKey = previousShiftKey + "-bellstone",
   rationsKey = previousShiftKey + "-rations",
   drownedKey = previousShiftKey + "-drowned",
-  Ei = previousShiftKey + "-silver";
+  silverKey = previousShiftKey + "-silver",
+  Ei = previousShiftKey + "-dispatch";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -69,6 +70,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(silverKey) ??
     localStorage.getItem(drownedKey) ??
     localStorage.getItem(rationsKey) ??
     localStorage.getItem(bellstoneKey) ??
@@ -285,10 +287,11 @@ function QK(E) {
     g = AE(k, V);
   if (
     E ||
-    (!q.room && !UC(k)) ||
+    (!q.room && !q.yard && !UC(k)) ||
     k.scene ||
     !g ||
     g.room !== q.room ||
+    g.yard !== q.yard ||
     g.pod !== q.pod ||
     !hC(k, V)
   ) {
@@ -312,7 +315,7 @@ function QK(E) {
       dir: k.facing,
       upwards: !1,
     }),
-    A.hits >= (q.room ? 15 : 3) &&
+    A.hits >= (q.room || q.yard ? 15 : 3) &&
       ((MA.recycling = void 0), hq(V, !1, !0, true));
 }
 function $Q(E) {
@@ -347,10 +350,14 @@ function updateGuide() {
     station &&
     Math.abs(k.x / Y - station.x) < 15 &&
     Math.abs(k.y / Y - station.y) < 10;
-  f("drillGuide").hidden = !(pet || roof || near) || zA || EA.open;
+  const yard = yardNearby(k);
+  f("drillGuide").hidden = !(pet || roof || near || yard) || zA || EA.open;
   if (f("drillGuide").hidden) return;
   let title, detail;
-  if (near) {
+  if (yard) {
+    title = "LIVE-B · DISPATCH YARD";
+    detail = yardHint(k, yard);
+  } else if (near) {
     title = "LIVE-B · PUMP 04";
     detail = station.opened
       ? "Service hatch open"
@@ -408,6 +415,15 @@ function Kg(E) {
     return;
   }
   if (k.chopping) return;
+  const yardMessage = useYard(k);
+  if (yardMessage) {
+    SA(yardMessage);
+    YB = 3;
+    hA.mechanism("latch");
+    yA();
+    gV();
+    return;
+  }
   if (!DV && k.lockerAction) return bA("locker");
   const A = k.nearbyStorage();
   if (!DV && A && !k.fieldAction && !k.atStop)
@@ -611,8 +627,11 @@ function ug() {
   );
 }
 function hq(E, A = !1, V = ug(), finished = false) {
-  if (V && !finished && AE(k, E ?? k.removeTarget() ?? {})?.room)
-    return SA("Hold on the room to recycle.");
+  if (V && !finished) {
+    const target = AE(k, E ?? k.removeTarget() ?? {});
+    if (target?.yard) return SA(HB(target) || "Hold on the track to recycle.");
+    if (target?.room) return SA("Hold on the room to recycle.");
+  }
   if (zA || MA.moment || k.scene) return;
   if (V || (k.stage === "done" && k.tool === "platform")) {
     const B = V ? (E ?? k.removeTarget()) : void 0,
@@ -750,7 +769,7 @@ MA.canvas.onpointerdown = (E) => {
   const A = MA.cell(E.clientX, E.clientY);
   MA.recycling = void 0;
   const V = AE(k, A);
-  if (V?.room && (E.button === 2 || ug() || UC(k))) {
+  if ((V?.room || V?.yard) && (E.button === 2 || ug() || UC(k))) {
     E.preventDefault();
     const why = HB(V);
     if (why) return SA(why);
@@ -1391,6 +1410,7 @@ function qC(E) {
         const L = k.quickTarget(!0);
         L.y >= t && hq(L, !0), (LB = 0.16);
       }
+      const lastBoard = k.network?.dispatchYard?.board;
       const lastPhase = k.network?.gallery?.phase;
       const hadSteelPlan = k.hasPlan("steel"),
         a = k.finds,
@@ -1422,6 +1442,12 @@ function qC(E) {
           yA(),
           bA("death");
         break;
+      }
+      if (!lastBoard && k.network?.dispatchYard?.board) {
+        SA("Departure board copied · C for Seat 17");
+        YB = 4;
+        hA.chime();
+        yA();
       }
       for (const event of k.events)
         if (event.type === "crack" || event.type === "collapse") {

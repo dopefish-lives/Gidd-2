@@ -1113,6 +1113,32 @@ class NA extends ti {
   career = new RB();
   bonusTicks = 0;
   awayReport = "";
+  static dispatchStart() {
+    const game = NA.connected(6);
+    game.skipIntro();
+    game.copperDrill =
+      game.steelDrill =
+      game.niaCalled =
+      game.career.metNia =
+      game.career.metMos =
+        true;
+    game.collected.clear();
+    for (const [id, n] of [
+      [SENSOR, 1],
+      [Kq, 4],
+      [_V, 12],
+      [jV, 12],
+    ])
+      game.collected.add(id, n);
+    game.hotbar[6] = "sensor";
+    game.hotbar[7] = "drink";
+    game.tool = "hand";
+    const { x, y } = game.network.dispatchYard;
+    game.network.stops.push({ x: x + 1, y, name: "Dispatch Yard" });
+    game.arrive((x + 7.5) * Y, y);
+    game.beginOuting();
+    return game;
+  }
   static silverStart() {
     const game = NA.connected(6);
     game.skipIntro();
@@ -2089,6 +2115,7 @@ class NA extends ti {
     return "";
   }
   clearanceError(A, V) {
+    if (yardClearance(this, A, V)) return "Keep the loading area clear.";
     if (this.chartAvailable) {
       if (this.network?.facilities.locker(A, V))
         return "Keep the locker clear.";
@@ -2144,7 +2171,8 @@ class NA extends ti {
         : !1;
   }
   canBuild(A, V, q = !1, g = !1) {
-    return animalAt(this, A, V) ||
+    return yardClearance(this, A, V) ||
+      animalAt(this, A, V) ||
       this.network?.facilities.locker(A, V) ||
       this.network?.occupied(A, V) ||
       (!q && this.construction.at(A, V))
@@ -2227,6 +2255,7 @@ class NA extends ti {
       : q;
   }
   canCut(A, V) {
+    if (yardClearance(this, A, V - 1)) return false;
     if (this.tile(A, V) === HATCH || this.tile(A, V) === BELLSTONE)
       return false;
     if (
@@ -2468,6 +2497,22 @@ class NA extends ti {
       this.water.step(this.tiles),
       tickDrowned(this),
       (this.waterTick = 0));
+    const yard = this.network?.dispatchYard;
+    if (yard && yard.ride !== "none") {
+      if (A.pressed) {
+        yard.ride = "none";
+        yard.ticks = 0;
+        this.grace = 0.09;
+      } else if (yard.ride !== "waiting") {
+        this.events.length = 0;
+        this.clock += YA;
+        this.vx = this.vy = this.buffer = 0;
+        this.dig = null;
+        tickDispatch(this);
+        this.survey();
+        return;
+      }
+    }
     const g = this.amount(VA),
       M = this.wading,
       B = this.stage === "catch";
@@ -2536,6 +2581,7 @@ class NA extends ti {
       this.depth === 0 && this.grounded && (this.network.underground = !1),
       this.atLift && this.network.carried.size && this.deliver());
     tickGallery(this, A);
+    tickDispatch(this);
 
     const Q = this.settleDrops();
     this.deliverSteelPlan();
@@ -2898,6 +2944,11 @@ class NA extends ti {
     for (const V of A.seen) this.discovered.add(V);
   }
   arrive(A, V) {
+    const yard = this.network?.dispatchYard;
+    if (yard) {
+      yard.ride = "none";
+      yard.ticks = 0;
+    }
     (this.chopping = void 0),
       (this.wetTime = 0),
       (this.x = A),
@@ -3637,6 +3688,7 @@ class NA extends ti {
       restoreRoofs(g, q.network?.roofs),
       restoreDrowned(g, q.network?.drowned),
       restoreSilver(g, q.network?.silverSeams),
+      restoreDispatch(g, q.network?.dispatchYard),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

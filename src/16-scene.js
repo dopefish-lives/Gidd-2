@@ -1241,6 +1241,7 @@ class _a {
     if (A.network && A.stage === "done") {
       drawGallery(U, A, a);
       drawDrowned(U, A);
+      drawDispatch(U, A);
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&
@@ -1455,7 +1456,7 @@ class _a {
         s(
           O - 19,
           v - 7,
-          Math.round((38 * e) / (F.room ? 15 : 3)),
+          Math.round((38 * e) / (F.room || F.yard ? 15 : 3)),
           4,
           "#ffb754",
         );

@@ -589,6 +589,8 @@ const HE = {
   AI = (E, A, V) => A >= E.x && A < E.x + E.w && V >= E.y && V < E.y + E.h;
 function AE(E, { x: A, y: V }) {
   if (E.scene || E.inMine || E.drillLost) return;
+  const yard = yardTrack(E, A, V);
+  if (yard) return yardSalvage(yard);
   const q = E.network?.facilities.room(A, V);
   let g;
   if (E.wreck && !E.landerRecycled && AI(_C, A, V)) g = _C;
@@ -621,6 +623,7 @@ function AE(E, { x: A, y: V }) {
     return g;
 }
 function HB(E) {
+  if (E.yard) return yardLock(E.yard);
   return E.room?.bins.some((A) => !A.opened || A.grid.size)
     ? "Empty both lockers first."
     : "";
@@ -629,14 +632,24 @@ function UC(E) {
   return E.stage !== "done" || E.tool === "hand";
 }
 function yQ(E, A) {
-  const V = A.room
-    ? "Hold to recycle · 15 strikes"
-    : UC(E)
-      ? "Hold left click to recycle"
-      : "Use Remove to recycle";
+  const V =
+    A.room || A.yard
+      ? "Hold to recycle · 15 strikes"
+      : UC(E)
+        ? "Hold left click to recycle"
+        : "Use Remove to recycle";
   return A.name + " · " + (HB(A) || V + " · +" + A.scrap + " scrap");
 }
 function ri(E, A) {
+  if (A.yard) {
+    const r = E.network?.dispatchYard;
+    if (r !== A.yard || r.scrapped) return "Already recycled.";
+    const lock = yardLock(r);
+    if (lock) return lock;
+    if (!E.collected.fabricate([], VA, 10)) return "Make room for 10 scrap.";
+    r.scrapped = true;
+    return "";
+  }
   const { scrap: V, room: q, pod: g } = A;
   if (q ? q.recycled || !E.network?.facilities.rooms.includes(q) : !g || E[g])
     return "Already recycled.";

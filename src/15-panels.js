@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Dispatch Yard", "group"),
+        z(
+          "Replace this shift at the west pigeonhole with a steel drill and vibration sensor. Press E to travel as freight.",
+          "fine",
+        ),
+        wA(_, "Start at Dispatch Yard", () => {
+          EA.close();
+          M(NA.dispatchStart());
+        }),
         z("Playtest start · Silver", "group"),
         z(
           "Replace this shift above a silver seam with a copper drill and a vibration sensor in slot 7.",

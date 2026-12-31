@@ -274,6 +274,31 @@ function XB(E) {
         "On the night LIVE-C was switched off, more than two million people reported a death in the family.",
       ],
     );
+  const yard = E.network?.dispatchYard;
+  V(
+    "Expedition",
+    "dispatch-register",
+    "Dispatch register",
+    "LIVE-B · East office",
+    !!yard?.archive,
+    "Copy the archive at Dispatch Yard.",
+    [
+      "SHUTTLE 17 · Final call. Seventeen surveyors reported to the gate. Seventeen crates of azurite were loaded.",
+      "The clerk has crossed out “Passengers left behind” and written “Freight delivered in full.”",
+    ],
+  );
+  V(
+    "Expedition",
+    "dispatch-board",
+    "Seat 17",
+    "LIVE-B · Departure board",
+    !!yard?.board,
+    "Complete the eastbound pallet trip.",
+    [
+      "SHUTTLE 17 · Last 17 occupied seats. Every one is assigned to AZURITE.",
+      "Someone has scratched a tiny house beside seat 17.",
+    ],
+  );
   let g = 0;
   for (const M of Object.keys(YI)) {
     const B = !!E.network?.facilities.rooms.some(

@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.109 · Dispatch Yard
+
+**Glass Hollow** · The optional LIVE-B yard spans 37 blocks at 620–675 m in the connected 704 m world. A 17-block conveyor crosses a flooded trench. The loader waits 300 ticks at each terminal and travels 16 blocks in 540 ticks. Boarding and leaving each take 78 ticks. The pallet can push a miner without dealing damage.
+
+**Three routes** · Follow the loader, park it with a maintenance isolator or press E at the west pigeonhole to register as freight. Wait there for a west stop with time to board. Space jumps off. The east office archive can be copied with E after any crossing. A full eastbound pallet ride alone unlocks the separate departure-board clue. Open C → Expedition for the two records.
+
+**Spoilers** · The Dispatch register records seventeen surveyors left behind. The departure board assigns the final seventeen occupied seats on Shuttle 17 to AZURITE. A tiny house is scratched beside seat 17.
+
+**Salvage** · Copy the archive and park the loader. Hold on the track with Hand, Remove or right-click for 15 strikes. Releasing early cancels the attempt. The pack must accept all ten scrap. Recycling leaves 17 individually removable platforms. Both earned records survive dismantling.
+
+**Reconstruction choices** · The room layout, four-cell water depth, pixel art, controls and exact record wording are reconstructed. The two isolator switches share a circuit. A moving loader finishes its current leg before parking. The vibration sensor points to the track centre until the archive is copied. The seed 6 practice start at 639 m supplies a checkpoint, steel drill, vibration sensor, drinks, ladders and planks. The .110 world extension and later story changes remain separate.
+
+**Continuity and verification** · The dispatch slot reads .108 first. Migration looks for an untouched site and skips the yard if none remains. Displaced mineral deposits move to the trench lining. Saves retain the loader phase, registration, ride progress, isolator, independent records and salvage status. `tests/dispatch109.js` and `tests/dispatch109.py` cover seven seeds, all routes, jumps, timing, reloads, non-damaging contact, sensor retirement, interrupted recovery, pack capacity and the remaining track.
+
 ## Restored v0.0.108 · Silver and the Vibration Sensor
 
 **Mining and production** · Glass Hollow contains two seams of two or three silver ore at 480–599 m. A copper bit meets the minimum penetration of 10. Each block has 9 HP and drops one ore. The furnace and press turn two silver and one fuel into one pack of silver contacts. Silver stacks to three and sells for 23 ¤ per ore. Contacts occupy one cell, stack to four and sell for 56 ¤ per pack. These values follow the material tables and later drill reference.
@@ -828,7 +842,7 @@ At 620–675 m in Glass Hollow, the optional 37-block yard has a flooded trench,
 
 All routes reach the archive at the east office. Completing the pallet trip earns the separate departure-board clue. The final 17 occupied seats on Shuttle 17 are assigned to AZURITE. A tiny house is scratched beside seat 17. Copy the archive and park the loader before dismantling. Allow room for 10 scrap and require 15 strikes. The track then becomes removable platforms.
 
-- [ ] Try all 3 routes, jump off before the end, and complete a full ride. Keep the clue tied to the ride and the archive accessible independently.
+- [x] Try all 3 routes, jump off before the end, and complete a full ride. Keep the clue tied to the ride and the archive accessible independently.
 - [ ] Complete the 2 surveys in both orders, with each Finn choice. Verify distinct records and the same final revelation.
 
 ### 07E · The first kilometre

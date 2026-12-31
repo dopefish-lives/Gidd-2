@@ -308,6 +308,7 @@ class GM {
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
   shafts = [];
+  dispatchYard = null;
   drowned = null;
   gallery = null;
   roofs = [];
@@ -345,6 +346,7 @@ class GM {
         this.roofs = placeRoofs(A, V, this);
         this.drowned = placeDrowned(A, V, this);
         addSilver(A, V, this);
+        this.dispatchYard = placeDispatch(A, V, this);
       }
     }
   }
@@ -398,6 +400,7 @@ class GM {
   safe(A, V) {
     const { x: q, y: g } = V;
     return (
+      !yardClearance(A, q, g - 1) &&
       this.supported(A, V) &&
       [g - 1, g - 2].every(
         (M) =>
@@ -427,6 +430,7 @@ class GM {
     return {
       shafts: this.shafts,
       ironSeams: true,
+      dispatchYard: this.dispatchYard,
       silverSeams: true,
       drowned: this.drowned,
       gallery: this.gallery,

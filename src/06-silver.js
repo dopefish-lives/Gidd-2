@@ -71,6 +71,9 @@ function vibrationTargets(net) {
     });
   if (station && !station.opened)
     list.push({ name: "Pump 04", x: station.x, y: station.y - 1 });
+  const yard = net.dispatchYard;
+  if (yard && !yard.archive)
+    list.push({ name: "Dispatch Yard", x: yard.x + 18, y: yard.y - 1 });
   return list;
 }
 function vibrationReading(origin, targets) {

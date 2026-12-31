@@ -1,10 +1,10 @@
 # Gidd 2 · Short Rations
 
-Restored v0.0.108 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00108--silver-and-the-vibration-sensor) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+Restored v0.0.109 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00109--dispatch-yard) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
 ## Play and edit
 
-Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.108.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.108.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.109.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.109.html). Rebuild and reload after edits. No dependencies or network needed for the build.
 
 E begins and advances. A/D move, S digs, W climbs, Space jumps. Tab cycles through backpack, field crafting and play after Bea’s lesson. G opens the unlocked map, P the pause menu, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
 
@@ -12,11 +12,20 @@ Once the chart unlocks, use Pause → Map. Escape returns to Pause. Opening the 
 
 After the greenhouse lesson, equip a bucket (default slot 5). Left-click water to scoop, open air to pour or a dry starter bed to water all three. Wait 45 seconds, select Hand with Escape or the hotbar and left-click a ripe bed within five blocks.
 
-**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .108 uses `gidd-2/restored/connected-45-silver`. When empty it reads .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .108 exports in .108 or later. Achievements and voice preferences still share the original keys on the same origin. Neither backup format captures browser storage.
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .109 uses `gidd-2/restored/connected-45-dispatch`. When empty it reads .108 (`-silver`), then .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .109 exports in .109 or later. Achievements and voice preferences still share the original keys on the same origin. Neither backup format captures browser storage.
+
+## Try Dispatch Yard
+
+Press E, skip to settlement and use Tab → Import save → `Gidd-2-0.0.109-practice.json` → Load this shift. Alternatively press R outside the pack and select **Start at Dispatch Yard**. Both replace the active .109 shift. The practice file ships with the release and `make test` regenerates it.
+
+1. Press E at the west pigeonhole beneath FREIGHT. Stay there until the loader collects you. Ride all the way east to unlock **Seat 17** in the Codex. Space jumps off early.
+2. Once you step off, press E at the maintenance switch to park the loader. Walk right under OFFICE and press E to copy the archive. Press C to read both entries under Expedition.
+3. You can also follow the loader on foot or isolate it before crossing. Every route reaches the office.
+4. After copying the archive and parking the loader, leave room for ten scrap. Hold right-click on the track for 15 strikes. The platforms can then be removed individually.
 
 ## Try Silver and the Vibration Sensor
 
-Press E, skip to settlement and use Tab → Import save → `Gidd-2-0.0.108-practice.json` → Load this shift. Alternatively press R outside the pack and select **Start at the silver seam**. Both replace the active .108 shift. The practice file ships with the release and `make test` regenerates it.
+Export your shift before using R → **Start at the silver seam**.
 
 1. Press 7 and left-click in the world. The sensor points southwest toward Pump 04 with two bars. Repeat as you move. Three bars means you are within 32 m.
 2. The bright seam beneath your boots holds three silver ore. Watch the drop below it. The checkpoint on the left connects to town.
@@ -71,7 +80,7 @@ Equip a seismic charge in the pack and left-click underground to scan 12 m. A re
 ## Recover independently
 
 1. Download the source ZIP, Git bundle, HTML, practice JSON and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
-2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.108-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.109-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
 3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. Push commits and tags to origin after testing. No automatic external replication is configured.
 
-The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107` and `restored-0.0.108`. The historical .140 target is still outstanding.
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107`, `restored-0.0.108` and `restored-0.0.109`. The historical .140 target is still outstanding.

@@ -117,6 +117,7 @@ window.coalTest = {
     raw.ground.tiles = tiles;
     raw.water = water.snapshot();
     delete raw.network.drowned;
+    delete raw.network.dispatchYard;
     tiles[dug.y][dug.x] = 0;
     raw.explored.push((seen.y - 1) * s.cols + seen.x);
     const legacy = JSON.stringify(raw);

@@ -89,6 +89,7 @@ window.drowned107 = {
       water = wI(tiles);
     new GM(6, bench.collected).carve(tiles, water, true, false);
     delete raw.network.drowned;
+    delete raw.network.dispatchYard;
     raw.water = water.snapshot();
     raw.ground.tiles = tiles;
     raw.explored.push(y * bench.cols + x);

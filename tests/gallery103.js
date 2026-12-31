@@ -172,6 +172,7 @@ window.gallery103 = {
     raw.ground.tiles = tiles;
     raw.water = water.snapshot();
     delete raw.network.drowned;
+    delete raw.network.dispatchYard;
     delete raw.network.gallery;
     const fresh = NA.restore(JSON.stringify(raw));
     if (fresh.network.gallery?.x !== x || fresh.tile(x + 10, y - 1) !== IRON)

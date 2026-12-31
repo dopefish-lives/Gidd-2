@@ -30,7 +30,7 @@ window.silver108 = {
       "nearest",
     );
     const room = net.facilities.rooms[0];
-    check(targets.length === net.facilities.rooms.length + 2, "active sites");
+    check(targets.length === net.facilities.rooms.length + 3, "active sites");
     room.bins[0].grid.clear();
     check(
       vibrationTargets(net).some((a) => a.name.startsWith(wC(room))),
