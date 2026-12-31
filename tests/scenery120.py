@@ -19,11 +19,11 @@ with sync_playwright() as pw:
     key = "gidd-2/restored/connected-45-"
     previous = page.evaluate("scenery120.legacy()")
     page.evaluate("([key,save]) => localStorage.setItem(key+'signal',save)", [key, previous])
-    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-broadcast')")
+    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-deadwood')")
     page.reload()
     assert page.evaluate("key => localStorage.getItem(key+'signal')", key) == previous
     assert page.evaluate("""key => {
-        const shift = JSON.parse(localStorage.getItem(key+"broadcast"));
+        const shift = JSON.parse(localStorage.getItem(key+"deadwood"));
         const earlier = JSON.parse(localStorage.getItem(key+"signal"));
         return !("faultTicks" in shift.scenery) && shift.scenery.warning === 0 && shift.scenery.collapse === 0 &&
           ["clock","network","hotbar","ground","collected","levels","credits","hp"].every(

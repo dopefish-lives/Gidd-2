@@ -1,4 +1,5 @@
 const uQ = 45;
+const treeFallTicks = Math.round(0.75 / YA);
 function wI(E) {
   const A = new Cg(E);
   for (let V = DA + 7; V <= DA + 15; V++)
@@ -44,6 +45,7 @@ class NA extends ti {
   }
   stumps = new Map();
   chopping;
+  fallingTree;
   hasRoots(A) {
     return this.inMine ||
       (A.starter &&
@@ -77,28 +79,45 @@ class NA extends ti {
         (this.dig = null),
         !0);
   }
-  fell(A, V) {
-    const { column: q, row: g } = A;
-    V && this.lifetime.trees++,
-      this.stumps.set(q, Ig),
-      (this.chopping = void 0);
-    const M = ko(A),
-      B = V ? this.collected.add(RA, M) : 0;
-    if (
-      (B &&
-        this.events.push({
-          type: "reward",
-          loot: new Map([[RA, B]]),
-          x: this.x,
-          y: this.y - Y,
-        }),
-      B < M)
-    ) {
-      for (let Q = B; Q < M; Q++)
-        this.drops.push({ id: RA, x: q, y: g - 1, count: 1 });
-      V && (this.spilled += M - B);
-    }
-    this.event("timber", this.x < (q + 0.5) * Y ? 1 : -1, (q + 0.5) * Y, g * Y);
+  fell(tree, byAxe) {
+    const column = tree.column;
+    const direction = this.x < (column + 0.5) * Y ? 1 : -1;
+    this.stumps.set(column, Ig);
+    this.chopping = undefined;
+    // Undermining the roots still dislodges the wood immediately. The axe
+    // commits the cut now, but the timber only arrives when the tree lands.
+    if (!byAxe) return this.releaseTimber(tree, direction, false);
+    this.fallingTree = { column, direction, ticks: 0 };
+  }
+  advanceTreeFall() {
+    const fall = this.fallingTree;
+    if (!fall || this.inMine || ++fall.ticks < treeFallTicks) return;
+    const tree = this.trees.find((item) => item.column === fall.column);
+    this.fallingTree = undefined;
+    this.lifetime.trees++;
+    this.releaseTimber(tree, fall.direction, true);
+  }
+  releaseTimber(tree, direction, byAxe) {
+    const { column, row } = tree;
+    const wood = ko(tree);
+    const packed = byAxe ? this.collected.add(RA, wood) : 0;
+    if (packed)
+      this.events.push({
+        type: "reward",
+        loot: new Map([[RA, packed]]),
+        x: this.x,
+        y: this.y - Y,
+      });
+    for (let i = packed; i < wood; i++)
+      this.drops.push({ id: RA, x: column, y: row - 1, count: 1 });
+    if (byAxe) this.spilled += wood - packed;
+    this.events.push({
+      type: "timber",
+      x: (column + 0.5) * Y,
+      y: row * Y,
+      force: direction,
+      landed: byAxe,
+    });
   }
   cutFinished(A, V) {
     if (
@@ -712,6 +731,7 @@ class NA extends ti {
         if (bed.growing < 1e-8) bed.growing = 0;
       }
     for (const [V, q] of this.stumps) {
+      if (this.fallingTree?.column === V) continue;
       const g = this.trees.find((M) => M.column === V);
       iI(g, this.surface?.tiles ?? this.tiles) &&
         (q - A < 1e-8 ? this.stumps.delete(V) : this.stumps.set(V, q - A));
@@ -2095,6 +2115,7 @@ class NA extends ti {
           (this.drillLost = !1),
           (this.hasBluff = !1),
           this.stumps.clear(),
+          (this.fallingTree = void 0),
           (this.drops = []),
           (this.broadcasting = !1),
           (this.pantry = "sealed"),
@@ -2481,6 +2502,7 @@ class NA extends ti {
   scenery = new SurfaceSignal();
   advanceClock() {
     this.clock += YA;
+    if (this.fallingTree) this.advanceTreeFall();
     this.scenery.tick(this);
     if (this.scenery.collapse === collapseLength && this.broadcast === undefined)
       ensureBroadcast(this);
@@ -3193,6 +3215,7 @@ class NA extends ti {
       protection: this.protection,
       groveSeed: this.groveSeed,
       stumps: [...this.stumps],
+      fallingTree: this.fallingTree,
       copperDrill: this.copperDrill,
       steelDrill: this.steelDrill,
       wolframDrill: this.wolframDrill,
@@ -3779,6 +3802,18 @@ class NA extends ti {
       )
         throw Error("Invalid stump");
       g.stumps.set(K, l);
+    }
+    if (q.fallingTree !== undefined) {
+      const { column, direction, ticks } = q.fallingTree ?? {};
+      if (
+        g.stumps.get(column) !== Ig ||
+        (direction !== 1 && direction !== -1) ||
+        !Number.isInteger(ticks) ||
+        ticks < 0 ||
+        ticks >= treeFallTicks
+      )
+        throw Error("Invalid falling tree");
+      g.fallingTree = { column, direction, ticks };
     }
     if (
       !Number.isFinite(q.arrival) ||

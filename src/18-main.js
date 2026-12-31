@@ -86,7 +86,8 @@ const xB = f("saga"),
   signalKey = previousShiftKey + "-signal",
   surfaceKey = previousShiftKey + "-surface",
   pieceKey = previousShiftKey + "-piece",
-  Ei = previousShiftKey + "-broadcast";
+  broadcastKey = previousShiftKey + "-broadcast",
+  Ei = previousShiftKey + "-deadwood";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -95,6 +96,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(broadcastKey) ??
     localStorage.getItem(pieceKey) ??
     localStorage.getItem(surfaceKey) ??
     localStorage.getItem(signalKey) ??
@@ -1670,6 +1672,7 @@ function qC(E) {
         L.y >= t && hq(L, !0), (LB = 0.16);
       }
       const lastBoard = k.network?.dispatchYard?.board;
+      const lastTree = k.fallingTree;
       const lastPhase = k.network?.gallery?.phase;
       const crossed = k.network?.kilometre,
         hadTip = k.hasPlan("tip");
@@ -1810,7 +1813,7 @@ function qC(E) {
         k.townBlocked &&
           k.stage === "done" &&
           SA("Town foundations · No digging"),
-        k.events.some((L) => L.type === "timber") && yA(),
+        (lastTree !== k.fallingTree || k.events.some((L) => L.type === "timber")) && yA(),
         k.spilled &&
           YB <= 0 &&
           SA(

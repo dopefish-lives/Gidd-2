@@ -956,6 +956,20 @@ class _a {
     for (const V of A.events) {
       if (V.type === "knock" || V.type === "burrow")
         this.shake = V.type === "knock" ? 2.2 : 1.3;
+      if (V.type === "timber" && V.landed) {
+        // The crown vanished at the cut. Only bark and dust hit the ground.
+        this.shake = signalMotion.matches ? 0 : 2.3;
+        for (let i = 0; i < 18; i++)
+          this.particles.push({
+            x: V.x + V.force * (10 + Math.random() * 78),
+            y: V.y - 5,
+            vx: V.force * Math.random() * 46,
+            vy: -12 - Math.random() * 48,
+            life: 0.18 + Math.random() * 0.26,
+            color: ["#e7b269", "#83462f", "#c68347"][i % 3],
+          });
+        continue;
+      }
       if (V.type === "chop" || V.type === "timber") {
         const M = V.type === "timber";
         M &&

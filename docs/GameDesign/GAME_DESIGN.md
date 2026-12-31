@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.123 · Deadwood
+
+**The first clue** · The lake looks fine. On the first two swings the tree shudders, chips fly and the crown stays green. On the third swing [the leaves disappear in one frame](captures-123/Cut.png). The same trunk and bare branches [topple away from Bosse](captures-123/Topple.png). The tree beside it still has all its leaves. There is no announcement or change of scenery. A player can see this before building the cabin.
+
+**The cut** · Hold left click on a nearby trunk. The original axe hits on ticks 34, 77 and 120. Releasing or moving before the last hit cancels the attempt. After that hit the player can let go and walk away. The tree falls for 90 more ticks at 120 Hz, exactly 0.75 seconds of play. It stays opaque until impact.
+
+**The wood** · The starter tree gives four wood. Other trees give four, five or six according to their original height. At impact, count one tree in Statistics, put as much wood as fits into the pack and leave the rest at the stump. Use the existing timber sound and chance of a voiced reaction. Regrowth takes 180 seconds with the roots supported. Digging under the roots and Bea’s landing still follow their own .92 rules.
+
+**Continuity** · Build 45 adds `fallingTree` only between the final strike and impact. Save the tree column, direction and elapsed ticks alongside a fresh stump. Derive the tree and yield from the grove seed on load. A pause, the backpack, time away or a temporary trip off the surface map holds a pending fall. An unfinished swing still resets on reload. The new `-deadwood` slot reads `-broadcast` first when empty and leaves the .122 shift intact.
+
+**Practice** · Export first. R → **Start at the tree** or import the .123 practice save. Seed 31 places Bosse one block left of [a full-grown tree](captures-123/Grove.png) in a level clearing. Hold on the lower trunk for one second. Look for [five wood](captures-123/Timber.png) when it lands.
+
+**Evidence and choices** · Section 08B gives the abrupt reveal, duration and yield. The .92 renderer builds each tree from a seed. Reuse its branches and bark, then expose the fine forks that would have been hidden by the crown. Those twig shapes, the pivot at the stump, impact dust, practice location and mid-fall save behaviour are reconstructions. The unrelated cloud edge was already corrected in the .105 restoration. A check now covers the seam of the repeating sky. The worksite’s permanent bare trees, dead grass and ash belong to .124.
+
+**Checks** · Compare both fall directions, working and failed skies, and all three yields. Release early, save just after the cut, reload midway and fill the pack before impact. Check that the payout and tree count happen once, followed by a sapling and a fresh crown.
+
 ## Restored v0.0.122 · Dead Air
 
 **Follow the cable** · Once the lake has completely failed, listen underground. The bird sounds just like the one at the landing. Follow the violet cable sideways to a [bank of monitors](captures-122/Station.png). Twenty-four towns see the same lake, the same boat and the same three birds in exactly the same places. The red screen in the middle belongs to Mellanland.
@@ -1138,6 +1154,8 @@ The collapse advances during active surface play down to 1 m. Suspend it undergr
 ### 08B · What breaks, and who notices
 
 **Record and intent.** Even before the reveal, the third swing strips the crown. The bare tree topples for 0.75 s, like a rendering mistake. At impact it drops 4–6 wood. Fix the unrelated flat-cut cloud edge. Preserve the intentional glitch.
+
+- [x] Observe the third swing under a working sky. Verify the bare fall, delayed wood, pause and reload, and the cloud edge in the [Deadwood restoration](#restored-v00123--deadwood).
 
 #### The projection fails
 

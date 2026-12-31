@@ -957,10 +957,11 @@ function DB(E, A, V, q, g, M, B) {
       );
   }
 }
-function RG(E) {
+function RG(E, bare = false) {
   const A = oq(202, 189),
     { line: V } = X(A),
     q = LA(E),
+    tips = [],
     g = ["#232435", "#472c32", "#724031", "#995937", "#ca8548", "#efb758"];
   for (const [D, G, U, a] of [
     [44, 79, 31, 23],
@@ -970,6 +971,7 @@ function RG(E) {
   ])
     DB(A, D, G, U, a, q, 0);
   function M(D, G, U, a, s, S) {
+    if (bare && S <= 2 && a < G) tips.push([U, a]);
     const K = Math.max(Math.abs(U - D), Math.abs(a - G)),
       l = Math.hypot(U - D, a - G),
       p = a - G + (U - D) > 0 ? 1 : -1,
@@ -1008,6 +1010,9 @@ function RG(E) {
     [119, 180],
   ])
     M(97, 162, D, G, 10, 2);
+  // The rear leaves and roots consume part of this tree's random stream.
+  // Discard those pixels only after deriving them so the trunk still fits.
+  if (bare) A.clearRect(0, 0, A.canvas.width, A.canvas.height);
   const B = 89 + q(19),
     Q = 128 + q(17),
     C = B + q(31) - 15,
@@ -1030,6 +1035,10 @@ function RG(E) {
     const G = Q + q(174 - Q),
       U = B + ((98 - B) * (G - Q)) / (180 - Q) + q(16) - 8;
     V(U, G, U + q(4) - 1, G + 1 + q(9), q(2) ? "#2a263386" : "#b9793d70");
+  }
+  if (bare) {
+    drawBareTips(A, tips, E);
+    return A.canvas;
   }
   for (const [D, G, U, a, s] of [
     [30, 95, 24, 13, 1],
@@ -1201,7 +1210,8 @@ function tG(E, A, V, q, g, M) {
     if (s < V - G || s > q + G) continue;
     const l = A.stumps.get(h) ?? (i.starter && K < 1 ? Ig : void 0),
       p = A.hasRoots(i);
-    if (!p && K === 1) continue;
+    const fall = A.fallingTree;
+    if (!p && K === 1 && fall?.column !== h) continue;
     if (l && p) {
       B(s - 9, S - 13, 18, 13, "#412638"), B(s - 7, S - 12, 14, 12, "#8e4a29");
       for (const T of [-5, 0, 4]) B(s + T, S - 11, 2, 11, "#653425");
@@ -1221,6 +1231,10 @@ function tG(E, A, V, q, g, M) {
             B(L + 1, P - 1, 3, 1, "#d7f44d");
         }
       }
+    }
+    if (fall?.column === h) {
+      drawDeadwood(E, i, fall, s, S);
+      continue;
     }
     if (l && K === 1) continue;
     IM.has(D) || IM.set(D, RG(D));

@@ -109,5 +109,5 @@ with sync_playwright() as pw:
     assert state()["gone"] and state()["scrap"] == paid["scrap"] and not state()["call"]
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
+    assert json.loads(save)["broadcast"]["scrapped"] is False
     print("Cable junction, 25 feeds, Line 13, Codex, salvage and lift copy passed")

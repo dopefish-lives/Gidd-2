@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Deadwood", "group"),
+        z(
+          "Replace this shift beside a tree. Hold left click on the trunk for three swings. Watch the crown.",
+          "fine",
+        ),
+        wA(_, "Start at the tree", () => {
+          EA.close();
+          M(deadwoodTrialStart());
+        }),
         z("Playtest start · Dead air", "group"),
         z(
           "Replace this shift at the 89 m checkpoint. Follow the violet cable east. Listen for a bird.",

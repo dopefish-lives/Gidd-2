@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     old_size=page.evaluate('coalTest.legacy()')
     page.goto('http://localhost/new')
     assert page.evaluate("localStorage['gidd-2/restored/connected-45'].length")==old_size
-    assert page.evaluate("JSON.parse(localStorage['gidd-2/restored/connected-45-broadcast']).network.shafts.length")==4
+    assert page.evaluate("JSON.parse(localStorage['gidd-2/restored/connected-45-deadwood']).network.shafts.length")==4
     assert not errors,errors
     browser.close()
 print('Mine carts, ore, roots, fuel, charcoal, save isolation and migration OK')
