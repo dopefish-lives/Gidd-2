@@ -96,10 +96,10 @@ with sync_playwright() as pw:
     chart.press('ArrowDown')
     expect(status).to_contain_text('Depth')
     page.get_by_role('button',name='Show all').click()
-    expect(status).to_contain_text('Grid · 200 m')
+    expect(status).to_contain_text('Grid · 500 m')
     chart.hover()
     page.mouse.wheel(0,-200)
-    expect(status).not_to_contain_text('Grid · 200 m')
+    expect(status).to_contain_text('Grid · 100 m')
     page.get_by_role('button',name='Center',exact=True).click()
     for w,h in [(375,667),(667,320),(1280,720)]:
         page.set_viewport_size(dict(width=w,height=h))

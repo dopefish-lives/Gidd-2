@@ -53,6 +53,11 @@ with sync_playwright() as pw:
     built=Path('dist')/f'Gidd-2-{Path("VERSION").read_text().strip()}.html'
     save,css=run(browser,original)
     result,styles=run(browser,built,save)
+    # Both aurora layers use the original Norrsken HUD colour.
+    upper = '#vitals[data-layer="4"] strong'
+    aurora = upper + ', #vitals[data-layer="7"] strong'
+    assert any(rule.startswith(aurora) for rule in styles)
+    styles = [rule.replace(aurora, upper) for rule in styles]
     # Guard the baseline CSS outside the restored inventory rules.
     for rule in set(css).difference(styles):
         assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel', '.benchCount')), rule[:150]

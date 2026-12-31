@@ -76,11 +76,11 @@ with sync_playwright() as pw:
     old = page.evaluate("sleeper134.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"surf", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-sleeper');
+        localStorage.removeItem('gidd-2/restored/connected-45-clock');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("sleeper"))
+    before, migrated = json.loads(old), json.loads(read("clock"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert before["broadcast"]["channel"] == 18 and "departure" not in before["broadcast"]
@@ -157,5 +157,4 @@ with sync_playwright() as pw:
     wait("s.channel === 0 && !s.birds && !s.remote && !s.ambience && !s.express && s.machinery === 1")
     assert read("surf") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Pause, mute, zero music, reload, local return, and practice export passed")
+    print("Pause, mute, zero music, reload, and local return passed")

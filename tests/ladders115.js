@@ -143,7 +143,7 @@ window.ladders115 = {
     }
     const lengths = Array.from({ length: 300 }, (_, i) => i + 1);
     for (const start of [t, t + 1000]) {
-      for (const metres of [...lengths, t + 1304 - start]) {
+      for (const metres of [...lengths, t + 1304 - start, t + 2104 - start]) {
         const end = start + metres;
         const cells = Array.from({ length: end + 1 }, () => [0]);
         cells[end][0] = mA;

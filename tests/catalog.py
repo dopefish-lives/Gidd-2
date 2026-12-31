@@ -60,9 +60,14 @@ with sync_playwright() as pw:
     shelf=current['construction']['shelf']
     assert shelf['parts']==[[45,3]] and shelf['output']==4
     shelf['parts']=[[11,1]]
-    assert current["seed6"]["rows"]==1318
+    for uid,hits in [('72',6),('73',3)]:
+        tile=current['terrain'].pop(uid)
+        assert tile['hp']==hits and tile['minPenetration']==30 and tile['drop']==13
+    assert current["seed6"]["rooms"][-3:]==[['time',232,1395],['air',289,1623],['cold',342,1849]]
+    del current["seed6"]["rooms"][-3:]
+    assert current["seed6"]["rows"]==2118
     current["seed6"]["rows"]=baseline["seed6"]["rows"]
-    assert current["layers"]["surface"]==dict(rock=300,rift=404,deep=544,fault=704,lower=1000,bottom=1304)
+    assert current["layers"]["surface"]==dict(rock=300,rift=404,deep=544,fault=704,lower=1000,cold=2000,bottom=2104)
     current["layers"]["surface"]=baseline["layers"]["surface"]
     assert current["plans"].pop("tip")[0]["parts"]==[[21,2],[13,1],[68,1]]
     assert next(item for item in current["items"] if item["name"]=="Dirt").pop("lot")==10

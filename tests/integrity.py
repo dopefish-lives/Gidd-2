@@ -72,6 +72,7 @@ assert b"window.system131" not in built
 assert b"window.air132" not in built
 assert b"window.surf133" not in built and b"testViews133" not in built
 assert b"window.sleeper134" not in built and b"testTrain134" not in built
+assert all(name not in built for name in (b"window.clock135", b"testWorks135", b"testTerrain135"))
 assert b"testFeed132" not in built
 assert b"testEffects131" not in built
 lake_files = set(Path('src/assets/lake').glob('*.wav'))

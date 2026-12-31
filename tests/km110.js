@@ -21,12 +21,12 @@ window.km110 = {
   geology() {
     for (const seed of [1, 6, 47]) {
       const s = NA.connected(seed),
-        all = s.tiles.flat();
+        all = s.tiles.slice(0, t + 1304).flat();
       if (
         all.filter((i) => i === DENSE_WOLFRAM).length !== 5 ||
         all.filter((i) => i === VIOLET_CORE).length !== 6 ||
         all.indexOf(yq) < (t + 1041) * CV ||
-        s.rows !== t + 1306 ||
+        s.rows !== t + 2106 ||
         !s.tiles
           .slice(-2)
           .flat()
@@ -49,7 +49,8 @@ window.km110 = {
         if (coreTargets(s).length) throw Error("early signals");
         s.skipIntro();
         const old = JSON.parse(s.serialize());
-        old.ground.tiles.splice(t + 704, 600);
+        old.network.facilities.splice(-3);
+        old.ground.tiles.splice(t + 704, 1400);
         old.ground.tiles[t + 680][71] = 0;
         old.ground.ladders.push((t + 680) * CV + 71);
         const a = NA.restore(JSON.stringify(old));
