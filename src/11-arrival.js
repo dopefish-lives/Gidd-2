@@ -980,7 +980,7 @@ function DB(E, A, V, q, g, M, B, dry = false) {
       );
   }
 }
-function RG(E, bare = false, rooted = false) {
+function RG(E, bare = false, rooted = false, leavesOnly = false) {
   const A = oq(202, 189),
     { line: V } = X(A),
     q = LA(E),
@@ -1030,6 +1030,9 @@ function RG(E, bare = false, rooted = false) {
   // Keep the original seeded draws for both bare sprites. Standing trees
   // keep their roots, while a falling tree leaves them behind at the cut.
   if (bare && rooted) A.clearRect(0, 0, A.canvas.width, A.canvas.height);
+  // Cut the branches out of the rear leaves. The front leaves still grow
+  // over them, so the two layers keep the original silhouette and seed.
+  if (leavesOnly) A.globalCompositeOperation = "destination-out";
   for (const [D, G] of [
     [66, 183],
     [127, 183],
@@ -1060,6 +1063,7 @@ function RG(E, bare = false, rooted = false) {
       U = B + ((98 - B) * (G - Q)) / (180 - Q) + q(16) - 8;
     V(U, G, U + q(4) - 1, G + 1 + q(9), q(2) ? "#2a263386" : "#b9793d70");
   }
+  if (leavesOnly) A.globalCompositeOperation = "source-over";
   if (bare) {
     drawBareTips(A, tips, E);
     return A.canvas;
@@ -1094,7 +1098,7 @@ let SI = -1,
   dryGrove = false;
 const IM = new Map(),
   nD = new Uint8Array(CV * Y * 24);
-function FG(E, dry = false) {
+function FG(E, dry = false, preview = false) {
   const blades = dry
     ? ["#645658", "#99816b", "#c5b69d"]
     : ["#246639", "#71aa25", "#9ed334"];
@@ -1141,6 +1145,7 @@ function FG(E, dry = false) {
     }
     A.restore();
   }
+  if (preview) return A.canvas;
   const M = A.getImageData(0, 0, Uq, wQ).data;
   for (let B = 0; B < CV; B++) {
     const Q = rA(B, E) * Y;
@@ -1230,7 +1235,7 @@ function cG(E, A, V, q, g) {
   }
   M(B, Q - 1, 1, 4, I);
 }
-function tG(E, A, V, q, g, M) {
+function tG(E, A, V, q, g, M, feed) {
   const { box: B, line: Q } = X(E),
     { tiles: C, groveSeed: I } = A;
   const dry = worksiteVisible(A);
@@ -1240,6 +1245,9 @@ function tG(E, A, V, q, g, M) {
     IM.clear();
     kI = FG(I, dry);
   }
+  const green = feed?.green ?? E;
+  const plants = X(green);
+  if (feed) feed.begin(I, E);
   const o = A.nearbyTree;
   for (const i of A.trees) {
     const { column: h, row: w, id: D, height: G, width: U, flip: a } = i,
@@ -1264,13 +1272,14 @@ function tG(E, A, V, q, g, M) {
         if (dry) {
           drawBareSapling(E, s, S, T);
         } else {
-          Q(s + 4, S - 14, s + 6, S - T, "#756332", 2);
+          if (feed) drawBareSapling(feed.dry, s, S, T);
+          plants.line(s + 4, S - 14, s + 6, S - T, "#756332", 2);
           for (let x = 0; x < Math.floor((T - 11) / 5); x++) {
             const L = s + (x % 2 ? 0 : 6),
               P = S - T + x * 4;
-            B(L, P, 7, 4, "#277049"),
-              B(L + 1, P - 1, 5, 3, "#91d64b"),
-              B(L + 1, P - 1, 3, 1, "#d7f44d");
+            plants.box(L, P, 7, 4, "#277049"),
+              plants.box(L + 1, P - 1, 5, 3, "#91d64b"),
+              plants.box(L + 1, P - 1, 3, 1, "#d7f44d");
           }
         }
       }
@@ -1293,7 +1302,9 @@ function tG(E, A, V, q, g, M) {
             A.facing * Math.max(0, Math.sin((R - 0.55) * Math.PI * 2)) * 0.045,
           ),
       a && E.scale(-1, 1),
-      E.drawImage(IM.get(D), -Math.round((U * 98) / 202), 13 - G, U, G),
+      feed
+        ? feed.tree(E, D, U, G)
+        : E.drawImage(IM.get(D), -Math.round((U * 98) / 202), 13 - G, U, G),
       E.restore(),
       l)
     )
@@ -1314,8 +1325,8 @@ function tG(E, A, V, q, g, M) {
         L = ((j(142) - 67) * U) / 202 + Math.sin(x * 0.12) * 9,
         P = S - G * 0.62 + x;
       P >= S ||
-        (B(s + L, P, 2, 1, T % 2 ? "#ffeb79" : "#98cd4c"),
-        B(s + L + 1, P - 1, 2, 1, "#cfde48"));
+        (plants.box(s + L, P, 2, 1, T % 2 ? "#ffeb79" : "#98cd4c"),
+        plants.box(s + L + 1, P - 1, 2, 1, "#cfde48"));
     }
   }
   for (
@@ -1327,8 +1338,11 @@ function tG(E, A, V, q, g, M) {
     if (h > t || !C[h][i] || C[h][i] === iV) continue;
     const w = i * Y,
       D = h * Y;
-    E.drawImage(kI, w, rA(i, I) * Y - 24, Y, 24, w, D - 24, Y, 24);
+    const sourceY = rA(i, I) * Y - 24;
+    green.drawImage(kI, w, sourceY, Y, 24, w, D - 24, Y, 24);
+    if (feed) feed.dry.drawImage(feed.field, w, sourceY, Y, 24, w, D - 24, Y, 24);
   }
+  if (feed) feed.paint(E);
   for (const i of [DA + 2]) {
     const h = i * Y + 7,
       w = rA(i, I) * Y;
@@ -1352,8 +1366,7 @@ function tG(E, A, V, q, g, M) {
     else cG(E, i, h, time, D);
   }
 }
-function pG(E, A, V, q) {
-  const dry = worksiteVisible(A);
+function pG(E, A, V, q, dry = worksiteVisible(A)) {
   const { tiles: g } = A,
     { box: M, line: B } = X(E);
   for (

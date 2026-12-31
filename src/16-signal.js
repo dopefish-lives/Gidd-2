@@ -164,12 +164,10 @@ function drawSurfaceSignal(
     if (slip.industry) tear(y + slip.height + 5, 3, 7, ctx.canvas);
   } else {
     // Broad strips fail in a fixed order. Only their fringes still slip.
-    const order = LA(119119);
-    for (let y = -200 - camY; y < height; ) {
-      const h = 4 + order(13);
-      if (order(1000) < loss * 1000)
-        ctx.drawImage(mill, 0, y, width, h, 0, y, width, h);
-      y += h;
+    for (const { y: row, height: h, threshold } of projectionRows()) {
+      const y = row - camY;
+      if (y >= height) break;
+      if (threshold < loss) ctx.drawImage(mill, 0, y, width, h, 0, y, width, h);
     }
     const slips = 1 + Math.round(4 * Math.sin(loss * Math.PI));
     for (let i = 0; i < slips; i++)

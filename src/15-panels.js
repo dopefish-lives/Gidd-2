@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · System sounds", "group"),
+        z(
+          "Replace this shift at the lift as Channel 13 fails. Turn sound on, watch the tree above Finn, and listen for the last error sticking.",
+          "fine",
+        ),
+        wA(_, "Start at System Sounds", () => {
+          EA.close();
+          M(systemTrialStart());
+        }),
         z("Playtest start · Channel 13", "group"),
         z(
           "Replace this shift beside Finn at Verksta as the lake disappears. Watch the sky, then press F to talk to him. Use E to advance.",

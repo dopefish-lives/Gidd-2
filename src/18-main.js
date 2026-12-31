@@ -39,6 +39,7 @@ function pM() {
   score.sync(hA.context, k, enabled, speaking);
   relayBird.sync(hA.context, k, enabled, speaking);
   millSound.sync(hA.context, k, enabled, speaking);
+  systemSound.sync(hA.context, k, enabled && E);
   // Bo's landing can break the feed before the score or meadow starts.
   if (audible && hA.context && ((k.crash && !k.inOrbit) || k.beaFlight))
     meadowBirds.warm(hA.context);
@@ -101,7 +102,8 @@ const xB = f("saga"),
   lakeKey = previousShiftKey + "-lake",
   repeatKey = previousShiftKey + "-repeat",
   boatKey = previousShiftKey + "-boat",
-  Ei = previousShiftKey + "-channel13";
+  channelKey = previousShiftKey + "-channel13",
+  Ei = previousShiftKey + "-system";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -110,6 +112,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(channelKey) ??
     localStorage.getItem(boatKey) ??
     localStorage.getItem(repeatKey) ??
     localStorage.getItem(lakeKey) ??
@@ -1239,6 +1242,7 @@ function oi(E) {
   score.reset();
   relayBird.reset();
   millSound.reset();
+  systemSound.reset();
   meadowBirds.reset();
   birdRepeat.reset();
   FE.stop(),

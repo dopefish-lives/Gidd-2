@@ -1198,6 +1198,7 @@ class _a {
           A.y < (t + 10) * Y ? "#ff9b4635" : "#37bded35",
         );
     const dry = worksiteVisible(A);
+    const feed = m < t * Y + 12 ? foliageSignal(A, W, D) : undefined;
     if (dry && m < t * Y) drawAsh(U, W, m, D, A.clock);
     const Z = LA(33);
     for (let F = 0; F < 60; F++) {
@@ -1212,7 +1213,7 @@ class _a {
       !A.inMine && m + G > t * Y - 40 && cw(U, A, a),
       !A.inMine &&
         m < t * Y + 12 &&
-        (tG(U, A, W, W + D, a, this.falling),
+        (tG(U, A, W, W + D, a, this.falling, feed),
         A.wreck && rw(U, A, a, B?.kind === "mast" ? B.time : void 0),
         AA.quarters.x + 54 >= W &&
           AA.quarters.x - 45 <= W + D &&
@@ -1402,7 +1403,11 @@ class _a {
         U.fillRect(W, m, D, G),
         U.restore();
     }
-    if ((!A.inMine && m < t * Y + Y && pG(U, A, W, W + D), c > 0)) {
+    if (!A.inMine && m < t * Y + Y) {
+      if (feed) feed.turf(U, A);
+      else pG(U, A, W, W + D);
+    }
+    if (c > 0) {
       const F = U.createRadialGradient(A.x, A.y - 14, 24, A.x, A.y - 14, 150);
       F.addColorStop(0, "#06082000"),
         F.addColorStop(1, "rgba(6,8,32," + c * 0.48 + ")"),
