@@ -51,5 +51,6 @@ test: check
 	python3 tests/moths125.py
 	python3 tests/mill126.py
 	python3 tests/lake127.py
+	python3 tests/repeat128.py
 backup: test
 	bash tools/backup.sh

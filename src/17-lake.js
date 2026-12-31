@@ -1,4 +1,4 @@
-// Reuse Bea's original double chirp. Only this mixer boosts the very quiet
+// Reuse Bea's original double chirp. Only the meadow and its faults boost the quiet
 // .92 recording. Her scripted flight and the buried tape keep their mixes.
 const lakeCalls = [
   EG,
@@ -45,6 +45,27 @@ class LakeCalls {
   }
 }
 
+function birdLevel(note) {
+  return note.strength * (note.far ? 0.5 : 1) * (note.index === 0 ? 50 : 1);
+}
+
+function birdChannel(context, source, { far, pan }) {
+  const filter = context.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = far ? 4100 : 9800;
+  filter.Q.value = -3;
+  const panner = context.createStereoPanner();
+  panner.pan.value = pan;
+  const gain = context.createGain();
+  gain.gain.value = 0;
+  source
+    .connect(filter)
+    .connect(panner)
+    .connect(gain)
+    .connect(context.destination);
+  return { filter, panner, gain };
+}
+
 class MeadowBirds {
   buffers;
   loading;
@@ -53,6 +74,11 @@ class MeadowBirds {
   voice;
   offset = 0;
   level = 0;
+  heard;
+
+  warm(context) {
+    this.loading ??= this.prepare(context);
+  }
 
   async prepare(context) {
     try {
@@ -76,9 +102,23 @@ class MeadowBirds {
     return this.voice ? now - this.voice.start : this.offset;
   }
 
+  sample(now) {
+    if (!this.voice || this.position(now) <= 0) return this.heard;
+    const { index, rate, strength, far } = this.note;
+    return {
+      index,
+      rate,
+      strength,
+      far,
+      pan: this.voice.pan,
+      offset: this.position(now) * rate,
+    };
+  }
+
   hold() {
     if (!this.voice) return;
     const { source, filter, panner, gain } = this.voice;
+    this.heard = this.sample(source.context.currentTime);
     this.offset = this.position(source.context.currentTime);
     source.stop();
     source.disconnect();
@@ -91,49 +131,37 @@ class MeadowBirds {
 
   reset() {
     this.hold();
-    this.calls = this.note = undefined;
+    this.calls = this.note = this.heard = undefined;
     this.offset = 0;
   }
 
   start(context, now) {
-    const { index, rate, far, pan } = this.note;
+    const { index, rate, pan } = this.note;
     const source = context.createBufferSource();
     source.buffer = this.buffers[index];
     source.playbackRate.value = rate;
-    const filter = context.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = far ? 4100 : 9800;
-    filter.Q.value = -3;
-    const panner = context.createStereoPanner();
-    panner.pan.value = pan;
-    const gain = context.createGain();
-    gain.gain.value = 0;
-    source
-      .connect(filter)
-      .connect(panner)
-      .connect(gain)
-      .connect(context.destination);
+    const { filter, panner, gain } = birdChannel(context, source, this.note);
     const start = now - this.offset;
     source.start(Math.max(now, start), Math.max(0, this.offset * rate));
     this.voice = { source, filter, panner, gain, start, pan };
   }
 
   sync(context, game, enabled, speaking) {
+    if (game.scenery.collapse) return this.reset();
     if (!enabled || context?.state !== "running") return this.hold();
     const depth = game.y / Y - t;
-    const lake = 1 - surfaceLoss(game.scenery.collapse / signalRate);
     // Bea's flight already has four precisely timed birds. A trip below
     // earshot ends the exchange instead of saving a reply for the climb.
-    if (!lake || depth >= 9 || game.inMine || game.beaFlight) {
+    if (depth >= 9 || game.inMine || game.beaFlight) {
       this.hold();
-      this.note = undefined;
+      this.note = this.heard = undefined;
       this.offset = 0;
       if (this.calls) this.calls.answerSide = 0;
       return;
     }
     if (!this.buffers) {
       // Decoding can finish after a pause or shift change. Only sync starts audio.
-      this.loading ??= this.prepare(context);
+      this.warm(context);
       return;
     }
     const now = context.currentTime;
@@ -161,12 +189,9 @@ class MeadowBirds {
       }
     }
     const level =
-      lake *
-      Math.min(1, (9 - depth) / 7) *
-      (speaking || game.threat ? 0.25 : 1);
+      Math.min(1, (9 - depth) / 7) * (speaking || game.threat ? 0.25 : 1);
     if (this.level !== level) {
-      const gain =
-        note.strength * (note.far ? 0.5 : 1) * (note.index === 0 ? 50 : 1);
+      const gain = birdLevel(note);
       voice.gain.gain.setTargetAtTime(level * gain, now, 0.012);
       this.level = level;
     }

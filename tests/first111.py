@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     original = page.evaluate("first111.practice(false)")
     page.close()
     old_key = "gidd-2/restored/connected-45-outcrops"
-    new_key = "gidd-2/restored/connected-45-lake"
+    new_key = "gidd-2/restored/connected-45-repeat"
     migrated = browser.new_page(offline=True, storage_state={"cookies": [], "origins": [{
         "origin": "http://localhost",
         "localStorage": [{"name": old_key, "value": original}],

@@ -204,6 +204,22 @@ const DY = "{{asset:audio/arrival/01-radio.mp3}}",
     "./voice/potatoes-1.mp3": rD,
     "./voice/potatoes-2.mp3": yD,
   });
+// Make space for the double chirp only in Bea's impact. Her dialogue
+// and the rest of the effects keep their original routing.
+function beaImpactFilter(context, when, offset) {
+  const filter = context.createBiquadFilter();
+  filter.type = "peaking";
+  filter.frequency.value = 3100;
+  filter.Q.value = 3;
+  const end = when + 0.2 - offset;
+  const start = Math.max(when, end - 0.05);
+  const cut = -10 * Math.min(1, (end - start) / 0.05);
+  filter.gain.setValueAtTime(cut, when);
+  filter.gain.setValueAtTime(cut, start);
+  filter.gain.linearRampToValueAtTime(0, end);
+  return filter;
+}
+
 class wG {
   buffers = new Map();
   active = new Map();
@@ -256,16 +272,20 @@ class wG {
         const U = Math.max(0, A.currentTime - D);
         if (U >= G.duration) return;
         const a = A.createBufferSource();
+        const when = Math.max(D, A.currentTime);
+        const impact = C === "impact" && V === xi && U < 0.2
+          ? beaImpactFilter(A, when, U) : undefined;
+        if (impact) impact.connect(A.destination);
         (a.buffer = G),
-          a.connect(w ? B : A.destination),
+          a.connect(impact ?? (w ? B : A.destination)),
           this.active.set(Q, a),
           (a.onended = () => {
             this.spoken.delete(a),
+              impact?.disconnect(),
               a.disconnect(),
               B === this.speech &&
                 (this.active.set(Q, null), w && this.buffers.delete(C));
           });
-        const when = Math.max(D, A.currentTime);
         a.start(when, U);
         if (w) this.spoken.set(a, when);
       }).catch(() => {});

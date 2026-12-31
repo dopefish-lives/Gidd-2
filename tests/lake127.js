@@ -19,6 +19,7 @@ window.lake127 = {
       muted: hA.muted,
       position: meadowBirds.position(hA.context?.currentTime ?? 0),
       active: !!meadowBirds.voice,
+      queued: !!(meadowBirds.note || meadowBirds.calls?.answerSide),
       level: meadowBirds.level,
       mill: millSound.sources.length,
       broadcast: !!k.broadcast,
@@ -111,11 +112,14 @@ window.lake127 = {
       check(end < 19 && start > (clips.at(-1)?.end ?? 0), "Call timing");
       clips.push({ index, start, end, pan, far });
       const stop = ctx.suspend(end + 1 / 60);
-      rendering ??= ctx.startRendering();
+      // Queue each stop while the offline renderer is still suspended.
+      // Otherwise it can finish the whole chorus before the next iteration.
+      if (rendering) await ctx.resume();
+      else rendering = ctx.startRendering();
       await stop;
       sync();
-      await ctx.resume();
     }
+    await ctx.resume();
     const audio = await rendering;
     const energy = (channel, a, b) =>
       audio
@@ -256,15 +260,23 @@ window.lake127 = {
       check(!birds.voice, "Bird in " + flag);
       game[flag] = false;
     }
-    game.scenery.collapse = 372;
+    // Seed 6 opens with a near call and a pending far-bank answer.
+    // Neither survives even the first tick of the permanent collapse.
+    birds.reset();
+    game.scenery.warning = warningLength;
     sync();
     check(
-      Math.abs(birds.level - 0.5) < 1e-6 && !birds.note.far,
-      "Partial lake",
+      birds.voice && !birds.note.far && birds.calls.answerSide && birds.level > 0,
+      "Missing queued reply before collapse",
     );
-    game.scenery.collapse = 606;
-    sync();
-    check(!birds.voice && !birds.note, "Outdoor call at the mill");
+    for (const tick of [1, 372, 606, 720]) {
+      game.scenery.collapse = tick;
+      sync();
+      check(
+        !birds.voice && !birds.note && !birds.calls?.answerSide && birds.level === 0,
+        "Outdoor call at collapse tick " + tick,
+      );
+    }
     game.scenery.collapse = 0;
     sync();
     birds.reset();

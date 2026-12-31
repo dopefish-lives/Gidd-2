@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Stuck on repeat", "group"),
+        z(
+          "Replace this shift under the tree with Finn. Listen for a bird, then walk right to the lift. Watch the sky and count the repeats.",
+          "fine",
+        ),
+        wA(_, "Start by the lift path", () => {
+          EA.close();
+          M(repeatTrialStart());
+        }),
         z("Playtest start · Across the lake", "group"),
         z(
           "Replace this shift on the grassy ledge with Finn. Listen for a bird on the far bank. Walk right to the ladder or continue to the lift.",

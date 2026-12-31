@@ -51,15 +51,23 @@ function landingSlip(ctx, frame, camX, camY, width) {
   box(x + w - 11, y + h - 1, 4, 1, "#cb518e44");
 }
 
+// Sound and picture share the three survey onsets. The little aftershock
+// at 2.45 s is visual only.
+const surveyRepeats = [
+  {at: 0, count: 2},
+  {at: 0.58, count: 3},
+  {at: 1.22, count: 4},
+];
+
 // During the first filing the feed keeps recovering. Save the longest
 // break for the last stutter, when a strip of factory windows cuts through.
 function signalSlip(frame) {
   const { seconds } = frame;
   if (frame.kind === "nia") return { y: 84, height: 8, industry: false };
-  if (seconds < 0.2) return { y: 91, height: 6, industry: false };
-  if (seconds >= 0.58 && seconds < 0.9)
+  if (seconds >= surveyRepeats[0].at && seconds < 0.2) return { y: 91, height: 6, industry: false };
+  if (seconds >= surveyRepeats[1].at && seconds < 0.9)
     return { y: 68, height: 11, industry: true };
-  if (seconds >= 1.22 && seconds < 1.8)
+  if (seconds >= surveyRepeats[2].at && seconds < 1.8)
     return { y: 116, height: 20, industry: true };
   if (seconds >= 2.45 && seconds < 2.8)
     return { y: 93, height: 4, industry: false };

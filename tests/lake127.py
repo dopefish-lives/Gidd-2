@@ -43,11 +43,11 @@ with sync_playwright() as pw:
     old = page.evaluate("lake127.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"mill", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-lake');
+        localStorage.removeItem('gidd-2/restored/connected-45-repeat');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("lake"))
+    before, migrated = json.loads(old), json.loads(read("repeat"))
     for field in ("groveSeed", "scenery", "network", "ground", "collected", "credits", "beds", "x", "y"):
         assert migrated[field] == before[field], field
     assert state()["x"] == 249.5 and state()["shift"] == before["groveSeed"]
@@ -112,15 +112,15 @@ with sync_playwright() as pw:
     assert not filed["collapse"] and not filed["mill"], filed
     advance(5500)
     failing = state()
-    assert 138 < failing["collapse"] < 606 and failing["active"], failing
-    assert 0 < failing["level"] < meadow["level"], failing
+    assert 138 < failing["collapse"] < 606, failing
+    assert not failing["active"] and not failing["queued"] and failing["level"] == 0, failing
     page.evaluate("lake127.ready()")
     advance(3750)
     final = state()
     assert final["collapse"] == 720 and final["broadcast"] and final["mill"] == 2, final
-    assert not final["active"] and not final["level"] and final["music"] == 0, final
+    assert not final["active"] and not final["queued"] and final["level"] == 0, final
+    assert final["music"] == 0, final
     assert read("mill") == old
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Depth, surface return, both filings, the mill, and lake practice export passed")
+    print("Depth, surface return, both filings, the mill, and lake practice start passed")

@@ -31,14 +31,19 @@ const bg = ma((E) => {
 const score = new DescentScore();
 function pM() {
   const E = !EA.open && !nE.open && !sV.open && !document.hidden;
-  const enabled = !zA && !hA.muted && !document.hidden && !k.crash;
+  const audible = !zA && !hA.muted && !document.hidden;
+  const enabled = audible && !k.crash;
   const speaking =
     cV.volume > 0 &&
     (!!cV.active?.source || FE.speaking(hA.context?.currentTime));
   score.sync(hA.context, k, enabled, speaking);
   relayBird.sync(hA.context, k, enabled, speaking);
   millSound.sync(hA.context, k, enabled, speaking);
-  meadowBirds.sync(hA.context, k, enabled, speaking);
+  // Bo's landing can break the feed before the score or meadow starts.
+  if (audible && hA.context && ((k.crash && !k.inOrbit) || k.beaFlight))
+    meadowBirds.warm(hA.context);
+  const stuck = birdRepeat.sync(hA.context, k, audible && E, meadowBirds);
+  meadowBirds.sync(hA.context, k, enabled && !stuck, speaking);
   if (
     (hA.pauseMusic(qi && zA && E, () => xC("beat")),
     zA || !E || hA.muted || !hA.context)
@@ -93,7 +98,8 @@ const xB = f("saga"),
   ashfallKey = previousShiftKey + "-ashfall",
   mothsKey = previousShiftKey + "-moths",
   millKey = previousShiftKey + "-mill",
-  Ei = previousShiftKey + "-lake";
+  lakeKey = previousShiftKey + "-lake",
+  Ei = previousShiftKey + "-repeat";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -102,6 +108,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(lakeKey) ??
     localStorage.getItem(millKey) ??
     localStorage.getItem(mothsKey) ??
     localStorage.getItem(ashfallKey) ??
@@ -1213,6 +1220,7 @@ function oi(E) {
   relayBird.reset();
   millSound.reset();
   meadowBirds.reset();
+  birdRepeat.reset();
   FE.stop(),
     VE?.finish(),
     (VE = void 0),
