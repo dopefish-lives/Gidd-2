@@ -100,7 +100,7 @@ class MillSound {
     }
     // The machinery is still working behind the restored projection.
     const level = Math.min(1, (9 - depth) / 7) *
-      (speaking || game.threat ? 0.25 : 1) * (lakeOnAir(game) ? 0.2 : 1);
+      (speaking || game.threat ? 0.25 : 1) * (sceneryOnAir(game) ? 0.2 : 1);
     if (level !== this.level) {
       this.bus.gain.setTargetAtTime(
         level,

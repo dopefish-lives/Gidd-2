@@ -1,31 +1,3 @@
-const broadcastNames = [
-  "Sundvik",
-  "Berghem",
-  "Haga",
-  "Svanholm",
-  "Tjärnö",
-  "Solbacka",
-  "Ängsby",
-  "Ljusdal",
-  "Västervik",
-  "Bruket",
-  "Granlid",
-  "Norrhamn",
-  "Mellanland",
-  "Österdal",
-  "Kallvik",
-  "Myrheden",
-  "Lövsta",
-  "Åsby",
-  "Skogås",
-  "Sandudden",
-  "Nyhamn",
-  "Fårö",
-  "Kopparvik",
-  "Tallnäs",
-  "Söderled",
-];
-
 // A strip of lined paper taped to the maintenance docket. Keep the ink
 // independent of installed fonts, with a text equivalent for screen readers.
 function relayNote() {
@@ -71,6 +43,23 @@ function receiverKey(channel) {
   return ctx.canvas;
 }
 
+// The wall plays one stock recording. The output monitor shows the signal
+// being sent to the valley, even when the operator is underground.
+function showTransmission(canvas, channel) {
+  const ctx = canvas.getContext("2d");
+  const { width, height } = canvas;
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, width, height);
+  if (!channel) drawMill(ctx, 342, 22, width, 0, true);
+  else if (channel === 13) mG(ctx, 0, 22, width, 0);
+  else {
+    ctx.translate(-334, 0);
+    drawDestination(ctx, channel, AA.lift.x - 242, 22, 334 + width, 0, true);
+  }
+  ctx.restore();
+}
+
 function showReceiver(game, panel, changed) {
   const remote = !atReceiver(game);
   const number = (i) => String(i + 1).padStart(2, "0");
@@ -79,10 +68,10 @@ function showReceiver(game, panel, changed) {
   wall.className = "relayBank";
   wall.setAttribute("role", "list");
   wall.setAttribute("aria-label", "Transmission monitors");
+  const buttons = [];
   for (const [i, name] of broadcastNames.entries()) {
     const unit = document.createElement("div");
     unit.setAttribute("role", "listitem");
-    if (i === 12) unit.className = "relayFailed";
     const screen = document.createElement("canvas");
     screen.width = 64;
     screen.height = 32;
@@ -92,18 +81,29 @@ function showReceiver(game, panel, changed) {
     const label = document.createElement("span");
     label.append(id, name);
     unit.append(screen, label);
+    const select = wA(unit, "", () => tune(i + 1));
+    if (i === 12) select.className = "relaySelect";
+    select.dataset.channel = i + 1;
+    select.setAttribute("aria-label", "Tune to " + number(i) + " · " + name);
+    buttons.push(select);
     wall.append(unit);
   }
   const local = wall.children[12];
-  const select = wA(local, "", () => tune(13));
-  select.className = "relaySelect";
-  select.setAttribute("aria-label", "Tune to 13 · Mellanland");
+  wall.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -5, ArrowDown: 5 }[event.key];
+    if (!Number.isInteger(step)) return;
+    event.preventDefault();
+    const next = (buttons.indexOf(event.target) + step + buttons.length) % buttons.length;
+    buttons[next].focus();
+    tune(next + 1);
+  };
 
   const docket = document.createElement("div");
   docket.className = "relayDocket";
   docket.innerHTML = `<div class="relayFault" role="status"></div>
-    <h3>Line 13</h3>
-    <strong>MELLANLAND</strong>
+    <div class="relayName" aria-live="polite"><h3></h3><strong></strong></div>
+    <canvas class="relayPreview" width="384" height="160"></canvas>
     <div class="relayReport"><span>Picture</span><b></b>
     <span>Desk loop</span><b>${game.broadcast.scrapped ? "OFFLINE" : "00:10 ↻"}</b></div>
     <div class="relayTuner" role="group" aria-label="Valley feed"></div>
@@ -124,16 +124,29 @@ function showReceiver(game, panel, changed) {
   }
 
   function refresh() {
-    const live = lakeOnAir(game);
-    local.className = live ? "relayLive" : "relayFailed";
+    const live = sceneryOnAir(game);
+    const channel = game.broadcast.channel;
+    const index = (channel || 13) - 1;
+    for (const [i, button] of buttons.entries()) {
+      button.tabIndex = i === index ? 0 : -1;
+      button.setAttribute("aria-pressed", String(channel === i + 1));
+      button.parentElement.classList.toggle("relayLive", channel === i + 1);
+    }
+    local.classList.toggle("relayFailed", !live);
     local.querySelector("canvas").setAttribute("aria-label", live ? "Lake feed" : "Signal failed");
-    for (const key of [select, lake]) key.setAttribute("aria-pressed", String(live));
+    lake.setAttribute("aria-pressed", String(lakeOnAir(game)));
     mill.setAttribute("aria-pressed", String(!live));
     docket.classList.toggle("online", live);
+    docket.querySelector("h3").textContent = "Line " + number(index);
+    docket.querySelector("strong").textContent = broadcastNames[index].toUpperCase();
+    const preview = docket.querySelector(".relayPreview");
+    preview.setAttribute("aria-label", live ? broadcastNames[index] : "Mill");
+    showTransmission(preview, channel);
     docket.querySelector(".relayFault").textContent = live
       ? "On air"
-      : game.broadcast.channel === 0 ? "Feed cut" : "Signal failed";
-    docket.querySelector(".relayReport b").textContent = live ? "LAKE_01.VID" : "OFFLINE";
+      : channel === 0 ? "Feed cut" : "Signal failed";
+    docket.querySelector(".relayReport b").textContent = !live
+      ? "OFFLINE" : channel === 13 ? "LAKE_01.VID" : "RELAY_" + number(index) + ".VID";
     docket.querySelector(".machineText").innerHTML = live
       ? "25 of 25 skies delivered.<br>Surplus sky logged."
       : "24 of 25 skies delivered.<br>Service target met.";
@@ -143,8 +156,8 @@ function showReceiver(game, panel, changed) {
   }
   refresh();
   wq.textContent = remote
-    ? "Receiver copy · Stored at town lift"
-    : "Line 13 copied to town lift · Hold on monitors for 10 scrap";
+    ? "Select a screen or use the arrow keys · Lift copy"
+    : "Select a screen · Copied to lift · Hold on monitors for 10 scrap";
 }
 
 // Copy one frame to all working sets. Even their birds must match.

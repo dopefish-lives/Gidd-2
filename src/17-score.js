@@ -26,7 +26,7 @@ const scoreRotations = {
 const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
 
 function descentRegion(game, current) {
-  const surface = game.scenery?.collapse && !lakeOnAir(game) ? "worksite" : "meadow";
+  const surface = game.scenery?.collapse && !sceneryOnAir(game) ? "worksite" : "meadow";
   if (game.depth <= 5) return surface;
   if (game.depth >= 9) return layerThemes[game.layer];
   // Only surface and Topsoil share the 6–8 m transition band. A checkpoint

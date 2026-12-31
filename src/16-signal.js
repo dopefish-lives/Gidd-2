@@ -10,13 +10,16 @@ function worksiteRevealed(game) {
 }
 
 function worksiteVisible(game) {
-  return !game.inMine && worksiteRevealed(game) && !lakeOnAir(game);
+  return !game.inMine && worksiteRevealed(game) && !sceneryOnAir(game);
 }
 
 function signalFrame(game, reduced = signalMotion.matches) {
   const { warning, collapse } = game.scenery;
-  if (collapse === collapseLength)
-    return { kind: lakeOnAir(game) ? "lake" : "mill", reduced };
+  if (collapse === collapseLength) {
+    if (!sceneryOnAir(game)) return { kind: "mill", reduced };
+    if (lakeOnAir(game)) return { kind: "lake", reduced };
+    return { kind: "remote", channel: game.broadcast.channel, reduced };
+  }
   if (collapse)
     return { kind: "collapse", reduced, seconds: collapse / signalRate };
   if (warning && warning < warningLength)
@@ -88,6 +91,10 @@ function drawSurfaceSignal(
 ) {
   if (camY > 240) return;
   const frame = signalFrame(game, reduced);
+  if (frame.kind === "remote") {
+    drawDestination(ctx, frame.channel, camX, camY, width, time, reduced);
+    return;
+  }
   if (frame.kind === "mill") {
     drawMill(ctx, camX, camY, width, time, reduced);
     return;

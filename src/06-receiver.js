@@ -29,11 +29,15 @@ function atReceiver(game) {
 // The lift owns the copy even after the physical bank has been recycled.
 // The collapse clock is story history. Tuning never rewinds it.
 function lakeOnAir(game) {
-  return game.broadcast?.channel === 13 && game.scenery?.collapse === collapseLength;
+  return game.broadcast?.channel === 13 && sceneryOnAir(game);
+}
+
+function sceneryOnAir(game) {
+  return game.broadcast?.channel > 0 && game.scenery?.collapse === collapseLength;
 }
 
 function receiverChannel(channel) {
-  return channel === 13 || channel === 0;
+  return Number.isInteger(channel) && channel >= 0 && channel <= broadcastNames.length;
 }
 
 function tuneReceiver(game, channel) {

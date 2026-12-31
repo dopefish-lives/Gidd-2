@@ -351,7 +351,7 @@ function drawReceiverRoom(ctx, game, room, time) {
       lost: oq(28, 13),
     };
   const { back, lake, lost } = relayWall;
-  const online = lakeOnAir(game);
+  const online = sceneryOnAir(game);
   if (online) relayWall.live ??= paintRelayCabinet(true);
   const { box, glow } = X(ctx);
   ctx.save();
@@ -387,6 +387,12 @@ function drawReceiverRoom(ctx, game, room, time) {
     const x = 52 + (j % 5) * 41,
       y = 18 + Math.floor(j / 5) * 19;
     ctx.drawImage((j === 12 && !online ? lost : lake).canvas, x, y);
+    if (online && game.broadcast.channel === j + 1) {
+      // Mark the routed line on the bezel. The tape itself stays identical.
+      box(x, y + 13, 28, 1, "#7effc6");
+      box(x + 30, y + 11, 6, 2, "#7effc6");
+      glow(x + 33, y + 12, 6, "#7effc67a");
+    }
   }
   for (const x of [17, 32]) {
     XE(ctx, x, 47, 7, 7, "#322836");

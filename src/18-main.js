@@ -104,7 +104,8 @@ const xB = f("saga"),
   boatKey = previousShiftKey + "-boat",
   channelKey = previousShiftKey + "-channel13",
   systemKey = previousShiftKey + "-system",
-  Ei = previousShiftKey + "-air";
+  airKey = previousShiftKey + "-air",
+  Ei = previousShiftKey + "-surf";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -113,6 +114,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(airKey) ??
     localStorage.getItem(systemKey) ??
     localStorage.getItem(channelKey) ??
     localStorage.getItem(boatKey) ??

@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Channel surfing", "group"),
+        z(
+          "Replace this shift at the lift with the lake on air. Press E, open the broadcast receiver, and pick a destination.",
+          "fine",
+        ),
+        wA(_, "Start channel surfing", () => {
+          EA.close();
+          M(surfTrialStart());
+        }),
         z("Playtest start · Back on the air", "group"),
         z(
           "Replace this shift at the lift after inspecting Line 13. Press E, open the broadcast receiver, and select 13 to bring the lake back.",
@@ -1485,7 +1494,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
   P();
   EA.showModal();
   EA.querySelector(
-    '#rideHome, #copyPlan, .planGrid [aria-pressed="true"]',
+    '#rideHome, #copyPlan, .planGrid [aria-pressed="true"], .relayBank [tabindex="0"]',
   )?.focus({ preventScroll: true });
   _.scrollTop = 0;
 }
