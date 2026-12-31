@@ -83,6 +83,13 @@ window.ashfall124 = {
         wood.solid > 1000 && (dry ? !wood.green : wood.green > 2000),
         "tree palette",
       );
+      if (dry) {
+        const base = (sprite) => colors(sprite, 52, 164, 90, 25).solid;
+        check(
+          base(IM.get(tree.id)) > base(RG(tree.id, true)) + 100,
+          "standing tree lost its root fan",
+        );
+      }
       const hit = (dx, dy) => JG(shift, { x: x + dx, y: y - dy }, 0) === tree;
       check(hit(0, 24), "missing trunk hit");
       let crown = 0;
@@ -119,18 +126,38 @@ window.ashfall124 = {
     check(worksiteVisible(game) && !game.broadcast, "worksite at 5.05 s");
     grove(game, true);
     grove(deadwoodTrialStart(), false);
+    const tree = game.nearbyTree;
     tick(114);
     check(game.broadcast && game.startChop(), "station or axe missing");
     tick(209);
     check(!game.amount(RA) && !game.lifetime.trees, "early wood");
     tick(1);
     check(game.amount(RA) === 5 && game.lifetime.trees === 1, "impact");
-    game.advanceField(180);
+    game.advanceField(90);
+    const x = (tree.column + 0.5) * Y;
+    const ground = tree.row * Y;
+    const shoot = oq(13, 12);
+    shoot.translate(-x, 30 - ground);
+    tG(shoot, game, x, x + 13, 0);
+    const stem = colors(shoot.canvas);
+    check(
+      stem.solid > 10 &&
+        !stem.green &&
+        JG(game, { x: x + 6, y: ground - 22 }, 0) === "Sapling",
+      "bare sapling",
+    );
+    game.advanceField(90);
     grove(game, true);
 
     function ash(seconds, reduced, camY = -110) {
       const ctx = oq(640, 360);
       drawAsh(ctx, game.x - 320, camY, 640, seconds, reduced);
+      const floor = Math.max(0, t * Y - camY);
+      if (floor < ctx.canvas.height)
+        check(
+          !colors(ctx.canvas, 0, floor, 640, 360 - floor).solid,
+          "ash below grade",
+        );
       return colors(ctx.canvas).solid ? ctx.canvas.toDataURL() : "";
     }
     const moving = ash(1, false),
@@ -141,5 +168,9 @@ window.ashfall124 = {
     );
     check(still && still === ash(2, true), "reduced motion");
     check(!ash(1, false, 500), "underground ash");
+    check(
+      !worksiteVisible({ scenery: game.scenery, inMine: true }),
+      "ash in a temporary mine",
+    );
   },
 };

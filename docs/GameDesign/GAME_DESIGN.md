@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.124 · Ashfall
+
+**The same clearing** · [Watch the lake fail](captures-124/Ashfall.mp4) in a silent clip from the standalone game. In .123, one crown gives the trick away when the axe hits. This time Bosse can stand still. [The trees stay green](captures-124/Grove.png) as the first strips of sky tear. [Factory windows show through](captures-124/Failure.png). When the last piece of lake goes, [every tree is bare](captures-124/Ashfall.png). Grey and brown grass traces the edge of the soil. Pieces of ash catch the light as they drift across the works.
+
+**Timing** · The first survey warning can show the mill briefly without changing the plants. After both filings, the permanent picture loss runs from 1.15 to 5.05 seconds. At tick 606 of the six-second failure the trees and grass switch together and ash replaces the bright surface motes. The broadcast station still arrives on tick 720. The saved collapse clock controls the change, including after a pause or reload. Build 45 needs no new field. An empty `-ashfall` slot reads `-deadwood` first and leaves the old shift intact.
+
+**What still works** · Keep each tree’s position, roots, bark, branch pattern and yield. The hover label follows the exposed branches and trunk. Gaps where the crown used to be are clear. The axe keeps its original reach. A cut still takes three swings, then a 0.75-second fall. The stump grows a forked shoot and the tree comes back bare after 180 seconds. Wild ground cover changes colour down the cliff edges. At [the town lift](captures-124/Town.png), the ladder, people and buildings stand out against the works. Crops in the greenhouse keep their own growth stages. Flowers and butterflies survive this release. Their replacements belong to .125.
+
+**Practice** · Export first. R → **Start at ashfall** or import the .124 practice save. The two records are filed, Finn is home and Bosse has 45 ¤. The warning has just ended. Watch for six seconds in the same seed 31 clearing as Deadwood. Hold left click on the lower trunk just to the right of Bosse. He receives [five wood](captures-124/Timber.png) when the tree lands.
+
+**Evidence and choices** · The release record and section 08B specify the bare trees, dead grass and drifting ash. We tied the change to the last strip of lake. The precise timing, dry colours, bare shoots, ash movement and practice setup are reconstructions. The ash uses two distances behind people and buildings. Its position follows the saved play clock. Reduced motion holds the flakes still, including in the [narrow phone layout](captures-124/Mobile.png). The later errors and tearing foliage belong to .131.
+
+**Checks** · A separate pixel comparison against the recovered .92 renderer matched all 48 sampled healthy trees and both layers of grass across seeds 6, 31 and 840. The dry pass preserved the wildflower pixels and ground cover outlines. Compare ticks 605 and 606, then load a healthy shift with the same seed. Check the tree outlines under the pointer, both grass layers, regrowth, surviving blooms and butterflies. Compare moving and reduced-motion ash and check below ground. Resume an old cut halfway through its fall. Pause the practice shift, reload after the last strip disappears and confirm the station and wood each arrive once.
+
 ## Restored v0.0.123 · Deadwood
 
 **The first clue** · [Watch the three swings](captures-123/Deadwood.mp4) in a silent clip from the practice save. The lake looks fine. On the first two swings the tree shudders, chips fly and the crown stays green. On the third swing [the leaves disappear in one frame](captures-123/Cut.png). The same trunk and bare branches [topple away from Bosse](captures-123/Topple.png). The tree beside it still has all its leaves. There is no announcement or change of scenery. A player can see this before building the cabin.
@@ -1162,6 +1176,9 @@ The collapse advances during active surface play down to 1 m. Suspend it undergr
 Permanent loss advances from 1.15 to 5.05 s. The retro error windows read `LIVE-D SCENERY.EXE` and `CH 13`. The backup error names `LAKE_01.VID`. The last window reads `FATAL ERROR` and `WORKSITE VISIBLE`. Keep green crowns in front of the windows. Break up the leaves and every other patch of replaced foliage with the failing signal. Use original short error sounds at 0.25, 2.05, and 3.50 s. Progress from a bright warning through a lower double strike to a weighty error with a repeating 60 ms fragment.
 
 Standing trees remain bare in the worksite. Grass goes grey and brown. Replace butterflies with grimy moths and the bright flowers with wilted, strange survivors. Ash drifts. Keep the player, town, and interactable silhouettes readable against the factories.
+
+- [x] Watch the final strip disappear. Check standing trees, grey-brown turf and drifting ash, then reload, chop and regrow a tree in the [Ashfall restoration](#restored-v00124--ashfall).
+- [ ] Check the moths and wilted flowers in .125 and the failing foliage in .131.
 
 #### The little boat · .129
 
