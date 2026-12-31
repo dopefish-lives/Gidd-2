@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.121 · Piece Rate
+
+**Watch the clouds** · [Bo’s crash](captures-121/Bo.png) shifts a sliver of cloud above the pit. [Bea’s landing](captures-121/Bea.png) tears a different cloud just left of the treetop. Both slips last 0.18 seconds. The captures show the game scene without the HUD. The landing countdowns drive the picture, so a skip bypasses the glitch and a save during the impact preserves its timing. Reduced motion dims the same patch. Nia still gets the stronger defect and a brief music dip.
+
+**Listen at the lift** · The first filing disturbs the picture while the lake music plays on. When the six-second failure begins, the first strike of *Piece Rate* starts a new phrase. The stamp press, electric bass, worn piano and struck steel belong to the score. Lowering Music to zero silences all four. The next worksite arrangement is *The Settling Pond*. Its piano leaves space for a low woodwind. These two recordings bring the score to thirteen.
+
+**Timing** · Prepare *Piece Rate* when Bosse reaches the surface with the last survey. Wait for the collapse itself before playing it. The first worksite entry skips the usual residence delay, plays from bar one and sets the clock for subsequent tracks. Two minutes of audible playback in the valley or a return from another region changes the arrangement. Ordinary changes keep the phrase, 1.25-second wait and 0.78-second exponential crossfade. Descend to 9 m to leave the surface score and return to 5 m to hear it again. Preparing a recording or turning back early consumes no play.
+
+**Continuity** · Mute, pause, hidden tabs and zero music volume hold the playback clock. A failure during silence leaves bar one for the first audible worksite visit. The player remembers the rotation for this shift in this session. A full reload or import opens a revealed valley with *Piece Rate* again. Build 45 retains the .120 save format. The new `-piece` slot reads `-surface` first when empty and leaves it untouched.
+
+**Practice** · Export first. R → **Start at the signal fault** or import the .121 practice JSON. Let the lake theme settle, then walk right to the lift with Finn. Walk left to the ladder, descend to 14 m and listen for Topsoil. Climb back to hear *The Settling Pond*. R → **Start at both surveys** includes the three-second warning.
+
+**Evidence and choices** · Sections 08A and 08D specify the landing durations, different placements, track titles, press arrangement, first bar and alternation. Neither industrial recording survives. The [new music and press sample](../../music/README.md) were generated with Sound for this restoration. The cloud positions, exact arrangements and choice to cue the press at the start of collapse are reconstructed. A short 0.04-second crossfade time constant lets that first strike through. The .120 tag preserves the earlier reveal. The station, industrial ambience and altered birds belong to later builds.
+
+**Checks** · Compare landing frames at three aspect ratios, including reduced motion. Check the actual Web Audio starts on the lift and ladder route, the two-minute rotations, pause and mute, late decoding and both stereo loop joins at 44.1 and 48 kHz. Migrate a .120 shift partway through the failure without duplicating a filing.
+
 ## Restored v0.0.120 · Surface Signal
 
 **The lake follows the story** · The shift clock can pass 30 or 50 minutes without disturbing the view. Watch the sky when Nia lands and when Bosse files surveys at the town lift.
@@ -1096,6 +1112,7 @@ Either filing order works. Either outcome for Finn counts. If both are filed tog
 
 The collapse advances during active surface play down to 1 m. Suspend it underground, while paused, in the backpack, or while away. Save a partial transition. Keep movement available. Reduced motion substitutes a dim band and dissolve for tearing. Afterward, the failure remains part of the story even if the player tunes a working feed.
 
+- [x] Check both 0.18-second landing slips in .121. Compare their positions, skip the impacts and reload during each effect.
 - [x] File each survey first, file both together, and test both Finn outcomes. Confirm exactly one warning and one final failure.
 - [x] Walk below 1 m during the collapse, reload mid-transition, and compare paused, muted, and reduced-motion play. Verified in .120.
 - [ ] After the broadcast station is restored, verify that returning to a scenic channel preserves story credit.
@@ -1168,6 +1185,7 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 - [x] In restored .112, cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind. Repeat for new regions as they are restored.
 - [x] In restored .113, follow the local layer across vertical and lateral contacts. Ride to all six underground themes and back, check the loop clock and reload in the Lower Svavel Rift.
 - [x] In restored .114, check all three choices per early region and every non-repeating follow-up. Stay through a complete cycle, cancel a short visit and pause during a rotation countdown.
+- [x] In restored .121, keep the meadow music through the warning. Start *Piece Rate* at bar one on failure. Check both worksite arrangements after a full cycle and on the 14 m ladder route.
 
 ### 08E · Voices, birds, and the people behind them
 

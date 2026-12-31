@@ -40,5 +40,8 @@ test: check
 	python3 tests/remove118.py
 	python3 tests/scenery120.py
 	python3 tests/signal120.py
+	python3 tests/landing121.py
+	python3 tests/piece121.py
+	python3 tests/worksite121.py
 backup: test
 	bash tools/backup.sh

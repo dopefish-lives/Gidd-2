@@ -57,16 +57,16 @@ with sync_playwright() as pw:
     # .114 already saved installed counterweights. Keep the old shift intact.
     page.add_init_script("""{
         const key = "gidd-2/restored/connected-45-";
-        window.oldTown = localStorage.getItem(key + "surface");
+        window.oldTown = localStorage.getItem(key + "piece");
         localStorage.setItem(key + "town", window.oldTown);
-        localStorage.removeItem(key + "surface");
+        localStorage.removeItem(key + "piece");
     }""")
     page.reload()
     page.locator("#hotbar").wait_for()
     assert page.evaluate("""() => {
         const key = "gidd-2/restored/connected-45-";
         return localStorage.getItem(key + "town") === window.oldTown &&
-            JSON.parse(localStorage.getItem(key + "surface")).counterweight;
+            JSON.parse(localStorage.getItem(key + "piece")).counterweight;
     }""")
     assert page.evaluate("fitting115.state()") == [True, 0, 0, False]
     stats(24)

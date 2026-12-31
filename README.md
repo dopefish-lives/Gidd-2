@@ -1,10 +1,10 @@
 # Gidd 2 · Short Rations
 
-Restored v0.0.120 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00120--surface-signal) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
+Restored v0.0.121 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00121--piece-rate) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
 ## Play and edit
 
-Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.120.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.120.html). Rebuild and reload after edits. No dependencies or network needed for the build.
+Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.121.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.121.html). Rebuild and reload after edits. No dependencies or network needed for the build.
 
 E begins and advances. A/D move, S digs or descends a ladder, W climbs and Space jumps. Tab cycles through backpack, field crafting and play after Bea’s lesson. G opens the unlocked map, P the pause menu, C the Codex and M toggles sound. Play through the landing to hear the opening performances. Skip to settlement bypasses the opening.
 
@@ -12,7 +12,17 @@ Once the chart unlocks, use Pause → Map. Escape returns to Pause. Opening the 
 
 After the greenhouse lesson, equip a bucket (default slot 5). Left-click water to scoop, open air to pour or a dry starter bed to water all three. Wait 45 seconds, select Hand with Escape or the hotbar and left-click a ripe bed within five blocks.
 
-**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .120 uses `gidd-2/restored/connected-45-surface`. When empty it reads .119 (`-signal`), then .118 (`-reclaim`), then .117 (`-building`), then .116 (`-freight`), then .115 (`-ladders`), then .114 (`-town`), then .113 (`-biomes`), then .112 (`-descent`), then .111 (`-outcrops`), then .110 (`-kilometre`), then .109 (`-dispatch`), then .108 (`-silver`), then .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Use .120 exports in .120 or later. Achievements and audio preferences are shared between shifts on the same origin. Neither backup format captures browser storage.
+**Keep personal saves separate.** Use a fresh browser profile or unused local origin. Tab → Export save downloads JSON. Import a copy through Import save and confirm Load this shift. Within the pack, R rotates a hovered or held stack. Outside the pack, R offers destructive playtest starts. Export first. Version .121 uses `gidd-2/restored/connected-45-piece`. When empty it reads .120 (`-surface`), then .119 (`-signal`), then .118 (`-reclaim`), then .117 (`-building`), then .116 (`-freight`), then .115 (`-ladders`), then .114 (`-town`), then .113 (`-biomes`), then .112 (`-descent`), then .111 (`-outcrops`), then .110 (`-kilometre`), then .109 (`-dispatch`), then .108 (`-silver`), then .107 (`-drowned`), then .106 (`-rations`), then .105 (`-bellstone`), then .104 (`-roof`), then .103 (`-gallery`), then the .101/.102 slot ending in `-supplies`, then .99/.100 (`-iron`), .97/.98 (`-coal`) and the earlier restored slot without a suffix. Earlier saves stay intact. Build 45 exports from .120 and .121 share the same shift format. Achievements and audio preferences are shared between shifts on the same origin. Neither backup format captures browser storage.
+
+## Try Piece Rate
+
+Watch the clouds when [Bo crashes](docs/GameDesign/captures-121/Bo.png) and when [Bea lands](docs/GameDesign/captures-121/Bea.png). Each impact briefly displaces a different patch of sky. Skipping the scene skips the glitch.
+
+To hear the industrial score, export your shift first. Press R outside the backpack and choose **Start at the signal fault**. This replaces your shift.
+
+1. Let the lake music play for a few bars. Hold D until Finn reaches the town lift. Listen for the stamp press on the first beat of *Piece Rate* as the picture breaks up.
+2. Walk left to the ladder. Hold S down to 14 m and wait for Topsoil. Climb back with W to hear *The Settling Pond*. The two worksite tracks also alternate every two minutes if you stay up top.
+3. For the warning and collapse together, try **Start at both surveys**. The meadow score continues through the warning.
 
 ## Try Surface Signal
 
@@ -21,7 +31,7 @@ Press E, skip to settlement and export your shift. Press R outside the backpack.
 - **Start at the signal fault** puts Bosse and Finn [just left of the town lift](docs/GameDesign/captures-120/Finn.png). Rootwild is already filed. Hold D until you reach the lift to turn in Glass Hollow. Bringing Finn home waives the 95 ¤ recorder payment. Watch the [lake give way](docs/GameDesign/captures-120/Breaking.png).
 - **Start at both surveys** carries both records. Walk right to the lift and stop. Watch the [three-second warning](docs/GameDesign/captures-120/Warning.png) play before the six-second failure. Walk left to the ladder and hold S to go below 1 m. Hold W to return. The picture picks up where you left it.
 
-You can also use Tab → Import save → `Gidd-2-0.0.120-practice.json` → Load this shift for the first start. Run `make test` to regenerate the file.
+You can also use Tab → Import save → `Gidd-2-0.0.121-practice.json` → Load this shift for the first start. Run `make test` to regenerate the file.
 
 In normal play, listen as Nia touches down. The first survey filed at the town lift causes the warning, and the second reveals the working valley. Either order and either choice about Finn work. The .119 timer has retired. Its original practice starts remain available in the [tagged .119 build](https://github.com/dopefish-lives/Gidd-2/tree/restored-0.0.119).
 
@@ -164,14 +174,14 @@ Equip a seismic charge in the pack and left-click underground to scan 12 m. A re
 
 ## Verify
 
-`make check` builds and verifies the handoff, hashes, lossless raw extraction and ledger coverage. For `make test`, install Python Playwright with `python3 -m pip install -r requirements-test.txt` in a virtual environment and use system Chromium on PATH or `python3 -m playwright install chromium`. Tests use isolated profiles. Navigation allows 30 seconds for Playwright to transfer the standalone HTML with its embedded score. Gameplay assertions keep their own time limits. Run without Python optimization.
+`make check` builds and verifies the handoff, hashes, lossless raw extraction and ledger coverage. For `make test`, install Python Playwright with `python3 -m pip install -r requirements-test.txt` in a virtual environment and use system Chromium on PATH or `python3 -m playwright install chromium`. Tests use isolated profiles. Allow time for Playwright to transfer the standalone HTML with its embedded score on each navigation. Gameplay assertions keep their own time limits. Run without Python optimization.
 
 `tests/browser.py` drives the unmodified pages. `tests/catalog.py` injects probe.js only into in-memory test responses. Its committed reference comes from the original. Preserve this checkpoint and branch future expected changes explicitly when mechanics diverge.
 
 ## Recover independently
 
 1. Download the source ZIP, Git bundle, HTML, practice JSON, soundtrack ZIP and checksums from backups. Keep another copy off this computer. Verify with `sha256sum -c SHA256SUMS.txt` in their directory.
-2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.120-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
+2. Unzip the source and enter gidd, or run `git clone Gidd-2-0.0.121-COMMIT.bundle gidd` for full history, substituting the actual commit ID. Run `make check` there and compare the built file with the downloaded HTML. The ZIP is a snapshot without .git.
 3. For each new milestone, commit and tag tested changes. Run `make backup` from the clean repository. It creates backups under the commit ID, verifies the bundle, restores both archives in temporary directories, rebuilds and compares bytes. Existing directories are protected. Move each set off the workspace. Push commits and tags to origin after testing. No automatic external replication is configured.
 
-The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107`, `restored-0.0.108`, `restored-0.0.109`, `restored-0.0.110`, `restored-0.0.111`, `restored-0.0.112`, `restored-0.0.113`, `restored-0.0.114`, `restored-0.0.115`, `restored-0.0.116`, `restored-0.0.117`, `restored-0.0.118`, `restored-0.0.119` and `restored-0.0.120`. The historical .140 target is still outstanding.
+The initial evidence tag is `evidence-0.0.92`. The development baseline tag is `recovered-0.0.92`. The restoration tags are `restored-0.0.93`, `restored-0.0.94`, `restored-0.0.95`, `restored-0.0.96`, `restored-0.0.97`, `restored-0.0.98`, `restored-0.0.99`, `restored-0.0.100`, `restored-0.0.101`, `restored-0.0.102`, `restored-0.0.103`, `restored-0.0.104`, `restored-0.0.105`, `restored-0.0.106`, `restored-0.0.107`, `restored-0.0.108`, `restored-0.0.109`, `restored-0.0.110`, `restored-0.0.111`, `restored-0.0.112`, `restored-0.0.113`, `restored-0.0.114`, `restored-0.0.115`, `restored-0.0.116`, `restored-0.0.117`, `restored-0.0.118`, `restored-0.0.119`, `restored-0.0.120` and `restored-0.0.121`. The historical .140 target is still outstanding.

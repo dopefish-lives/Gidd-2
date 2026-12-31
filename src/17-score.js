@@ -10,24 +10,30 @@ const descentMusic = {
   aurora: "{{asset:score/aurora.mp3}}",
   fault: "{{asset:score/fault.mp3}}",
   core: "{{asset:score/core.mp3}}",
+  piece: "{{asset:score/piece.mp3}}",
+  pond: "{{asset:score/pond.mp3}}",
 };
 const scoreSeconds = 40 * 4 * (60 / 80);
 // The .112 names still identify regions. Only the player and decoder need
 // to distinguish the individual recordings within them.
-const earlyThemes = {
+const scoreRotations = {
   meadow: ["meadow", "orchard", "jetty"],
   shale: ["shale", "shale2", "shale3"],
+  worksite: ["piece", "pond"],
 };
 // Indexed by the same layer number as the HUD. This follows the rolling
 // contacts at the player's column, including the shallower legacy dives.
 const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
 
 function descentRegion(game, current) {
-  if (game.depth <= 5) return "meadow";
+  const surface = game.scenery?.collapse ? "worksite" : "meadow";
+  if (game.depth <= 5) return surface;
   if (game.depth >= 9) return layerThemes[game.layer];
   // Only surface and Topsoil share the 6–8 m transition band. A checkpoint
   // can jump directly here from a deeper layer without crossing Topsoil.
-  return !current || current === "meadow" ? "meadow" : "shale";
+  return !current || current === "meadow" || current === "worksite"
+    ? surface
+    : "shale";
 }
 
 class DescentScore {
@@ -50,10 +56,16 @@ class DescentScore {
     this.random = random;
   }
 
+  opensWorksite(region) {
+    return region === "worksite" && !this.lastPlayed.has(region);
+  }
+
   choose(region) {
-    const themes = earlyThemes[region];
+    const themes = scoreRotations[region];
     if (!themes) return region;
     const last = this.lastPlayed.get(region);
+    if (region === "worksite")
+      return last === themes[0] ? themes[1] : themes[0];
     const choices = themes.filter((key) => key !== last);
     return choices[Math.floor(this.random() * choices.length)];
   }
@@ -125,6 +137,7 @@ class DescentScore {
   reset() {
     this.stop();
     this.region = this.track = undefined;
+    this.lastPlayed.delete("worksite");
     this.rotateAt = Infinity;
     this.offset = 0;
   }
@@ -137,11 +150,14 @@ class DescentScore {
     source.loopEnd = scoreSeconds;
     source.connect(gain);
     gain.connect(this.bus);
+    const opening = this.opensWorksite(region);
     if (this.active) {
-      this.active.gain.gain.setTargetAtTime(0, now, 0.78);
+      // Let the first press strike through the break in the picture.
+      const fade = opening ? 0.04 : 0.78;
+      this.active.gain.gain.setTargetAtTime(0, now, fade);
       this.active.source.stop(now + 5);
       gain.gain.setValueAtTime(0, now);
-      gain.gain.setTargetAtTime(1, now, 0.78);
+      gain.gain.setTargetAtTime(1, now, fade);
     }
     const voice = { source, gain };
     this.sources.add(voice);
@@ -150,15 +166,18 @@ class DescentScore {
       gain.disconnect();
       this.sources.delete(voice);
     };
+    // The collapse starts a new phrase. Anchor it to the actual start,
+    // even if the failure happened while muted or waiting for the decoder.
+    if (opening) this.origin = now;
     this.origin ??= now - this.offset;
     source.start(now, this.position(now));
     if (track !== this.track) {
       // Only a recording that actually started counts as a play. A canceled
       // crossing, a late decode or resuming after pause changes no history.
-      this.rotateAt = earlyThemes[region]
+      this.rotateAt = scoreRotations[region]
         ? this.elapsed(now) + scoreSeconds
         : Infinity;
-      if (earlyThemes[region]) this.lastPlayed.set(region, track);
+      if (scoreRotations[region]) this.lastPlayed.set(region, track);
     }
     this.active = voice;
     this.region = region;
@@ -199,6 +218,17 @@ class DescentScore {
     // takes priority, including during this bar.
     if (staying && elapsed < this.rotateAt - 3) {
       this.candidate = undefined;
+      // Warm the press as the last record approaches the lift. The survey
+      // itself never cues the music. Only a visible collapse does that.
+      const net = game.network;
+      if (
+        next === "meadow" &&
+        net &&
+        net.surveyed.size + net.carried.size === 2 &&
+        !this.buffers.has("piece") &&
+        !this.loading.has("piece")
+      )
+        this.prepare(context, "piece");
       return;
     }
     if (next !== this.candidate?.region) {
@@ -206,7 +236,7 @@ class DescentScore {
       const track = resume ? this.track : this.choose(next);
       const start = staying
         ? this.rotateAt
-        : elapsed + (this.active ? 1.25 : 0);
+        : elapsed + (this.active && !this.opensWorksite(next) ? 1.25 : 0);
       this.candidate = { region: next, track, start };
       this.prepare(context, track);
     }

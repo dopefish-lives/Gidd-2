@@ -9,7 +9,33 @@ function signalFrame(game, reduced = signalMotion.matches) {
     return { kind: "warning", reduced, seconds: (warning - 1) / signalRate };
   if (niaSignal(game))
     return { kind: "nia", reduced, seconds: cE - game.niaFlight };
+  // Match the touchdown cues. Both countdowns are saved, and skipping a
+  // landing takes its clock straight to zero, past the entire slip.
+  if (game.crash <= Eg && game.crash > Eg - 0.18)
+    return { kind: "bo", reduced, seconds: Eg - game.crash };
+  if (game.beaFlight <= rg && game.beaFlight > rg - 0.18)
+    return { kind: "bea", reduced, seconds: rg - game.beaFlight };
   return { kind: "lake", reduced };
+}
+
+// Pick two different cloud edges in the landing cameras. Bea's camera
+// zooms in, so keep the full patch inside the visible source rectangle.
+function landingSlip(ctx, frame, camX, camY, width) {
+  const bo = frame.kind === "bo";
+  const w = Math.min(bo ? 56 : 42, Math.floor(width / 4));
+  const h = bo ? 5 : 4;
+  const x = Gq((iA + (bo ? 9 : 12)) * Y - camX, 8, width - w - 8);
+  const y = (bo ? 101 : 79) - camY;
+  const { box } = X(ctx);
+  if (frame.reduced) {
+    box(x, y, w, h, "#291b4344");
+    return;
+  }
+  const dx = (bo ? -1 : 1) * (frame.seconds < 0.12 ? 6 : 2);
+  ctx.drawImage(ctx.canvas, x + dx, y, w, h, x, y, w, h);
+  box(x + 9, y, w - 10, 1, "#7affef80");
+  box(x, y + h - 1, w - 15, 1, "#cb518e68");
+  box(x + w - 11, y + h - 1, 4, 1, "#cb518e44");
 }
 
 // During the first filing the feed keeps recovering. Save the longest
@@ -49,6 +75,10 @@ function drawSurfaceSignal(
     Za(ctx, camX, camY, width, game.career.link, time);
   const height = Math.min(ctx.canvas.height, t * Y - camY);
   if (frame.kind === "lake" || height <= 0) return;
+  if (frame.kind === "bo" || frame.kind === "bea") {
+    landingSlip(ctx, frame, camX, camY, width);
+    return;
+  }
 
   const { box } = X(ctx);
   const { seconds } = frame;

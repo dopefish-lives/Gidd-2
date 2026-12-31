@@ -58,6 +58,7 @@ assert b"window.build117" not in built and b"window.runs117" not in built
 assert b"window.remove118" not in built and b"window.reclaim118" not in built
 assert b"window.signal119" not in built and b"window.scenery119" not in built
 assert b"window.signal120" not in built and b"window.scenery120" not in built
+assert b"window.landing121" not in built and b"window.worksite121" not in built and b"window.piece121" not in built
 score_files = set()
 for line in Path('music/SHA256SUMS').read_text().splitlines():
     digest,path=line.split()
@@ -67,6 +68,8 @@ for line in Path('music/SHA256SUMS').read_text().splitlines():
         assert built.count(base64.b64encode(Path(path).read_bytes()))==1,path
 masters = set(Path('music/masters').glob('*.flac'))
 loops = set(Path('src/assets/score').glob('*.mp3'))
-assert score_files == masters | loops
+stems = set(Path('music/stems').glob('*.flac'))
+assert stems == {Path('music/stems/stamp.flac')}
+assert score_files == masters | stems | loops
 assert {f.stem for f in masters} == {f.stem for f in loops}
 print('Originals, exact reassembly, assets, ledgers and development build OK')
