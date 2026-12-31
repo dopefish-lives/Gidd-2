@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.127 · Across the Lake
+
+**Listen from the ledge** · [Hear the first 19 seconds in stereo](captures-127/AcrossTheLake.mp3) or [download the WAV](captures-127/AcrossTheLake.wav). A few short notes sound on the left. A softer trill answers from the right. After a stretch of quiet, the next exchange starts on the other side. About 15 seconds in, listen for a familiar double chirp. It’s the same bird Bosse heard when Bea arrived. Follow the violet cable underground, and he’ll hear it again.
+
+**Five calls** · The meadow shuffles five phrases and plays each one before shuffling again. Each bird has a slightly different pitch, volume, and position. Sometimes another bird replies from the opposite bank. The answer is quieter and loses some of its high frequencies across the water. As Bosse moves, a nearby sound shifts more quickly than a distant one. The bird sounds use their own random stream, leaving the world, rewards, and character performances alone.
+
+**Where to listen** · The meadow stays audible with Music at zero. Speech and danger reduce it to a quarter of its usual gain. Pause, mute, and a hidden tab hold the current call or the time still to wait for an answer. On a descent, the birds stay at full level down to 2 m, reach half gain at 5.5 m, and fall silent at 9 m. Coming back into earshot begins a fresh exchange. Bea’s flight keeps its four scripted calls. The [underground station](captures-122/Station.png) keeps its separate ten-second tape.
+
+**Practice** · Export first. R → **Start by the lake** or import the .127 practice save. [Bosse and Finn](captures-127/Ledge.png) have both reports with them. Listen as long as you like. Even on a [narrow screen](captures-127/Small.png), the ladder and lift are in view. Walk right three blocks to the [first ladder](captures-127/Ladder.png), climb down to [14 m](captures-127/Depth.png), and return. Walk farther right to the lift to file both reports. In this release the birds continue through the warning, then fade with the [vanishing lake](captures-127/Reveal.png). When the last strip disappears, the mill has the valley to itself.
+
+**Evidence and choices** · The .127 release entry and sections 08D and 08E specify five varied calls, spatial variation, occasional replies, and the depth range. Only the .92 arrival bird survives. We paired it with [four newly generated phrases](../../sound/lake/README.md). Their sounds, order, timing, mix, and practice location are reconstructions. The gradual fade follows the visible lake in .127. The immediate cutoff at the start of collapse and the 75 ms fault repeats belong to .128. Build 45 adds no save fields. An empty `-lake` slot reads `-mill` first and preserves the .126 shift.
+
+**Checks** · Draw 4,000 calls across 80 seeds. Render the practice exchanges at 44.1 and 48 kHz. Compare both stereo channels, pause mid-call and between birds, and check the depth fade. Follow the ladder route with Music at zero. Check the survey warning, the transition to the mill, and the station after the reveal.
+
 ## Restored v0.0.126 · Mill Noise
 
 **Listen from the lift** · [Hear the mill in stereo](captures-126/MillNoise.mp3) or [download the WAV](captures-126/MillNoise.wav). In the first five seconds, listen for a boot on steel and the rattle of Scrap. The machinery recedes as Bosse descends. A locker slides and catches. The drill bites into soil, taps against copper and breaks through. On the way up the motors come back. This 19-second demonstration stages the sounds in the game’s Web Audio mixer with the music and voices left out.
@@ -1272,6 +1286,8 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 ### 08E · Voices, birds, and the people behind them
 
 **Record · Across the lake and Stuck on repeat.** The meadow has 5 varied calls, sometimes answered from the far bank. On each landing and Nia’s arrival, repeat a 75 ms fragment twice. The first survey uses 2, 3, and 4 repetitions at 0, 0.58, and 1.22 s. Retain the pitch and position of the sampled call. Bea’s impact leaves space near 3,100 Hz. Cut all ambient birds on collapse. The hidden station still plays its recording.
+
+- [x] In restored .127, listen for both banks in stereo, hear all five calls, and check the softer replies. Pause in the gap before an answer. Descend past 9 m, climb back up, and check that no old answer follows you to the surface.
 
 #### Cast reference
 
