@@ -19,7 +19,9 @@ function drawChannelDiagnostics(ctx, game, width, height, camY) {
   const sky = Math.min(height, t * Y - camY);
   if (sky < panel.height) return;
   const x = Math.round((width - panel.width) / 2);
-  const y = Math.round(height * (width < 340 ? 0.19 : 0.12));
+  // Leave the bottom bevel behind the crown east of the lift at 16:9.
+  // Portrait layouts need extra room for the pack and depth readouts.
+  const y = Math.round(height * (width < 340 ? 0.19 : height > 420 ? 0.12 : 0.07));
   if (width < panel.width) {
     const h = Math.round(panel.height * width / panel.width);
     ctx.drawImage(panel, 0, Math.min(y, sky - h), width, h);

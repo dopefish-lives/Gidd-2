@@ -113,6 +113,20 @@ with sync_playwright() as pw:
     key("e")
     key("f")
     assert not state()["near"] and not state()["story"] and page.locator("#radio").is_hidden()
+
+    # File both surveys on foot. A green crown sits between Bosse and the error.
+    page.emulate_media(reduced_motion="no-preference")
+    key("r")
+    page.get_by_role("button", name="Start by the lift path", exact=True).click(force=True)
+    advance(500)
+    page.keyboard.down("d")
+    advance(1100)
+    page.keyboard.up("d")
+    advance(6800)
+    pixels = page.evaluate("channel130.lift()")
+    # Allow for the occasional single airborne pixel across the lettering.
+    assert pixels["covered"] <= 4 and pixels["leaves"] > 10, pixels
+    print("Lift approach, readable message, and foreground leaves passed")
     assert read("boat") == old and not errors, errors
     browser.close()
     build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)

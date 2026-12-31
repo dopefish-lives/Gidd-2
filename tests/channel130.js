@@ -95,6 +95,24 @@ window.channel130 = {
     }
     return pictures;
   },
+  lift() {
+    // At the lift in seed 6, the crown should cross the bottom bevel,
+    // leaving WORKSITE VISIBLE legible above it.
+    const tick = k.scenery.collapse;
+    if (channelDiagnostic(tick) !== 2) throw Error("Expected fatal error");
+    const { width, height } = MA.canvas;
+    const { image, left, top } = channel130.sample(tick, width, height);
+    const expected = image.getContext("2d").getImageData(0, 0, image.width, image.height).data;
+    const actual = MA.canvas.getContext("2d").getImageData(left, top, image.width, image.height).data;
+    let covered = 0, leaves = 0;
+    for (let y = 43; y < 62; y++)
+      for (let x = 47; x < 159; x++) {
+        const i = 4 * (y * image.width + x);
+        if (y < 50 && actual[i] !== expected[i]) covered++;
+        if (y > 52 && actual[i + 1] > actual[i + 2] + 30) leaves++;
+      }
+    return { covered, leaves };
+  },
   watch() {
     // Keep the native draw intact. Record the cached windows that actually
     // reach the game's context, including their first and last display ticks.
