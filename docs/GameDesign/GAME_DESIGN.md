@@ -3,6 +3,26 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.132 · Back on the Air
+
+**“Leave the birds on.”** The note on the desk finally has a use. [Watch the switch at the lift](captures-132/BackOnTheAir.mp4). At two seconds, the lake comes back. Listen for the stamp press between the birds. At eight seconds, the operator cuts the feed again. Watch the conversation markers above Verksta throughout.
+
+**Where to tune** · After the collapse, follow the violet cable and the repeating bird call. Press E at the [bank of monitors](captures-132/Cabinet.png) to inspect Line 13. Select the centre screen or **13 · Lake**. The town lift keeps a copy under E → **Broadcast receiver · Line 13**. Both controls save the selection immediately. Press Escape to return to play.
+
+| Receiver | Picture over Mellanland | Sound at the surface |
+|---|---|---|
+| [Signal failed](captures-132/Lift.png) | The red cross is on set 13. The [mill](captures-132/Mill.png) shows through the bare branches. | The worksite score, fans, and stamp press carry on. |
+| [13 · Lake](captures-132/Live.png) | All 25 sets agree. The [lake](captures-132/Lake.png), leaves, flowers, and butterflies return. | The three meadow arrangements return to rotation. The lake birds call over the quieter mill. |
+| [Mill](captures-132/FeedCut.png) | Set 13 reads “Feed cut.” The mill, dead wood, moths, and ash return immediately. | The birds stop. The same machinery comes back up to full level. The worksite score resumes its rotation. |
+
+**What the switch remembers** · The collapse stays at tick 720. The two surveys stay filed. Finn is either home or still assigned, the payout stands, and the crew remember which conversations you have heard. No new warning, failure sound, or first-bar crash plays. The Codex keeps Line 13. Recycling the station pays 10 scrap once and silences the desk’s ten-second recording. The [copy at the lift](captures-132/Recycled.png) still changes the valley.
+
+**Practice and saves** · Export first. R → **Start back on the air** replaces the shift at the lift on seed 6 with both reports filed, Finn home, 45 ¤, and Line 13 inspected. The centre screen still shows a red cross. A fresh `-air` slot reads .131’s `-system` slot before earlier saves, leaving the old slot untouched. Build 45 stores the choice on the inspected station as `broadcast.channel`. An absent value means the original failure, 13 means the lake, and 0 means a deliberate cut.
+
+**Evidence and choices** · Sections 01E and 08C record the two selections and continued story credit. The [selector layout](captures-132/Live320.png), the status wording, and “25 of 25 skies delivered. Surplus sky logged.” are reconstructed. The recording uses the game’s stereo ambience with music at zero. The surviving notes give no exact gain, so the lake uses 20% of the normal mill level before the usual depth fade and speech ducking. Both loops keep running through the switch. Music keeps its phrase position and uses the existing 1.25 s wait and 0.78 s crossfade time constant. Work sounds still follow the reveal. The other 24 sets share the lake picture. Selectable destinations belong to .133, and their music, local effects, and train belong to .134.
+
+**Checks** · Compare matching frames of the valley before and after a round trip. Test both outcomes for Finn, a read conversation, and a reload with the lake on. Tune at the [underground desk](captures-132/DeskLive.png), recycle the bank, and try the lift again. Check mouse, keyboard, and touch controls with reduced motion. Compare music at zero with master mute. Check the loop positions, the depth fade, and the score after a cancelled switch.
+
 ## Restored v0.0.131 · System Sounds
 
 **Listen at the lift** · [Watch the nine-second recording](captures-131/SystemSounds.mp4) with the in-game mill in stereo, or [hear the three errors in isolation](captures-131/Diagnostics.wav). The birds have already stopped. At first the mill is easier to hear than to see. The last sound catches on a fraction of the impact while the leaves are coming apart.
@@ -1293,7 +1313,7 @@ The collapse advances during active surface play down to 1 m. Suspend it undergr
 - [x] Check both 0.18-second landing slips in .121. Compare their positions, skip the impacts and reload during each effect.
 - [x] File each survey first, file both together, and test both Finn outcomes. Confirm exactly one warning and one final failure.
 - [x] Walk below 1 m during the collapse, reload mid-transition, and compare paused, muted, and reduced-motion play. Verified in .120.
-- [ ] After the broadcast station is restored, verify that returning to a scenic channel preserves story credit.
+- [x] Returning to the lake preserves both surveys, either outcome for Finn, the payout, and conversation history in .132.
 
 ### 08B · What breaks, and who notices
 
@@ -1346,7 +1366,8 @@ Banks of monitors show the same view down to the birds’ positions. The MELLANL
 
 Select 13 to restore the lake or **Mill** to cut the feed. The 24 remote destinations share 6 musical arrangements, with local sounds such as gulls. A train passes on 18, Åsby. Verify the remaining artwork and sound assignments. Distinguish the repeated monitor imagery from later selectable views.
 
-- [x] Follow the recorded bird, inspect Line 13, recycle the bank and reopen the receiver at the town lift after reloading.
+- [x] Follow the recorded bird, inspect Line 13, recycle the bank, and reopen the receiver at the town lift after reloading.
+- [x] Switch between 13 and Mill at the station and lift. Verify that the lake survives salvage and reload, the desk loop stops after salvage, and the surface machinery stays audible with music at zero.
 - [ ] Tune from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, score, local sounds, and persistent story state.
 
 ### 08D · Soundscape and timing
