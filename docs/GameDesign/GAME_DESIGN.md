@@ -3,6 +3,25 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.129 · The Little Boat
+
+**Watch both ends of town** · [The Little Boat](captures-129/TheLittleBoat.mp4) shows the whole valley above two close-ups of the same frames. On the right, Bea looks up and covers her mouth. Finn spills his coffee. On the left, Nia lowers her wrench and pulls down her welding goggles. The brass handset on the freight chute lights up. The recording puts Bosse by the truck with Music at zero. The machinery is 10 dB louder in the clip and fades out at the end.
+
+**When to talk** · The landing glitches and the first survey warning earn no reactions. The poses follow the saved six-second collapse, including when a speaker is off screen. At the end, each available speaker gets a [yellow exclamation mark](captures-129/BeaNear.png). Bosse can keep walking. Stand within 2½ blocks on the same level and press F, or use the yellow button. Press E for the next line, tap the dialogue button, or hold E to skip the rest of that conversation. Outside the conversation, E keeps its usual job.
+
+| Where to look | What Bosse learns |
+|---|---|
+| [Bea beside the tomato beds](captures-129/Bea.png) | The man in the little boat always waved with the same arm after exactly the same pause. She thought he was checking who it was. |
+| [Finn outside Verksta](captures-129/Finn.png) | All the way up he pictured that first coffee by the lake. Bosse can replace the coffee. |
+| [Nia beside the truck](captures-129/Nia.png) | She took the gearbox out three times looking for a rattle. It was the mill. |
+| [Mos on the freight handset](captures-129/MosMore.png) | His camera still shows the lake. The Bosse on his screen keeps waving. The one holding the handset hasn’t moved. |
+
+**Practice** · Export first. R → **Start by Bea · Finn home** or import the .129 practice file. In seed 6 both reports are filed, the warning has finished, and Bosse has 45 ¤. Wait beside Bea, then walk west past Finn and Nia to [the lit handset](captures-129/MosNear.png). You can leave any of them waiting. In **Start by Bea · Recorder only**, Bosse has 140 ¤. [Finn is still assigned below](captures-129/Recorder.png). His absence leaves three conversations. Spilling the coffee has no effect on the separate visit to Finn at Verksta.
+
+**Evidence and choices** · Section 08B records the poses, conversation subjects, controls, and unread markers. The handoff includes no .129 transcript or matching performance takes. We wrote new text for the existing portraits and cutscene player. The lines wait for input. The exact gestures, timing within the six seconds, and interaction distance are reconstructions. The original voice archive is unchanged. The diagnostics and Finn’s revised account of the noise underground belong to .130.
+
+**Saves and checks** · An empty `-boat` slot reads `-repeat` first and leaves the .128 shift intact. Build 45 stores each encounter in `heard` and the current line in `story`. Older shifts that already saw the collapse get the available conversations without replaying the failure. Reload during Bea’s second line, leave only Mos unread, and return to the handset. Check both endings, reduced motion, [narrow screens](captures-129/Phone.png), the mill audio, and the original freight and workshop controls.
+
 ## Restored v0.0.128 · Stuck on Repeat
 
 **Listen at the lift** · [Watch the 12-second survey clip](captures-128/StuckOnRepeat.mp4) with headphones. A bird calls on the left as Bosse walks. When the reports go in, the last little piece of that call sticks. Count two chirps, then three, then four. The lake comes back. A bird has just enough time to answer before the machinery cuts it off.
@@ -1256,7 +1275,8 @@ Only the final collapse earns these reactions. Poses settle by 6 seconds. Each a
 | Mos | His remote freight handset lights up. His camera still shows the lake and Bosse waving while Bosse stands still. |
 | Finn, if home | Spills coffee. The revised .130 line connects the mill’s pounding to what he heard underground and mistook for rescuers. |
 
-- [ ] Leave one conversation unread, reload, and return. Test a recorder-only ending and a rescued Finn. Check both the sound and the overlap of canopies and error windows.
+- [x] In [restored .129](#restored-v00129--the-little-boat), leave Mos unread, reload, and return. Check the handset, both Finn outcomes, the six-second cutoff, and the mill during a conversation.
+- [ ] Check the later diagnostic sounds and the overlap of canopies and error windows in .130 and .131.
 
 ### 08C · Broadcast station and remote channels
 
