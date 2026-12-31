@@ -10,12 +10,13 @@ function worksiteRevealed(game) {
 }
 
 function worksiteVisible(game) {
-  return !game.inMine && worksiteRevealed(game);
+  return !game.inMine && worksiteRevealed(game) && !lakeOnAir(game);
 }
 
 function signalFrame(game, reduced = signalMotion.matches) {
   const { warning, collapse } = game.scenery;
-  if (collapse === collapseLength) return { kind: "mill", reduced };
+  if (collapse === collapseLength)
+    return { kind: lakeOnAir(game) ? "lake" : "mill", reduced };
   if (collapse)
     return { kind: "collapse", reduced, seconds: collapse / signalRate };
   if (warning && warning < warningLength)

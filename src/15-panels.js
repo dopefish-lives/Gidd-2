@@ -316,7 +316,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
     }
     if (A === "receiver") {
       m.hidden = true;
-      showReceiver(E, _);
+      showReceiver(E, _, () => V("receiver"));
       return;
     }
     if (A === "lift" && E.site === "lift" && E.broadcast?.inspected)
@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Back on the air", "group"),
+        z(
+          "Replace this shift at the lift after inspecting Line 13. Press E, open the broadcast receiver, and select 13 to bring the lake back.",
+          "fine",
+        ),
+        wA(_, "Start back on the air", () => {
+          EA.close();
+          M(airTrialStart());
+        }),
         z("Playtest start · System sounds", "group"),
         z(
           "Replace this shift at the lift as Channel 13 fails. Turn sound on, watch the tree above Finn, and listen for the last error sticking.",

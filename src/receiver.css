@@ -148,3 +148,66 @@
   .relayFault,.relayReport {font-size:10px}
   #counter[data-screen=receiver] #receipt {font-size:11px}
 }
+
+/* Only the local set has a working selector on this receiver. */
+.relayBank :is(.relayFailed,.relayLive) {position:relative}
+.relayBank .relayLive {
+  background:#15443d;
+  border-color:#8aecc2;
+  outline:1px solid #65dfab;
+}
+.relayLive span,.relayLive b {color:#b4ffdb}
+#shelves .relayBank .relaySelect {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:transparent;
+  padding:0;
+  border:0;
+  border-radius:2px;
+}
+#shelves .relaySelect:is(:hover,:focus-visible) {
+  outline:2px solid #ffc04a;
+  outline-offset:1px;
+}
+.relayDocket.online :is(.relayFault,.relayReport b:first-of-type) {color:#8df3c4}
+.relayDocket.online .relayFault:before {background:#65dfab;box-shadow:0 0 9px #65dfabac}
+.relayTuner {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1.22fr 1fr;
+  gap:5px;
+  padding:4px;
+  background:#080f1c;
+  box-shadow:0 0 0 1px #3c5163;
+  border-radius:5px;
+}
+#shelves .relayTuner button {
+  height:43px;
+  padding:0 5px;
+  gap:7px;
+  font:600 17px/1 "Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.45px;
+  white-space:nowrap;
+  border-radius:3px;
+  box-shadow:inset 0 -3px #102131;
+}
+#shelves .relayTuner button[aria-pressed=true] {
+  background:#ffc04a;
+  border-color:#ffdc81;
+  box-shadow:inset 0 3px #df9328;
+  color:#141925;
+}
+.relayTuner canvas {
+  width:clamp(28px,3vw,42px);
+  height:auto;
+  aspect-ratio:28/13;
+  box-shadow:0 0 0 1px #0c0f1b;
+}
+@media(min-width:761px) {
+  .relayDocket h3 {margin-top:10px}
+  .relayReport {margin:12px 0;padding:9px 0}
+  #shelves .relayDocket .machineText {margin:10px 0 21px}
+}

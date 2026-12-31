@@ -26,6 +26,27 @@ function atReceiver(game) {
     !!room && Math.hypot(game.x / Y - room.x - 9.5, game.y / Y - room.y) <= 2.75
   );
 }
+// The lift owns the copy even after the physical bank has been recycled.
+// The collapse clock is story history. Tuning never rewinds it.
+function lakeOnAir(game) {
+  return game.broadcast?.channel === 13 && game.scenery?.collapse === collapseLength;
+}
+
+function receiverChannel(channel) {
+  return channel === 13 || channel === 0;
+}
+
+function tuneReceiver(game, channel) {
+  const room = game.broadcast;
+  if (
+    !room?.inspected || game.scenery.collapse !== collapseLength ||
+    game.inMine || (!atReceiver(game) && game.site !== "lift") ||
+    !receiverChannel(channel) || (room.channel ?? 0) === channel
+  ) return false;
+  room.channel = channel;
+  return true;
+}
+
 function receiverTarget(room) {
   return {
     x: room.x + 3,

@@ -26,7 +26,7 @@ const scoreRotations = {
 const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
 
 function descentRegion(game, current) {
-  const surface = game.scenery?.collapse ? "worksite" : "meadow";
+  const surface = game.scenery?.collapse && !lakeOnAir(game) ? "worksite" : "meadow";
   if (game.depth <= 5) return surface;
   if (game.depth >= 9) return layerThemes[game.layer];
   // Only surface and Topsoil share the 6–8 m transition band. A checkpoint
@@ -142,7 +142,7 @@ class DescentScore {
     this.offset = 0;
   }
 
-  enter(context, region, buffer, now, track = region) {
+  enter(context, region, buffer, now, track = region, opening = this.opensWorksite(region)) {
     const source = context.createBufferSource();
     const gain = context.createGain();
     source.buffer = buffer;
@@ -150,7 +150,6 @@ class DescentScore {
     source.loopEnd = scoreSeconds;
     source.connect(gain);
     gain.connect(this.bus);
-    const opening = this.opensWorksite(region);
     if (this.active) {
       // The press can interrupt a crossfade. Clear both outgoing themes
       // on that first strike without extending their scheduled lifetimes.
@@ -226,6 +225,7 @@ class DescentScore {
       const net = game.network;
       if (
         next === "meadow" &&
+        !game.scenery?.collapse &&
         net &&
         net.surveyed.size + net.carried.size === 2 &&
         !this.buffers.has("piece") &&
@@ -234,18 +234,21 @@ class DescentScore {
         this.prepare(context, "piece");
       return;
     }
+    // Only the original failure cuts to bar one. Returning to the mill on
+    // a saved receiver keeps the phrase clock and the normal crossfade.
+    const opening = this.opensWorksite(next) && game.broadcast?.channel === undefined;
     if (next !== this.candidate?.region) {
       const resume = !this.active && this.region === next;
       const track = resume ? this.track : this.choose(next);
       const start = staying
         ? this.rotateAt
-        : elapsed + (this.active && !this.opensWorksite(next) ? 1.25 : 0);
+        : elapsed + (this.active && !opening ? 1.25 : 0);
       this.candidate = { region: next, track, start };
       this.prepare(context, track);
     }
     const { track, start } = this.candidate;
     if (elapsed < start) return;
     const buffer = this.buffers.get(track);
-    if (buffer) this.enter(context, next, buffer, now, track);
+    if (buffer) this.enter(context, next, buffer, now, track, opening);
   }
 }

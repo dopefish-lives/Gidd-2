@@ -120,7 +120,9 @@ function restoreBroadcast(game, saved) {
     throw Error("Invalid broadcast station");
   const { to } = broadcastCable(saved);
   if (to < 1 || to >= CV - 1) throw Error("Invalid broadcast cable");
-  const { x, y, side, inspected, scrapped } = saved;
+  const { x, y, side, inspected, scrapped, channel } = saved;
+  if (channel !== undefined && (!inspected || !receiverChannel(channel)))
+    throw Error("Invalid broadcast channel");
   // The desk protects its own footing. The wings and approach can be
   // excavated, flooded or built over. A separate mine is only temporary.
   const map = game.surface?.tiles ?? game.tiles;
@@ -131,4 +133,5 @@ function restoreBroadcast(game, saved) {
         if (map[j][i] !== 0) throw Error("Blocked broadcast receiver");
     }
   game.broadcast = { x, y, side, inspected, scrapped };
+  if (channel !== undefined) game.broadcast.channel = channel;
 }

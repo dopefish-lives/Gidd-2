@@ -147,7 +147,7 @@ class MeadowBirds {
   }
 
   sync(context, game, enabled, speaking) {
-    if (game.scenery.collapse) return this.reset();
+    if (game.scenery.collapse && !lakeOnAir(game)) return this.reset();
     if (!enabled || context?.state !== "running") return this.hold();
     const depth = game.y / Y - t;
     // Bea's flight already has four precisely timed birds. A trip below

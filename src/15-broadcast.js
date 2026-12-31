@@ -41,7 +41,37 @@ function relayNote() {
   return note;
 }
 
-function showReceiver(game, panel) {
+// Match the tiny live monitor with a fixed cut-feed key on the mixer.
+function receiverKey(channel) {
+  const ctx = oq(28, 13);
+  ctx.canvas.setAttribute("aria-hidden", "true");
+  if (channel === 13) {
+    drawRelayScreen(ctx, 0, 0, 28, 13, false);
+    return ctx.canvas;
+  }
+  const { box } = X(ctx);
+  const ink = "#2b223b";
+  for (const [i, colour] of ["#614261", "#b25252", "#e77949", "#ffc470"].entries())
+    box(0, i * 3, 28, 4, colour);
+  box(17, 4, 5, 3, "#fff09b");
+  box(18, 3, 3, 5, "#fff09b");
+  for (const [x, y] of [[4, 4], [9, 6], [24, 5]]) {
+    box(x, y, 2, 8, ink);
+    box(x, y, 2, 1, "#ff9464");
+    box(x + 1, y - 2, 3, 1, "#54394d");
+    box(x + 3, y - 3, 5, 1, "#54394d");
+  }
+  box(0, 10, 28, 3, ink);
+  for (const x of [1, 8, 15, 22]) {
+    box(x, 9, 6, 2, ink);
+    box(x + 3, 8, 3, 1, ink);
+    box(x + 2, 10, 1, 1, "#ffa240");
+    box(x + 4, 10, 1, 1, "#ffd265");
+  }
+  return ctx.canvas;
+}
+
+function showReceiver(game, panel, changed) {
   const remote = !atReceiver(game);
   const number = (i) => String(i + 1).padStart(2, "0");
   if (remote) SV("counterTitle").textContent = "Lift receiver";
@@ -64,21 +94,57 @@ function showReceiver(game, panel) {
     unit.append(screen, label);
     wall.append(unit);
   }
+  const local = wall.children[12];
+  const select = wA(local, "", () => tune(13));
+  select.className = "relaySelect";
+  select.setAttribute("aria-label", "Tune to 13 · Mellanland");
+
   const docket = document.createElement("div");
   docket.className = "relayDocket";
-  docket.innerHTML = `<div class="relayFault">Signal failed</div>
+  docket.innerHTML = `<div class="relayFault" role="status"></div>
     <h3>Line 13</h3>
     <strong>MELLANLAND</strong>
-    <div class="relayReport"><span>Picture</span><b>OFFLINE</b>
-    <span>Birds</span><b>${game.broadcast.scrapped ? "OFFLINE" : "00:10 ↻"}</b></div>
+    <div class="relayReport"><span>Picture</span><b></b>
+    <span>Desk loop</span><b>${game.broadcast.scrapped ? "OFFLINE" : "00:10 ↻"}</b></div>
+    <div class="relayTuner" role="group" aria-label="Valley feed"></div>
     <p>Every working screen shows the same lake. Even the birds are in the same place.</p>
-    <p class="machineText">24 of 25 skies delivered.<br>Service target met.</p>`;
+    <p class="machineText"></p>`;
+  const tuner = docket.querySelector(".relayTuner");
+  const lake = wA(tuner, "13 · Lake", () => tune(13));
+  const mill = wA(tuner, "Mill", () => tune(0));
+  lake.prepend(receiverKey(13));
+  mill.prepend(receiverKey(0));
   docket.append(relayNote());
   panel.append(wall, docket);
+
+  function tune(channel) {
+    if (!tuneReceiver(game, channel)) return;
+    refresh();
+    changed();
+  }
+
+  function refresh() {
+    const live = lakeOnAir(game);
+    local.className = live ? "relayLive" : "relayFailed";
+    local.querySelector("canvas").setAttribute("aria-label", live ? "Lake feed" : "Signal failed");
+    for (const key of [select, lake]) key.setAttribute("aria-pressed", String(live));
+    mill.setAttribute("aria-pressed", String(!live));
+    docket.classList.toggle("online", live);
+    docket.querySelector(".relayFault").textContent = live
+      ? "On air"
+      : game.broadcast.channel === 0 ? "Feed cut" : "Signal failed";
+    docket.querySelector(".relayReport b").textContent = live ? "LAKE_01.VID" : "OFFLINE";
+    docket.querySelector(".machineText").innerHTML = live
+      ? "25 of 25 skies delivered.<br>Surplus sky logged."
+      : "24 of 25 skies delivered.<br>Service target met.";
+    // The animation clock may be stationary under reduced motion.
+    delete wall.dataset.frame;
+    updateReceiver(performance.now() / 1000);
+  }
+  refresh();
   wq.textContent = remote
     ? "Receiver copy · Stored at town lift"
     : "Line 13 copied to town lift · Hold on monitors for 10 scrap";
-  updateReceiver(0);
 }
 
 // Copy one frame to all working sets. Even their birds must match.
@@ -89,9 +155,10 @@ function updateReceiver(time) {
   if (bank.dataset.frame === String(frame)) return;
   bank.dataset.frame = String(frame);
   const screens = bank.querySelectorAll("canvas");
+  const failed = !!bank.querySelector(".relayFailed");
   for (const [i, screen] of screens.entries()) {
     const ctx = screen.getContext("2d");
-    if (i === 0 || i === 12)
+    if (i === 0 || (i === 12 && failed))
       drawRelayScreen(
         ctx,
         0,

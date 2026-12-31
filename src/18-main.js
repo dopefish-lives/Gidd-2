@@ -103,7 +103,8 @@ const xB = f("saga"),
   repeatKey = previousShiftKey + "-repeat",
   boatKey = previousShiftKey + "-boat",
   channelKey = previousShiftKey + "-channel13",
-  Ei = previousShiftKey + "-system";
+  systemKey = previousShiftKey + "-system",
+  Ei = previousShiftKey + "-air";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -112,6 +113,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(systemKey) ??
     localStorage.getItem(channelKey) ??
     localStorage.getItem(boatKey) ??
     localStorage.getItem(repeatKey) ??
@@ -193,6 +195,7 @@ function bA(E) {
         M - V > (g ? 65 : 130) &&
         (g ? hA.build(!1, g === "lift") : hA.chime(), (V = M)),
         gV(),
+        g === "receiver" && (MA.draw(k, 0), pM()),
         EA.open || (MA.reset(), MA.effects(k), MA.draw(k, 0));
     },
     oK,

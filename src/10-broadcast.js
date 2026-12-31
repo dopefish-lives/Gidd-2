@@ -144,7 +144,7 @@ function relayChannel(ctx, channel, x, y) {
 
 // A fixed steel backplate. Paint it once, with the live CRTs, tape
 // and lamps drawn in a separate pass at the clock of the current shift.
-function paintRelayCabinet() {
+function paintRelayCabinet(online = false) {
   const ctx = oq(19 * Y, 8 * Y),
     { box, glow, line } = X(ctx),
     ink = "#101421",
@@ -283,7 +283,7 @@ function paintRelayCabinet() {
   for (let j = 0; j < 25; j++) {
     const x = 50 + (j % 5) * 41,
       y = 16 + Math.floor(j / 5) * 19;
-    const lost = j === 12;
+    const lost = j === 12 && !online;
     box(x, y, 40, 18, lost ? "#9b3240" : "#39495b");
     box(x, y, 40, 1, lost ? "#ff8062" : "#7f97a1");
     box(x + 1, y + 1, 30, 15, ink);
@@ -312,7 +312,7 @@ function paintRelayCabinet() {
   }
   box(137, 112, 30, 9, ink);
   for (let i = 0; i < 9; i++) box(139 + i * 3, 118, 2, 2, light);
-  box(142, 113, 20, 3, "#e1483d");
+  box(142, 113, 20, 3, online ? "#66e7ba" : "#e1483d");
   box(98, 122, 108, 1, "#87513b");
   // Misfiled tapes and the operator's last cup.
   for (let i = 0; i < 3; i++) {
@@ -351,6 +351,8 @@ function drawReceiverRoom(ctx, game, room, time) {
       lost: oq(28, 13),
     };
   const { back, lake, lost } = relayWall;
+  const online = lakeOnAir(game);
+  if (online) relayWall.live ??= paintRelayCabinet(true);
   const { box, glow } = X(ctx);
   ctx.save();
   ctx.translate(room.x * Y, (room.y - 8) * Y);
@@ -366,15 +368,15 @@ function drawReceiverRoom(ctx, game, room, time) {
     for (let i = 0; i < 19; i++)
       if (game.tile(room.x + i, room.y - 8 + j)) ctx.rect(i * Y, j * Y, Y, Y);
   ctx.clip("evenodd");
-  ctx.drawImage(back, 0, 0);
+  ctx.drawImage(online ? relayWall.live : back, 0, 0);
   box(0, 0, back.width, back.height, "#050d2329");
-  glow(148, 63, 24, "#ff392f6b");
-  glow(152, 114, 18, "#ff553f87");
+  glow(148, 63, 24, online ? "#55d8ea45" : "#ff392f6b");
+  glow(152, 114, 18, online ? "#66e7ba87" : "#ff553f87");
   for (const x of [25, 279]) {
     glow(x, 16, 36, "#ffbe5e57");
     box(x - 14, 15, 28, 2, "#fff4c9");
   }
-  // All 24 working sets take their picture from ONE live buffer.
+  // All working sets take their picture from one live buffer.
   const tick = Math.floor(time * 8);
   if (relayWall.tick !== tick) {
     drawRelayScreen(lake, 0, 0, 28, 13, false, time);
@@ -384,7 +386,7 @@ function drawReceiverRoom(ctx, game, room, time) {
   for (let j = 0; j < 25; j++) {
     const x = 52 + (j % 5) * 41,
       y = 18 + Math.floor(j / 5) * 19;
-    ctx.drawImage((j === 12 ? lost : lake).canvas, x, y);
+    ctx.drawImage((j === 12 && !online ? lost : lake).canvas, x, y);
   }
   for (const x of [17, 32]) {
     XE(ctx, x, 47, 7, 7, "#322836");
