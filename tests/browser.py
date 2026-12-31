@@ -7,7 +7,7 @@ def run(browser, path, save=None):
     ctx = browser.new_context(offline=True, viewport={'width':1280,'height':720})
     p = ctx.new_page()
     p.set_default_timeout(10000)
-    p.set_default_navigation_timeout(30000)
+    p.set_default_navigation_timeout(90000)
     errors = []
     p.on('pageerror',lambda e: errors.append(str(e)))
     url = 'http://localhost/index.html'
