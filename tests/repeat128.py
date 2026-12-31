@@ -48,11 +48,11 @@ with sync_playwright() as pw:
     old = page.evaluate("repeat128.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"lake", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-repeat');
+        localStorage.removeItem('gidd-2/restored/connected-45-boat');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("repeat"))
+    before, migrated = json.loads(old), json.loads(read("boat"))
     for field in ("groveSeed", "scenery", "network", "ground", "collected", "credits", "beds", "x", "y"):
         assert migrated[field] == before[field], field
     assert state()["x"] == 236.5 and state()["shift"] == before["groveSeed"]
@@ -122,5 +122,4 @@ with sync_playwright() as pw:
     assert read("lake") == old
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Immediate bird cutoff, both mill loops, the broadcast station, and practice export passed")
+    print("Immediate bird cutoff, both mill loops, the broadcast station, and practice start passed")

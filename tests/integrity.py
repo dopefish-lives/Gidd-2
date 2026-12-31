@@ -66,6 +66,7 @@ assert b"window.moths125" not in built
 assert b"window.mill126" not in built
 assert b"window.lake127" not in built
 assert b"window.repeat128" not in built
+assert b"window.boat129" not in built
 lake_files = set(Path('src/assets/lake').glob('*.wav'))
 assert {p.stem for p in lake_files} == {"hollow", "pips", "trill", "warble"}
 lake_hashes = Path('sound/lake/SHA256SUMS').read_text().splitlines()
