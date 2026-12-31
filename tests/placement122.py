@@ -22,11 +22,11 @@ with sync_playwright() as pw:
         localStorage.setItem(key+'piece', previousPiece);
         return previousPiece;
     }""", key)
-    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-system')")
+    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-air')")
     page.reload()
     assert page.evaluate("key => localStorage.getItem(key+'piece')", key) == old
     assert page.evaluate("""key => {
-        const shift = JSON.parse(localStorage.getItem(key+'system'));
+        const shift = JSON.parse(localStorage.getItem(key+'air'));
         const before = JSON.parse(localStorage.getItem(key+'piece'));
         return !before.broadcast && shift.broadcast?.x === 87 &&
           !shift.broadcast.inspected && shift.scenery.collapse === 720 &&

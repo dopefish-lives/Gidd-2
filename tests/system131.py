@@ -49,11 +49,11 @@ with sync_playwright() as pw:
     old = page.evaluate("system131.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"channel13", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-system');
+        localStorage.removeItem('gidd-2/restored/connected-45-air');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("system"))
+    before, migrated = json.loads(old), json.loads(read("air"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert state()["tick"] == 308 and page.evaluate("system131.visible()") == 1
@@ -121,5 +121,4 @@ with sync_playwright() as pw:
     assert settled["starts"] == quiet["starts"] > 0, settled
     assert read("channel13") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Resume offset, fatal message, quiet ending, and practice export passed")
+    print("Resume offset, fatal message, and quiet ending passed")

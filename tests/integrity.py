@@ -69,6 +69,8 @@ assert b"window.repeat128" not in built
 assert b"window.boat129" not in built
 assert b"window.channel130" not in built
 assert b"window.system131" not in built
+assert b"window.air132" not in built
+assert b"testFeed132" not in built
 assert b"testEffects131" not in built
 lake_files = set(Path('src/assets/lake').glob('*.wav'))
 assert {p.stem for p in lake_files} == {"hollow", "pips", "trill", "warble"}
