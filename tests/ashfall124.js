@@ -64,7 +64,7 @@ window.ashfall124 = {
     }
 
     // Sample the rooted tree, its clickable silhouette and both grass layers.
-    // Keep the original butterfly and bright flowers in both phases of .124.
+    // The .125 worksite replaces the last bright petals and butterflies.
     function grove(shift, dry) {
       const tree = shift.nearbyTree;
       const x = (tree.column + 0.5) * Y,
@@ -74,9 +74,9 @@ window.ashfall124 = {
       insect.translate(7 - a, 7 - b);
       tG(insect, shift, x - 100, a + 10, 0);
       check(
-        colors(insect.canvas).orange &&
-          JG(shift, { x: a, y: b }, 0) === "Butterfly",
-        "butterfly",
+        !!colors(insect.canvas).orange === !dry &&
+          JG(shift, { x: a, y: b }, 0) === (dry ? "Soot moth" : "Butterfly"),
+        "insect phase",
       );
       const wood = colors(IM.get(tree.id));
       check(
@@ -100,7 +100,7 @@ window.ashfall124 = {
       const sod = oq(8 * Y, 24);
       sod.translate(-left, -y);
       pG(sod, shift, left, left + 8 * Y);
-      check(grass.flowers > 10, "missing flowers");
+      check(dry ? !grass.flowers : grass.flowers > 10, "flower phase");
       for (const layer of [grass, colors(sod.canvas)])
         check(
           layer.solid > 100 && (dry ? !layer.green : layer.green > 100),

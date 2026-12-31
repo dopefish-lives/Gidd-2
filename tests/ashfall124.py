@@ -1,4 +1,4 @@
-"""Cross the final signal strip in play, keep the old shift and export the clearing."""
+"""Cross the final signal strip in play, keep the old shift and check the clearing."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     page.clock.pause_at(start + timedelta(seconds=3))
     page.goto("http://localhost/")
     page.evaluate("ashfall124.test()")
-    print("Grove, turf, tree masks, regrowth, surviving flowers and butterflies, ash and reduced motion passed")
+    print("Grove, turf, tree masks, regrowth, plant and insect changes, ash and reduced motion passed")
     key = page.keyboard.press
     advance = page.clock.run_for
 
@@ -38,12 +38,12 @@ with sync_playwright() as pw:
     old = page.evaluate("ashfall124.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"deadwood", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-ashfall');
+        localStorage.removeItem('gidd-2/restored/connected-45-moths');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
     assert state()["dry"] and state()["station"]
-    assert json.loads(read("ashfall"))["fallingTree"] == json.loads(old)["fallingTree"]
+    assert json.loads(read("moths"))["fallingTree"] == json.loads(old)["fallingTree"]
     advance(650)
     assert state()["trees"] == 1 and state()["wood"] == 5
 
@@ -78,5 +78,4 @@ with sync_playwright() as pw:
     assert read("deadwood") == old
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Old worksite migration, practice, pause, reload, station and bare tree harvest passed")

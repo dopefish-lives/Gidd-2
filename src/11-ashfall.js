@@ -1,4 +1,4 @@
-// The grass mask reserves red values above 220 for the surviving flowers.
+// Dry undergrowth beneath the worksite flowers.
 const dryShrub = [
   "#372f40",
   "#4f4047",

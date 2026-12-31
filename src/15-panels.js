@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Soot moths", "group"),
+        z(
+          "Replace this shift in the meadow. Watch the butterflies and flowers as the sky fails.",
+          "fine",
+        ),
+        wA(_, "Start by the butterflies", () => {
+          EA.close();
+          M(mothsTrialStart());
+        }),
         z("Playtest start · Ashfall", "group"),
         z(
           "Replace this shift in the clearing. Both surveys are in. Watch the trees for six seconds.",

@@ -62,6 +62,7 @@ assert b"window.landing121" not in built and b"window.worksite121" not in built 
 assert b"window.placement122" not in built and b"window.bird122" not in built and b"window.receiver122" not in built
 assert b"window.deadwood123" not in built
 assert b"window.ashfall124" not in built
+assert b"window.moths125" not in built
 tape = Path("src/assets/audio/receiver.wav").read_bytes()
 assert sha(tape) == "02b36b2a987aa6caec4abd08a2ea981f687f52c7b75d6eb9b03099ef108ffd5c"
 assert built.count(base64.b64encode(tape)) == 1

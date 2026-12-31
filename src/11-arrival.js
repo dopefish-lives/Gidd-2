@@ -1102,12 +1102,17 @@ function FG(E, dry = false) {
       for (let o = 0; o < 4; o++) {
         const i = I + 2 + V(12),
           h = C - 4 - V(8);
-        if (
-          (g(i, C, i - 1, h, dry ? "#685556" : "#377531"),
-          g(i, h + 4, i + 2, h + 2, dry ? "#ba9e7b" : "#aed12b"),
-          !V(B === 8 ? 15 : 2))
-        ) {
-          const w = ["#fffbe6", "#ffe253", "#ff94a7", "#ff704a"][V(4)];
+        // Keep the original roll for every head, including wilted variants.
+        const bloom = V(B === 8 ? 15 : 2) === 0;
+        const variant = bloom ? V(4) : -1;
+        if (dry && bloom) {
+          drawWiltedFlower(A, i, h, C, variant);
+          continue;
+        }
+        g(i, C, i - 1, h, dry ? "#685556" : "#377531");
+        g(i, h + 4, i + 2, h + 2, dry ? "#ba9e7b" : "#aed12b");
+        if (bloom) {
+          const w = ["#fffbe6", "#ffe253", "#ff94a7", "#ff704a"][variant];
           q(i - 3, h, 5, 1, w),
             q(i - 2, h - 1, 3, 3, w),
             q(i - 1, h, 1, 1, "#e29321");
@@ -1122,16 +1127,19 @@ function FG(E, dry = false) {
     for (let C = B * Y; C < (B + 1) * Y; C++)
       for (let I = 0; I < 24; I++) {
         const o = 4 * ((Q - 1 - I) * Uq + C);
-        nD[C * 24 + I] = M[o + 3] ? (M[o] > 220 ? 2 : 1) : 0;
+        const petal = dry ? isWiltedPetal(M, o) : M[o] > 220;
+        nD[C * 24 + I] = M[o + 3] ? (petal ? 2 : 1) : 0;
       }
   }
   return A.canvas;
 }
 let kI;
+// Keep the meadow anchors. The two middle loops need more headroom over
+// the slope and the truck on the hill once the worksite is visible.
 const ND = [
   [157, 143, 0, "#ff6616"],
-  [300, 171, 3, "#ffe35b"],
-  [576, 142, 4, "#5fe9f3"],
+  [300, 171, 3, "#ffe35b", 134],
+  [576, 142, 4, "#5fe9f3", 58],
   [889, 124, 2, "#ff953c"],
 ];
 function OD(E, A, V) {
@@ -1142,9 +1150,11 @@ function OD(E, A, V) {
 }
 const lI = new WeakMap();
 function JG(E, A, V) {
-  for (const [B, Q, C] of ND) {
-    const { a: I, b: o } = OD(B, Q, V + C);
-    if (Math.abs(A.x - I) <= 5 && Math.abs(A.y - o) <= 5) return "Butterfly";
+  const dry = worksiteVisible(E);
+  for (const [B, Q, C, , high = Q] of ND) {
+    const { a: I, b: o } = OD(B, dry ? high : Q, flightTime(V, C, dry));
+    if (Math.abs(A.x - I) <= (dry ? 7 : 5) && Math.abs(A.y - o) <= 5)
+      return dry ? "Soot moth" : "Butterfly";
   }
   for (let B = E.trees.length - 1; B >= 0; B--) {
     const Q = E.trees[B],
@@ -1181,7 +1191,8 @@ function JG(E, A, V) {
     M = g * Y - 1 - A.y;
   if (M >= 0 && M < 24 && E.tile(q, g) === mA) {
     const B = nD[A.x * 24 + M];
-    if (B) return B === 2 ? "Wildflower" : M < 5 ? "Grass" : "Undergrowth";
+    if (B === 2) return dry ? "Wilted flower" : "Wildflower";
+    if (B) return M < 5 ? "Grass" : "Undergrowth";
   }
 }
 function cG(E, A, V, q, g) {
@@ -1315,7 +1326,11 @@ function tG(E, A, V, q, g, M) {
         Q(h + 1, w - 15, h + 5, w - 18, "#fff4b1", 2);
     }
   }
-  for (const [i, h, w, D] of ND) cG(E, i, h, g + w, D);
+  for (const [i, h, w, D, high = h] of ND) {
+    const time = flightTime(g, w, dry);
+    if (dry) drawSootMoth(E, i, high, time);
+    else cG(E, i, h, time, D);
+  }
 }
 function pG(E, A, V, q) {
   const dry = worksiteVisible(A);

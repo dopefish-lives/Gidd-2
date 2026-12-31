@@ -88,7 +88,8 @@ const xB = f("saga"),
   pieceKey = previousShiftKey + "-piece",
   broadcastKey = previousShiftKey + "-broadcast",
   deadwoodKey = previousShiftKey + "-deadwood",
-  Ei = previousShiftKey + "-ashfall";
+  ashfallKey = previousShiftKey + "-ashfall",
+  Ei = previousShiftKey + "-moths";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -97,6 +98,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(ashfallKey) ??
     localStorage.getItem(deadwoodKey) ??
     localStorage.getItem(broadcastKey) ??
     localStorage.getItem(pieceKey) ??
