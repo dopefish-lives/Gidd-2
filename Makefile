@@ -54,5 +54,6 @@ test: check
 	python3 tests/repeat128.py
 	python3 tests/boat129.py
 	python3 tests/channel130.py
+	python3 tests/system131.py
 backup: test
 	bash tools/backup.sh

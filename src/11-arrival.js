@@ -1245,9 +1245,9 @@ function tG(E, A, V, q, g, M, feed) {
     IM.clear();
     kI = FG(I, dry);
   }
+  if (feed) feed.begin(I, E);
   const green = feed?.green ?? E;
   const plants = X(green);
-  if (feed) feed.begin(I, E);
   const o = A.nearbyTree;
   for (const i of A.trees) {
     const { column: h, row: w, id: D, height: G, width: U, flip: a } = i,

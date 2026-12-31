@@ -49,11 +49,11 @@ with sync_playwright() as pw:
     old = page.evaluate("channel130.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"boat", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-channel13');
+        localStorage.removeItem('gidd-2/restored/connected-45-system');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("channel13"))
+    before, migrated = json.loads(old), json.loads(read("system"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard", "story"):
         assert migrated[field] == before[field], field
     assert state()["story"] == {"id": "boatFinn", "time": 2} and state()["paused"]
@@ -129,5 +129,4 @@ with sync_playwright() as pw:
     print("Lift approach, readable message, and foreground leaves passed")
     assert read("boat") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Finn’s revised conversation, preserved .129 save, and practice export passed")
+    print("Finn’s revised conversation and preserved .129 save passed")

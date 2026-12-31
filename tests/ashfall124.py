@@ -38,12 +38,12 @@ with sync_playwright() as pw:
     old = page.evaluate("ashfall124.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"deadwood", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-channel13');
+        localStorage.removeItem('gidd-2/restored/connected-45-system');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
     assert state()["dry"] and state()["station"]
-    assert json.loads(read("channel13"))["fallingTree"] == json.loads(old)["fallingTree"]
+    assert json.loads(read("system"))["fallingTree"] == json.loads(old)["fallingTree"]
     advance(650)
     assert state()["trees"] == 1 and state()["wood"] == 5
 
