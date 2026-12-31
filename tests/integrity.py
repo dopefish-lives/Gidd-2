@@ -71,14 +71,22 @@ assert b"window.channel130" not in built
 assert b"window.system131" not in built
 assert b"window.air132" not in built
 assert b"window.surf133" not in built and b"testViews133" not in built
+assert b"window.sleeper134" not in built and b"testTrain134" not in built
 assert b"testFeed132" not in built
 assert b"testEffects131" not in built
 lake_files = set(Path('src/assets/lake').glob('*.wav'))
 assert {p.stem for p in lake_files} == {"hollow", "pips", "trill", "warble"}
 lake_hashes = Path('sound/lake/SHA256SUMS').read_text().splitlines()
 assert {Path(line.split()[1]) for line in lake_hashes} == lake_files | {Path('sound/lake/lakeside.flac')}
+relay_names = {'gulls', 'grass', 'grove', 'wind', 'chains', 'city', 'express'}
+relay_masters = set(Path('sound/relay').glob('*.flac'))
+relay_clips = set(Path('src/assets/relay').glob('*.wav'))
+assert {f.stem for f in relay_clips} == relay_names
+assert {f.stem for f in relay_masters} == relay_names | {'bogies'}
+relay_hashes = Path('sound/relay/SHA256SUMS').read_text().splitlines()
+assert {Path(line.split()[1]) for line in relay_hashes} == relay_masters | relay_clips
 assert built.count(base64.b64encode(Path("src/assets/audio/arrival/bird.mp3").read_bytes())) == 1
-for line in lake_hashes + Path('sound/mill/SHA256SUMS').read_text().splitlines():
+for line in lake_hashes + relay_hashes + Path('sound/mill/SHA256SUMS').read_text().splitlines():
     digest, path = line.split()
     data = Path(path).read_bytes()
     assert sha(data) == digest, path
@@ -99,5 +107,10 @@ loops = set(Path('src/assets/score').glob('*.mp3'))
 stems = set(Path('music/stems').glob('*.flac'))
 assert stems == {Path('music/stems/stamp.flac')}
 assert score_files == masters | stems | loops
-assert {f.stem for f in masters} == {f.stem for f in loops}
+tracks = {
+    'meadow', 'orchard', 'jetty', 'shale', 'shale2', 'shale3', 'stone',
+    'rift', 'aurora', 'fault', 'core', 'piece', 'pond',
+    'skerry', 'pasture', 'timber', 'meridian', 'quay', 'sleeper',
+}
+assert {f.stem for f in masters} == {f.stem for f in loops} == tracks
 print('Originals, exact reassembly, assets, ledgers and development build OK')

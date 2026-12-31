@@ -1,6 +1,7 @@
 """Check the .113 geology-to-music routing in the offline game."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -12,7 +13,8 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     page.evaluate("biomes113()")
     assert not errors, errors

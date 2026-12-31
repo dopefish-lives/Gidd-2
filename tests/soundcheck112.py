@@ -1,6 +1,7 @@
 """A short, repeatable descent and an instant ride in either direction."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -12,9 +13,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, viewport={"width": 1280, "height": 720})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.set_default_timeout(12000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     key = page.keyboard.press
     key("e")
@@ -46,9 +47,9 @@ with sync_playwright() as pw:
     # Move the saved shift into the .112 slot before the next page starts.
     page.add_init_script("""{
         const key = "gidd-2/restored/connected-45-";
-        const saved = localStorage.getItem(key + "surf");
+        const saved = localStorage.getItem(key + "sleeper");
         localStorage.setItem(key + "descent", saved);
-        localStorage.removeItem(key + "surf");
+        localStorage.removeItem(key + "sleeper");
         window.beforeMigration = saved;
     }""")
     page.reload()
@@ -58,7 +59,7 @@ with sync_playwright() as pw:
     assert page.evaluate("""() => {
         const key = "gidd-2/restored/connected-45-";
         return localStorage.getItem(key + "descent") === window.beforeMigration &&
-            JSON.parse(localStorage.getItem(key + "surf")).network.stops[0].name === "Soundcheck";
+            JSON.parse(localStorage.getItem(key + "sleeper")).network.stops[0].name === "Soundcheck";
     }""")
     key("r")
     page.get_by_role("button", name="Start at the soundcheck ladder").click()

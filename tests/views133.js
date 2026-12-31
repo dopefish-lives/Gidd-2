@@ -88,8 +88,9 @@ window.testViews133 = function () {
   for (let i = 3; i < pixels.length; i += 4)
     if (pixels[i] !== 255) throw Error("Transparent seam on Åsby");
   for (const [depth, last, expected] of [
-    [0, "worksite", "meadow"], [8, "meadow", "meadow"], [9, "meadow", "shale"],
-    [6, "shale", "shale"], [5, "shale", "meadow"],
+    [0, "worksite", "sleeper"], [8, "meadow", "sleeper"], [9, "meadow", "shale"],
+    [8, "sleeper", "sleeper"], [9, "sleeper", "shale"],
+    [6, "shale", "shale"], [5, "shale", "sleeper"],
   ]) {
     const shift = { depth, layer: 1, scenery: town.scenery, broadcast: town.broadcast };
     check(descentRegion(shift, last) === expected, "Layer boundary " + depth);

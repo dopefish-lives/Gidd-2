@@ -1,6 +1,7 @@
-"""Use only in-memory HTTP responses and temporary Chromium profiles."""
+"""Use only loopback responses and temporary Chromium profiles."""
 import json, shutil
 from pathlib import Path
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 def run(browser, path, save=None):
@@ -11,13 +12,7 @@ def run(browser, path, save=None):
     errors = []
     p.on('pageerror',lambda e: errors.append(str(e)))
     url = 'http://localhost/index.html'
-    def respond(route):
-        if route.request.url == url:
-            route.fulfill(path=path)
-        else:
-            errors.append(route.request.url)
-            route.abort()
-    p.route('**/*', respond)
+    serve_game(p, path, errors)
     p.goto(url)
     p.locator('#saga').wait_for()
     p.evaluate('document.fonts.ready')

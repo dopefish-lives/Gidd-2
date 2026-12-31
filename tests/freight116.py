@@ -1,6 +1,7 @@
 """Place a freight ladder in Chromium and follow a real Output stack to its shelf."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -12,9 +13,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, has_touch=True, viewport={"width": 1280, "height": 720})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.set_default_timeout(12000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     page.evaluate("freight116.limits()")
     key = page.keyboard.press

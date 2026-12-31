@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -25,8 +26,7 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-    page.route("http://localhost/", lambda route: route.fulfill(
-        body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.goto("http://localhost/")
     assert page.evaluate("window.testViews133()")
     print("Remote scenery, station, and sound checks passed")
@@ -48,12 +48,13 @@ with sync_playwright() as pw:
 
     def listen(channel):
         # Wait for the real decoder. Only the local lake has outdoor birds.
-        current = page.wait_for_function("""channel => {
+        region = {0: "worksite", 13: "meadow", 18: "sleeper"}[channel]
+        current = page.wait_for_function("""([channel, region]) => {
             const s = surf133.state();
             return s.channel === channel && s.birds === (channel === 13) &&
                 s.mill === 2 && s.level === (channel ? 0.2 : 1) &&
-                s.score === (channel ? "meadow" : "worksite") && s;
-        }""", arg=channel, timeout=30000).json_value()
+                s.score === region && s;
+        }""", arg=[channel, region], timeout=30000).json_value()
         check_feed(current, channel)
         return current
 
@@ -86,11 +87,11 @@ with sync_playwright() as pw:
     old = page.evaluate("surf133.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"air", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-surf');
+        localStorage.removeItem('gidd-2/restored/connected-45-sleeper');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("surf"))
+    before, migrated = json.loads(old), json.loads(read("sleeper"))
     for field in ("network", "scenery", "broadcast", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert migrated["broadcast"]["channel"] == 0
@@ -146,5 +147,4 @@ with sync_playwright() as pw:
     listen(0)
     assert read("air") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Phone taps, reduced motion, reload, both local choices, and practice export passed")
+    print("Phone taps, reduced motion, reload, and both local choices passed")

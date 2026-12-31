@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path('VERSION').read_text().strip()
@@ -12,7 +13,7 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, viewport={'width':1280,'height':720})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.route('**/*', lambda r: r.fulfill(body=html,content_type='text/html; charset=utf-8'))
+    serve_game(page, html)
     page.set_default_timeout(12000)
     page.set_default_navigation_timeout(90000)
     page.goto('http://localhost/')
@@ -78,14 +79,14 @@ with sync_playwright() as pw:
     original = page.evaluate("first111.practice(false)")
     page.close()
     old_key = "gidd-2/restored/connected-45-outcrops"
-    new_key = "gidd-2/restored/connected-45-surf"
+    new_key = "gidd-2/restored/connected-45-sleeper"
     migrated = browser.new_page(offline=True, storage_state={"cookies": [], "origins": [{
         "origin": "http://localhost",
         "localStorage": [{"name": old_key, "value": original}],
     }]})
     migrated.set_default_navigation_timeout(90000)
     migrated.on("pageerror", lambda e: errors.append(str(e)))
-    migrated.route("**/*", lambda route: route.fulfill(path=build, content_type="text/html; charset=utf-8"))
+    serve_game(migrated, build)
     migrated.goto("http://localhost/")
     migrated.locator("#hotbar").wait_for()
     assert migrated.evaluate("key => localStorage.getItem(key)", old_key) == original

@@ -1,11 +1,13 @@
 import json,shutil,sys
 from pathlib import Path
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 def probe(browser,path):
     html=path.read_text().replace('</script>', '\n'+Path('tests/probe.js').read_text()+'\n</script>',1)
     p=browser.new_page(offline=True)
-    p.route('**/*',lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8'))
+    serve_game(p, html)
+    p.set_default_navigation_timeout(90000)
     p.goto('http://localhost/')
     data=p.evaluate('recoveryProbe()')
     if path.parent.name=='dist':

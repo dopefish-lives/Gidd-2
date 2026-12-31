@@ -1,6 +1,7 @@
 """Compare the ladder with platforms and install the original Verksta fitting."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -12,9 +13,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, viewport={"width": 1280, "height": 720})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.set_default_timeout(12000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     platforms = page.evaluate("fitting115.platforms()")
     assert platforms == {"jumps": 75, "ticks": 5100}, platforms
@@ -57,16 +58,16 @@ with sync_playwright() as pw:
     # .114 already saved installed counterweights. Keep the old shift intact.
     page.add_init_script("""{
         const key = "gidd-2/restored/connected-45-";
-        window.oldTown = localStorage.getItem(key + "surf");
+        window.oldTown = localStorage.getItem(key + "sleeper");
         localStorage.setItem(key + "town", window.oldTown);
-        localStorage.removeItem(key + "surf");
+        localStorage.removeItem(key + "sleeper");
     }""")
     page.reload()
     page.locator("#hotbar").wait_for()
     assert page.evaluate("""() => {
         const key = "gidd-2/restored/connected-45-";
         return localStorage.getItem(key + "town") === window.oldTown &&
-            JSON.parse(localStorage.getItem(key + "surf")).counterweight;
+            JSON.parse(localStorage.getItem(key + "sleeper")).counterweight;
     }""")
     assert page.evaluate("fitting115.state()") == [True, 0, 0, False]
     stats(24)

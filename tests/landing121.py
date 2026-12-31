@@ -1,6 +1,7 @@
 """Verify both early landing effects on the saved approach and after a skip."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -12,8 +13,8 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("http://localhost/", lambda route: route.fulfill(
-        body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     patches = page.evaluate("landing121()")
     assert len(patches["bo"]) == len(patches["bea"]) == 3

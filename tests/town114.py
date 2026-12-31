@@ -1,6 +1,7 @@
 """Hear both early regions through the ladder, checkpoint and town lift."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 pools = {"meadow": {"meadow", "orchard", "jetty"}, "shale": {"shale", "shale2", "shale3"}}
@@ -13,9 +14,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, viewport={"width": 1280, "height": 720})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.set_default_timeout(15000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     page.evaluate("rotation114()")
     key = page.keyboard.press

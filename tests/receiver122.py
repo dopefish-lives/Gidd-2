@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright, expect
 
 version = Path("VERSION").read_text().strip()
@@ -22,8 +23,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(15000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("http://localhost/", lambda route: route.fulfill(
-        body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.goto("http://localhost/")
     page.evaluate("receiver122.inventory()")
     key = page.keyboard.press

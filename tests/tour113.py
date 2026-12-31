@@ -1,6 +1,7 @@
 """Tour all six natural ledges via the lift and check the music after each ride."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 stops = [
@@ -20,9 +21,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, viewport={"width": 1280, "height": 720})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     page.set_default_timeout(15000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto("http://localhost/")
     key = page.keyboard.press
 
@@ -57,16 +58,16 @@ with sync_playwright() as pw:
             # Resume the same build 45 tour from .113 and leave that slot intact.
             page.add_init_script("""{
                 const key = "gidd-2/restored/connected-45-";
-                window.oldTour = localStorage.getItem(key + "surf");
+                window.oldTour = localStorage.getItem(key + "sleeper");
                 localStorage.setItem(key + "biomes", window.oldTour);
-                localStorage.removeItem(key + "surf");
+                localStorage.removeItem(key + "sleeper");
             }""")
             page.reload()
             page.locator("#hotbar").wait_for()
             assert page.evaluate("""() => {
                 const key = "gidd-2/restored/connected-45-";
                 return localStorage.getItem(key + "biomes") === window.oldTour &&
-                    JSON.parse(localStorage.getItem(key + "surf")).network.stops.length === 6;
+                    JSON.parse(localStorage.getItem(key + "sleeper")).network.stops.length === 6;
             }""")
             # Unlock audio in browsers that require a gesture after reload.
             key("e")

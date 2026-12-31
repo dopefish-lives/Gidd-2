@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright
 
 version = Path("VERSION").read_text().strip()
@@ -19,8 +20,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(12000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("http://localhost/", lambda route: route.fulfill(
-        body=html, content_type="text/html; charset=utf-8"))
+    serve_game(page, html)
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     page.clock.install(time=start)
     page.clock.pause_at(start + timedelta(seconds=3))
@@ -87,11 +87,11 @@ with sync_playwright() as pw:
     old = page.evaluate("boat129.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"repeat", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-surf');
+        localStorage.removeItem('gidd-2/restored/connected-45-sleeper');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("surf"))
+    before, migrated = json.loads(old), json.loads(read("sleeper"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert not markers() and not state()["near"]

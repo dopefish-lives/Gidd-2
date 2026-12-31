@@ -1,6 +1,7 @@
 """Pause menu navigation with real keys, clicks and touch in an offline context."""
 from pathlib import Path
 import shutil
+from local_build import serve_game
 from playwright.sync_api import sync_playwright, expect
 
 version = Path('VERSION').read_text().strip()
@@ -12,9 +13,9 @@ with sync_playwright() as pw:
     page = browser.new_page(offline=True, has_touch=True, viewport={'width':1280,'height':720})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.route('**/*', lambda r: r.fulfill(body=html,content_type='text/html; charset=utf-8'))
+    serve_game(page, html)
     page.set_default_timeout(5000)
-    page.set_default_navigation_timeout(30000)
+    page.set_default_navigation_timeout(90000)
     page.goto('http://localhost/')
     key = page.keyboard.press
     pause = page.locator('#paused')
