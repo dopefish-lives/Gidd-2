@@ -12,6 +12,12 @@ const descentMusic = {
   core: "{{asset:score/core.mp3}}",
   piece: "{{asset:score/piece.mp3}}",
   pond: "{{asset:score/pond.mp3}}",
+  skerry: "{{asset:score/skerry.mp3}}",
+  pasture: "{{asset:score/pasture.mp3}}",
+  timber: "{{asset:score/timber.mp3}}",
+  meridian: "{{asset:score/meridian.mp3}}",
+  quay: "{{asset:score/quay.mp3}}",
+  sleeper: "{{asset:score/sleeper.mp3}}",
 };
 const scoreSeconds = 40 * 4 * (60 / 80);
 // The .112 names still identify regions. Only the player and decoder need
@@ -26,12 +32,14 @@ const scoreRotations = {
 const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
 
 function descentRegion(game, current) {
-  const surface = game.scenery?.collapse && !sceneryOnAir(game) ? "worksite" : "meadow";
-  if (game.depth <= 5) return surface;
   if (game.depth >= 9) return layerThemes[game.layer];
+  const surface = sceneryOnAir(game)
+    ? remoteProgramme(game)?.track ?? "meadow"
+    : game.scenery?.collapse ? "worksite" : "meadow";
   // Only surface and Topsoil share the 6–8 m transition band. A checkpoint
   // can jump directly here from a deeper layer without crossing Topsoil.
-  return !current || current === "meadow" || current === "worksite"
+  return game.depth <= 5 || !current || current === "meadow" ||
+    current === "worksite" || relayTracks.has(current)
     ? surface
     : "shale";
 }
@@ -244,9 +252,13 @@ class DescentScore {
         ? this.rotateAt
         : elapsed + (this.active && !opening ? 1.25 : 0);
       this.candidate = { region: next, track, start };
-      this.prepare(context, track);
+      if (!relayTracks.has(track)) this.prepare(context, track);
     }
     const { track, start } = this.candidate;
+    // Skip fleeting selections while the operator scans the bank. Leave
+    // one second of the normal dwell for a new relay record to decode.
+    if (relayTracks.has(track) && elapsed >= start - 1)
+      this.prepare(context, track);
     if (elapsed < start) return;
     const buffer = this.buffers.get(track);
     if (buffer) this.enter(context, next, buffer, now, track, opening);

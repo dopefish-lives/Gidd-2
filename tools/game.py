@@ -52,7 +52,7 @@ def assemble(root):
     # Keep the original .92 manifest byte-exact and the new score separate.
     for path in (root/'assets/score').glob('*.mp3'):
         assets['score/'+path.name]='audio/mpeg'
-    for folder in ('mill', 'lake'):
+    for folder in ('mill', 'lake', 'relay'):
         for path in (root/'assets'/folder).glob('*.wav'):
             assets[folder+'/'+path.name]='audio/wav'
     if (root/'assets/audio/receiver.wav').is_file():

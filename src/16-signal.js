@@ -92,7 +92,7 @@ function drawSurfaceSignal(
   if (camY > 240) return;
   const frame = signalFrame(game, reduced);
   if (frame.kind === "remote") {
-    drawDestination(ctx, frame.channel, camX, camY, width, time, reduced);
+    drawDestination(ctx, frame.channel, camX, camY, width, time, reduced, trainPhase(game));
     return;
   }
   if (frame.kind === "mill") {

@@ -1,5 +1,5 @@
-// Åsby's arches leave room for the line above them. In this release the
-// track is still empty. The road bridges use two towers and a suspended deck.
+// Åsby's arches carry the electrified line. The moving train is drawn once
+// across the full scene so it can cross a join between repeated spans.
 function paintCrossing(ctx, p, rail) {
   const { box, line } = X(ctx);
   const y = rail ? 106 : 118;

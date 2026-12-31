@@ -48,7 +48,20 @@ function tuneReceiver(game, channel) {
     !receiverChannel(channel) || (room.channel ?? 0) === channel
   ) return false;
   room.channel = channel;
+  if (channel === 18) room.departure = game.clock;
+  else delete room.departure;
   return true;
+}
+
+// Only the selected train needs a clock. A saved shift keeps both endpoints
+// of the subtraction, so neither the renderer nor the audio device sets the pace.
+const trainPeriod = 24;
+const crossingTime = 10;
+
+function trainPhase(game) {
+  const room = game.broadcast;
+  if (room?.channel !== 18 || !sceneryOnAir(game)) return;
+  return (game.clock - room.departure) % trainPeriod;
 }
 
 function receiverTarget(room) {

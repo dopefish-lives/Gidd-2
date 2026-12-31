@@ -15,6 +15,15 @@ render_track() {
       [s]volume=0.26,adelay=4125:all=1[answer];
       [hit][answer]amix=inputs=2:normalize=0,apad=whole_len=288000,aloop=loop=20:size=288000[press];
       [0:a][press]amix=inputs=2:duration=first:normalize=0,"
+  elif [[ $name == timber ]]; then
+    # Bridge the two-second dropout with the matching bar from eight bars
+    # earlier. Leave the master intact and crossfade at both ends of the bar.
+    inputs+=(-i music/masters/timber.flac -i music/masters/timber.flac)
+    mix="[0:a]atrim=end=60,asetpts=PTS-STARTPTS[left];
+      [1:a]atrim=35.55:39,asetpts=PTS-STARTPTS[bar];
+      [2:a]atrim=start=62.55,asetpts=PTS-STARTPTS[right];
+      [left][bar]acrossfade=d=0.45:c1=qsin:c2=qsin[patched];
+      [patched][right]acrossfade=d=0.45:c1=qsin:c2=qsin,"
   fi
   # The take runs one extra bar. Wrap its first 240 ms onto the
   # opening, then continue the take up to the exact 40-bar boundary.
@@ -39,3 +48,9 @@ render_track shale2 "Root Cellar" -8.1
 render_track shale3 Seepwater -5.2
 render_track piece "Piece Rate" -7.1
 render_track pond "The Settling Pond" -0.9
+render_track skerry "Skerry Light" -2.7
+render_track pasture "Acre by Acre" -0.4
+render_track timber "At the Timberline" -6.9
+render_track meridian "Signal North" -6.7
+render_track quay "Quayside" -4.7
+render_track sleeper "Sleeper to Åsby" -4.8

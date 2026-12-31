@@ -262,7 +262,7 @@ function paintDestination(channel) {
 // Only retain the active station. Reuse its native layers in the little
 // confidence monitor, with the same camera as the lift.
 let destinationArt;
-function drawDestination(ctx, channel, camX, camY, width, time, reduced) {
+function drawDestination(ctx, channel, camX, camY, width, time, reduced, phase) {
   if (destinationArt?.channel !== channel) destinationArt = paintDestination(channel);
   const { sky, hills, shore, p, weather, terrain, kind, sunX } = destinationArt;
   const scroll = camX - (AA.lift.x - 242);
@@ -304,6 +304,13 @@ function drawDestination(ctx, channel, camX, camY, width, time, reduced) {
       box(x + left, y, terrain === "fields" ? 1 : 2 + (i % 6), 1, p.light);
     }
   });
+  if (channel === 18) {
+    // Hold a single pose on the output monitor and under reduced motion.
+    // The full train clears even the widest view before the next circuit.
+    const pass = reduced ? crossingTime / 2 : phase;
+    if (pass < crossingTime)
+      drawSleeper(ctx, Math.round((width + 370) * pass / crossingTime) - 32);
+  }
   if (weather === "frost" || weather === "polar" || terrain === "fields") {
     const seeds = terrain === "fields";
     for (let i = 0; i < 64; i++) {

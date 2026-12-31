@@ -123,6 +123,10 @@ function restoreBroadcast(game, saved) {
   const { x, y, side, inspected, scrapped, channel } = saved;
   if (channel !== undefined && (!inspected || !receiverChannel(channel)))
     throw Error("Invalid broadcast channel");
+  const departure = saved.departure;
+  if (departure !== undefined &&
+      (channel !== 18 || !Number.isFinite(departure) || departure < 0 || departure > game.clock))
+    throw Error("Invalid train departure");
   // The desk protects its own footing. The wings and approach can be
   // excavated, flooded or built over. A separate mine is only temporary.
   const map = game.surface?.tiles ?? game.tiles;
@@ -134,4 +138,6 @@ function restoreBroadcast(game, saved) {
     }
   game.broadcast = { x, y, side, inspected, scrapped };
   if (channel !== undefined) game.broadcast.channel = channel;
+  // An older shift already tuned to Åsby gets its first train on load.
+  if (channel === 18) game.broadcast.departure = departure ?? game.clock;
 }

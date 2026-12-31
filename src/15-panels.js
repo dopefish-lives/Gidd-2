@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Sleeper to Åsby", "group"),
+        z(
+          "Replace this shift at the lift with channel 18 on air. Watch the viaduct and listen for the night train. Press E to try the other broadcasts.",
+          "fine",
+        ),
+        wA(_, "Start Sleeper to Åsby", () => {
+          EA.close();
+          M(sleeperTrialStart());
+        }),
         z("Playtest start · Channel surfing", "group"),
         z(
           "Replace this shift at the lift with the lake on air. Press E, open the broadcast receiver, and pick a destination.",
