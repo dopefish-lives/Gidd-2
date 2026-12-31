@@ -3043,7 +3043,9 @@ function Wa(E, A, V, q, g, M) {
         m = B.receive(H.id, W, K, l);
       m && V.consume(V.items.indexOf(H), m), (T += m), (x += W - m);
     }
-    if ((M(j.id, T ? "land" : "reject"), !T))
+    // Only the transfer itself gets a latch. Pack moves share this panel.
+    M(j.id, !T ? "reject" : worksiteRevealed(E) ? "locker" : "land");
+    if (!T)
       return h(
         K && B.canAdd(j.id)
           ? "No room there. Try rotating the stack or choosing another cell."

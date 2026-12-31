@@ -37,6 +37,7 @@ function pM() {
     (!!cV.active?.source || FE.speaking(hA.context?.currentTime));
   score.sync(hA.context, k, enabled, speaking);
   relayBird.sync(hA.context, k, enabled, speaking);
+  millSound.sync(hA.context, k, enabled, speaking);
   if (
     (hA.pauseMusic(qi && zA && E, () => xC("beat")),
     zA || !E || hA.muted || !hA.context)
@@ -89,7 +90,8 @@ const xB = f("saga"),
   broadcastKey = previousShiftKey + "-broadcast",
   deadwoodKey = previousShiftKey + "-deadwood",
   ashfallKey = previousShiftKey + "-ashfall",
-  Ei = previousShiftKey + "-moths";
+  mothsKey = previousShiftKey + "-moths",
+  Ei = previousShiftKey + "-mill";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -98,6 +100,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(mothsKey) ??
     localStorage.getItem(ashfallKey) ??
     localStorage.getItem(deadwoodKey) ??
     localStorage.getItem(broadcastKey) ??
@@ -1205,6 +1208,7 @@ function oK() {
 function oi(E) {
   score.reset();
   relayBird.reset();
+  millSound.reset();
   FE.stop(),
     VE?.finish(),
     (VE = void 0),
@@ -1832,7 +1836,7 @@ function qC(E) {
         (rM = !1),
         !l && !j && !T && !R && !k.scene && (rE(sC(k)), TM.tick(k, kq)),
         MA.effects(k),
-        hA.play(k.events),
+        hA.play(k.events, k),
         (sE -= YA);
     }
     updateGuide();

@@ -40,11 +40,11 @@ with sync_playwright() as pw:
 
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"ashfall", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-moths');
+        localStorage.removeItem('gidd-2/restored/connected-45-mill');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    migrated = json.loads(read("moths"))
+    migrated = json.loads(read("mill"))
     for field in ("scenery", "broadcast", "network", "ground", "credits", "beds"):
         assert migrated[field] == json.loads(old)[field], field
     page.keyboard.press("r")
@@ -72,5 +72,4 @@ with sync_playwright() as pw:
     assert read("ashfall") == old
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Ashfall migration, desktop and narrow hover, reduced motion and practice export passed")
+    print("Ashfall migration, desktop and narrow hover, reduced motion and practice start passed")

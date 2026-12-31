@@ -5,8 +5,12 @@ function surfaceLoss(seconds) {
 }
 
 // The last strip of lake is gone at 5.05 s. A warning never changes the grove.
+function worksiteRevealed(game) {
+  return surfaceLoss(game.scenery.collapse / signalRate) === 1;
+}
+
 function worksiteVisible(game) {
-  return !game.inMine && surfaceLoss(game.scenery.collapse / signalRate) === 1;
+  return !game.inMine && worksiteRevealed(game);
 }
 
 function signalFrame(game, reduced = signalMotion.matches) {

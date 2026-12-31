@@ -2471,6 +2471,8 @@ class NA extends ti {
       }
       if (q.pickup === "waiting") continue;
       const g = this.collected.add(q.id, q.count);
+      // A recovered pack or loose building material has no ore popup.
+      if (g) this.loosePickup = true;
       g &&
         ((q.count -= g),
         q.pickup === "reclaimable"
@@ -2601,6 +2603,7 @@ class NA extends ti {
     return V > 0 && this.y > (A + 1) * Y - V * 2;
   }
   tick(A, V) {
+    this.loosePickup = false;
     if (this.story) {
       (this.events.length = 0),
         (this.story.time += YA),

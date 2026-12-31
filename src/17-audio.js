@@ -263,6 +263,7 @@ class AK {
   cargo = (A, V) => {
     const q = this.context;
     if (!q || this.muted) return;
+    if (V === "locker") return millSound.hit(q, "locker");
     if (V === "launch") {
       this.tone("triangle", 110, 46, 0.13, 0.15),
         this.tone("sine", 280, 840, 0.22, 0.07, 0.045),
@@ -360,69 +361,83 @@ class AK {
       Q.connect(q.destination),
       Q.start();
   }
-  play(A) {
-    if (!(!this.context || this.muted))
-      for (const V of A) {
-        // Nearby rockfalls already emit a positional burrow impact.
-        if (V.type === "crack" || V.type === "collapse") continue;
-        if (V.type === "knock" || V.type === "burrow") {
-          const reply = V.type === "knock";
-          relayBird.warn(this.context, reply ? 0.2 : 0.11);
-          this.tone(
-            "sine",
-            reply ? 195 : 123,
-            46,
-            reply ? 0.2 : 0.11,
-            reply ? 0.4 : 0.18,
-          );
-          this.tone(
-            "triangle",
-            reply ? 780 : 430,
-            96,
-            0.046,
-            reply ? 0.145 : 0.08,
-          );
-          continue;
-        }
-        if (V.type === "chip" || V.type === "cut") {
-          this.drillHit(V.type === "cut", V.force);
-          continue;
-        }
-        if (V.type === "chop") {
-          this.tone("triangle", 560, 165, 0.055, 0.12),
-            this.tone("sine", 178, 74, 0.12, 0.17, 0.01);
-          continue;
-        }
-        if (V.type === "timber") {
-          this.tone("triangle", 176, 39, 0.32, 0.11),
-            this.tone("sine", 94, 28, 0.26, 0.16, 0.28);
+  play(A, game) {
+    if (!this.context || this.muted) return;
+    const industrial = game && worksiteRevealed(game);
+    let pickup = industrial && game.loosePickup;
+    for (const V of A) {
+      if (industrial) {
+        if (V.type === "chip" || V.type === "cut" || V.type === "land") {
+          millSound.hit(this.context, V.type, V.force);
           continue;
         }
         if (V.type === "reward") {
-          (V.loot.has(HA)
-            ? [659, 831, 988, 1319]
-            : V.loot.has(VV)
-              ? [587, 740, 1175]
-              : [523, 659, 784]
-          ).forEach((C, I) => {
-            this.tone("sine", C, C, 0.36, 0.13, I * 0.066),
-              this.tone("sine", C * 2, C * 2, 0.14, 0.032, I * 0.066);
-          });
+          pickup = true;
           continue;
         }
-        if (V.type === "impact") {
-          relayBird.warn(this.context, 0.32);
-          this.tone("sawtooth", 125, 28, 0.32, 0.11),
-            this.tone("triangle", 450, 70, 0.17, 0.12, 0.04);
-          continue;
-        }
-        if (V.type === "jet" || V.type === "discover") continue;
-        const [q, g, M, B] = {
-          splash: [320, 115, 0.14, 0.035],
-          jump: [80, 230, 0.12, 0.07],
-          land: [140, 30, 0.19, 0.19],
-        }[V.type];
-        this.tone("triangle", q, g, M, B * V.force);
       }
+      // Nearby rockfalls already emit a positional burrow impact.
+      if (V.type === "crack" || V.type === "collapse") continue;
+      if (V.type === "knock" || V.type === "burrow") {
+        const reply = V.type === "knock";
+        relayBird.warn(this.context, reply ? 0.2 : 0.11);
+        this.tone(
+          "sine",
+          reply ? 195 : 123,
+          46,
+          reply ? 0.2 : 0.11,
+          reply ? 0.4 : 0.18,
+        );
+        this.tone(
+          "triangle",
+          reply ? 780 : 430,
+          96,
+          0.046,
+          reply ? 0.145 : 0.08,
+        );
+        continue;
+      }
+      if (V.type === "chip" || V.type === "cut") {
+        this.drillHit(V.type === "cut", V.force);
+        continue;
+      }
+      if (V.type === "chop") {
+        this.tone("triangle", 560, 165, 0.055, 0.12),
+          this.tone("sine", 178, 74, 0.12, 0.17, 0.01);
+        continue;
+      }
+      if (V.type === "timber") {
+        this.tone("triangle", 176, 39, 0.32, 0.11),
+          this.tone("sine", 94, 28, 0.26, 0.16, 0.28);
+        continue;
+      }
+      if (V.type === "reward") {
+        (V.loot.has(HA)
+          ? [659, 831, 988, 1319]
+          : V.loot.has(VV)
+            ? [587, 740, 1175]
+            : [523, 659, 784]
+        ).forEach((C, I) => {
+          this.tone("sine", C, C, 0.36, 0.13, I * 0.066),
+            this.tone("sine", C * 2, C * 2, 0.14, 0.032, I * 0.066);
+        });
+        continue;
+      }
+      if (V.type === "impact") {
+        relayBird.warn(this.context, 0.32);
+        this.tone("sawtooth", 125, 28, 0.32, 0.11),
+          this.tone("triangle", 450, 70, 0.17, 0.12, 0.04);
+        continue;
+      }
+      if (V.type === "jet" || V.type === "discover") continue;
+      const [q, g, M, B] = {
+        splash: [320, 115, 0.14, 0.035],
+        jump: [80, 230, 0.12, 0.07],
+        land: [140, 30, 0.19, 0.19],
+      }[V.type];
+      this.tone("triangle", q, g, M, B * V.force);
+    }
+    // A cut can pay several units and reach a loose stack on the same tick.
+    if (pickup) millSound.hit(this.context, "reward");
   }
 }
