@@ -3,7 +3,7 @@ const f = (E) => document.getElementById(E),
   VK = f("shipping").getContext("2d"),
   PE = f("blockTip");
 function qK() {
-  const E = buildRun?.cursor ?? MA.pointer,
+  const E = (buildRun ?? removeRun)?.cursor ?? MA.pointer,
     A =
       E && !k.scene && !MA.moment && !zA && !EA.open && !nE.open && !sV.open
         ? BK(MA.worldPoint(E.x, E.y))
@@ -14,7 +14,7 @@ function qK() {
   PE.style.left =
     Math.max(6, Math.min(E.x + 15, innerWidth - PE.offsetWidth - 6)) + "px";
   // Leave the entire end tile visible, including the thin top of a platform.
-  if (buildRun) {
+  if (buildRun || removeRun) {
     const gap = Math.ceil((Y * MA.canvas.clientHeight) / MA.canvas.height) + 4;
     const above = E.y - gap - PE.offsetHeight;
     PE.style.top = (above < 6 ? E.y + gap : above) + "px";
@@ -82,7 +82,8 @@ const xB = f("saga"),
   townKey = previousShiftKey + "-town",
   laddersKey = previousShiftKey + "-ladders",
   freightKey = previousShiftKey + "-freight",
-  Ei = previousShiftKey + "-building";
+  buildingKey = previousShiftKey + "-building",
+  Ei = previousShiftKey + "-reclaim";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -91,6 +92,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(buildingKey) ??
     localStorage.getItem(freightKey) ??
     localStorage.getItem(laddersKey) ??
     localStorage.getItem(townKey) ??
@@ -225,7 +227,7 @@ qB.onclick = () => {
 };
 const aQ = f("hotbar");
 function yC(E) {
-  cancelBuildRun();
+  cancelRun();
   if (!E) return bA("pack");
   if (!dB(k, E)) {
     SA(uB[E] + " · None in backpack");
@@ -310,6 +312,18 @@ function stepUpClick(tool, start) {
   );
 }
 function BK(E) {
+  if (removeRun) {
+    const { tool, start, end } = removeRun;
+    const { cost, error } = removalPlan(k, tool, start, end);
+    return (
+      "Remove · " +
+      uB[tool] +
+      " · " +
+      runCount(tool, cost) +
+      " · " +
+      (error || "Release to recover · Esc to cancel")
+    );
+  }
   if (buildRun) {
     const { tool, start, end, shelf, dragged } = buildRun;
     if (shelf && !dragged)
@@ -340,61 +354,89 @@ let eC;
 function Qi() {
   (eC = void 0), (k.chopping = void 0);
 }
-function beginBuildRun(event, start) {
-  const { tool } = k;
-  const { error } = buildPlan(k, tool, start, start);
-  if (error && !stepUpClick(tool, start)) return SA(error);
+// Capture the original button and tool. A Shift drag stays a removal even
+// when the modifier is released before the pointer.
+function captureRun(event, start, tool) {
   event.preventDefault();
   MA.canvas.setPointerCapture(event.pointerId);
   const origin = { x: event.clientX, y: event.clientY };
-  buildRun = {
+  SA("");
+  return {
     tool,
+    selected: k.tool,
     start,
     end: start,
+    button: event.button,
     pointer: event.pointerId,
     origin,
     cursor: origin,
     dragged: false,
-    shelf:
-      tool === "shelf" && k.construction.at(start.x, start.y)?.key === "shelf",
   };
-  SA("");
 }
-function cancelBuildRun() {
-  if (!buildRun) return;
-  const { pointer } = buildRun;
+function beginBuildRun(event, start) {
+  const { tool } = k;
+  const { error, cells } = buildPlan(k, tool, start, start);
+  if (error && !stepUpClick(tool, start)) return SA(error);
+  buildRun = captureRun(event, start, tool);
+  buildRun.shelf = tool === "shelf" && cells[0]?.existing;
+}
+function beginRemovalRun(event, start) {
+  const tool = removalTool(k, start);
+  if (!tool) return hq(start, false, true);
+  const { error } = removalPlan(k, tool, start, start);
+  if (error) return SA(error);
+  removeRun = captureRun(event, start, tool);
+}
+function cancelRun() {
+  const run = buildRun ?? removeRun;
+  if (!run) return;
   buildRun = undefined;
-  if (MA.canvas.hasPointerCapture(pointer))
-    MA.canvas.releasePointerCapture(pointer);
+  removeRun = undefined;
+  if (MA.canvas.hasPointerCapture(run.pointer))
+    MA.canvas.releasePointerCapture(run.pointer);
 }
-function updateBuildRun(event) {
+function updateRun(run, event) {
   // Keep taps on their original tile even when the camera is moving.
   const { top, bottom, left, right } = MA.canvas.getBoundingClientRect();
   const x = Math.max(left, Math.min(event.clientX, right - 1));
   const y = Math.max(top, Math.min(event.clientY, bottom - 1));
-  const { start, origin } = buildRun;
-  buildRun.cursor = { x, y };
+  const { start, origin } = run;
+  run.cursor = { x, y };
   const end =
     Math.hypot(x - origin.x, y - origin.y) < 4 ? start : MA.cell(x, y);
-  if (end.x !== start.x || end.y !== start.y) buildRun.dragged = true;
-  buildRun.end = end;
+  if (end.x !== start.x || end.y !== start.y) run.dragged = true;
+  run.end = end;
 }
-function finishBuildRun(event) {
-  updateBuildRun(event);
-  const { tool, start, end, shelf, dragged } = buildRun;
-  cancelBuildRun();
+function finishRemovalRun({ tool, start, end, dragged }) {
+  if (!dragged) {
+    // A moved block must not expose a different target to a held click.
+    if (removalTool(k, start) !== tool) return SA("The target has changed.");
+    return hq(start, false, true);
+  }
+  const { cost, error } = placeRemovalRun(k, tool, start, end);
+  if (!cost) return SA(error || "Nothing to recover.");
+  hA.build(false, true);
+  yA();
+  gV();
+  SA(runCount(tool, cost) + " recovered" + (error ? " · " + error : ""));
+}
+function finishRun(run, event) {
+  updateRun(run, event);
+  const removing = run === removeRun;
+  cancelRun();
   if (
-    event.button !== 0 ||
-    event.shiftKey ||
-    ug() ||
+    event.button !== run.button ||
     zA ||
     EA.open ||
     k.scene ||
     MA.moment ||
     k.stage !== "done" ||
-    k.tool !== tool
+    k.tool !== run.selected
   )
     return;
+  if (removing) return finishRemovalRun(run);
+  if (event.shiftKey || ug()) return;
+  const { tool, start, end, shelf, dragged } = run;
   if (!dragged) {
     if (!shelf) return hq(start, true, false);
     const storage = k.nearbyStorage(start);
@@ -414,9 +456,10 @@ function finishBuildRun(event) {
 }
 for (const E of ["pointerup", "pointercancel", "lostpointercapture"])
   MA.canvas.addEventListener(E, (A) => {
-    if (buildRun?.pointer === A.pointerId) {
-      if (E === "pointerup") finishBuildRun(A);
-      else cancelBuildRun();
+    const run = buildRun ?? removeRun;
+    if (run && run.pointer === A.pointerId) {
+      if (E === "pointerup") finishRun(run, A);
+      else cancelRun();
     }
     eC === A.pointerId && Qi(),
       MA.recycling?.pointer === A.pointerId && (MA.recycling = void 0);
@@ -898,7 +941,8 @@ function hq(E, A = !1, V = ug(), finished = false) {
     g === "done" && !IE(k.tool) && kq(q ? "hupp" : "done");
 }
 MA.canvas.onpointermove = (E) => {
-  if (buildRun?.pointer === E.pointerId) updateBuildRun(E);
+  const run = buildRun ?? removeRun;
+  if (run && run.pointer === E.pointerId) updateRun(run, E);
   MA.pointer =
     E.pointerType === "mouse" ? { x: E.clientX, y: E.clientY } : void 0;
 };
@@ -909,6 +953,7 @@ MA.canvas.oncontextmenu = (E) => E.preventDefault();
 MA.canvas.onpointerdown = (E) => {
   if (
     buildRun ||
+    removeRun ||
     zA ||
     MA.moment ||
     k.scene ||
@@ -918,7 +963,8 @@ MA.canvas.onpointerdown = (E) => {
   const A = MA.cell(E.clientX, E.clientY);
   MA.recycling = void 0;
   const V = AE(k, A);
-  if ((V?.room || V?.yard) && (E.button === 2 || ug() || UC(k))) {
+  const removing = E.button === 2 || E.shiftKey || ug();
+  if ((V?.room || V?.yard) && (removing || UC(k))) {
     E.preventDefault();
     const why = HB(V);
     if (why) return SA(why);
@@ -927,6 +973,7 @@ MA.canvas.onpointerdown = (E) => {
     MA.recycling = { target: V, cell: A, pointer: E.pointerId, hits: 0 };
     return;
   }
+  if (k.stage === "done" && removing && !V) return beginRemovalRun(E, A);
   if (E.button === 2 || (E.shiftKey && V)) {
     E.preventDefault(),
       (V || k.stage === "done" || k.stage === "fold") && hq(A, !1, !0);
@@ -1079,14 +1126,14 @@ function Ii(E) {
       const A = SC(k)[Number(E.slice(-1)) - 1];
       if (A || k.stage === "done") return yC(A);
     }
-    if (E === "KeyB" && !buildRun) {
+    if (E === "KeyB" && !buildRun && !removeRun) {
       if (k.tool === "hand" && !ug()) return bA("pack");
       hq(), (LB = 0.22);
     }
   }
 }
 function Vq() {
-  cancelBuildRun();
+  cancelRun();
   (MA.recycling = void 0),
     gi(),
     Qi(),
@@ -1143,7 +1190,7 @@ function yM() {
     (f("audio").title = f("audio").ariaLabel + " (M)");
 }
 function dg() {
-  cancelBuildRun();
+  cancelRun();
   const E = f("panel");
   (E.hidden = !E.hidden),
     (f("tune").ariaExpanded = String(!E.hidden)),
@@ -1213,9 +1260,9 @@ f("audio").onclick = yM;
 f("reset").onclick = () => bA("reset");
 f("close").onclick = f("tune").onclick = dg;
 window.addEventListener("keydown", (E) => {
-  if (buildRun && E.code === "Escape") {
+  if ((buildRun || removeRun) && E.code === "Escape") {
     E.preventDefault();
-    cancelBuildRun();
+    cancelRun();
     return;
   }
   if (!f("statistics").open) {
@@ -1364,7 +1411,7 @@ window.addEventListener("keydown", (E) => {
           )
         ) {
           if (E.code === "ShiftLeft" || E.code === "ShiftRight") {
-            cancelBuildRun();
+            if (buildRun) cancelRun();
             xM.add(E.code);
             return;
           }
@@ -1572,6 +1619,7 @@ function qC(E) {
       if (
         (YB > 0 && (YB -= YA) <= 0 && SA(""),
         !buildRun &&
+          !removeRun &&
           !ug() &&
           k.tool === "ladder" &&
           k.knowsLadders &&

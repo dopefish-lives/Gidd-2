@@ -367,6 +367,7 @@ class Si {
     this.collected.set(_V, A);
   }
   ladders = new Set();
+  placedSolids = new Set();
   climbing = !1;
   upHeld = !1;
   climbingX = 0;
@@ -471,6 +472,7 @@ class Si {
   installFill(tool, x, y) {
     const id = Wq[tool];
     this.tiles[y][x] = id;
+    if (this.stage === "done") this.placedSolids.add(y * this.cols + x);
     this.collected.set(id, this.collected.get(id) - 1);
     this.dig = null;
   }
@@ -803,6 +805,7 @@ class Si {
             l++
           )
             this.collect(K, A, s) && UV.has(K) && a.set(K, (a.get(K) ?? 0) + 1);
+        this.placedSolids.delete(s * this.cols + A);
         this.tiles[s][A] = 0;
       }
       q && Q.hits < Xq && (this.vx = this.dirtSpeed),

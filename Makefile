@@ -36,5 +36,7 @@ test: check
 	python3 tests/freight116.py
 	python3 tests/runs117.py
 	python3 tests/build117.py
+	python3 tests/reclaim118.py
+	python3 tests/remove118.py
 backup: test
 	bash tools/backup.sh

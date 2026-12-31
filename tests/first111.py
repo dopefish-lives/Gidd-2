@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     # unmodified game writes a separate copy and keeps the original intact.
     original = page.evaluate("first111.practice(false)")
     old_key = "gidd-2/restored/connected-45-outcrops"
-    new_key = "gidd-2/restored/connected-45-building"
+    new_key = "gidd-2/restored/connected-45-reclaim"
     migrated = browser.new_page(offline=True, storage_state={"cookies": [], "origins": [{
         "origin": "http://localhost",
         "localStorage": [{"name": old_key, "value": original}],

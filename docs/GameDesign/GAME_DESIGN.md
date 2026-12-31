@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.118 · Drag to Dismantle
+
+**Controls** · After Bea’s lesson, start within five blocks and right-drag, hold Shift and left-drag, or select Remove and drag with a mouse or finger. A tap or click recovers a single eligible piece. Orange minus signs and a count show what will return to the backpack. A red cross marks the first stop. Release to collect the continuous run up to that stop. Esc, a tool change or an interrupted gesture cancels the preview.
+
+**What comes back** · Follow one material at a time. Recover one plank for each platform, one kit for each ladder section, or one matching block or fitting per cell. Platforms and paved walkways are distinct. A tube over a rung comes off first. A lantern in front of a wall comes off first. Each layer needs its own gesture. Individual machines, furniture, lockers and checkpoints keep their single-object controls. The held salvage action still takes priority on a LIVE-A room or the Dispatch Yard track.
+
+**Stops** · Check the live world and pack again on release. Stop at a gap, different material, protected section, active freight route, occupied or reserved shelf, or the first refund that cannot fit. A brace, hearth or checkpoint must be packed before its supporting floor. When an unsupported folding bench or grow bed would also return to the pack, allow room for it and any ripe tomato. Count each fixture once across its whole footprint. The preview uses a copy of the real backpack so partial stacks, rotation and the shape of the remaining spaces all matter.
+
+**Solids and saves** · A new `placedSolids` list on each terrain records the cell indices of solid fill placed during normal play after Bea’s lesson. A falling sand or gravel block carries its marker with it. Drilling or reclaiming a marked tile clears the marker. Removing a block this way gives back its material without increasing mining statistics. Natural terrain and blocks from pre-.118 saves still need the drill, even beside identical new material. Old saves have no markers. Build 45 continues in a separate `-reclaim` slot, reading `-building` first when empty. Store only completed work. The old surface and dive maps keep separate records.
+
+**Practice** · Export the current shift, then use R → **Start at the dismantling site** or import the .118 practice save. Start at the left edge of the [roof](captures-118/Roof.png) and right-drag past the lamp to recover six new bricks. Shift-drag right over the [shelves](captures-118/Shelf.png) to recover three empty units while the copper ingots stay put. Select Remove and drag left along the [bridge](captures-118/Bridge.png) for four planks. Rebuild it with slot 3.
+
+**Evidence and choices** · Section 03C records the controls, orange preview, stop conditions and ownership rule. The exact path for a removal is unspecified. This restoration reuses .117 geometry for all 17 materials. Either end of a bent tube or pipe can be the start. Follow the connected leg when only one matches, otherwise take the longer axis first and go horizontally on ties. The red cross, minus signs and practice layout are reconstruction choices.
+
+**Checks** · Offline Chromium exercises all three controls, cancellation, a shelf filled after preview, the older roof after reload and the hotbar counts. Simulation tests cover forward and reverse runs, changing reach or capacity, mixed materials, layered construction, bench and crop refunds, active freight, gravity across saves, drilling, invalid markers, surface and dive transfers, and .117 migration.
+
 ## Restored v0.0.117 · Drag to Build
 
 **Controls** · After Bea’s lesson, equip a material. Click or tap for one piece. To build a line, start within five blocks and drag. The line can extend beyond reach. Blue marks sections already in place, green shows what the pack can buy, and red marks the first stop. The label counts only new pieces. Release to place them. Esc cancels and leaves the tool selected. With Wooden shelf selected, a click opens a shelf within the usual storage range. A drag from the same shelf extends it.
@@ -604,7 +620,7 @@ Use placeable checkpoint kits and a town lift to return to established sites in 
 - [x] Compare a long ladder with repeated platform jumping. The .115 check covers 300 m at both speeds and a 75-jump platform route.
 - [x] Verify that goods can reach a connected destination through the rungs. In .116, follow three ingots from Output to the shelves and a copper refill in the opposite direction. Check parallel shafts with and without a tube junction.
 - [x] In .117, open a shelf with a click, extend it by dragging, connect the terminal through a bend and check delivery. Verify the first blocked cell, lower stock between preview and release, and reload without paying twice.
-- [ ] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again.
+- [x] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again. The .117 checks cover a shortage before placement. The .118 checks cover refunds, active freight, material changes and saved ownership.
 - [ ] Reach a checkpoint, return to town, travel back, and recover a dropped pack. A practice start should never grant items to the normal save.
 
 ## Crafting and food

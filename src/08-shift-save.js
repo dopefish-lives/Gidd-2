@@ -2099,6 +2099,7 @@ class NA extends ti {
           (this.broadcasting = !1),
           (this.pantry = "sealed"),
           this.ladders.clear(),
+          this.placedSolids.clear(),
           (this.tool = "dirt"),
           (this.tiles = pQ(this.groveSeed, !!this.network)),
           (this.water = this.bankWater = wI(this.tiles)),
@@ -2899,7 +2900,7 @@ class NA extends ti {
     if (!V) this.installPlatform(A.x, A.y);
     return V;
   }
-  removable({ x: A, y: V }) {
+  removable({ x: A, y: V }, extension = false) {
     if (this.growBedAt(A, V)) return hC(this, { x: A, y: V });
     const q = this.benchAt(A, V);
     return q && (this.stage === "fold" || this.stage === "done")
@@ -2910,7 +2911,7 @@ class NA extends ti {
           A >= this.cols ||
           V < 0 ||
           V >= this.rows ||
-          !hC(this, { x: A, y: V })
+          (!extension && !hC(this, { x: A, y: V }))
         ? !1
         : AE(this, { x: A, y: V })
           ? !0
@@ -2939,7 +2940,8 @@ class NA extends ti {
                 ? !1
                 : this.lockerCell({ x: A, y: V }) ||
                   this.tile(A, V) === iV ||
-                  this.onLadder(A, V);
+                  this.onLadder(A, V) ||
+                  this.placedSolids.has(V * this.cols + A);
   }
   removeTarget() {
     if (this.canStripLocker && this.atLocker)
@@ -2967,8 +2969,18 @@ class NA extends ti {
     return g;
   }
   dismantle(A = this.removeTarget()) {
-    if (!A || !this.removable(A))
+    if (!A || !this.removable(A)) {
+      if (
+        A &&
+        this.stage === "done" &&
+        Number.isInteger(A.x) &&
+        Number.isInteger(A.y) &&
+        hC(this, A) &&
+        solidTool(this.tile(A.x, A.y))
+      )
+        return "Use the drill on older blocks and natural terrain.";
       return "Move within 5 blocks of something you can dismantle.";
+    }
     const bed = this.growBedAt(A.x, A.y);
     if (bed) {
       this.packGrowBed(bed);
@@ -2976,21 +2988,15 @@ class NA extends ti {
     }
     const V = AE(this, A);
     if (V) return ri(this, V);
+    const tool = removalTool(this, A);
+    if (tool) return placeRemovalRun(this, tool, A, A).error;
     const q = this.construction.at(A.x, A.y);
-    if (
-      this.tile(A.x, A.y) === iV &&
-      this.construction.at(A.x, A.y - 1)?.key === "hearth"
-    )
-      return "Pack up the hearth first.";
     if (q) {
-      const o = this.construction.warehouse.blocked(q);
-      if (o) return o;
+      const error = this.construction.warehouse.blocked(q);
+      if (error) return error;
       if (!this.collected.add(XV[q.key])) return "Backpack full.";
-      this.construction.remove(q),
-        q.key === "walkway" &&
-          ((this.tiles[q.y][q.x] = 0), this.checkFurnitureSupport(q.x, q.y));
-      for (const i of wM(q)) this.network?.loosen(this, i.x, i.y - 1);
-      return (this.grounded = this.supported()), (this.dig = null), "";
+      this.takeStructure(q);
+      return "";
     }
     const g = this.network?.facilities.locker(A.x, A.y);
     if (g)
@@ -3019,30 +3025,26 @@ class NA extends ti {
               : (this.tool = "bench"),
             "")
         : "Make room for the folding bench.";
-    const { x: Q, y: C } = A,
-      I = C * this.cols + Q;
-    if (this.ladders.has(I)) {
-      const blocked = this.construction.warehouse.blocked(A);
-      if (blocked) return blocked;
-      this.construction.warehouse.revision++;
+    return "Choose a piece to dismantle.";
+  }
+  takeStructure(piece) {
+    this.construction.remove(piece);
+    if (piece.key === "walkway") {
+      this.tiles[piece.y][piece.x] = 0;
+      this.checkFurnitureSupport(piece.x, piece.y);
     }
-    return (
-      this.ladders.delete(I)
-        ? (this.collect(_V, Q, C), (this.climbing = !1))
-        : ((this.tiles[C][Q] = 0),
-          this.checkFurnitureSupport(Q, C),
-          this.collect(jV, Q, C)),
-      this.network?.loosen(this, Q, C - 1),
-      (this.grounded = this.supported()),
-      (this.dig = null),
-      ""
-    );
+    for (const { x, y } of wM(piece)) this.network?.loosen(this, x, y - 1);
+    this.grounded = this.supported();
+    this.dig = null;
   }
   ground() {
     return {
       drops: this.drops,
       tiles: this.tiles,
       ladders: [...this.ladders],
+      ...(this.placedSolids.size
+        ? { placedSolids: [...this.placedSolids] }
+        : {}),
       structures: [...this.construction.pieces],
       stock: this.construction.warehouse.stock,
       seen: packSurvey(this.discovered, this.cols * this.rows),
@@ -3052,6 +3054,7 @@ class NA extends ti {
     (this.drops = A.drops),
       (this.tiles = A.tiles),
       (this.ladders = new Set(A.ladders)),
+      (this.placedSolids = new Set(A.placedSolids)),
       (this.construction = YM.restore(
         A.tiles,
         A.structures,
@@ -3291,6 +3294,7 @@ class NA extends ti {
                 (j <= iV || j === PV || j === Bq || yE.has(j) || UV.has(j)),
             ),
         ) &&
+        validPlacedSolids(K, l, p) &&
         Array.isArray(K.drops) &&
         K.drops.length <= l * p &&
         K.drops.every(

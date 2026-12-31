@@ -283,6 +283,7 @@ class GM {
             this.loose.add(V);
             continue;
           }
+          if (A.placedSolids.delete(V)) A.placedSolids.add(V + A.cols);
           A.dig?.x === q && Math.abs(A.dig.y - g) <= 2 && (A.dig = null),
             (A.tiles[g][q] = 0),
             (A.tiles[g + 1][q] = M),

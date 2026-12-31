@@ -14,12 +14,13 @@ function runMode(tool) {
 
 // Visit the anchor and each succeeding cell once. Travel the longer axis
 // first (horizontal on ties). A pipe or tube can then turn to reach the tip.
-function* runPath(mode, start, end) {
+function* runPath(mode, start, end, horizontalFirst) {
   const { x, y } = start;
   const dx = end.x - x,
     dy = end.y - y;
   const across =
-    mode === "level" || (mode !== "vertical" && Math.abs(dx) >= Math.abs(dy));
+    horizontalFirst ??
+    (mode === "level" || (mode !== "vertical" && Math.abs(dx) >= Math.abs(dy)));
   yield { x, y };
   const first = across ? "x" : "y";
   const axes = mode === "elbow" ? [first, across ? "y" : "x"] : [first];

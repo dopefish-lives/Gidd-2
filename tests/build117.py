@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     page.locator("#hotbar").wait_for()
     key("r")
     page.get_by_role("button", name="Start at the building site", exact=True).click()
-    save = page.evaluate("build117.practice()")
+    page.evaluate("build117.practice()")
     page.wait_for_function("build117.ready()")
 
     def state():
@@ -125,5 +125,4 @@ with sync_playwright() as pw:
     assert state()["blocks"] == [[-2, -1], [0, -1]] and state()["stock"]["dirt"] == 10, state()
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Shelf clicks, mouse and touch runs, cancellation, release validation, tube freight and reload passed")

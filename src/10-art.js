@@ -2004,6 +2004,24 @@ function tw(E, A, V, q, g = !1, view) {
   if (!A.inMine)
     for (const bed of A.growBeds)
       drawGrowBed(E, V, bed.x, bed.y, bed.growing, bed.growing === 0);
+  if (removeRun) {
+    const { tool, start, end } = removeRun;
+    const { cells, blocked } = removalPlan(A, tool, start, end);
+    for (const { x, y } of cells) {
+      C(x, y, "#ffae58", "#ff78005c");
+      M(x * Y + 4, y * Y + 6, 8, 4, "#6a3017");
+      M(x * Y + 5, y * Y + 7, 6, 2, "#ffe4a3");
+    }
+    if (blocked) {
+      const { x, y } = blocked;
+      C(x, y, "#ff786b", "#ff403e55");
+      for (let d = 0; d < 5; d++) {
+        M(x * Y + 5 + d, y * Y + 5 + d, 2, 2, "#ff9785");
+        M(x * Y + 9 - d, y * Y + 5 + d, 2, 2, "#ff9785");
+      }
+    }
+    return;
+  }
   if (buildRun && buildRun.tool === A.tool && !g) {
     const { tool, start, end, dragged } = buildRun;
     if (!dragged && stepUpClick(tool, start)) {

@@ -55,6 +55,7 @@ assert b"window.town114" not in built and b"window.rotation114" not in built
 assert b"window.ladders115" not in built and b"window.fitting115" not in built
 assert b"window.freight116" not in built and b"window.routes116" not in built
 assert b"window.build117" not in built and b"window.runs117" not in built
+assert b"window.remove118" not in built and b"window.reclaim118" not in built
 score_files = set()
 for line in Path('music/SHA256SUMS').read_text().splitlines():
     digest,path=line.split()
