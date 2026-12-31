@@ -1112,6 +1112,19 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · The first 100 m", "group"),
+        z(
+          "Replace this shift at the LIVE-A hatch or a shallow copper outcrop with 27 Dirt to sell back in town.",
+          "fine",
+        ),
+        wA(_, "Start at the ration hatch", () => {
+          EA.close();
+          M(NA.hatchStart(6));
+        }),
+        wA(_, "Start at the copper fork", () => {
+          EA.close();
+          M(NA.forkStart());
+        }),
         z("Playtest start · The first kilometre", "group"),
         z(
           "Replace this shift at 996 m. Walk right to cross the survey line. Slot 7 holds the vibration sensor.",

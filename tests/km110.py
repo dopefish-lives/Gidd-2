@@ -42,8 +42,5 @@ with sync_playwright() as pw:
     page.evaluate("km110.installed()")
     page.evaluate("km110.geology()")
     assert not errors,errors
-    for deep,suffix in [(False,"practice"),(True,"seam")]:
-        save=page.evaluate("deep=>km110.practice(deep)",deep)
-        build.with_name(f"Gidd-2-{version}-{suffix}.json").write_text(save)
     browser.close()
     print("Kilometre survey, deep geology, save migration and wolfram tip passed")

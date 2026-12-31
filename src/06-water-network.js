@@ -348,6 +348,7 @@ class GM {
         this.drowned = placeDrowned(A, V, this);
         addSilver(A, V, this);
         this.dispatchYard = placeDispatch(A, V, this);
+        this.forks = shallowForks(A, V, this);
       }
     }
   }

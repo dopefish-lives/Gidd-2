@@ -26,7 +26,18 @@ function _D(E) {
     if (E.broadcasting && E.x > (gA.end + 2) * Y) {
       const { turn: g, upper: M, hatch: B, lower: Q, locker: C } = TA;
       if (E.pantry === "sealed")
-        return E.atShaft ? void 0 : A(AA.lift.x, t * Y, 72);
+        return E.atShaft
+          ? void 0
+          : A(E.shortRoute ? (B + 0.5) * Y : AA.lift.x, t * Y, 72);
+      if (E.shortRoute) {
+        if (E.pantry === "open")
+          return E.atLocker
+            ? undefined
+            : E.y < Q * Y
+              ? V(B, Q)
+              : A((C + 0.5) * Y, Q * Y, 36);
+        if (E.y > t * Y) return V(B, t);
+      }
       if (E.pantry === "open")
         return E.atLocker
           ? void 0
@@ -162,6 +173,13 @@ function ua(E) {
             };
           if (E.atLocker)
             return { title: "Emergency supplies", action: "Open locker" };
+          if (E.shortRoute)
+            return E.y < TA.lower * Y
+              ? { title: "Service ladder", hint: "Hold S to climb down." }
+              : {
+                  title: "Emergency supplies",
+                  hint: "← Salvage · Ration lockers →",
+                };
           const g = E.y < TA.upper * Y ? TA.hatch : TA.turn;
           return E.y < TA.lower * Y && q === g
             ? { title: "Service ladder", hint: "Hold S to climb down." }
@@ -176,7 +194,7 @@ function ua(E) {
           ? {
               title: "Return to the surface",
               hint:
-                q === (E.y > TA.upper * Y ? TA.turn : TA.hatch)
+                q === (!E.shortRoute && E.y > TA.upper * Y ? TA.turn : TA.hatch)
                   ? "Hold W to climb."
                   : "",
             }

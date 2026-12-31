@@ -15,7 +15,7 @@ git bundle create "$folder/$name.bundle" --all
 git bundle verify "$folder/$name.bundle"
 cp "dist/Gidd-2-$version.html" "$folder/"
 cp "dist/Gidd-2-$version-practice.json" "$folder/"
-cp "dist/Gidd-2-$version-seam.json" "$folder/"
+cp "dist/Gidd-2-$version-hatch.json" "$folder/"
 (cd "$folder" && sha256sum *.zip *.bundle *.html *.json > SHA256SUMS.txt)
 python3 - "$folder" <<'PY'
 import sys,tempfile,subprocess,zipfile

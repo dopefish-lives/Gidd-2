@@ -915,8 +915,21 @@ class NA extends ti {
     }
     return V;
   }
-  static radioStart() {
-    const A = NA.landing();
+  static forkStart() {
+    const game = NA.connected(6);
+    game.skipIntro();
+    const { x, y } = game.network.forks[0];
+    game.arrive((x + 0.5) * Y, y);
+    game.beginOuting();
+    game.network.stops.push({ x, y, name: "Copper fork" });
+    game.collected.set(mA, 27);
+    game.career.metMos = true;
+    game.niaCalled = true;
+    game.career.metNia = true;
+    return game;
+  }
+  static hatchStart(seed) {
+    const A = NA.landing(seed);
     return (
       A.setDown(),
       A.skipScene(),
@@ -929,7 +942,13 @@ class NA extends ti {
       A.collected.set(oA, 2),
       A.arrive(A.mastX),
       A.repairMast(),
-      A.arrive(AA.lift.x),
+      A.arrive((TA.hatch + 0.5) * Y),
+      A
+    );
+  }
+  static radioStart() {
+    const A = NA.hatchStart();
+    return (
       A.searchStores(),
       A.collected.add(dq),
       (A.pantry = "seeds"),
@@ -1032,12 +1051,14 @@ class NA extends ti {
       ? ((this.lockerScrapped = !0), "")
       : "Make room for 2 scrap.";
   }
+  shortRoute = false;
   pantry = "sealed";
   get atShaft() {
     return (
       this.grounded &&
       this.y === t * Y &&
-      Math.abs(this.x - AA.lift.x) <= 2.5 * Y
+      Math.abs(this.x - (this.shortRoute ? (TA.hatch + 0.5) * Y : AA.lift.x)) <=
+        2.5 * Y
     );
   }
   get atLocker() {
@@ -1062,27 +1083,18 @@ class NA extends ti {
             !0);
   }
   prepareStores() {
-    const { hatch: A, turn: V, locker: q, upper: g, lower: M } = TA;
-    for (const [B, Q, C] of [
-      [A, t + 1, g],
-      [V, g, M],
-    ])
-      for (let I = Q; I < C; I++)
-        (this.tiles[I][B] = 0), this.ladders.add(I * this.cols + B);
-    for (const [B, Q] of [
-      [V, g],
-      [A, g],
-      [V, M],
-      [q, M],
-    ])
-      for (let C = 1; C <= 3; C++)
-        this.tiles[Q - C].fill(0, B, B + (B === V ? 3 : 1));
-    for (let B = 1; B <= 4; B++) this.tiles[M - B].fill(0, q - 3, q + 2);
-    for (const [B, Q] of [
-      [A - 5, g],
-      [V + 7, M],
-    ])
-      (this.tiles[Q - 1][B] = VA), (this.tiles[Q - 2][B] = VA);
+    this.shortRoute = true;
+    const { hatch, lower, locker } = TA;
+    for (let y = t + 1; y < lower; y++) {
+      this.tiles[y][hatch] = 0;
+      this.ladders.add(y * this.cols + hatch);
+    }
+    for (let x = hatch - 6; x <= locker + 1; x++) {
+      this.tiles[lower][x] = mA;
+      for (let h = 1; h <= 4; h++) this.tiles[lower - h][x] = 0;
+    }
+    for (const x of [hatch - 5, hatch - 3])
+      this.tiles[lower - 1][x] = this.tiles[lower - 2][x] = VA;
   }
   signal() {
     return this.scene ||
@@ -1859,7 +1871,7 @@ class NA extends ti {
     return this.collected.get(A) ?? 0;
   }
   get hasFreight() {
-    return this.collected.items.some((A) => Vg(A.id));
+    return xq.some((item) => freightValue(item, this.amount(item.id)) > 0);
   }
   get hasOreSpace() {
     return (
@@ -2348,6 +2360,16 @@ class NA extends ti {
       return false;
     }
     if (this.inMine) return !0;
+    if (
+      this.solo &&
+      this.shortRoute &&
+      this.pantry !== "sealed" &&
+      this.y === TA.lower * Y &&
+      A >= TA.hatch - 5 &&
+      A < TA.hatch
+    )
+      return this.tile(A, V) === VA;
+    if (this.solo && this.shortRoute && this.pantry === "open") return false;
     if (this.solo && this.pantry === "open" && A > TA.turn) {
       const q = this.y / Y;
       return (
@@ -2671,10 +2693,11 @@ class NA extends ti {
   }
   sell(A, V = !1) {
     const q = xq.find((M) => M.id === A),
-      g = V ? this.amount(A) : 1;
+      lot = q?.lot ?? 1,
+      g = V ? Math.floor(this.amount(A) / lot) * lot : lot;
     return !q || !g || this.amount(A) < g || this.site !== "buyer"
       ? 0
-      : (this.collected.set(A, this.amount(A) - g), this.pay(A, g, q.price));
+      : (this.collected.set(A, this.amount(A) - g), this.pay(A, g, q));
   }
   deliveryBonus(A) {
     return this.deliveries < 3 && this.deliveries + A >= 3 ? 30 : 0;
@@ -2686,7 +2709,8 @@ class NA extends ti {
     for (const g of xq) {
       const M = this.amount(g.id) - (A?.get(g.id) ?? 0);
       if (M < 0) return 0;
-      (V += g.price * M), (q += (g.id === PA ? 2 : g.id === CA ? 1 : 0) * M);
+      (V += freightValue(g, M)),
+        (q += (g.id === PA ? 2 : g.id === CA ? 1 : 0) * M);
     }
     return V + this.deliveryBonus(q);
   }
@@ -2697,14 +2721,19 @@ class NA extends ti {
     if (this.site !== "buyer" || !this.freightQuote(A)) return 0;
     if (!A) return xq.reduce((q, g) => q + this.sell(g.id, !0), 0);
     const V = xq.map((q) => ({ g: q, n: this.amount(q.id) - A.get(q.id) }));
-    return (
-      this.collected.restore([...A.items]),
-      V.reduce((q, { g, n: M }) => q + (M ? this.pay(g.id, M, g.price) : 0), 0)
-    );
+    const dirt = V.find((row) => row.g.id === mA);
+    const rest = dirt.n % dirt.g.lot;
+    dirt.n -= rest;
+    // A rearranged full pack may have no free slot for the remainder.
+    if (rest && A.add(mA, rest) !== rest) {
+      for (const { g, n } of V)
+        if (n) this.collected.set(g.id, this.amount(g.id) - n);
+    } else this.collected.restore([...A.items]);
+    return V.reduce((q, { g, n: M }) => q + (M ? this.pay(g.id, M, g) : 0), 0);
   }
   pay(A, V, q) {
     const g = (A === PA ? 2 : A === CA ? 1 : 0) * V,
-      M = q * V + this.deliveryBonus(g);
+      M = freightValue(q, V) + this.deliveryBonus(g);
     return (
       (this.deliveries = Math.min(3, this.deliveries + g)),
       (this.credits += M),
@@ -3153,6 +3182,8 @@ class NA extends ti {
       hasBluff: this.hasBluff,
       broadcasting: this.broadcasting,
       pantry: this.pantry,
+      shortRoute: this.shortRoute,
+      outcrops: true,
       lockerScrapped: this.lockerScrapped,
       landerRecycled: this.landerRecycled,
       capsuleRecycled: this.capsuleRecycled,
@@ -3570,6 +3601,7 @@ class NA extends ti {
     )
       throw Error("Invalid food store");
     (g.pantry = q.pantry),
+      (g.shortRoute = q.shortRoute === true),
       (g.lockerScrapped = q.lockerScrapped === !0),
       (g.crash = q.crash),
       (g.wreck = q.wreck);
@@ -3781,6 +3813,7 @@ class NA extends ti {
       restoreSilver(g, q.network?.silverSeams),
       restoreDispatch(g, q.network?.dispatchYard),
       restoreKilometre(g, q.network?.kilometre),
+      restoreForks(g, q.outcrops),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

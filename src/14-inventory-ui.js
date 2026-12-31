@@ -291,7 +291,7 @@ function ag(E, A, V, q, g, M) {
         [
           r + " × " + y,
           "Stack " + c.count + "/" + Z.stack,
-          Z.price && Z.price + " ¤ each",
+          Z.price && freightRate(Z),
           r !== y && "R to rotate",
         ]
           .filter(Boolean)
@@ -1788,10 +1788,10 @@ function ta(E, A, V, q) {
             " × " +
             p.count +
             " · " +
-            $(p.id).price * p.count +
+            freightValue($(p.id), p.count) +
             " ¤"
           : $(p.id).name + " cannot be sold."
-        : "Review the load before selling. Click a row to return it.");
+        : "10 Dirt per ¤. Right-click a stack to load it. Click a row to return it.");
   }
   const U = ag(g, () => {}, V, void 0, {
     preview: G,
@@ -1823,7 +1823,9 @@ function ta(E, A, V, q) {
     });
   const s = () => xq.filter((K) => E.amount(K.id) > g.get(K.id));
   o.onclick = () => {
-    const K = s(),
+    const K = s().filter((item) =>
+        freightValue(item, E.amount(item.id) - g.get(item.id)),
+      ),
       l = E.shipPack(g);
     l && q(K.length === 1 ? K[0].id : void 0, l);
   };
@@ -1831,11 +1833,12 @@ function ta(E, A, V, q) {
     U.refresh();
     const K = E.freightQuote(g);
     if (
-      ((o.disabled = I.disabled = !K),
+      ((o.disabled = !K),
+      (I.disabled = !s().length),
       (o.textContent = "Sell cargo · " + K + " ¤"),
       (w.disabled = !g.items.some((p) => Vg(p.id))),
       Q.replaceChildren(),
-      !K)
+      !s().length)
     ) {
       Q.textContent = "Drop cargo here";
       return;
@@ -1843,13 +1846,13 @@ function ta(E, A, V, q) {
     let l = 0;
     for (const p of s()) {
       const R = E.amount(p.id) - g.get(p.id);
-      l += R * p.price;
+      l += freightValue(p, R);
       const j = document.createElement("button");
       sg(j, p.id, void 0, "Return to backpack · Shift for 1"),
         (j.ariaLabel = "Return " + p.name + " × " + R),
         j.append(aq(p.id, !1), p.name + " × " + R);
       const T = document.createElement("b");
-      (T.textContent = R * p.price + " ¤  ×"),
+      (T.textContent = freightValue(p, R) + " ¤  ×"),
         j.append(T),
         (j.onclick = (x) => {
           const L = x.shiftKey ? 1 : R,
@@ -1860,6 +1863,8 @@ function ta(E, A, V, q) {
               (C.textContent = "No space. Clear to restore the original pack.");
         }),
         Q.append(j);
+      if (p.lot && R % p.lot)
+        Q.append((R % p.lot) + " Dirt stays in your pack.");
     }
     K > l && Q.append("Order bonus  +" + (K - l) + " ¤");
   }

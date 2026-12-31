@@ -24,5 +24,6 @@ test: check
 	python3 tests/silver108.py
 	python3 tests/dispatch109.py
 	python3 tests/km110.py
+	python3 tests/first111.py
 backup: test
 	bash tools/backup.sh

@@ -605,7 +605,7 @@ function hG(E, A, V, q = 1 / 0) {
     if (
       B((TA.hatch + 0.5) * Y, Q, 12, 7) ||
       (E.pantry !== "sealed" && B((TA.hatch + 1) * Y + 4, Q, 5, 21)) ||
-      B((TA.turn + 0.5) * Y, TA.upper * Y, 11, 5)
+      (!E.shortRoute && B((TA.turn + 0.5) * Y, TA.upper * Y, 11, 5))
     )
       return "Service hatch";
   }

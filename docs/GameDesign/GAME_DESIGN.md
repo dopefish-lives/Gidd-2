@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.111 · The First 100 m
+
+**LIVE-A service hatch** · New landings use a single ladder down to the 14 m landing. Turn right to reach the original lockers five columns from the ladder. The left passage contains two stacks of scrap. The marker points back to the same ladder after you collect the seeds. Bosse’s original shaft, expiry, lunch and cabin performances remain in sequence. Earlier saves keep their existing two-ladder route.
+
+**Shallow outcrops** · Within the recorded 31–94 m band, a dry passage extends one way and copper follows the opposite floor into a wall. Each seed has up to eight sites. A separate random sequence leaves the original seams, facility leads, rooms and water intact. The .111 save slot reads .110 if empty and adds outcrops only to undisturbed, unexplored patches. It records completion even when a site had to be skipped. Mining a seam and reloading cannot replenish it.
+
+**Mos and freight** · One credit buys ten Dirt. A right-click in the freight backpack loads the whole stack. The chute totals complete lots across all staged stacks, displays the remainder and returns it to the pack on sale. A load of nine Dirt alone can be cleared or returned but cannot be sold. Other cargo keeps its unit prices and the standing copper order still pays its bonus.
+
+**Reconstruction choices** · The handoff leaves the tunnel geometry, sign artwork, vein count, orientation and practice loadouts open. The ladder retains the surviving hatch and locker coordinates. Each new vein has five copper blocks. The two seed 6 practice starts are the ration hatch and the copper fork at 47 m with a checkpoint and 27 Dirt. The .112 soundtrack remains separate.
+
+**Recreated captures** · Only the labels survive. These new screenshots show the [stone shelf](captures-111/Shelf.png), [bucket recipe guide](captures-111/Guide.png), [Pump 04 spill](captures-111/Spill.png) and [Verksta line](captures-111/Verksta.png). The spill view uses a tank brought to its release threshold.
+
 ## Restored v0.0.110 · The First Kilometre
 
 **Connected mine** · The old seal opens at 704 m. Faulted rock begins at 704–724 m, with sloping cracks and branches of copper, gold and iron. Hot tubes and vents mark the Lower Svavel Rift at 1,000–1,020 m. The two bedrock rows now start at 1,304 m. The HUD, terrain and map read the contact at each column. Legacy dives still end at 420 m.
@@ -644,7 +656,8 @@ Use the ordinary inventory for selling. In this context, right-click moves an en
 Nia’s store is a blueprint grid. Hide wreck-only plans. A purchase leaves the sale grid and enters **Purchased**. Default there when sold out. Show **Ready to install** first, then other uninstalled plans, then dimmed installed ones. Installation spends the actual materials at the appropriate bench. Use “Install” and “Installed” consistently. Nia comments on rig condition, upgrade types, and expensive purchases from 140 credits.
 
 - [ ] Request copper and fuel independently, stop the belt, fill storage, and restart. Reconcile backpack, line, and warehouse totals.
-- [ ] Buy the final available plan. Check tab selection, sorting after changing materials, wreck exclusions, and installation cost. Sell a whole Dirt stack with one right click.
+- [ ] Buy the final available plan. Check tab selection, sorting after changing materials, wreck exclusions, and installation cost.
+- [x] Load a whole Dirt stack with one right click. Sell 27 Dirt for 2 ¤ and keep 7.
 
 ### 05D · Timing, prices, and bottlenecks
 

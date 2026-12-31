@@ -3622,9 +3622,7 @@ function sg(E, A, V, q) {
     C = typeof A == "number" ? $(A) : void 0,
     I =
       q ??
-      (C
-        ? "Stack " + C.stack + (C.price ? " · " + C.price + " ¤ each" : "")
-        : "");
+      (C ? "Stack " + C.stack + (C.price ? " · " + freightRate(C) : "") : "");
   E.setAttribute("aria-description", [B, V ?? Q, I].join(" "));
   let o;
   function i() {
@@ -4386,10 +4384,24 @@ function Ow(E, A) {
 function zw(E, A, V = 1 / 0) {
   const { box: q, line: g, glow: M } = X(E),
     { upper: B, lower: Q, turn: C, locker: I } = TA;
-  q(C * Y - 3, B * Y - 4, 22, 4, cA);
-  for (let w = -2; w < 16; w += 6)
-    g(C * Y + w, B * Y - 2, C * Y + w + 2, B * Y - 4, Iq, 2);
-  if ((M(C * Y + 8, B * Y, 20, "#ffc34766"), A.lockerScrapped)) return;
+  if (A.shortRoute) {
+    const x = (TA.hatch + 0.5) * Y,
+      y = (Q - 3) * Y;
+    q(x - 42, y - 7, 84, 13, "#171629");
+    q(x - 41, y - 6, 82, 1, Iq);
+    yardStencil(E, "SCRAP", x - 24, y - 3, "#ffaf58");
+    yardStencil(E, "FOOD", x + 24, y - 3, "#7cfbc3");
+    for (let i = 0; i < 4; i++) {
+      q(x - 40 + i, y - i, 1, 1 + 2 * i, "#ffaf58");
+      q(x + 39 - i, y - i, 1, 1 + 2 * i, "#7cfbc3");
+    }
+  } else {
+    q(C * Y - 3, B * Y - 4, 22, 4, cA);
+    for (let w = -2; w < 16; w += 6)
+      g(C * Y + w, B * Y - 2, C * Y + w + 2, B * Y - 4, Iq, 2);
+    M(C * Y + 8, B * Y, 20, "#ffc34766");
+  }
+  if (A.lockerScrapped) return;
   E.save(), E.translate(I * Y, Q * Y);
   const o = A.pantry === "seeds",
     i = "#944c31",

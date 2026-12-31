@@ -859,7 +859,7 @@ const PA = 10,
     { id: IRON_INGOT, name: "Iron ingot", w: 2, h: 1, stack: 3, price: 26 },
     { id: COAL, name: "Coal", w: 1, h: 1, stack: 12, price: 4 },
     { id: CHARCOAL, name: "Charcoal", w: 1, h: 1, stack: 6, price: 3 },
-    { id: mA, name: OV.dirt, w: 1, h: 1, stack: 400, price: 1 },
+    { id: mA, name: OV.dirt, w: 1, h: 1, stack: 400, price: 1, lot: 10 },
     ...WM,
     ...LE,
     { id: rq, name: "Sulphur", w: 1, h: 1, stack: 6, price: 24 },
@@ -877,6 +877,12 @@ const PA = 10,
     { id: wE, name: "Gold ingot", w: 2, h: 1, stack: 3, price: 80 },
     { id: PA, name: "Copper ingot", w: 2, h: 1, stack: 3, price: 34 },
   ];
+function freightValue(item, count) {
+  return Math.floor(count / (item.lot ?? 1)) * item.price;
+}
+function freightRate(item) {
+  return item.price + " ¤ " + (item.lot ? "per " + item.lot : "each");
+}
 function ki(E) {
   const A = xq.find((q) => q.id === E);
   if (A && "tag" in A && A.tag === "ore") return A;
