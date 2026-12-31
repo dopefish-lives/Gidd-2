@@ -35,4 +35,4 @@ with sync_playwright() as pw:
     }""", key)
     assert not errors, errors
     browser.close()
-    print("Original .120 shift preserved at tick 217 with both records filed")
+    print(".120-format shift preserved at tick 217 with both records filed")

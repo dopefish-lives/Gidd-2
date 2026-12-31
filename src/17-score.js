@@ -152,9 +152,12 @@ class DescentScore {
     gain.connect(this.bus);
     const opening = this.opensWorksite(region);
     if (this.active) {
-      // Let the first press strike through the break in the picture.
+      // The press can interrupt a crossfade. Clear both outgoing themes
+      // on that first strike without extending their scheduled lifetimes.
       const fade = opening ? 0.04 : 0.78;
-      this.active.gain.gain.setTargetAtTime(0, now, fade);
+      for (const voice of this.sources)
+        if (opening || voice === this.active)
+          voice.gain.gain.setTargetAtTime(0, now, fade);
       this.active.source.stop(now + 5);
       gain.gain.setValueAtTime(0, now);
       gain.gain.setTargetAtTime(1, now, fade);

@@ -109,6 +109,24 @@ window.piece121 = async () => {
   at(623, 0, "piece");
   entry(0, 0.04);
 
+  // Break the picture just as two lake arrangements overlap.
+  mix.reset();
+  game.scenery.collapse = 0;
+  at(700, 0, "meadow");
+  const outgoing = mix.active;
+  at(820, 0, "orchard");
+  const incoming = mix.active;
+  check(outgoing.gain.gain.fade === 0.78, "Ordinary rotation fade");
+  game.scenery.collapse = 1;
+  at(820.01, 0, "piece");
+  entry(0, 0.04);
+  check(
+    outgoing.gain.gain.fade === 0.04 &&
+      incoming.gain.gain.fade === 0.04 &&
+      outgoing.source.until === 825,
+    "Meadow lingered over first press strike",
+  );
+
   // Exercise native 48 kHz decoding, output resampling and the actual wrap
   // of both worksite loops. Start as a resumed track just before its seam.
   for (const track of ["piece", "pond"]) {

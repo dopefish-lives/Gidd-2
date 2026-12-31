@@ -59,13 +59,16 @@ with sync_playwright() as pw:
     page.locator("#hotbar").wait_for()
 
     # Filing both records starts the warning. Keep the very same meadow
-    # source running through the late warning before leaving this shift.
+    # source through the warning, then play the queued collapse once.
     early = start("Start at both surveys")
     assert early["logs"] == 0 and early["kind"] == "lake", early
     file_surveys()
     warning = wait('s.kind === "warning" && s.warning >= 240')
     assert not warning["collapse"] and warning["region"] == "meadow", warning
     assert warning["source"] == early["source"], (early, warning)
+    queued = wait('s.source && s.region === "worksite"')
+    assert queued["track"] == "piece" and queued["warning"] == 360, queued
+    assert queued["source"]["offset"] == 0 and 0 < queued["source"]["collapse"] < 720, queued
 
     # Let the lake music play past its first bar. The collapse must start
     # Piece Rate from zero, even though a normal crossing would join in phase.
