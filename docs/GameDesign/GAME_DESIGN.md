@@ -3,6 +3,36 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.135 · Still on the Clock
+
+At 1,383 m in the practice shift, the time office is empty. Wait twelve seconds. Somebody’s card is still getting punched.
+
+[Watch the 20-second tour with sound](captures-135/StillOnTheClock.mp4) · [Follow the violet cable](captures-135/Cable.png) · [See the first crossing](captures-135/Crossing.png)
+
+**Finding the works** · On an ordinary shift, cross the first kilometre and either install the wolfram tip or reach 1,300 m. The quest points to the violet cables. Their chevrons face the room from either side. The vibration sensor picks up a hoist within 240 m while either locker still holds cargo. Other nearby signals can take priority.
+
+**Practice** · Export your shift before replacing it. Press R → **Start at D-01 · Time office**, or import the .135 practice save through Tab. Select 7 for the sensor. All three stations lie east of their approaches in seed 6. The R menu also offers separate starts at D-02 and D-03.
+
+| Station | Practice depth | Listen for | After emptying both lockers |
+|---|---:|---|---|
+| [D-01 · Time office](captures-135/TimeOffice.png) | 1,383 m | The card punch and its return spring every 12 seconds | D-02 lies east at 1,611 m |
+| [D-02 · Compressor hall](captures-135/CompressorHall.png) | 1,611 m | Two fans at the warm crossing | D-03 lies east at 1,837 m |
+| [D-03 · Cold store](captures-135/ColdStore.png) | 1,837 m | A weak compressor and a leaking valve near a live arc | Take the ladder to 1,996 m and walk east |
+
+**Salvage** · Press E at either locker to file the station’s maintenance slip under C → Expedition. Empty both lockers to add the next bearing. Recycling the back wall takes 15 strikes and returns four scrap plus one per remaining locker. The machinery stops, the station leaves the map, and the slip stays in the Codex. The survey works even if you leave all six lockers sealed.
+
+**Service ladders** · Stand over the striped hatch and hold S. A wolfram tip takes three strikes to open the hatch or six to cut the casing. Each block gives one scrap. The hatch releases a run of ordinary ladder tiles down to the next gallery or the first obstruction. Hold S to descend and W to climb. The shaft continues to work after the room is recycled.
+
+**The lighting crew** · At 2,000 m, the game records the column under the player. G keeps that [first crossing](captures-135/Map.png) even if the player later finds the sign somewhere else. The two lines in [the survey entry](captures-135/Lighting.png) survive in section 09A. East of the sign, an eight-block passage drops 27 m between green malachite and violet fluorite. An arc guards the west wall.
+
+The survey depth is fixed. The rock changes with the column. In seed 6 the sign stands at column 377, where the hot rock continues to 2,010 m. The [view at 2,027 m](captures-135/Lower.png) shows Lower Norrsken. The terrain, HUD, survey chart, and musical region follow the same rolling contact. The lower region reuses the Norrsken Deep theme.
+
+**What survived** · Sections 06C, 09A, and the recorded column calculations give the depths, station purposes, cable reach, drilling costs, final approach, and sign location. The .92 game predates these works. Station positions, room art, six locker manifests, maintenance copy, and sound effects are reconstructions. The tour cuts between the three stations and the final landing, with music lowered to hear the machinery. Voices, earlier recordings, and the .92 evidence remain unchanged.
+
+**Implementation choices** · Three 21 × 7 rooms are laid out back from the sign. A separate seed stream generates the 800 m extension, with 128 pairs of sloping galleries and 90 cold fissures. The counts, hazard density, and room offsets are estimates. Cable runs reach up to 192 blocks from each centre and stop at the world edge. Station audio fades over 24 blocks around the room, drops to a quarter during speech or warnings, and follows the shift clock. The approaches remain intact. Broken crossings and stranded cases belong to .136.
+
+**Compatibility and checks** · An empty `-clock` slot reads `-sleeper` first and leaves the earlier shift intact. Imports retain the dig above the former seal. Fresh and upgraded worlds share the same lower terrain for a given seed. Tests cover both old connected floors, separate 420 m dives, compressed survey data, locker transfers, retained slips, three successive ladder descents, and a crossing at column 50 that stays there after a visit to column 377. The standalone .134 practice import kept all 1,316 rows above the seal. A separate 100-seed check covered hazard clearance and the walk from the last ladder to the sign.
+
 ## Restored v0.0.134 · Sleeper to Åsby
 
 **The night train** · A horn sounds to the left of the lift. The engine passes behind the trees, five lit coaches follow it over the arches, and their windows flicker in the water. Stay for the [empty bridge](captures-134/Empty.png). The mill is still running.
@@ -1211,9 +1241,9 @@ The menu’s Statistics page shows one lifetime, including blocks dug, distance 
 
 Contacts roll independently with relief of 20 blocks. Query the actual column for rendering, HUD, scanning, and music. Avoid a straight horizontal join. A survey can still be awarded at an exact depth. Save exposed terrain and keep new procedural passes from moving existing digs.
 
-**History.** Separate 420 m dives remain a compatibility case. The connected mine ended at 704 m through .109, then 1,304 m in .110. The older screenshot showing Svavel at 131 m predates the distance expansion. Do not mix those scales. New return works start at 1,304 m. The later ice extension starts at 2,104 m.
+**History.** Separate 420 m dives remain a compatibility case. The connected mine ended at 704 m through .109, then 1,304 m in .110, and 2,104 m in .135. The older screenshot showing Svavel at 131 m predates the distance expansion. Do not mix those scales. New return works start at 1,304 m. The later ice extension starts at 2,104 m.
 
-- [ ] Trace one boundary across multiple columns. Compare terrain, HUD, and soundtrack. Verify crossing the survey line away from its sign.
+- [x] Trace one boundary across multiple columns. Compare terrain, HUD, and soundtrack. Verify crossing the survey line away from its sign.
 - [x] Compare an upgraded world and a new world with the same seed. Check the original dig, player structures, and old bedrock join.
 
 ### 06D · Physical feedback and hazards
@@ -1532,8 +1562,8 @@ Duck station sounds for voices and signals. Fade them on departure. With the wol
 
 > The curtains of light keep moving. Whatever is lighting this place, it isn’t plugged in.
 
-- [ ] Follow the cable from each direction. Empty lockers, collect a slip, recycle, and read it again.
-- [ ] Descend elsewhere and verify the actual 2 km pin. Keep map credit separate from station salvage.
+- [x] Follow the cable from each direction. Empty lockers, collect a slip, recycle, and read it again.
+- [x] Descend elsewhere and verify the actual 2 km pin. Keep map credit separate from station salvage.
 
 ### 09B · Broken freight lines
 
