@@ -2,6 +2,7 @@ window.dispatch109 = {
   practice: () => NA.dispatchStart().serialize(),
   room: () => k.network.dispatchYard,
   local: () => k.x / Y - k.network.dispatchYard.x,
+  parked: () => yardParked(k.network.dispatchYard),
   hits: () => MA.recycling?.hits ?? 0,
   scrap: () => k.amount(VA),
   track() {

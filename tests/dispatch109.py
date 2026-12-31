@@ -38,6 +38,9 @@ with sync_playwright() as pw:
     page.keyboard.down('a')
     wait('dispatch109.local()<=30')
     page.keyboard.up('a')
+    # The isolator requests a stop. A moving loader finishes its trip
+    # before the track can accept the first salvage strike.
+    wait('dispatch109.parked()')
     page.wait_for_timeout(500)
     point=page.evaluate('dispatch109.track()')
     page.mouse.move(*point)
