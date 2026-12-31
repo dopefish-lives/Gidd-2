@@ -3,6 +3,18 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.125 · Soot Moths
+
+**Look beside the cabin** · [Watch the meadow change up close](captures-125/SootMoths.mp4) in a silent gameplay clip. A butterfly bobs over the grass just right of Bosse. During the first survey warning it keeps its colour. Even when [the picture starts to come apart](captures-125/Break.png), the wildflowers are still bright. When the last strip of lake disappears, look again. A [soot moth](captures-125/SootMoth.png) flutters on chipped wings. The [flowers hang head down](captures-125/Wilted.png). A few stems carry a second pod.
+
+**Worksite wildlife** · The four moths keep the horizontal range and rhythm of the original butterflies. Two fly higher to clear the slope and [Nia’s truck](captures-125/Town.png). Each wingbeat has three poses. Reduced motion holds their wings open and stops the bobbing. The flowers grow from the same seeded stems. Their petals sag, split or trail a thread of pollen. The hover labels change from **Butterfly** and **Wildflower** to **Soot moth** and **Wilted flower**. Only the visible pixels of each flower head carry its label. Neither moths nor wildflowers can be collected. The greenhouse crops, harvest rules, voices and score are unchanged.
+
+**Practice** · Export your shift first. R → **Start by the butterflies** or import the .125 practice save. Start just west of the cabin at seed 31. Both surveys are filed and Finn is home. Watch for six seconds, then point to the moth above Bosse’s right shoulder and the petals to his left. The first moth stays in view on a [narrow screen](captures-125/Phone.png).
+
+**Evidence and choices** · The .125 release record and section 08B specify grimy moths and mutated, wilted flowers. The sprites, colours, forked stems, two adjusted flight heights, hover text, reduced motion and practice position are reconstructions. Both changes use the .124 worksite transition at 5.05 seconds. An older shift where the lake has already failed opens with the new wildlife in place. Build 45 adds no fields. An empty `-moths` slot reads `-ashfall` first and preserves that shift.
+
+**Checks** · Compare both sides of tick 606, all four paths and three poses. Switch back to a green meadow with the same seed. Check the hover labels on desktop and phone, then reload with reduced motion. A separate comparison with the .92 renderer matched 64 healthy butterfly samples, 48 uncut trees and both grass layers across three seeds.
+
 ## Restored v0.0.124 · Ashfall
 
 **The same clearing** · [Watch the lake fail](captures-124/Ashfall.mp4) in a silent clip from the standalone game. In .123, one crown gives the trick away when the axe hits. This time Bosse can stand still. [The trees stay green](captures-124/Grove.png) as the first strips of sky tear. [Factory windows show through](captures-124/Failure.png). When the last piece of lake goes, [every tree is bare](captures-124/Ashfall.png). Grey and brown grass traces the edge of the soil. Pieces of ash catch the light as they drift across the works.
@@ -1178,7 +1190,8 @@ Permanent loss advances from 1.15 to 5.05 s. The retro error windows read `LIVE-
 Standing trees remain bare in the worksite. Grass goes grey and brown. Replace butterflies with grimy moths and the bright flowers with wilted, strange survivors. Ash drifts. Keep the player, town, and interactable silhouettes readable against the factories.
 
 - [x] Watch the final strip disappear. Check standing trees, grey-brown turf and drifting ash, then reload, chop and regrow a tree in the [Ashfall restoration](#restored-v00124--ashfall).
-- [ ] Check the moths and wilted flowers in .125 and the failing foliage in .131.
+- [x] Watch the four butterfly paths change to moths. Check the flower heads, hover labels and reduced motion in the [Soot Moths restoration](#restored-v00125--soot-moths).
+- [ ] Check tearing foliage and its overlap with error windows in .131.
 
 #### The little boat · .129
 
