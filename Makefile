@@ -38,5 +38,7 @@ test: check
 	python3 tests/build117.py
 	python3 tests/reclaim118.py
 	python3 tests/remove118.py
+	python3 tests/scenery119.py
+	python3 tests/signal119.py
 backup: test
 	bash tools/backup.sh

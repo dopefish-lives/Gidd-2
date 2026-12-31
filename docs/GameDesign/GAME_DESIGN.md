@@ -3,6 +3,28 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.119 · Signal Clip
+
+**Historical scope** · Sections 01D and 08A record three numbers for this prototype. Faults start at 30 minutes. The picture fails at 50 minutes with 60 seconds of surface exposure. This build preserves the short-lived timer. In .120, Nia and the survey filings take its place.
+
+**What Bosse sees** · The [lake](captures-119/Lake.png) slips sideways for a fraction of a second, then looks fine. Later faults show narrow strips of a different valley. The [picture breaks up](captures-119/Breaking.png) until the [mill](captures-119/Mill.png) fills the background. Ore wagons pass the lit sheds. Warning lights blink through the smoke. Nobody stops work to explain. Bosse can move throughout. Town buildings, foliage, characters, controls, dialogue, voices and the existing score carry over from .118.
+
+| Active shift time | What advances |
+|---|---|
+| Before 30:00 | The original lake and any existing career scenery draw normally. No exposure accrues. |
+| From 30:00 | At the surface through 1 m, count exposure across visits. A 0.4 s fault occurs at 0, 11, 26, 40 and 52 seconds of each exposed minute. The first is a slip in the sky. |
+| From 50:00 | Once exposure reaches 60 seconds, start the failure on the surface. If Bosse is still below 1 m, wait for his return. |
+| During the six-second failure | Hold progress underground. Permanent loss spreads across the image from 1.15 to 5.05 s. Reduced motion gives a steady dim band for faults and a dissolve during failure. |
+| After the failure | Keep the working valley for this shift, including after reload. |
+
+**Evidence and choices** · The handoff leaves the start of exposure, repeat pattern and original art unresolved. This reconstruction counts cumulative exposure from the first fault. The interval pattern and new pixel art are reconstructions. The six seconds, 1 m boundary, motion preference, timing of permanent loss and suspension rules come from the later description in 08A–B. The surviving lake renderer and career skyline provide the visual reference. The timer runs independently of Nia, survey credit and Finn. Landing effects, industrial music, the station, changes to plant and animal life, reactions and diagnostic windows belong to later builds.
+
+**Saves** · The shift clock advances in steps of 1/120 s during play, including time underground. Pause, the pack, story scenes, factory-only updates and time away give no signal progress. Save build 45 gains `scenery.faultTicks` for the exposed clock and `scenery.collapse` for the transition, from 0 to 720. The new `-signal` slot reads `-reclaim` first when empty. Older shifts keep their play time and start with zero exposure, even after 50 minutes. The .118 slot stays intact.
+
+**Practice** · Export first. R → **Start at the signal fault** starts at 29:57. R → **Start at the signal crash** or the .119 practice save starts at 49:57 with 59 seconds of exposure. Both place Bosse over a 14 m ladder by the town lift. Stay put for three seconds to trigger the event. Use S to descend, then W to return.
+
+**Checks** · The simulation exercises both thresholds, fragmented exposure, the old lift mines, partial saves, invalid counters and migration. Pixel comparisons cover the healthy lake at all three career link levels, fault strength, motion preferences and the edges of the valley. Offline Chromium drives both starts, pauses mid-failure, opens the pack, descends and climbs, reloads during the transition and walks under mute through the final reveal.
+
 ## Restored v0.0.118 · Drag to Dismantle
 
 **Controls** · After Bea’s lesson, start within five blocks and right-drag, hold Shift and left-drag, or select Remove and drag with a mouse or finger. A tap or click recovers a single eligible piece. Orange minus signs and a count show what will return to the backpack. A red cross marks the first stop. Release to collect the continuous run up to that stop. Esc, a tool change or an interrupted gesture cancels the preview.
@@ -1034,6 +1056,8 @@ Return with steel installed and a finished plate in the pack, Verksta Outputs, o
 **Record · .119–.122 with .127–.130 refinements.** The .119 prototype used faults at 30 minutes and a crash at 50 minutes after 60 seconds of surface exposure. Retire that timer. The visual shift carries the corporate horror. First let the player like the lake. Later, let them notice that somebody has been keeping it running.
 
 > The lake view is a transmission. The first fault should be easy to dismiss. By the time the picture fails, the player should have seen enough of the working valley behind it to suspect what’s coming. Nobody interrupts to explain it.
+
+- [x] Reproduce the .119 clock in its historical build. Check the first fault, both gates for the crash, time below 1 m, and a reload before and after the valley appears.
 
 #### The story clock
 

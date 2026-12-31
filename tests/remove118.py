@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     page.locator("#hotbar").wait_for()
     key("r")
     page.get_by_role("button", name="Start at the dismantling site", exact=True).click()
-    save = page.evaluate("remove118.practice()")
+    page.evaluate("remove118.practice()")
     page.wait_for_function("remove118.ready()")
 
     def state():
@@ -114,5 +114,4 @@ with sync_playwright() as pw:
     assert state() == finished, state()
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Right, Shift and touch removal, cancellations, shelf protection, refunds and tracked Brick reload passed")

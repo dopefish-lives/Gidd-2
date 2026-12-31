@@ -2475,6 +2475,11 @@ class NA extends ti {
   hp = Yq;
   deaths = 0;
   clock = 0;
+  scenery = new TimedScenery();
+  advanceClock() {
+    this.clock += YA;
+    this.scenery.tick(this);
+  }
   immunity = 0;
   protection = { heat: !1, arc: !1 };
   lastDeath;
@@ -2604,7 +2609,7 @@ class NA extends ti {
         this.grace = 0.09;
       } else if (yard.ride !== "waiting") {
         this.events.length = 0;
-        this.clock += YA;
+        this.advanceClock();
         this.vx = this.vy = this.buffer = 0;
         this.dig = null;
         tickDispatch(this);
@@ -2624,7 +2629,7 @@ class NA extends ti {
         cut: V.cut * q,
         jump: EC(V.jump, this.levels.drive),
       }),
-      (this.clock += YA),
+      this.advanceClock(),
       (this.immunity = Math.max(0, this.immunity - YA)),
       this.stage === "done")
     ) {
@@ -3177,6 +3182,7 @@ class NA extends ti {
       hp: this.hp,
       deaths: this.deaths,
       clock: this.clock,
+      scenery: this.scenery,
       immunity: this.immunity,
       protection: this.protection,
       groveSeed: this.groveSeed,
@@ -3275,6 +3281,7 @@ class NA extends ti {
     (g.hp = q.hp),
       (g.deaths = q.deaths),
       (g.clock = q.clock),
+      (g.scenery = TimedScenery.restore(q.scenery, q.clock)),
       (g.immunity = q.immunity),
       (g.protection = q.protection);
     const B = !!q.surface,

@@ -1148,14 +1148,8 @@ class _a {
           e + EE.height > 0 && U.drawImage(EE, F, e);
       s(0, 0, D, G, "rgba(8,10,35," + (0.07 + c * 0.18) + ")");
     }
-    if (
-      (A.inMine || mG(U, W, m, D, a),
-      !A.inMine &&
-        A.career.link &&
-        m < t * Y &&
-        Za(U, W, m, D, A.career.link, a),
-      !A.inMine && m + G > t * Y)
-    ) {
+    if (!A.inMine) drawSurfaceSignal(U, A, W, m, D, a);
+    if (!A.inMine && m + G > t * Y) {
       const F = (t + _A.surface.rock + nM) * Y - m;
       U.save(), U.beginPath();
       for (let e = Math.floor(W / Y); e * Y < W + D; e++)

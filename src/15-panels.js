@@ -1115,6 +1115,19 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest starts · Surface signal", "group"),
+        z(
+          "Either start replaces this shift. Export first to keep a copy. Watch the lake from the town lift. Each event begins after three seconds on the surface. Hold S to descend the ladder and W to return.",
+          "fine",
+        ),
+        wA(_, "Start at the signal fault", () => {
+          EA.close();
+          M(signalTrialStart());
+        }),
+        wA(_, "Start at the signal crash", () => {
+          EA.close();
+          M(signalTrialStart(true));
+        }),
         z("Playtest start · Drag to dismantle", "group"),
         z(
           "Replace this shift beside a platform bridge. Right-drag across the bridge, then hold Shift and left-drag along the shelves toward the copper. Select Remove and drag across the roof from the left. The older bricks start above the lantern.",

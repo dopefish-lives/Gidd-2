@@ -83,7 +83,8 @@ const xB = f("saga"),
   laddersKey = previousShiftKey + "-ladders",
   freightKey = previousShiftKey + "-freight",
   buildingKey = previousShiftKey + "-building",
-  Ei = previousShiftKey + "-reclaim";
+  reclaimKey = previousShiftKey + "-reclaim",
+  Ei = previousShiftKey + "-signal";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -92,6 +93,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(reclaimKey) ??
     localStorage.getItem(buildingKey) ??
     localStorage.getItem(freightKey) ??
     localStorage.getItem(laddersKey) ??
