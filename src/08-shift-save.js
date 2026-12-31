@@ -2169,15 +2169,15 @@ class NA extends ti {
         ?.key === "walkway"
     );
   }
-  structureError(A, V, q) {
-    if (this.stage !== "done" || !this.amount(XV[A]))
+  structureError(A, V, q, options = {}) {
+    if (this.stage !== "done" || !(options.stock ?? this.amount(XV[A])))
       return "Make more at the crafting bench.";
     if (this.inMine && ["shelf", "terminal", "tube"].includes(A))
       return "Build storage in the permanent mine.";
     for (const g of wM({ key: A, x: V, y: q })) {
       const M = Yo(A) && this.construction.at(g.x, g.y)?.key === "wall",
         B =
-          this.spaceError(g.x, g.y, M, A === "tube") ||
+          this.spaceError(g.x, g.y, M, A === "tube", options) ||
           this.clearanceError(g.x, g.y);
       if (B) return B;
       if (this.water?.at(g.x, g.y)) return "Build in a dry space.";
@@ -2224,32 +2224,34 @@ class NA extends ti {
   }
   targetError(A, V, q = !1) {
     if (this.scene) return "Wait for landing.";
-    if (!q) {
-      if (IE(this.selectedFill))
-        return this.structureError(this.selectedFill, A, V);
-      const g = this.clearanceError(A, V);
-      if (g) return g;
-    }
+    if (!q && IE(this.selectedFill))
+      return this.structureError(this.selectedFill, A, V);
     return super.targetError(A, V, q);
   }
+  fillError(tool, x, y, options) {
+    return this.clearanceError(x, y) || super.fillError(tool, x, y, options);
+  }
+  installStructure(tool, x, y) {
+    this.construction.add({ key: tool, x, y });
+    if (tool === "walkway") this.tiles[y][x] = iV;
+    this.collected.set(XV[tool], this.amount(XV[tool]) - 1);
+    this.dig = null;
+  }
+  installFill(tool, x, y) {
+    super.installFill(tool, x, y);
+    this.discovered.add(y * this.cols + x);
+    if (this.water) this.water.cells[y * this.water.width + x] = 0;
+    this.network?.loosen(this, x, y);
+  }
   build(A, V, q = !1) {
-    const g = this.selectedFill;
-    return !q && IE(g)
-      ? this.targetError(A, V)
-        ? !1
-        : (this.construction.add({ key: g, x: A, y: V }),
-          g === "walkway" && (this.tiles[V][A] = iV),
-          this.collected.set(XV[g], this.amount(XV[g]) - 1),
-          (this.dig = null),
-          !0)
-      : super.build(A, V, q)
-        ? (q
-            ? this.construction.warehouse.revision++
-            : (this.discovered.add(V * this.cols + A),
-              this.water && (this.water.cells[V * this.water.width + A] = 0),
-              this.network?.loosen(this, A, V)),
-          !0)
-        : !1;
+    if (!q && IE(this.selectedFill)) {
+      if (this.targetError(A, V)) return false;
+      this.installStructure(this.selectedFill, A, V);
+    } else {
+      if (!super.build(A, V, q)) return false;
+      if (q) this.construction.warehouse.revision++;
+    }
+    return true;
   }
   canBuild(A, V, q = !1, g = !1) {
     return yardClearance(this, A, V) ||
@@ -2874,12 +2876,12 @@ class NA extends ti {
       V += this.facing;
     return { x: V, y: A };
   }
-  platformError({ x: A, y: V }) {
+  platformError({ x: A, y: V }, options = {}) {
     if (this.stage !== "done") return "Finish the greenhouse first.";
-    const q = this.spaceError(A, V);
+    const q = this.spaceError(A, V, false, false, options);
     return (
       q ||
-      (this.planks
+      ((options.stock ?? this.planks)
         ? this.inMine && Math.abs(A - this.cols / 2) <= 1 && V < t && V >= t - 3
           ? "Keep the lift clear."
           : this.water?.at(A, V)
@@ -2888,9 +2890,14 @@ class NA extends ti {
         : "Need 1 plank.")
     );
   }
+  installPlatform(x, y) {
+    this.planks--;
+    this.tiles[y][x] = iV;
+  }
   platform(A) {
     const V = this.platformError(A);
-    return V || (this.planks--, (this.tiles[A.y][A.x] = iV), "");
+    if (!V) this.installPlatform(A.x, A.y);
+    return V;
   }
   removable({ x: A, y: V }) {
     if (this.growBedAt(A, V)) return hC(this, { x: A, y: V });

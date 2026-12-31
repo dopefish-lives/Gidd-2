@@ -45,7 +45,7 @@ window.freight116 = {
       rungs: depths.filter((d) => k.onLadder(x, t + d)),
       kits: k.kits,
       built: k.lifetime.ladders,
-      dragging: !!ladderRun,
+      dragging: buildRun?.tool === "ladder",
       paused: zA,
       tool: k.tool,
       queued: output.reduce((n, slot) => n + copper(slot), 0),
@@ -73,6 +73,10 @@ window.freight116 = {
       x = DA + 4,
       start = { x, y: t - 3 },
       end = t + 3;
+    const ladderPlan = (shift, anchor, y) =>
+      buildPlan(shift, "ladder", anchor, { x: anchor.x, y });
+    const placeLadderRun = (shift, anchor, y) =>
+      placeBuildRun(shift, "ladder", anchor, { x: anchor.x, y });
     const expected = ladderPlan(game, start, end);
     check(
       expected.cost === 6 &&

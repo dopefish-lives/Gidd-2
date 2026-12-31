@@ -34,5 +34,7 @@ test: check
 	python3 tests/fitting115.py
 	python3 tests/routes116.py
 	python3 tests/freight116.py
+	python3 tests/runs117.py
+	python3 tests/build117.py
 backup: test
 	bash tools/backup.sh

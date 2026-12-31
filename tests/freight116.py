@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     page.locator("#hotbar").wait_for()
     key("r")
     page.get_by_role("button", name="Start at the freight ladder", exact=True).click()
-    save = page.evaluate("freight116.practice()")
+    page.evaluate("freight116.practice()")
     page.wait_for_function("freight116.ready()")
 
     def state():
@@ -93,5 +93,4 @@ with sync_playwright() as pw:
         assert restored[field] == complete[field], (field, restored, complete)
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Ladder previews, limits, cancellation, release validation, freight delivery and reload passed")

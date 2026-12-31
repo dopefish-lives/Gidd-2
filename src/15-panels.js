@@ -743,7 +743,7 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         const F = document.createElement("details");
         (F.className = "packHelp"),
           (F.innerHTML =
-            "<summary>Building controls</summary>Make a folding bench in Field crafting with 1 wood and 2 scrap. Use it to saw logs and craft ladders. Select Ladder on the hotbar and click to place each section. Climb with W. A platform costs 1 plank. Press S to drop through it. Craft construction kits at the bench after building Verksta. Equip a stack and left-click to place it. Right-click or use Remove to recover structures, ladders, platforms, and your bench. Empty both lockers before recycling a LIVE-A room. Hold left click with the hand selected or use Remove on the room or a spent pod to recover scrap."),
+            "<summary>Building controls</summary>Make a folding bench in Field crafting with 1 wood and 2 scrap. Use it to saw logs and craft ladders. Equip a stack and click to place one piece. To build a line, start within 5 blocks and drag. Blue sections are free. Green shows new pieces. Red marks the first stop. Release to build or press Esc to cancel.<br><br>Drag ladders straight up or down. Climb with W or S. Platforms cost 1 plank each and stay level. Press S to drop through. Craft construction kits at the bench after building Verksta. Drag pipes and tubes around one corner. With shelves selected, click a nearby shelf to open it or drag from it to extend. Place machines one at a time.<br><br>Right-click or use Remove to recover structures, ladders, platforms, and your bench. Empty both lockers before recycling a LIVE-A room. Hold left click with the hand selected or use Remove on the room or a spent pod to recover scrap."),
           _.append(F);
       }
       z(
@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Drag to build", "group"),
+        z(
+          "Replace this shift at the building site. Click the shelf to open it, or drag from it two spaces right. Press 2 and drag from the first empty space after the tube to the space above the terminal. Watch for three copper ingots. Press 3 and drag across the trench on the left.",
+          "fine",
+        ),
+        wA(_, "Start at the building site", () => {
+          EA.close();
+          M(buildTrialStart());
+        }),
         z("Playtest start · Ladders carry cargo", "group"),
         z(
           "Replace this shift beside the freight shaft. Drag from the rung at the end of the glass tube down six spaces to the floor, just left of the terminal. Watch Verksta send three copper ingots. Step left with A, hold S to descend, then press E to check the shelves.",

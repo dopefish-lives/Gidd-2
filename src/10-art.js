@@ -196,14 +196,16 @@ function Fo(E, A) {
     dQ(E, A, 0, 0),
     E.restore();
 }
-function Jo(E, A, V, q) {
+function Jo(E, A, V, q, preview) {
   const { x: g, y: M, key: B } = V;
   E.save(),
     E.translate(g * Y, (B === "hearth" || B === "brace" ? M - 1 : M) * Y);
   const Q = B !== "hearth" || (!A.water?.at(g, M) && !A.water?.at(g + 1, M));
   if (plumbing(B)) {
-    const ports = pipeSteps.map(([x, y]) =>
-      plumbing(A.construction.at(g + x, M + y)?.key),
+    const ports = pipeSteps.map(
+      ([x, y]) =>
+        preview?.has((M + y) * A.cols + g + x) ||
+        plumbing(A.construction.at(g + x, M + y)?.key),
     );
     if (B === "pipe" && ports.filter(Boolean).length === 1) ports[1] = true;
     plumbingArt(E, B, ports.some(Boolean) ? ports : undefined, V.closed);
@@ -215,6 +217,7 @@ function Jo(E, A, V, q) {
       [0, -1],
     ].map(
       ([i, h]) =>
+        preview?.has((M + h) * A.cols + g + i) ||
         (i === -1 && g === ME.x && M === ME.y && A.works.built) ||
         !!A.benchAt(g + i, M + h) ||
         !!A.construction.warehouse.freightAt(g + i, M + h),
@@ -1246,6 +1249,7 @@ function mw(E, A, V) {
   return q.canvas;
 }
 const BQ = new Map();
+const platformPreview = mw(iV, 0, 0);
 function Rw(E, A, V, q, g, M) {
   const { box: B, glow: Q, line: C } = X(E),
     { tiles: I } = A;
@@ -2000,16 +2004,47 @@ function tw(E, A, V, q, g = !1, view) {
   if (!A.inMine)
     for (const bed of A.growBeds)
       drawGrowBed(E, V, bed.x, bed.y, bed.growing, bed.growing === 0);
-  if (ladderRun && A.tool === "ladder" && !g) {
-    const plan = ladderPlan(A, ladderRun.start, ladderRun.endY);
+  if (buildRun && buildRun.tool === A.tool && !g) {
+    const { tool, start, end, dragged } = buildRun;
+    if (!dragged && stepUpClick(tool, start)) {
+      C(start.x, start.y, Q, "#42ff9930");
+      return;
+    }
+    const plan = buildPlan(A, tool, start, end);
+    const ports =
+      runMode(tool) === "elbow"
+        ? new Set(plan.cells.map(({ x, y }) => y * A.cols + x))
+        : undefined;
     for (const { x, y, existing } of plan.cells) {
       if (existing) {
         C(x, y, "#8bd6ff", "#76cfff24");
         continue;
       }
+      if (tool === "ladder") {
+        for (const dx of [2, 12]) M(x * Y + dx, y * Y, 2, Y, "#82ffc7cc");
+        for (const dy of [3, 11]) M(x * Y + 4, y * Y + dy, 8, 2, "#b2ffdaaf");
+      } else {
+        E.save();
+        E.globalAlpha *= 0.72;
+        if (IE(tool)) Jo(E, A, { x, y, key: tool }, V, ports);
+        else if (tool === "platform")
+          E.drawImage(platformPreview, x * Y, y * Y);
+        else if (tool === "dirt")
+          E.drawImage(
+            UE,
+            (x * Y) % UE.width,
+            (y * Y) % UE.height,
+            Y,
+            Y,
+            x * Y,
+            y * Y,
+            Y,
+            Y,
+          );
+        else PQ(E, Wq[tool], x, y, 0, false);
+        E.restore();
+      }
       C(x, y, Q, "#42ff9930");
-      for (const dx of [2, 12]) M(x * Y + dx, y * Y, 2, Y, "#82ffc7cc");
-      for (const dy of [3, 11]) M(x * Y + 4, y * Y + dy, 8, 2, "#b2ffdaaf");
     }
     if (plan.blocked) C(plan.blocked.x, plan.blocked.y, "#ff8e74", "#ff603e55");
     return;

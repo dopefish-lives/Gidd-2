@@ -3,6 +3,26 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.117 · Drag to Build
+
+**Controls** · After Bea’s lesson, equip a material. Click or tap for one piece. To build a line, start within five blocks and drag. The line can extend beyond reach. Blue marks sections already in place, green shows what the pack can buy, and red marks the first stop. The label counts only new pieces. Release to place them. Esc cancels and leaves the tool selected. With Wooden shelf selected, a click opens a shelf within the usual storage range. A drag from the same shelf extends it.
+
+| Material | Path |
+|---|---|
+| Ladder | Up or down the starting column, as in .116 |
+| Platform, paved walkway | Across the starting row, even on a steep drag |
+| Dirt, sand, gravel, clay, stone, glass, brick, paver | Along the longer axis |
+| Wooden shelf, brick wall, framed window, mine lantern | Along the longer axis |
+| Pipe, glass tube | Along the longer axis first, then one turn to the pointer |
+
+**Release** · Check reach, stock and the live world again. Place consecutive valid cells up to the first obstruction or shortage. A blocked bend stops the run, even if the other corner is clear. Each new cell uses its single-piece placement checks. A solid stops at Bosse. A single click at his feet can still lift him onto a block if there is headroom. New pieces keep clear of the burrower. Pipes, tubes, platforms and fittings need dry cells. Solid fill displaces water and loose sand and gravel still fall. A foreground fitting can leave its brick wall intact. A tube can cross a ladder and carry freight. A wooden platform and paved walkway are distinct materials. Pumps, valves, terminals, braces, hearths and other individual fixtures keep their original controls.
+
+**Practice** · Export the current shift, then use R → **Start at the building site** or import the .117 practice save. The seed 6 site has twelve of each hotbar material. The single shelf is too small for the stack waiting at Verksta. [Extend it two spaces right](captures-117/Shelf.png). Select slot 2 and drag from the first empty cell after the glass tube to the cell above the terminal. [Six tubes complete the bend](captures-117/Tube.png). Verksta sends three copper ingots. Use slot 3 to [bridge the four-cell trench](captures-117/Bridge.png) and click the shelf to inspect the delivery.
+
+**Evidence and choices** · The .117 record and section 03C specify the path families, shelf gestures and release checks. The record leaves exact ties and bend order open. Here a tie goes horizontally, and a pipe or tube takes its longer leg first. This restoration carries forward the .116 colours and placement up to a blockage. An identical tile already in the map is free, regardless of who put it there. The site is a new practice layout. Drag dismantling and tracking player-placed solids belong to .118.
+
+**Saves and checks** · Save build 45 is unchanged. The new `-building` slot reads the .116 `-freight` slot first when empty and leaves it intact. Only completed placements enter a save. The 17-tool suite checks geometry, costs, repeat runs, water, clearance, gravity and reloading. The input tests use a mouse and touch in Chromium, including cancelled previews, a stock change just before release and a real delivery through the elbow.
+
 ## Restored v0.0.116 · Ladders Carry Cargo
 
 **Building a run** · After Bea’s lesson, select Ladder. Click or tap to place one section, or start within five blocks and drag up or down. The run stays in the starting column. A blue outline marks existing sections, green shows new rungs and red marks the first blocked cell. The mouse tooltip counts the kits needed. Esc cancels and leaves Ladder selected. The lesson and the B shortcut keep their original controls.
@@ -583,6 +603,7 @@ Use placeable checkpoint kits and a town lift to return to established sites in 
 
 - [x] Compare a long ladder with repeated platform jumping. The .115 check covers 300 m at both speeds and a 75-jump platform route.
 - [x] Verify that goods can reach a connected destination through the rungs. In .116, follow three ingots from Output to the shelves and a copper refill in the opposite direction. Check parallel shafts with and without a tube junction.
+- [x] In .117, open a shelf with a click, extend it by dragging, connect the terminal through a bend and check delivery. Verify the first blocked cell, lower stock between preview and release, and reload without paying twice.
 - [ ] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again.
 - [ ] Reach a checkpoint, return to town, travel back, and recover a dropped pack. A practice start should never grant items to the normal save.
 

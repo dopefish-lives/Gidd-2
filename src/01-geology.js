@@ -569,13 +569,17 @@ class ti extends Si {
     const g = Math.floor((this.x + this.facing * (YV - 0.01)) / Y);
     return { x: this.tile(V + this.facing, q) ? V : g + this.facing, y: q };
   }
+  canStepUp({ x, y }) {
+    return (
+      this.grounded &&
+      this.y === (y + 1) * Y &&
+      Math.abs(this.x - (x + 0.5) * Y) <= Y / 2 &&
+      !this.solid(this.x, this.y - Y)
+    );
+  }
   place(A, V = !1) {
-    const { x: q, y: g } = A,
-      M =
-        this.grounded &&
-        this.y === (g + 1) * Y &&
-        Math.abs(this.x - (q + 0.5) * Y) <= Y / 2;
-    if (!V && M && !this.solid(this.x, this.y - Y)) {
+    const { x: q, y: g } = A;
+    if (!V && this.canStepUp(A)) {
       if (((this.y -= Y), this.build(q, g))) return (this.stepLift = Y), "";
       this.y += Y;
     }

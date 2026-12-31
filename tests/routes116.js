@@ -130,7 +130,7 @@ window.routes116 = () => {
   function line() {
     const game = freightTrialStart();
     check(
-      placeLadderRun(game, { x, y: ME.y }, t + 3).cost === 6,
+      placeBuildRun(game, "ladder", { x, y: ME.y }, { x, y: t + 3 }).cost === 6,
       "ladder cost",
     );
     return game;

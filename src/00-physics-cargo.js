@@ -419,32 +419,39 @@ class Si {
   canBuild(A, V, q = !1, g = !1) {
     return !0;
   }
-  spaceError(A, V, q = !1, g = !1, { extension, existing } = {}) {
+  reachError(x, y) {
+    return Math.hypot(
+      (x + 0.5) * Y - this.x,
+      (y + 0.5) * Y - (this.y - uq / 2),
+    ) >
+      5 * Y
+      ? "Move within 5 blocks."
+      : "";
+  }
+  spaceError(A, V, q = !1, g = !1, { extension } = {}) {
     if (!Number.isInteger(A) || !Number.isInteger(V) || this.tile(A, V))
       return "Choose an empty space.";
-    if (
-      !extension &&
-      Math.hypot((A + 0.5) * Y - this.x, (V + 0.5) * Y - (this.y - uq / 2)) >
-        5 * Y
-    )
-      return "Move within 5 blocks.";
-    // A run can cross an installed rung, including one sharing its cell with a tube.
-    if (existing) return "";
+    if (!extension) {
+      const error = this.reachError(A, V);
+      if (error) return error;
+    }
     if (!this.canBuild(A, V, q, g)) return "Keep this space clear.";
     return !g && this.onLadder(A, V) ? "A ladder is already here." : "";
   }
-  ladderError(x, y, { extension, existing, stock = this.kits } = {}) {
-    const error = this.spaceError(x, y, false, false, { extension, existing });
-    if (error || existing || stock > 0) return error;
+  ladderError(x, y, { extension, stock = this.kits } = {}) {
+    const error = this.spaceError(x, y, false, false, { extension });
+    if (error || stock > 0) return error;
     return "Make ladder kits at the bench or in Field crafting.";
   }
   targetError(A, V, q = !1) {
-    if (q) return this.ladderError(A, V);
-    const g = this.spaceError(A, V);
+    return q ? this.ladderError(A, V) : this.fillError(this.selectedFill, A, V);
+  }
+  fillError(tool, A, V, options = {}) {
+    const g = this.spaceError(A, V, false, false, options);
     if (g) return g;
-    const M = Wq[this.selectedFill],
-      B = OV[this.selectedFill];
-    return this.collected.get(M)
+    const M = Wq[tool],
+      B = OV[tool];
+    return (options.stock ?? this.collected.get(M))
       ? this.x + YV > A * Y &&
         this.x - YV < (A + 1) * Y &&
         this.y > V * Y &&
@@ -461,14 +468,16 @@ class Si {
     this.ladders.add(y * this.cols + x);
     this.dig = null;
   }
+  installFill(tool, x, y) {
+    const id = Wq[tool];
+    this.tiles[y][x] = id;
+    this.collected.set(id, this.collected.get(id) - 1);
+    this.dig = null;
+  }
   build(A, V, q = !1) {
     if (this.targetError(A, V, q)) return !1;
     if (q) this.installRung(A, V);
-    else {
-      const g = Wq[this.selectedFill];
-      (this.tiles[V][A] = g), this.collected.set(g, this.collected.get(g) - 1);
-      this.dig = null;
-    }
+    else this.installFill(this.selectedFill, A, V);
     return !0;
   }
   x = 8.5 * Y;

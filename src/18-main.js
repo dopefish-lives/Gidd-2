@@ -3,17 +3,22 @@ const f = (E) => document.getElementById(E),
   VK = f("shipping").getContext("2d"),
   PE = f("blockTip");
 function qK() {
-  const E = MA.pointer,
+  const E = buildRun?.cursor ?? MA.pointer,
     A =
       E && !k.scene && !MA.moment && !zA && !EA.open && !nE.open && !sV.open
         ? BK(MA.worldPoint(E.x, E.y))
         : "";
-  (PE.hidden = !A),
-    !(!E || !A) &&
-      (PE.textContent !== A && tM(PE, A),
-      (PE.style.left =
-        Math.min(E.x + 15, innerWidth - PE.offsetWidth - 6) + "px"),
-      (PE.style.top = (E.y < 40 ? E.y + 20 : E.y - 34) + "px"));
+  PE.hidden = !A;
+  if (!E || !A) return;
+  if (PE.textContent !== A) tM(PE, A);
+  PE.style.left =
+    Math.max(6, Math.min(E.x + 15, innerWidth - PE.offsetWidth - 6)) + "px";
+  // Leave the entire end tile visible, including the thin top of a platform.
+  if (buildRun) {
+    const gap = Math.ceil((Y * MA.canvas.clientHeight) / MA.canvas.height) + 4;
+    const above = E.y - gap - PE.offsetHeight;
+    PE.style.top = (above < 6 ? E.y + gap : above) + "px";
+  } else PE.style.top = (E.y < 40 ? E.y + 20 : E.y - 34) + "px";
 }
 const hA = new AK(),
   cV = new sa(hA),
@@ -76,7 +81,8 @@ const xB = f("saga"),
   biomesKey = previousShiftKey + "-biomes",
   townKey = previousShiftKey + "-town",
   laddersKey = previousShiftKey + "-ladders",
-  Ei = previousShiftKey + "-freight";
+  freightKey = previousShiftKey + "-freight",
+  Ei = previousShiftKey + "-building";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -85,6 +91,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(freightKey) ??
     localStorage.getItem(laddersKey) ??
     localStorage.getItem(townKey) ??
     localStorage.getItem(biomesKey) ??
@@ -218,7 +225,7 @@ qB.onclick = () => {
 };
 const aQ = f("hotbar");
 function yC(E) {
-  cancelLadderRun();
+  cancelBuildRun();
   if (!E) return bA("pack");
   if (!dB(k, E)) {
     SA(uB[E] + " · None in backpack");
@@ -284,13 +291,38 @@ function Bi(E) {
   )
     return A;
 }
+function runCount(tool, count, placed = false) {
+  let unit = IE(tool) ? "piece" : "block";
+  if (tool === "platform") unit = placed ? "platform" : "plank";
+  if (tool === "ladder") unit = placed ? "rung" : "kit";
+  return count + " " + unit + (count === 1 ? "" : "s");
+}
+// A single click underfoot may lift the miner onto a solid block.
+// The same space stays blocked when the player drags a line through it.
+function stepUpClick(tool, start) {
+  return (
+    Yg(tool) &&
+    !IE(tool) &&
+    k.canStepUp(start) &&
+    k.amount(Wq[tool]) > 0 &&
+    !k.spaceError(start.x, start.y) &&
+    !k.clearanceError(start.x, start.y)
+  );
+}
 function BK(E) {
-  if (ladderRun) {
-    const { cost, error } = ladderPlan(k, ladderRun.start, ladderRun.endY);
+  if (buildRun) {
+    const { tool, start, end, shelf, dragged } = buildRun;
+    if (shelf && !dragged)
+      return k.nearbyStorage(start)
+        ? "Wooden shelf · Release to open · Drag to extend"
+        : "Wooden shelf · Drag to extend · Move closer to open";
+    if (!dragged && stepUpClick(tool, start))
+      return uB[tool] + " · 1 block · Release to step up";
+    const { cost, error } = buildPlan(k, tool, start, end);
     return (
-      "Ladder · " +
-      cost +
-      (cost === 1 ? " kit" : " kits") +
+      uB[tool] +
+      " · " +
+      runCount(tool, cost) +
       " · " +
       (error || "Release to place · Esc to cancel")
     );
@@ -308,26 +340,49 @@ let eC;
 function Qi() {
   (eC = void 0), (k.chopping = void 0);
 }
-function cancelLadderRun() {
-  if (!ladderRun) return;
-  const { pointer } = ladderRun;
-  ladderRun = undefined;
+function beginBuildRun(event, start) {
+  const { tool } = k;
+  const { error } = buildPlan(k, tool, start, start);
+  if (error && !stepUpClick(tool, start)) return SA(error);
+  event.preventDefault();
+  MA.canvas.setPointerCapture(event.pointerId);
+  const origin = { x: event.clientX, y: event.clientY };
+  buildRun = {
+    tool,
+    start,
+    end: start,
+    pointer: event.pointerId,
+    origin,
+    cursor: origin,
+    dragged: false,
+    shelf:
+      tool === "shelf" && k.construction.at(start.x, start.y)?.key === "shelf",
+  };
+  SA("");
+}
+function cancelBuildRun() {
+  if (!buildRun) return;
+  const { pointer } = buildRun;
+  buildRun = undefined;
   if (MA.canvas.hasPointerCapture(pointer))
     MA.canvas.releasePointerCapture(pointer);
 }
-function updateLadderRun(event) {
+function updateBuildRun(event) {
   // Keep taps on their original tile even when the camera is moving.
-  const { top, bottom } = MA.canvas.getBoundingClientRect();
+  const { top, bottom, left, right } = MA.canvas.getBoundingClientRect();
+  const x = Math.max(left, Math.min(event.clientX, right - 1));
   const y = Math.max(top, Math.min(event.clientY, bottom - 1));
-  ladderRun.endY =
-    Math.abs(event.clientY - ladderRun.clientY) < 4
-      ? ladderRun.start.y
-      : MA.cell(event.clientX, y).y;
+  const { start, origin } = buildRun;
+  buildRun.cursor = { x, y };
+  const end =
+    Math.hypot(x - origin.x, y - origin.y) < 4 ? start : MA.cell(x, y);
+  if (end.x !== start.x || end.y !== start.y) buildRun.dragged = true;
+  buildRun.end = end;
 }
-function finishLadderRun(event) {
-  updateLadderRun(event);
-  const { start, endY } = ladderRun;
-  cancelLadderRun();
+function finishBuildRun(event) {
+  updateBuildRun(event);
+  const { tool, start, end, shelf, dragged } = buildRun;
+  cancelBuildRun();
   if (
     event.button !== 0 ||
     event.shiftKey ||
@@ -337,27 +392,31 @@ function finishLadderRun(event) {
     k.scene ||
     MA.moment ||
     k.stage !== "done" ||
-    k.tool !== "ladder"
+    k.tool !== tool
   )
     return;
-  if (endY === start.y) return hq(start, true, false);
-  const { cost, error } = placeLadderRun(k, start, endY);
-  if (!cost) return SA(error || "Ladder already in place.");
-  hA.build(true);
-  kq("hupp");
+  if (!dragged) {
+    if (!shelf) return hq(start, true, false);
+    const storage = k.nearbyStorage(start);
+    if (storage?.key !== "shelf")
+      return SA("Stand beside the shelf to open it.");
+    k.storageAccess = storage;
+    return bA("warehouse");
+  }
+  const { cost, error } = placeBuildRun(k, tool, start, end);
+  if (!cost) return SA(error || uB[tool] + " already in place.");
+  hA.build(tool === "ladder");
+  if (tool === "ladder") kq("hupp");
+  else if (tool !== "platform" && !IE(tool)) kq("done");
   yA();
   gV();
-  SA(
-    cost +
-      (cost === 1 ? " rung placed" : " rungs placed") +
-      (error ? " · " + error : ""),
-  );
+  SA(runCount(tool, cost, true) + " placed" + (error ? " · " + error : ""));
 }
 for (const E of ["pointerup", "pointercancel", "lostpointercapture"])
   MA.canvas.addEventListener(E, (A) => {
-    if (ladderRun?.pointer === A.pointerId) {
-      if (E === "pointerup") finishLadderRun(A);
-      else cancelLadderRun();
+    if (buildRun?.pointer === A.pointerId) {
+      if (E === "pointerup") finishBuildRun(A);
+      else cancelBuildRun();
     }
     eC === A.pointerId && Qi(),
       MA.recycling?.pointer === A.pointerId && (MA.recycling = void 0);
@@ -839,7 +898,7 @@ function hq(E, A = !1, V = ug(), finished = false) {
     g === "done" && !IE(k.tool) && kq(q ? "hupp" : "done");
 }
 MA.canvas.onpointermove = (E) => {
-  if (ladderRun?.pointer === E.pointerId) updateLadderRun(E);
+  if (buildRun?.pointer === E.pointerId) updateBuildRun(E);
   MA.pointer =
     E.pointerType === "mouse" ? { x: E.clientX, y: E.clientY } : void 0;
 };
@@ -849,7 +908,7 @@ MA.canvas.onpointerleave = () => {
 MA.canvas.oncontextmenu = (E) => E.preventDefault();
 MA.canvas.onpointerdown = (E) => {
   if (
-    ladderRun ||
+    buildRun ||
     zA ||
     MA.moment ||
     k.scene ||
@@ -878,12 +937,12 @@ MA.canvas.onpointerdown = (E) => {
     (k.stage === "done" && (E.shiftKey || ug()))
   )
     return hq(A, !1, !0);
-  const valve = k.construction.at(A.x, A.y);
-  if (k.tool === "hand" && valve?.key === "valve") {
+  const piece = k.construction.at(A.x, A.y);
+  if (k.tool === "hand" && piece?.key === "valve") {
     if (!hC(k, A)) return SA("Move within 5 blocks.");
-    valve.closed = !valve.closed;
+    piece.closed = !piece.closed;
     yA();
-    return SA(valve.closed ? "Valve closed" : "Valve open");
+    return SA(piece.closed ? "Valve closed" : "Valve open");
   }
   if (k.tool === "tomato" || k.tool === "drink") {
     const food = k.tool === "tomato",
@@ -943,6 +1002,8 @@ MA.canvas.onpointerdown = (E) => {
     return k.salvageLocker === M
       ? bA("locker")
       : SA("Stand beside the locker.");
+  if (k.stage === "done" && k.tool === "shelf" && piece?.key === "shelf")
+    return beginBuildRun(E, A);
   const B = k.nearbyStorage(A);
   if (B) return (k.storageAccess = B), bA("warehouse");
   if (k.tool === "checkpoint") return hq(A);
@@ -960,7 +1021,8 @@ MA.canvas.onpointerdown = (E) => {
     A.y < t
   )
     return bA("quarters");
-  if (k.tool === "tube" && k.works.built && $I(A.x, A.y)) return hq(A);
+  if (k.tool === "tube" && k.works.built && $I(A.x, A.y))
+    return k.stage === "done" ? beginBuildRun(E, A) : hq(A);
   if (Bi(A)) {
     k.startChop() &&
       (MA.canvas.setPointerCapture(E.pointerId), (eC = E.pointerId), gV());
@@ -1006,20 +1068,7 @@ MA.canvas.onpointerdown = (E) => {
     A.y >= t - 4
   )
     return Kg();
-  if (k.tool === "ladder" && k.stage === "done") {
-    const { error } = ladderPlan(k, A, A.y);
-    if (error) return SA(error);
-    E.preventDefault();
-    MA.canvas.setPointerCapture(E.pointerId);
-    ladderRun = {
-      pointer: E.pointerId,
-      start: A,
-      endY: A.y,
-      clientY: E.clientY,
-    };
-    SA("");
-    return;
-  }
+  if (k.stage === "done" && runMode(k.tool)) return beginBuildRun(E, A);
   if (k.tool !== "hand") hq(A, !0);
 };
 function Ii(E) {
@@ -1030,14 +1079,14 @@ function Ii(E) {
       const A = SC(k)[Number(E.slice(-1)) - 1];
       if (A || k.stage === "done") return yC(A);
     }
-    if (E === "KeyB" && !ladderRun) {
+    if (E === "KeyB" && !buildRun) {
       if (k.tool === "hand" && !ug()) return bA("pack");
       hq(), (LB = 0.22);
     }
   }
 }
 function Vq() {
-  cancelLadderRun();
+  cancelBuildRun();
   (MA.recycling = void 0),
     gi(),
     Qi(),
@@ -1094,7 +1143,7 @@ function yM() {
     (f("audio").title = f("audio").ariaLabel + " (M)");
 }
 function dg() {
-  cancelLadderRun();
+  cancelBuildRun();
   const E = f("panel");
   (E.hidden = !E.hidden),
     (f("tune").ariaExpanded = String(!E.hidden)),
@@ -1164,9 +1213,9 @@ f("audio").onclick = yM;
 f("reset").onclick = () => bA("reset");
 f("close").onclick = f("tune").onclick = dg;
 window.addEventListener("keydown", (E) => {
-  if (ladderRun && E.code === "Escape") {
+  if (buildRun && E.code === "Escape") {
     E.preventDefault();
-    cancelLadderRun();
+    cancelBuildRun();
     return;
   }
   if (!f("statistics").open) {
@@ -1315,7 +1364,7 @@ window.addEventListener("keydown", (E) => {
           )
         ) {
           if (E.code === "ShiftLeft" || E.code === "ShiftRight") {
-            cancelLadderRun();
+            cancelBuildRun();
             xM.add(E.code);
             return;
           }
@@ -1522,7 +1571,7 @@ function qC(E) {
       }
       if (
         (YB > 0 && (YB -= YA) <= 0 && SA(""),
-        !ladderRun &&
+        !buildRun &&
           !ug() &&
           k.tool === "ladder" &&
           k.knowsLadders &&
