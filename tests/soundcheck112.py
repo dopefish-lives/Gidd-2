@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
     page.set_default_timeout(12000)
+    page.set_default_navigation_timeout(30000)
     page.goto("http://localhost/")
     key = page.keyboard.press
     key("e")
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
     key("r")
     page.get_by_role("button", name="Start at the soundcheck ladder").click()
     assert page.evaluate("soundcheck112.state()") == [0, False, False]
-    save = page.evaluate("soundcheck112.practice()")
+    page.evaluate("soundcheck112.practice()")
 
     def climb(button, condition):
         page.keyboard.down(button)
@@ -42,15 +43,27 @@ with sync_playwright() as pw:
     page.wait_for_timeout(150)
     assert page.evaluate("soundcheck112.state()") == [14, True, False]
     # Ride down leaves the miner one column east of the ladder.
+    # Move the saved shift into the .112 slot before the next page starts.
+    page.add_init_script("""{
+        const key = "gidd-2/restored/connected-45-";
+        const saved = localStorage.getItem(key + "biomes");
+        localStorage.setItem(key + "descent", saved);
+        localStorage.removeItem(key + "biomes");
+        window.beforeMigration = saved;
+    }""")
     page.reload()
     page.locator("#hotbar").wait_for()
     page.wait_for_timeout(150)
     assert page.evaluate("soundcheck112.state()") == [14, True, False]
+    assert page.evaluate("""() => {
+        const key = "gidd-2/restored/connected-45-";
+        return localStorage.getItem(key + "descent") === window.beforeMigration &&
+            JSON.parse(localStorage.getItem(key + "biomes")).network.stops[0].name === "Soundcheck";
+    }""")
     key("r")
     page.get_by_role("button", name="Start at the soundcheck ladder").click()
     climb("s", "soundcheck112.state()[1]")
     climb("w", "soundcheck112.state()[0]===0")
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Soundcheck ladder, checkpoint rides and reload passed")

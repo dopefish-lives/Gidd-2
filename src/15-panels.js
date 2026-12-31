@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · A theme for every biome", "group"),
+        z(
+          "Replace this shift at the town lift. Press E and choose a layer to hear its theme. At each checkpoint, press E twice to ride back to town.",
+          "fine",
+        ),
+        wA(_, "Start the biome tour", () => {
+          EA.close();
+          M(biomeTourStart());
+        }),
         z("Playtest start · Music for the descent", "group"),
         z(
           "Replace this shift at the ladder beside the town lift. Hold S to descend to 14 m, then W to climb. Listen for the change at 9 m down and 5 m up. Press E at the bottom to ride back.",

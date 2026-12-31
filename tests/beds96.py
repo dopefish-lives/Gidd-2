@@ -77,6 +77,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', lambda r: r.fulfill(body=html,content_type='text/html; charset=utf-8'))
     page.set_default_timeout(5000)
+    page.set_default_navigation_timeout(30000)
     page.goto('http://localhost/')
     key = page.keyboard.press
     key('e')

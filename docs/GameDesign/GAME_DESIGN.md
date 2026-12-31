@@ -3,6 +3,28 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.113 · A Theme for Every Biome
+
+**Music follows the rock** · The score reads the same layer as the HUD at Gidd’s column and depth. Walking sideways across a sloping boundary can change the music. Rootwild and Glass Hollow are survey areas. Each contains several layers. On the seed 6 kilometre approach, the survey registers at 1,000 m while *Faulted Rock* continues until the local Lower Svavel contact at 1,009 m. Legacy dives keep their shallower boundaries, including the thin Topsoil in Glass Hollow.
+
+| Layer | Track | Sound | Tour stop |
+|---|---|---|---|
+| Surface | Meadow | Picked strings and woodwind | Town lift |
+| Topsoil | Shale | Glassy mallets and bass | 44 m |
+| Grey rock | Grey Rock | Marimba and bass clarinet | 333 m |
+| Svavel Rift | Svavel Rift | Guitar, hand drums and warm bass | 432 m |
+| Norrsken Deep | A Sky Underground | Flute, harp and bowed harmonics | 650 m |
+| Faulted rock | Faulted Rock | Low strings and uneven woodblock accents | 793 m |
+| Lower Svavel Rift | Lower Svavel Rift | Low synth pulse, chimes and flugelhorn | 1,115 m |
+
+**Transitions** · The surface threshold remains 9 m going down and 5 m going up. A direct ride from a deep layer to 6–8 m selects Topsoil. Other transitions follow the geological boundary in either direction. A stay of 1.25 seconds starts the change. Short excursions cancel when Gidd turns back. The two-minute phrase continues across a ride without playing the intervening layers. The .112 crossfade, speech and pause controls carry over. The game decodes tracks on demand and caches two loops. A fading source can finish after its buffer leaves the cache.
+
+**Practice and saves** · Export first. R → **Start the biome tour** puts Gidd with a copper drill at the [town lift](captures-113/Town-Lift.png). Press E and choose **Ride down** beside any layer. The six checkpoints stand on existing dry ledges in seed 6. The table gives their depths. At [Norrsken Deep](captures-113/Norrsken-Deep.png), stand still to hear the flute under the aurora. Press E twice to return. The tour only replaces the active shift. The separate `-biomes` slot reads `-descent` first when empty. Save build 45 is unchanged.
+
+**Reconstruction choices** · The handoff identifies the regions, track keys and the name and instrumentation of *A Sky Underground*. The original recordings remain missing. We generated five new instrumentals with Sound using the .112 tempo and harmonic brief. The other four titles use the layer names. Their arrangements, the practice tour and the 6–8 m rule for direct rides are restoration choices. The [score archive](../../music/README.md) records the masters and loop edits. The .114 variations, later industrial score and Lower Norrsken extension remain separate.
+
+**Checks** · Tests sample both sides of each contact across three connected seeds and both older dives. They cover sideways crossings, a brief reversal, the fixed kilometre milestone, long checkpoint jumps, the six tour rides, stereo loop boundaries, the shared clock, cache size, save migration and a deep reload.
+
 ## Restored v0.0.112 · Music for the Descent
 
 **Evidence and scope** · The release record identifies .112 as the first score. Only references to the descent audio and soundtrack archives survived. Neither the recordings nor the number of regions could be verified. For this restoration we chose two regions and generated two original instrumental loops with Sound. The track names and timing come from 08D, which describes several releases together. Their exact introduction dates remain uncertain. The separate biome themes belong to .113 and the extra early arrangements to .114.
@@ -1004,6 +1026,7 @@ Default music volume was 55%. Speech ducking uses 22% of normal music gain on th
 The post-reveal action palette gives drilling and loot an industrial edge. Fans, motors, chains, vents, and the press drift on 11.7 s and 8.3 s loops. Both surface ambience sets fade with depth from 2 to 9 m.
 
 - [x] In restored .112, cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind. Repeat for new regions as they are restored.
+- [x] In restored .113, follow the local layer across vertical and lateral contacts. Ride to all six underground themes and back, check the loop clock and reload in the Lower Svavel Rift.
 
 ### 08E · Voices, birds, and the people behind them
 

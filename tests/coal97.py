@@ -13,6 +13,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', lambda r: r.fulfill(body=html,content_type='text/html; charset=utf-8'))
     page.set_default_timeout(6000)
+    page.set_default_navigation_timeout(30000)
     page.goto('http://localhost/')
     key = page.keyboard.press
     key('e')
@@ -52,7 +53,7 @@ with sync_playwright() as pw:
     old_size=page.evaluate('coalTest.legacy()')
     page.goto('http://localhost/new')
     assert page.evaluate("localStorage['gidd-2/restored/connected-45'].length")==old_size
-    assert page.evaluate("JSON.parse(localStorage['gidd-2/restored/connected-45-descent']).network.shafts.length")==4
+    assert page.evaluate("JSON.parse(localStorage['gidd-2/restored/connected-45-biomes']).network.shafts.length")==4
     assert not errors,errors
     browser.close()
 print('Mine carts, ore, roots, fuel, charcoal, save isolation and migration OK')

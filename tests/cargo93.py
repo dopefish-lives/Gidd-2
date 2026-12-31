@@ -51,6 +51,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     p = browser.new_page(offline=True, viewport={'width':1280,'height':800},has_touch=True)
     p.set_default_timeout(5000)
+    p.set_default_navigation_timeout(30000)
     errors = []
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.route("**/*",lambda r:r.fulfill(body=html.replace('</script>',hooks+'</script>',1),

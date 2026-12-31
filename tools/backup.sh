@@ -24,6 +24,12 @@ folder=Path(sys.argv[1])
 with tempfile.TemporaryDirectory() as work:
     with zipfile.ZipFile(next(folder.glob('*-source.zip'))) as z:
         z.extractall(work)
+    score = Path(work)/'gidd/src/assets/score'
+    with zipfile.ZipFile(next(folder.glob('*-soundtrack.zip'))) as tracks:
+        assert sorted(tracks.namelist()) == sorted(p.name for p in score.glob('*.mp3'))
+        for name in tracks.namelist():
+            assert tracks.read(name) == (score/name).read_bytes(), name
+        print('Soundtrack matches all', len(tracks.namelist()), 'game tracks.')
     subprocess.run(['git','clone','-q',next(folder.glob('*.bundle')),Path(work)/'clone'],check=True)
     for project in ['gidd','clone']:
         root=Path(work)/project

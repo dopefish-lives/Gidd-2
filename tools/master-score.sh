@@ -16,3 +16,8 @@ render_track() {
 }
 render_track meadow Meadow 0
 render_track shale Shale -3.5
+render_track stone "Grey Rock" -5.3
+render_track rift "Svavel Rift" -5.5
+render_track aurora "A Sky Underground" -3
+render_track fault "Faulted Rock" -1.5
+render_track core "Lower Svavel Rift" -6.3

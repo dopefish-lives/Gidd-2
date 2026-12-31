@@ -1,19 +1,27 @@
-// The .112 handoff names the two early regions but doesn't give a track count.
-// Keep the boundary rule separate from the audio transport for later layers.
 const descentMusic = {
   meadow: "{{asset:score/meadow.mp3}}",
   shale: "{{asset:score/shale.mp3}}",
+  stone: "{{asset:score/stone.mp3}}",
+  rift: "{{asset:score/rift.mp3}}",
+  aurora: "{{asset:score/aurora.mp3}}",
+  fault: "{{asset:score/fault.mp3}}",
+  core: "{{asset:score/core.mp3}}",
 };
 const scoreSeconds = 40 * 4 * (60 / 80);
+// Indexed by the same layer number as the HUD. This follows the rolling
+// contacts at the player's column, including the shallower legacy dives.
+const layerThemes = [null, "shale", "stone", "rift", "aurora", "fault", "core"];
 
 function descentRegion(game, current) {
-  // The crash pit and greenhouse are above the nine-metre entry threshold.
   if (game.depth <= 5) return "meadow";
-  if (game.depth >= 9) return "shale";
-  return current ?? "meadow";
+  if (game.depth >= 9) return layerThemes[game.layer];
+  // Only surface and Topsoil share the 6–8 m transition band. A checkpoint
+  // can jump directly here from a deeper layer without crossing Topsoil.
+  return !current || current === "meadow" ? "meadow" : "shale";
 }
 
 class DescentScore {
+  decoder;
   buffers = new Map();
   loading = new Set();
   sources = new Set();
@@ -40,8 +48,22 @@ class DescentScore {
         bytes = new Uint8Array(raw.length);
         for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
       }
-      const buffer = await context.decodeAudioData(bytes.buffer);
+      // Decoding a 48 kHz loop at 44.1 kHz in Chromium truncates a sample
+      // and distorts its endpoints. Resample during playback across the join.
+      const decoder =
+        context.sampleRate === 48000 || !window.OfflineAudioContext
+          ? context
+          : (this.decoder ??= new OfflineAudioContext(2, 1, 48000));
+      const buffer = await decoder.decodeAudioData(bytes.buffer);
       this.buffers.set(region, buffer);
+      // Each decoded loop occupies about 44 MiB at 48 kHz. Keep two for
+      // boundary reversals. Fading sources retain their own buffer references.
+      // A late decode must never evict a pending destination.
+      for (const key of this.buffers.keys()) {
+        if (this.buffers.size <= 2) break;
+        if (key !== this.region && key !== this.candidate)
+          this.buffers.delete(key);
+      }
     } catch (error) {
       // Do not retry an unsupported codec every animation frame.
       this.buffers.set(region, null);

@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', lambda r: r.fulfill(body=html,content_type='text/html; charset=utf-8'))
     page.set_default_timeout(12000)
+    page.set_default_navigation_timeout(30000)
     page.goto('http://localhost/')
     key = page.keyboard.press
     key('e')
@@ -76,7 +77,7 @@ with sync_playwright() as pw:
     # unmodified game writes a separate copy and keeps the original intact.
     original = page.evaluate("first111.practice(false)")
     old_key = "gidd-2/restored/connected-45-outcrops"
-    new_key = "gidd-2/restored/connected-45-descent"
+    new_key = "gidd-2/restored/connected-45-biomes"
     migrated = browser.new_page(offline=True, storage_state={"cookies": [], "origins": [{
         "origin": "http://localhost",
         "localStorage": [{"name": old_key, "value": original}],

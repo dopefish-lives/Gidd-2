@@ -27,5 +27,7 @@ test: check
 	python3 tests/first111.py
 	python3 tests/soundcheck112.py
 	python3 tests/mixer112.py
+	python3 tests/biomes113.py
+	python3 tests/tour113.py
 backup: test
 	bash tools/backup.sh

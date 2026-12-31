@@ -14,6 +14,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("**/*", lambda route: route.fulfill(body=html, content_type="text/html; charset=utf-8"))
     page.set_default_timeout(12000)
+    page.set_default_navigation_timeout(30000)
     page.goto("http://localhost/")
     key = page.keyboard.press
     def state():

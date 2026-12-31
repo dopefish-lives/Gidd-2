@@ -10,9 +10,12 @@ window.mixer112 = {
       [6, "shale", "shale"],
       [8, "meadow", "meadow"],
       [9, "meadow", "shale"],
-      [1265, "shale", "shale"],
+      [8, "core", "shale"],
     ])
-      test(descentRegion({ depth }, incoming) === expected, "depth " + depth);
+      test(
+        descentRegion({ depth, layer: 1 }, incoming) === expected,
+        "depth " + depth,
+      );
 
     const rate = 48000;
     const context = new OfflineAudioContext(2, rate * 8, rate);
@@ -81,7 +84,7 @@ window.mixer112 = {
       [7.25, 5, "meadow"],
     ]) {
       clock.currentTime = now;
-      logic.sync(clock, { depth }, true, false);
+      logic.sync(clock, { depth, layer: 1 }, true, false);
       test(logic.region === region, "residence at " + now);
     }
   },
