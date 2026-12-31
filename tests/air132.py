@@ -63,7 +63,7 @@ with sync_playwright() as pw:
 
     def changed(channel):
         # Check the immediate save while the receiver still holds the shift.
-        saved = json.loads(read("air"))
+        saved = json.loads(read("surf"))
         assert saved["broadcast"]["channel"] == channel
         assert saved["scenery"] == {"warning": 360, "collapse": 720}
         inspect(channel)
@@ -91,11 +91,11 @@ with sync_playwright() as pw:
     old = page.evaluate("air132.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"system", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-air');
+        localStorage.removeItem('gidd-2/restored/connected-45-surf');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("air"))
+    before, migrated = json.loads(old), json.loads(read("surf"))
     for field in ("network", "scenery", "broadcast", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert "channel" not in migrated["broadcast"] and "boatFinn" in migrated["heard"]
@@ -158,5 +158,4 @@ with sync_playwright() as pw:
     listen(13, False)
     assert read("system") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Phone taps, all 25 screens, zero music, mute, and practice export passed")
+    print("Phone taps, all 25 screens, zero music, and mute passed")

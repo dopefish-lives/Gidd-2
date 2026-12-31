@@ -21,13 +21,13 @@ with sync_playwright() as pw:
     print("Worksite cue, rotation, cancellations and stereo joins passed at 44.1 and 48 kHz")
     key = "gidd-2/restored/connected-45-"
     page.evaluate("([key,old]) => localStorage.setItem(key+'surface',old)", [key, old])
-    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-air')")
+    page.add_init_script("localStorage.removeItem('gidd-2/restored/connected-45-surf')")
     page.clock.install()
     page.clock.pause_at(page.evaluate("new Date(Date.now() + 1000).toISOString()"))
     page.reload()
     assert page.evaluate("key => localStorage.getItem(key+'surface')", key) == old
     assert page.evaluate("""key => {
-        const shift = JSON.parse(localStorage.getItem(key+'air'));
+        const shift = JSON.parse(localStorage.getItem(key+'surf'));
         const previous = JSON.parse(localStorage.getItem(key+'surface'));
         return shift.scenery.collapse === 217 && shift.logs === 2 && shift.credits === 45 &&
           ['clock', 'scenery', 'career', 'network', 'ground', 'hotbar', 'collected', 'levels'].every(

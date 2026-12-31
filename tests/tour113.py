@@ -57,16 +57,16 @@ with sync_playwright() as pw:
             # Resume the same build 45 tour from .113 and leave that slot intact.
             page.add_init_script("""{
                 const key = "gidd-2/restored/connected-45-";
-                window.oldTour = localStorage.getItem(key + "air");
+                window.oldTour = localStorage.getItem(key + "surf");
                 localStorage.setItem(key + "biomes", window.oldTour);
-                localStorage.removeItem(key + "air");
+                localStorage.removeItem(key + "surf");
             }""")
             page.reload()
             page.locator("#hotbar").wait_for()
             assert page.evaluate("""() => {
                 const key = "gidd-2/restored/connected-45-";
                 return localStorage.getItem(key + "biomes") === window.oldTour &&
-                    JSON.parse(localStorage.getItem(key + "air")).network.stops.length === 6;
+                    JSON.parse(localStorage.getItem(key + "surf")).network.stops.length === 6;
             }""")
             # Unlock audio in browsers that require a gesture after reload.
             key("e")

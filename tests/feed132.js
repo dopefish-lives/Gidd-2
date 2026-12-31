@@ -23,7 +23,8 @@ window.testFeed132 = async function () {
   }
   reject(false, 13);
   reject(false, 0);
-  for (const channel of [null, true, "13", -1, 13.5, 18]) reject(true, channel);
+  reject(false, 18);
+  for (const channel of [null, true, "13", -1, 13.5, 26]) reject(true, channel);
 
   room.inspected = true;
   game.arrive(away, room.y);
@@ -31,7 +32,7 @@ window.testFeed132 = async function () {
   game.arrive((point.x + 0.5) * Y, room.y);
   const local = receiverField(game);
   const music = descentRegion(game);
-  check(!tuneReceiver(game, 18) && !tuneReceiver(game, "13"), "Unavailable feed");
+  check(!tuneReceiver(game, 26) && !tuneReceiver(game, "13"), "Unavailable feed");
   check(tuneReceiver(game, 13) && !tuneReceiver(game, 13), "Desk selection");
   check(
     JSON.stringify(receiverField(game)) === JSON.stringify(local) &&
