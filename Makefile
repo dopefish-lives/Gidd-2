@@ -47,5 +47,6 @@ test: check
 	python3 tests/bird122.py
 	python3 tests/receiver122.py
 	python3 tests/deadwood123.py
+	python3 tests/ashfall124.py
 backup: test
 	bash tools/backup.sh

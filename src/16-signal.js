@@ -1,5 +1,14 @@
 const signalMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+function surfaceLoss(seconds) {
+  return tA((seconds - 1.15) / 3.9);
+}
+
+// The last strip of lake is gone at 5.05 s. A warning never changes the grove.
+function worksiteVisible(game) {
+  return !game.inMine && surfaceLoss(game.scenery.collapse / signalRate) === 1;
+}
+
 function signalFrame(game, reduced = signalMotion.matches) {
   const { warning, collapse } = game.scenery;
   if (collapse === collapseLength) return { kind: "mill", reduced };
@@ -102,7 +111,7 @@ function drawSurfaceSignal(
   if (!fault || slip.industry)
     drawMill(millBuffer, camX, camY, width, time, reduced);
   const mill = millBuffer.canvas;
-  const loss = tA((seconds - 1.15) / 3.9);
+  const loss = surfaceLoss(seconds);
   if (reduced || loss === 1) {
     ctx.save();
     ctx.globalAlpha = loss;

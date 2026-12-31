@@ -1,4 +1,4 @@
-"""Chop with a real pointer, interrupt the cut, reload in flight and export practice."""
+"""Chop with a real pointer, interrupt the cut, reload in flight and confirm the payout."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
@@ -38,11 +38,11 @@ with sync_playwright() as pw:
     previous = page.evaluate("deadwood123.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"broadcast", previous])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-deadwood');
+        localStorage.removeItem('gidd-2/restored/connected-45-ashfall');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    assert json.loads(read("deadwood"))["broadcast"] == json.loads(previous)["broadcast"]
+    assert json.loads(read("ashfall"))["broadcast"] == json.loads(previous)["broadcast"]
     assert read("broadcast") == previous
 
     key("r")
@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     page.mouse.up()
     falling = state()
     assert 20 <= falling["fall"]["ticks"] <= 40 and not falling["wood"]
-    assert json.loads(read("deadwood"))["fallingTree"]["column"] == falling["fall"]["column"]
+    assert json.loads(read("ashfall"))["fallingTree"]["column"] == falling["fall"]["column"]
     key("p")
     advance(1200)
     assert state() == {**falling, "paused": True}
@@ -78,10 +78,10 @@ with sync_playwright() as pw:
     advance(450)
     paid = state()
     assert not paid.get("fall") and paid["wood"] == 5 and paid["trees"] == 1
-    assert "fallingTree" not in json.loads(read("deadwood"))
+    assert "fallingTree" not in json.loads(read("ashfall"))
     advance(1000)
     assert state() == paid and read("broadcast") == previous
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
+    assert json.loads(save)["lifetime"]["trees"] == 0
     print("Broadcast migration, interrupted axe, pause, reload in flight and single payout passed")

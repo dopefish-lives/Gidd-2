@@ -974,6 +974,7 @@ class _a {
       }
       if (V.type === "chop" || V.type === "timber") {
         const M = V.type === "timber";
+        const leaves = M && !worksiteVisible(A);
         M &&
           (this.falling = {
             column: Math.floor(V.x / Y),
@@ -988,7 +989,7 @@ class _a {
             vx: M ? V.force * Math.random() * 95 : (Math.random() - 0.5) * 108,
             vy: -Math.random() * (M ? 35 : 60),
             life: M ? 0.7 + Math.random() * 0.5 : 0.25 + Math.random() * 0.24,
-            color: (M
+            color: (leaves
               ? ["#a7d746", "#e4f775", "#64ad43"]
               : ["#ffc77a", "#cd793b", "#fff0ad"])[B % 3],
           });
@@ -1193,10 +1194,13 @@ class _a {
           86,
           A.y < (t + 10) * Y ? "#ff9b4635" : "#37bded35",
         );
+    const dry = worksiteVisible(A);
+    if (dry && m < t * Y) drawAsh(U, W, m, D, A.clock);
     const Z = LA(33);
     for (let F = 0; F < 60; F++) {
       const e = (Z(D) + Math.sin(F + a * 0.45) * 5 - W * 0.3 + D * 4) % D,
         O = (Z(G) - a * (2 + (F % 4)) - m * 0.45 + G * 1e4) % G;
+      if (dry && O + m < t * Y) continue;
       s(e, O, 1, 1, O + m < t * Y ? "#fff7b887" : "#adeafe61");
     }
     if (

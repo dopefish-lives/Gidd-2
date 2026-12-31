@@ -492,7 +492,8 @@ function KI(E, { x: A, y: V }) {
   }
   const C = E.visibleTile(A, V);
   if (!C && E.onLadder(A, V)) {
-    if (E.works.built) return "Ladder · Freight rail · Connect a tube or terminal";
+    if (E.works.built)
+      return "Ladder · Freight rail · Connect a tube or terminal";
     return "Ladder";
   }
   if (!C) return E.water?.at(A, V) ? "Water" : "";
@@ -909,17 +910,19 @@ function mG(E, A, V, q, g) {
     }
   E.restore();
 }
-function DB(E, A, V, q, g, M, B) {
-  const Q = [
-      "#113e47",
-      "#155947",
-      "#237249",
-      "#3a9442",
-      "#72b93c",
-      "#a8d63f",
-      "#daec66",
-      "#fff189",
-    ],
+function DB(E, A, V, q, g, M, B, dry = false) {
+  const Q = dry
+      ? dryShrub
+      : [
+          "#113e47",
+          "#155947",
+          "#237249",
+          "#3a9442",
+          "#72b93c",
+          "#a8d63f",
+          "#daec66",
+          "#fff189",
+        ],
     { box: C } = X(E),
     I = [];
   for (let o = 0; o < 42; o++) {
@@ -957,7 +960,7 @@ function DB(E, A, V, q, g, M, B) {
       );
   }
 }
-function RG(E, bare = false) {
+function RG(E, bare = false, rooted = false) {
   const A = oq(202, 189),
     { line: V } = X(A),
     q = LA(E),
@@ -1004,15 +1007,16 @@ function RG(E, bare = false) {
       );
     }
   }
+  // Keep the original seeded draws for both bare sprites. Standing trees
+  // keep their roots, while a falling tree leaves them behind at the cut.
+  if (bare && rooted) A.clearRect(0, 0, A.canvas.width, A.canvas.height);
   for (const [D, G] of [
     [66, 183],
     [127, 183],
     [119, 180],
   ])
     M(97, 162, D, G, 10, 2);
-  // The rear leaves and roots consume part of this tree's random stream.
-  // Discard those pixels only after deriving them so the trunk still fits.
-  if (bare) A.clearRect(0, 0, A.canvas.width, A.canvas.height);
+  if (bare && !rooted) A.clearRect(0, 0, A.canvas.width, A.canvas.height);
   const B = 89 + q(19),
     Q = 128 + q(17),
     C = B + q(31) - 15,
@@ -1066,10 +1070,14 @@ function RG(E, bare = false) {
   }
   return A.canvas;
 }
-let SI = -1;
+let SI = -1,
+  dryGrove = false;
 const IM = new Map(),
   nD = new Uint8Array(CV * Y * 24);
-function FG(E) {
+function FG(E, dry = false) {
+  const blades = dry
+    ? ["#645658", "#99816b", "#c5b69d"]
+    : ["#246639", "#71aa25", "#9ed334"];
   const A = oq(Uq, wQ + 16),
     V = LA(101),
     { box: q, line: g } = X(A);
@@ -1085,24 +1093,18 @@ function FG(E) {
         B - iA,
       ) ||
         !V(12)) &&
-        DB(A, I + 8, C - 3, 10, 4 + V(6), V, 1);
+        DB(A, I + 8, C - 3, 10, 4 + V(6), V, 1, dry);
     {
       for (let o = 0; o < Y; o++) {
         const i = 1 + V(5);
-        g(
-          I + o,
-          C,
-          I + o - 1 + V(3),
-          C - i,
-          ["#246639", "#71aa25", "#9ed334"][V(3)],
-        );
+        g(I + o, C, I + o - 1 + V(3), C - i, blades[V(3)]);
       }
       for (let o = 0; o < 4; o++) {
         const i = I + 2 + V(12),
           h = C - 4 - V(8);
         if (
-          (g(i, C, i - 1, h, "#377531"),
-          g(i, h + 4, i + 2, h + 2, "#aed12b"),
+          (g(i, C, i - 1, h, dry ? "#685556" : "#377531"),
+          g(i, h + 4, i + 2, h + 2, dry ? "#ba9e7b" : "#aed12b"),
           !V(B === 8 ? 15 : 2))
         ) {
           const w = ["#fffbe6", "#ffe253", "#ff94a7", "#ff704a"][V(4)];
@@ -1200,7 +1202,13 @@ function cG(E, A, V, q, g) {
 function tG(E, A, V, q, g, M) {
   const { box: B, line: Q } = X(E),
     { tiles: C, groveSeed: I } = A;
-  I !== SI && ((SI = I), IM.clear(), (kI = FG(I)));
+  const dry = worksiteVisible(A);
+  if (I !== SI || dry !== dryGrove) {
+    SI = I;
+    dryGrove = dry;
+    IM.clear();
+    kI = FG(I, dry);
+  }
   const o = A.nearbyTree;
   for (const i of A.trees) {
     const { column: h, row: w, id: D, height: G, width: U, flip: a } = i,
@@ -1222,13 +1230,17 @@ function tG(E, A, V, q, g, M) {
         l < Ig * 0.85)
       ) {
         const T = 15 + Math.round(20 * (1 - l / Ig));
-        Q(s + 4, S - 14, s + 6, S - T, "#756332", 2);
-        for (let x = 0; x < Math.floor((T - 11) / 5); x++) {
-          const L = s + (x % 2 ? 0 : 6),
-            P = S - T + x * 4;
-          B(L, P, 7, 4, "#277049"),
-            B(L + 1, P - 1, 5, 3, "#91d64b"),
-            B(L + 1, P - 1, 3, 1, "#d7f44d");
+        if (dry) {
+          drawBareSapling(E, s, S, T);
+        } else {
+          Q(s + 4, S - 14, s + 6, S - T, "#756332", 2);
+          for (let x = 0; x < Math.floor((T - 11) / 5); x++) {
+            const L = s + (x % 2 ? 0 : 6),
+              P = S - T + x * 4;
+            B(L, P, 7, 4, "#277049"),
+              B(L + 1, P - 1, 5, 3, "#91d64b"),
+              B(L + 1, P - 1, 3, 1, "#d7f44d");
+          }
         }
       }
     }
@@ -1237,7 +1249,7 @@ function tG(E, A, V, q, g, M) {
       continue;
     }
     if (l && K === 1) continue;
-    IM.has(D) || IM.set(D, RG(D));
+    IM.has(D) || IM.set(D, RG(D, dry, true));
     const R = A.chopping?.tree === i ? A.chopping.elapsed / bB : 0;
     if (
       (E.save(),
@@ -1264,6 +1276,7 @@ function tG(E, A, V, q, g, M) {
         (B(s - 13, S - 34, 26, 5, "#192237"),
         B(s - 12, S - 33, Math.round((24 * R) / 2.77), 3, "#ffbf43"));
     }
+    if (dry) continue;
     const j = LA(D);
     for (let T = 0; T < 10; T++) {
       const x = (j(130) + g * (6 + j(9))) % 130,
@@ -1305,6 +1318,7 @@ function tG(E, A, V, q, g, M) {
   for (const [i, h, w, D] of ND) cG(E, i, h, g + w, D);
 }
 function pG(E, A, V, q) {
+  const dry = worksiteVisible(A);
   const { tiles: g } = A,
     { box: M, line: B } = X(E);
   for (
@@ -1321,10 +1335,10 @@ function pG(E, A, V, q) {
     for (let w = 0; w < 16; w++) {
       const D = 3 + h(4);
       M(o + w, i, 1, D + 3 + h(3), "#774330"),
-        M(o + w, i, 1, D + 1, "#3b5f29"),
-        M(o + w, i, 1, D - 1, "#65aa2b"),
-        M(o + w, i, 1, 1 + h(2), "#aade35"),
-        h(3) && M(o + w, i, 1, 1, "#ecf77b"),
+        M(o + w, i, 1, D + 1, dry ? "#574544" : "#3b5f29"),
+        M(o + w, i, 1, D - 1, dry ? "#80695b" : "#65aa2b"),
+        M(o + w, i, 1, 1 + h(2), dry ? "#af9c86" : "#aade35"),
+        h(3) && M(o + w, i, 1, 1, dry ? "#ddcdb1" : "#ecf77b"),
         h(6) || B(o + w, i + D + 1, o + w - 1, i + D + 2 + h(5), "#b07448");
     }
     for (const w of [0, 15])
@@ -1333,9 +1347,21 @@ function pG(E, A, V, q) {
           const G = h(10) + 8;
           for (let U = 1; U < G; U++) {
             const a = o + w + (w ? 1 : -1) * D + Math.round(Math.sin(U * 0.44));
-            M(a, i + U, 1, 1, "#3f7c38"),
+            M(a, i + U, 1, 1, dry ? "#594746" : "#3f7c38"),
               U % 3 === 0 &&
-                M(a - 1, i + U, 3, 1, h(2) ? "#7bb72d" : "#92cc3a");
+                M(
+                  a - 1,
+                  i + U,
+                  3,
+                  1,
+                  dry
+                    ? h(2)
+                      ? "#967460"
+                      : "#bdab8e"
+                    : h(2)
+                      ? "#7bb72d"
+                      : "#92cc3a",
+                );
           }
         }
   }

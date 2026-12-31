@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Ashfall", "group"),
+        z(
+          "Replace this shift in the clearing. Both surveys are in. Watch the trees for six seconds.",
+          "fine",
+        ),
+        wA(_, "Start at ashfall", () => {
+          EA.close();
+          M(ashfallTrialStart());
+        }),
         z("Playtest start · Deadwood", "group"),
         z(
           "Replace this shift beside a tree. Hold left click on the trunk for three swings. Watch the crown.",
