@@ -30,5 +30,7 @@ test: check
 	python3 tests/biomes113.py
 	python3 tests/tour113.py
 	python3 tests/town114.py
+	python3 tests/ladders115.py
+	python3 tests/fitting115.py
 backup: test
 	bash tools/backup.sh

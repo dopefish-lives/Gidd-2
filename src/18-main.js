@@ -74,7 +74,8 @@ const xB = f("saga"),
   outcropsKey = previousShiftKey + "-outcrops",
   descentKey = previousShiftKey + "-descent",
   biomesKey = previousShiftKey + "-biomes",
-  Ei = previousShiftKey + "-town";
+  townKey = previousShiftKey + "-town",
+  Ei = previousShiftKey + "-ladders";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -83,6 +84,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(townKey) ??
     localStorage.getItem(biomesKey) ??
     localStorage.getItem(descentKey) ??
     localStorage.getItem(outcropsKey) ??

@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     key("r")
     page.get_by_role("button", name="Start at the soundcheck ladder").click()
     visit("meadow")
-    save = page.evaluate("town114.practice()")
+    page.evaluate("town114.practice()")
     page.keyboard.down("s")
     try:
         page.wait_for_function("() => town114.state().checkpoint")
@@ -91,5 +91,4 @@ with sync_playwright() as pw:
 
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Early music selections, stereo buffers, mute and pause passed", history)

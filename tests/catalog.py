@@ -64,6 +64,8 @@ with sync_playwright() as pw:
     current["layers"]["surface"]=baseline["layers"]["surface"]
     assert current["plans"].pop("tip")[0]["parts"]==[[21,2],[13,1],[68,1]]
     assert next(item for item in current["items"] if item["name"]=="Dirt").pop("lot")==10
+    assert current["simulation"]["ladder"]==256 and baseline["simulation"]["ladder"]==65
+    current["simulation"]["ladder"]=baseline["simulation"]["ladder"]
     assert current==baseline
     browser.close()
     snapshot=Path('docs/catalog-92.json')

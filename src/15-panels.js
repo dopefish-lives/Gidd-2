@@ -1112,6 +1112,19 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Faster ladders", "group"),
+        z(
+          "Replace this shift at the top of a 300 m ladder. Hold S to descend and W to climb. Press E at the top to fit the Ladder counterweight with 3 Pavers and 2 Scrap, or start with it installed.",
+          "fine",
+        ),
+        wA(_, "Start at the 300 m ladder", () => {
+          EA.close();
+          M(ladderTrialStart());
+        }),
+        wA(_, "Start with the counterweight", () => {
+          EA.close();
+          M(ladderTrialStart(true));
+        }),
         z("Playtest start · A theme for every biome", "group"),
         z(
           "Replace this shift at the town lift. Press E and choose a layer to hear its theme. At each checkpoint, press E twice to ride back to town.",

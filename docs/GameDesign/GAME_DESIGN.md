@@ -3,6 +3,25 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.115 · Faster Ladders
+
+Hold **W** to climb and **S** to descend. Release to hang in place. Move sideways to leave the ladder or press Space to jump off. The two directions have the same speed. A block is one metre and takes up 16 pixels.
+
+| Equipment | Blocks/s | Pixels/s | 300 m each way | 600 m round trip |
+|---|---:|---:|---:|---:|
+| Standard | 16 | 256 | 18.75 s | 37.5 s |
+| Ladder counterweight | 24 | 384 | 12.5 s | 25 s |
+
+**Balance** · The .92 ladder ran at 65 pixels/s. Its 300 m climb took about 74 seconds. In the .115 comparison, 75 consecutive jumps up platforms four metres apart took 42.5 seconds. The test uses standard movement, no upgrades, a straight column and an immediate jump on every landing. The standard ladder now beats that route by 23.75 seconds on the way up. These times use the simulation clock and exclude stops.
+
+**Verksta** · The .92 folding bench already offered the one-time Ladder counterweight after Verksta was built. In the [crafting pattern](captures-115/Counterweight.png), put one Scrap in the first cell and another in the third cell of the top row. Fill the second column with three Pavers. The bench shows the change from 16 to 24 blocks/s. After installation, check P → Statistics → Movement. The original 50% multiplier and saved fitting still apply. The new `-ladders` slot reads `-town` first when empty and leaves the .114 save intact. Save build 45 is unchanged.
+
+**Practice** · Export the current shift before using R. **Start at the 300 m ladder** and the .115 practice save place Gidd [at the top of the shaft](captures-115/Ladder-Trial.png) beside a folding bench with the five ingredients. **Start with the counterweight** spends the same parts and begins with it installed. Both starts use a dry shaft just west of town on seed 13. The [floor at 300 m](captures-115/Shaft-Floor.png) marks the turnaround. Only the practice starts add this shaft and bench.
+
+**Evidence and choices** · The handoff specifies both speeds and a 300 m test in both directions. The practice layout, comparison route and handling at the ends are reconstruction choices. Exact contact with the floor ends the descent safely. Holding S there leaves the ground intact. Stepping sideways clears ladder motion before gravity takes over. A fall beyond the rungs can still hurt with impact damage enabled. Freight routing and drag placement belong to .116.
+
+**Checks** · At 120 ticks per second each direction takes 2,250 ticks normally and 1,500 with the fitting. Tests follow the feet every tick, check the endpoints and stop mid-shaft. A separate check covers every length from 1 to 300 m plus a run to the 1,304 m floor, starting at the surface and again at 1,000 m. Tests also cover reversing, dismounts, a 15 m fall, the bench recipe, duplicate installation, movement statistics and loading a fitted shift.
+
 ## Restored v0.0.114 · Town and Topsoil
 
 **Rotation** · The surface and Topsoil now have three arrangements apiece. The first draw in each region can select any of its three tracks. Subsequent plays choose between the other two with equal probability. Each region remembers its own last play. For example, after *Jetty* → *Shale* → town, the surface choice is *Meadow* or *Orchard*. The five deeper themes continue to loop individually. The score now contains eleven tracks.
@@ -546,7 +565,8 @@ Use placeable checkpoint kits and a town lift to return to established sites in 
 
 **Debug starts** are test fixtures. Later starts should have suitable upgrades already installed. Leave progression earned by ordinary checkpoint users intact. A remembered 1 km start stands on a ledge at 996 m. That coordinate is not a geological boundary.
 
-- [ ] Compare a long ladder with repeated platform jumping. Verify that goods can reach a connected destination through the rungs.
+- [x] Compare a long ladder with repeated platform jumping. The .115 check covers 300 m at both speeds and a 75-jump platform route.
+- [ ] Verify that goods can reach a connected destination through the rungs.
 - [ ] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again.
 - [ ] Reach a checkpoint, return to town, travel back, and recover a dropped pack. A practice start should never grant items to the normal save.
 

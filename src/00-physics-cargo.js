@@ -69,14 +69,15 @@ const Yq = 100,
   nI = (E) => (E ? GB : 0),
   si = 1,
   Xq = 4,
-  SQ = 110,
-  kQ = 65;
+  SQ = 110;
 function NI(E, A, V) {
   if (V < (E.minPenetration ?? 0)) return 1 / 0;
   const q = A - Math.max(0, (E.toughness ?? 0) - V);
   return q > 0 ? Math.ceil(E.hp / q) : 1 / 0;
 }
 const Y = 16,
+  kQ = 16 * Y, // 16 blocks per second before the Verksta fitting.
+  rungEpsilon = 1e-7,
   vE = 96,
   lM = 40,
   t = 12,
@@ -552,6 +553,8 @@ class Si {
         !this.blocked(a, this.y / Y - 3) &&
         !this.solid(this.x, this.y - Y),
       S = A.pressed || (!!Q && !this.upHeld && !h && !s && !G);
+    // A rung supplies motion only while attached. Leave it at rest or jump normally.
+    if (this.climbing) this.vy = 0;
     if (
       ((this.upHeld = !!Q),
       (this.buffer = S ? 0.12 : this.buffer - YA),
@@ -569,9 +572,9 @@ class Si {
       (this.climbingX = o),
         (this.grace = 0.092),
         (this.vx = 0),
-        (this.vy = (Number(B) - +!!A.up) * this.climbSpeed),
+        (this.vy = (+!!B - +!!Q) * this.climbSpeed),
         this.vy < 0 &&
-          this.y + this.vy * YA <= C * Y &&
+          this.y + this.vy * YA <= C * Y + rungEpsilon &&
           !this.onLadder(o, C - 1) &&
           ((this.y = C * Y), (this.vy = 0), (this.climbing = !1));
       const m = this.x + Gq((o + 0.5) * Y - this.x, -1, 1);
@@ -626,8 +629,14 @@ class Si {
           V.damage && this.impact(Math.abs(this.vx), 120),
           (this.vx = 0))
         : (this.x = R);
-    const P = this.y + this.vy * YA,
-      H = this.grounded;
+    const H = this.grounded;
+    let P = this.y + this.vy * YA;
+    // Fractional ladder steps can finish just shy of a tile boundary.
+    // Count exact foot contact on this tick, without advancing through the floor.
+    if (this.climbing) {
+      const rung = Math.round(P / Y) * Y;
+      if (Math.abs(P - rung) < rungEpsilon) P = rung;
+    }
     if (((this.grounded = !1), this.vy < 0 && this.solid(this.x, P))) {
       for (const m of [-1, 1, -2, 2])
         if (!this.solid(this.x + m, this.y) && !this.solid(this.x + m, P)) {
@@ -640,11 +649,12 @@ class Si {
         this.vy > 0 &&
         this.y <= Math.floor(P / Y) * Y &&
         (this.ladderBelow(P) >= 0 || (!B && this.bridgeBelow(P)))) ||
-      this.solid(this.x, P)
+      this.solid(this.x, this.climbing && this.vy > 0 ? P + rungEpsilon : P)
         ? (this.vy > 0
             ? ((this.y = Math.floor(P / Y) * Y),
               (this.grounded = !0),
               !H &&
+                !this.climbing &&
                 this.vy > 65 &&
                 ((this.squash = Math.min(1, this.vy / 230)),
                 this.event("land", this.squash),
@@ -653,6 +663,9 @@ class Si {
               (this.y = Math.ceil((P - uq) / Y) * Y + uq)),
           (this.vy = 0))
         : (this.y = P),
+      this.climbing &&
+        !this.vy &&
+        (this.grounded = this.solid(this.x, this.y + 0.01)),
       this.grounded &&
         (this.step += Math.min(17, Math.abs(this.vx) * 0.13) * YA),
       this.climbing)
