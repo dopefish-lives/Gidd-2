@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         page.get_by_role("button", name=label, exact=True).click()
         assert state()["fitted"] == fitted and state()["metres"] == 0
         if not fitted:
-            save = page.evaluate("ladders115.practice()")
+            page.evaluate("ladders115.practice()")
         climb("s", "ladders115.state().metres >= 8")
         page.wait_for_function("ladders115.state().speed === 0")
         stopped = state()
@@ -48,5 +48,4 @@ with sync_playwright() as pw:
         assert not state()["climbing"] and state()["speed"] == 0
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
     print("Both 300 m ladder directions passed at 2250 and 1500 ticks, with dismounts, saves and live controls")

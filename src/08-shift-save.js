@@ -2135,7 +2135,7 @@ class NA extends ti {
       }
     }
   }
-  construction = new YM(CV);
+  construction = new YM(CV, this.ladders, this.works);
   storageAccess;
   nearbyStorage(A) {
     if (this.stage !== "done" || !this.construction.pieces.size) return;
@@ -2243,10 +2243,11 @@ class NA extends ti {
           (this.dig = null),
           !0)
       : super.build(A, V, q)
-        ? (q ||
-            (this.discovered.add(V * this.cols + A),
-            this.water && (this.water.cells[V * this.water.width + A] = 0),
-            this.network?.loosen(this, A, V)),
+        ? (q
+            ? this.construction.warehouse.revision++
+            : (this.discovered.add(V * this.cols + A),
+              this.water && (this.water.cells[V * this.water.width + A] = 0),
+              this.network?.loosen(this, A, V)),
           !0)
         : !1;
   }
@@ -3013,6 +3014,11 @@ class NA extends ti {
         : "Make room for the folding bench.";
     const { x: Q, y: C } = A,
       I = C * this.cols + Q;
+    if (this.ladders.has(I)) {
+      const blocked = this.construction.warehouse.blocked(A);
+      if (blocked) return blocked;
+      this.construction.warehouse.revision++;
+    }
     return (
       this.ladders.delete(I)
         ? (this.collect(_V, Q, C), (this.climbing = !1))
@@ -3042,8 +3048,9 @@ class NA extends ti {
       (this.construction = YM.restore(
         A.tiles,
         A.structures,
-        A.ladders,
+        this.ladders,
         A.stock,
+        this.works,
       )),
       (this.restTicks = 0),
       (this.warming = !1),
@@ -3407,6 +3414,7 @@ class NA extends ti {
             q.surface.structures,
             q.surface.ladders,
             q.surface.stock,
+            g.works,
           )
         : g.construction
       ).warehouse.restoreFeeders(g.works),

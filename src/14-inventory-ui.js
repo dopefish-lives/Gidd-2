@@ -3224,7 +3224,7 @@ function na(E, A, V, q) {
                 : "No warehouse connected");
     if (!K && !T) {
       H.textContent =
-        "Place a terminal beside a wooden shelf. Run glass tubes from that terminal to this one. Join pieces along their edges.";
+        "Place a terminal beside a wooden shelf. Link the terminals with glass tubes. After building Verksta, connect tubes or terminals to the mint rail on a ladder.";
       return;
     }
     const m = K?.grid,

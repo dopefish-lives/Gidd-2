@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Ladders carry cargo", "group"),
+        z(
+          "Replace this shift beside the freight shaft. Drag from the rung at the end of the glass tube down six spaces to the floor, just left of the terminal. Watch Verksta send three copper ingots. Step left with A, hold S to descend, then press E to check the shelves.",
+          "fine",
+        ),
+        wA(_, "Start at the freight ladder", () => {
+          EA.close();
+          M(freightTrialStart());
+        }),
         z("Playtest start · Faster ladders", "group"),
         z(
           "Replace this shift at the top of a 300 m ladder. Hold S to descend and W to climb. Press E at the top to fit the Ladder counterweight with 3 Pavers and 2 Scrap, or start with it installed.",

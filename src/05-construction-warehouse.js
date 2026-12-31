@@ -77,15 +77,31 @@ class Vw {
   constructor(A) {
     this.layer = A;
   }
-  *neighbors(A) {
+  // Rungs are part of the ground, never extra construction or inventory.
+  // An explicit glass tube on a rung acts as a junction, as in older saves.
+  freightAt(x, y) {
+    const piece = this.layer.at(x, y);
+    if (gB(piece)) return piece;
+    const { width, works, ladders } = this.layer;
+    if (works?.built && x >= 0 && x < width && ladders.has(y * width + x))
+      return { key: "rung", x, y };
+  }
+  connected(a, b) {
+    return (
+      QI(a, b) === 1 && (a.x === b.x || a.key !== "rung" || b.key !== "rung")
+    );
+  }
+  *neighbors(A, freight = false) {
     for (const [V, q] of [
       [1, 0],
       [0, 1],
       [-1, 0],
       [0, -1],
     ]) {
-      const g = this.layer.at(A.x + V, A.y + q);
-      g && (yield g);
+      const g = freight
+        ? this.freightAt(A.x + V, A.y + q)
+        : this.layer.at(A.x + V, A.y + q);
+      if (g && (!freight || this.connected(A, g))) yield g;
     }
   }
   at(A) {
@@ -136,26 +152,35 @@ class Vw {
   get linked() {
     return this.layer.at(ME.x, ME.y)?.key === "tube";
   }
-  *routes(A, V = !1) {
-    const q = !V && Oq(A, KV),
-      g = new Map();
-    if (V)
-      for (let M = A.x; M <= A.x + 1; M++)
-        for (let B = A.y - 2; B < A.y; B++)
-          for (const Q of this.neighbors({ x: M, y: B }))
-            gB(Q) && g.set(Q, void 0);
-    else {
-      const M = q ? this.layer.at(ME.x, ME.y) : this.layer.at(A.x, A.y);
-      if (!M || (q ? M.key !== "tube" : M.key !== "terminal")) return;
-      g.set(M, void 0);
+  *routes(origin, bench = false) {
+    // Visit by coordinate, since the same rail can be reached from both ends.
+    // Keep breadth-first order and freeze the selected path at dispatch.
+    const fromWorks = !bench && Oq(origin, KV);
+    const queue = new Map();
+    const enqueue = (node, parent) => {
+      const id = node.y * this.layer.width + node.x;
+      if (!queue.has(id)) queue.set(id, { node, parent });
+    };
+    if (bench) {
+      for (let x = origin.x; x <= origin.x + 1; x++)
+        for (let y = origin.y - 2; y < origin.y; y++)
+          for (const piece of this.neighbors({ x, y }))
+            if (gB(piece)) enqueue(piece);
+    } else {
+      const port = fromWorks ? ME : origin;
+      const node = this.layer.at(port.x, port.y);
+      if (node?.key !== (fromWorks ? "tube" : "terminal")) return;
+      enqueue(node);
     }
-    for (const [M] of g) {
-      if (M.key === "terminal") {
-        const B = [];
-        for (let Q = M; Q; Q = g.get(Q)) B.push({ x: Q.x, y: Q.y });
-        q && B.push(KV), yield { terminal: M, path: B.reverse() };
+    for (const visit of queue.values()) {
+      if (visit.node.key === "terminal") {
+        const path = [];
+        for (let step = visit; step; step = step.parent)
+          path.push({ x: step.node.x, y: step.node.y });
+        if (fromWorks) path.push(KV);
+        yield { terminal: visit.node, path: path.reverse() };
       }
-      for (const B of this.neighbors(M)) gB(B) && !g.has(B) && g.set(B, M);
+      for (const next of this.neighbors(visit.node, true)) enqueue(next, visit);
     }
   }
   walls(A, V = !1) {
@@ -497,16 +522,18 @@ class Vw {
               !hB(Q.id, Q.turned))))
       )
         throw Error("Invalid Verksta route");
+      let previous;
       for (const [w, D] of C.entries()) {
         if ((I && w === 0) || (o && w === C.length - 1)) continue;
-        const G = this.layer.at(D.x, D.y);
+        const G = this.freightAt(D.x, D.y);
         if (
           !V(D) ||
-          !gB(G) ||
-          ((!w || w === C.length - 1) && G?.key !== "terminal") ||
-          (w && QI(C[w - 1], D) !== 1)
+          !G ||
+          ((!w || w === C.length - 1) && G.key !== "terminal") ||
+          (previous && !this.connected(previous, G))
         )
           throw Error("Invalid route");
+        previous = G;
       }
       const i = fM(B),
         h = i.x + "," + i.y;
@@ -695,8 +722,10 @@ class YM {
   walls = new Map();
   pieces = new Set();
   width;
-  constructor(A) {
-    this.width = A;
+  constructor(width, ladders = new Set(), works) {
+    this.width = width;
+    this.ladders = ladders;
+    this.works = works;
   }
   at(A, V) {
     if (!(A < 0 || A >= this.width))
@@ -714,12 +743,12 @@ class YM {
     const V = A.key === "wall" ? this.walls : this.cells;
     for (const { x: q, y: g } of wM(A)) V.delete(g * this.width + q);
   }
-  static restore(A, V = [], q = [], g) {
+  static restore(A, V = [], q = [], g, works) {
     const M = A[0].length,
-      B = new YM(M);
+      Q = q instanceof Set ? q : new Set(q),
+      B = new YM(M, Q, works);
     if (!Array.isArray(V) || V.length > 2 * M * A.length)
       throw Error("Invalid construction");
-    const Q = new Set(q);
     for (const C of V) {
       if (
         !C ||

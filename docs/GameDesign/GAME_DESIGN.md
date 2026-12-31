@@ -3,6 +3,22 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.116 · Ladders Carry Cargo
+
+**Building a run** · After Bea’s lesson, select Ladder. Click or tap to place one section, or start within five blocks and drag up or down. The run stays in the starting column. A blue outline marks existing sections, green shows new rungs and red marks the first blocked cell. The mouse tooltip counts the kits needed. Esc cancels and leaves Ladder selected. The lesson and the B shortcut keep their original controls.
+
+**Release** · Check reach, clearance and stock again when the button or finger lifts. Place the continuous legal part of the run and stop at the first obstruction or shortage. The five-block limit applies to the first cell. A run can extend farther. Crossing an existing section costs nothing, including one with a glass tube across it. Each new rung consumes one kit and adds one to the lifetime ladder count. As in .92, Bosse can put a ladder directly under his feet.
+
+**Freight** · Building Verksta lights the right rail on old and new ladders. No extra recipe or pipe stock is required. A continuous column carries capsules both ways. Run a glass tube east from Verksta’s socket and join it to the ladder. A terminal beside the rungs can serve a shelf wall. Connected benches can use that stock too. Parallel ladders stay separate until the player makes a junction, for example by placing a glass tube over one rung. The water system remains independent.
+
+**Delivery and saves** · Each capsule retains its original path and elapsed time, even if a shorter route opens. A rung in use resists dismantling until the delivery finishes. Auto-send keeps cargo in Output if the connection breaks or the shelves fill. Auto-fill requests only what fits in the Feeder. The warehouse still takes 0.45 seconds plus one ninth of a second per edge. A saved route must have a valid connection at every step. Save build 45 is unchanged. The new `-freight` slot reads `-ladders` first when empty and preserves the .115 shift.
+
+**Practice** · Export the current shift, then choose R → **Start at the freight ladder** or import the .116 practice save. The seed 6 shaft has one rung, twelve kits and three Copper ingots waiting in Verksta. [Drag down six spaces](captures-116/Ladder-Preview.png) to the floor beside the terminal and release. The [orange capsule](captures-116/Freight-Rail.png) travels 23 edges in about three seconds. Tap A, hold S down to 4 m, then press E. The [three ingots](captures-116/Warehouse-Wall.png) occupy two of the six shelf cells.
+
+**Evidence and choices** · Sections 03C and 05C specify vertical placement, activation by Verksta, mint rail lights, separate shafts and fixed routes. The .92 game already allowed tubes on ladder cells and used edge connections. This restoration accepts a tube or terminal on any shared edge and keeps a tube over a rung as an explicit junction. The practice layout, preview colours and placement up to a blockage are reconstruction choices. Dragging other materials belongs to .117 and dragging to dismantle to .118.
+
+**Checks** · Browser tests cover mouse and touch input, cancellation, an obstruction appearing before release, existing rungs, exact reach, low stock and a working delivery. Routing tests cover parallel shafts, the folding bench, two-way transfers, a full wall, a nearly full Feeder, in-flight saves and invalid crossings. All 300 rungs from the .115 fitted practice start gain freight capability on load. In a separate comparison, we saved eight Scrap mid-flight in the archived .115 build. The .116 build resumed the same 300-cell route at 15 seconds elapsed. Once the delivery landed, we removed the glass tubes along the shaft and sent all eight back by ladder.
+
 ## Restored v0.0.115 · Faster Ladders
 
 Hold **W** to climb and **S** to descend. Release to hang in place. Move sideways to leave the ladder or press Space to jump off. The two directions have the same speed. A block is one metre and takes up 16 pixels.
@@ -566,7 +582,7 @@ Use placeable checkpoint kits and a town lift to return to established sites in 
 **Debug starts** are test fixtures. Later starts should have suitable upgrades already installed. Leave progression earned by ordinary checkpoint users intact. A remembered 1 km start stands on a ledge at 996 m. That coordinate is not a geological boundary.
 
 - [x] Compare a long ladder with repeated platform jumping. The .115 check covers 300 m at both speeds and a 75-jump platform route.
-- [ ] Verify that goods can reach a connected destination through the rungs.
+- [x] Verify that goods can reach a connected destination through the rungs. In .116, follow three ingots from Output to the shelves and a copper refill in the opposite direction. Check parallel shafts with and without a tube junction.
 - [ ] Reclaim a run in both directions. Check gaps, insufficient stock, a protected endpoint, and a full pack. Verify conservation after loading again.
 - [ ] Reach a checkpoint, return to town, travel back, and recover a dropped pack. A practice start should never grant items to the normal save.
 

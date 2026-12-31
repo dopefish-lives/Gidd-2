@@ -217,7 +217,7 @@ function Jo(E, A, V, q) {
       ([i, h]) =>
         (i === -1 && g === ME.x && M === ME.y && A.works.built) ||
         !!A.benchAt(g + i, M + h) ||
-        gB(A.construction.at(g + i, M + h)),
+        !!A.construction.warehouse.freightAt(g + i, M + h),
     );
     o.some(Boolean) || (o[0] = o[2] = !0), Ro(E, o);
   } else dQ(E, B, q, (g + M * 5) % 4, Q);
@@ -1860,7 +1860,30 @@ function UI(E, A, V) {
     q(6, -20, 7, 1, "#d7f0e9"),
     E.restore();
 }
-function tw(E, A, V, q, g = !1) {
+// Keep the wooden silhouette. The right stile carries a narrow lit pipe.
+// Only a real fitting gets a horizontal spur, never a neighbouring bare rung.
+function drawFreightRail(game, col, row, box, glow) {
+  const x = col * Y,
+    y = row * Y;
+  const layer = game.construction;
+  const left = gB(layer.at(col - 1, row));
+  const right = gB(layer.at(col + 1, row));
+  box(x + 11, y, 4, Y, "#182837");
+  box(x + 12, y, 2, Y, "#337d80");
+  box(x + 12, y, 1, Y, "#85d1ba");
+  if (left || right) {
+    const start = left ? x : x + 12;
+    const width = (right ? x + Y : x + 14) - start;
+    box(start, y + 6, width, 5, "#172335");
+    box(start, y + 7, width, 3, "#337d80");
+    box(start, y + 7, width, 1, "#9ef6df");
+  }
+  box(x + 11, y + 5, 5, 6, "#132632");
+  box(x + 12, y + 6, 3, 4, "#3fa496");
+  box(x + 12, y + 7, 3, 2, "#96ffda");
+  glow(x + 13, y + 8, 6, "#50ffb940");
+}
+function tw(E, A, V, q, g = !1, view) {
   const { box: M, glow: B } = X(E),
     Q = "#78ffab";
   function C(i, h, w, D) {
@@ -1960,15 +1983,37 @@ function tw(E, A, V, q, g = !1) {
   for (const i of A.ladders) {
     const h = (i % A.cols) * Y,
       w = Math.floor(i / A.cols) * Y;
+    if (
+      h + Y + 6 < view.left ||
+      h > view.right ||
+      w + Y < view.top ||
+      w > view.bottom
+    )
+      continue;
     for (const D of [3, 11])
       M(h + 2, w + D, 12, 3, WA), M(h + 2, w + D, 12, 2, "#f0a74c");
     for (const D of [1, 12])
       M(h + D, w, 3, Y, "#633635"), M(h + D, w, 2, Y, "#ffe493");
+    if (A.works.built) drawFreightRail(A, h / Y, w / Y, M, B);
   }
   if (!A.inMine) for (const i of A.benches) UI(E, i);
   if (!A.inMine)
     for (const bed of A.growBeds)
       drawGrowBed(E, V, bed.x, bed.y, bed.growing, bed.growing === 0);
+  if (ladderRun && A.tool === "ladder" && !g) {
+    const plan = ladderPlan(A, ladderRun.start, ladderRun.endY);
+    for (const { x, y, existing } of plan.cells) {
+      if (existing) {
+        C(x, y, "#8bd6ff", "#76cfff24");
+        continue;
+      }
+      C(x, y, Q, "#42ff9930");
+      for (const dx of [2, 12]) M(x * Y + dx, y * Y, 2, Y, "#82ffc7cc");
+      for (const dy of [3, 11]) M(x * Y + 4, y * Y + dy, 8, 2, "#b2ffdaaf");
+    }
+    if (plan.blocked) C(plan.blocked.x, plan.blocked.y, "#ff8e74", "#ff603e55");
+    return;
+  }
   if (A.tool === "bed" && A.stage === "done" && !g) {
     const target = A.growBedTarget(q);
     const error = A.growBedError(target);
@@ -3374,7 +3419,7 @@ const pC = {
     _V,
     "Ladder kit",
     "Flat-packed for the long climb home.",
-    "Builds 1 climbable ladder section.",
+    "Drag vertically to place one kit per new section. Verksta adds a freight pipe to the right rail.",
   ],
   bench: [
     lV,

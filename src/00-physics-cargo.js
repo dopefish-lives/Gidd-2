@@ -419,25 +419,29 @@ class Si {
   canBuild(A, V, q = !1, g = !1) {
     return !0;
   }
-  spaceError(A, V, q = !1, g = !1) {
-    return !Number.isInteger(A) || !Number.isInteger(V) || this.tile(A, V)
-      ? "Choose an empty space."
-      : Math.hypot((A + 0.5) * Y - this.x, (V + 0.5) * Y - (this.y - uq / 2)) >
-          5 * Y
-        ? "Move within 5 blocks."
-        : this.canBuild(A, V, q, g)
-          ? !g && this.onLadder(A, V)
-            ? "A ladder is already here."
-            : ""
-          : "Keep this space clear.";
+  spaceError(A, V, q = !1, g = !1, { extension, existing } = {}) {
+    if (!Number.isInteger(A) || !Number.isInteger(V) || this.tile(A, V))
+      return "Choose an empty space.";
+    if (
+      !extension &&
+      Math.hypot((A + 0.5) * Y - this.x, (V + 0.5) * Y - (this.y - uq / 2)) >
+        5 * Y
+    )
+      return "Move within 5 blocks.";
+    // A run can cross an installed rung, including one sharing its cell with a tube.
+    if (existing) return "";
+    if (!this.canBuild(A, V, q, g)) return "Keep this space clear.";
+    return !g && this.onLadder(A, V) ? "A ladder is already here." : "";
+  }
+  ladderError(x, y, { extension, existing, stock = this.kits } = {}) {
+    const error = this.spaceError(x, y, false, false, { extension, existing });
+    if (error || existing || stock > 0) return error;
+    return "Make ladder kits at the bench or in Field crafting.";
   }
   targetError(A, V, q = !1) {
+    if (q) return this.ladderError(A, V);
     const g = this.spaceError(A, V);
     if (g) return g;
-    if (q)
-      return this.kits
-        ? ""
-        : "Make ladder kits at the bench or in Field crafting.";
     const M = Wq[this.selectedFill],
       B = OV[this.selectedFill];
     return this.collected.get(M)
@@ -451,15 +455,21 @@ class Si {
         ? "Dig soil to collect dirt."
         : "No " + B.toLowerCase() + " left.";
   }
+  installRung(x, y) {
+    this.kits--;
+    this.lifetime.ladders++;
+    this.ladders.add(y * this.cols + x);
+    this.dig = null;
+  }
   build(A, V, q = !1) {
     if (this.targetError(A, V, q)) return !1;
-    if (q)
-      this.kits--, this.lifetime.ladders++, this.ladders.add(V * this.cols + A);
+    if (q) this.installRung(A, V);
     else {
       const g = Wq[this.selectedFill];
       (this.tiles[V][A] = g), this.collected.set(g, this.collected.get(g) - 1);
+      this.dig = null;
     }
-    return (this.dig = null), !0;
+    return !0;
   }
   x = 8.5 * Y;
   y = t * Y;

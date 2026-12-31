@@ -490,7 +490,11 @@ function KI(E, { x: A, y: V }) {
       return "LIVE-A · " + eE[Q.kind];
   }
   const C = E.visibleTile(A, V);
-  if (!C) return E.onLadder(A, V) ? "Ladder" : E.water?.at(A, V) ? "Water" : "";
+  if (!C && E.onLadder(A, V)) {
+    if (E.works.built) return "Ladder · Freight rail · Connect a tube or terminal";
+    return "Ladder";
+  }
+  if (!C) return E.water?.at(A, V) ? "Water" : "";
   if (C === mA && !E.inMine && !E.solo && E.townFoundation(A, V))
     return "Town foundation";
   if (C === OA) {

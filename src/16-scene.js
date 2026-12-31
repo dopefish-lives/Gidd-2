@@ -405,7 +405,7 @@ function da(E, A = !1) {
 }
 const hQ = new Map();
 function Pa(E, A, V, q, g, M) {
-  const { items: B, capsules: Q } = A.construction.warehouse.stock;
+  const B = A.construction.warehouse.stock.items;
   for (const C of B) {
     const I = C.x * Y,
       o = C.y * Y;
@@ -415,7 +415,11 @@ function Pa(E, A, V, q, g, M) {
     const { w: h, h: w } = hV(C);
     E.drawImage(hQ.get(i), I + 2, o + 2, h * Y - 4, w * Y - 5);
   }
-  for (const C of Q) {
+}
+function drawCapsules(E, A) {
+  const railX = (cell) =>
+    cell.x * Y + (A.works.built && A.onLadder(cell.x, cell.y) ? 13 : 8);
+  for (const C of A.construction.warehouse.stock.capsules) {
     if (Qq(C)) continue;
     const { path: I, elapsed: o } = C,
       i = (o / Qg(C)) * (I.length - 1),
@@ -424,7 +428,7 @@ function Pa(E, A, V, q, g, M) {
       D = I[h + 1];
     E.save(),
       E.translate(
-        Math.round(8 + Y * (w.x + (i - h) * (D.x - w.x))),
+        Math.round(railX(w) + (i - h) * (railX(D) - railX(w))),
         Math.round(8 + Y * (w.y + (i - h) * (D.y - w.y))),
       ),
       E.rotate(Math.atan2(D.y - w.y, D.x - w.x));
@@ -1460,7 +1464,9 @@ class _a {
             ? this.cell(this.pointer.x, this.pointer.y)
             : void 0,
           this.removing,
+          { left: W, top: m, right: W + D, bottom: m + G },
         ),
+      drawCapsules(U, A),
       !A.inMine &&
         A.wreck &&
         va(U, C ? B.time : A.pantry === "sealed" ? 0 : 1 / 0),
