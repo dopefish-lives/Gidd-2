@@ -3,6 +3,33 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.134 · Sleeper to Åsby
+
+**The night train** · A horn sounds to the left of the lift. The engine passes behind the trees, five lit coaches follow it over the arches, and their windows flicker in the water. Stay for the [empty bridge](captures-134/Empty.png). The mill is still running.
+
+[Watch the crossing and the switch to Sundvik](captures-134/SleeperToAsby.mp4) · [See the engine beneath the moon](captures-134/Viaduct.png) · [Find Åsby on the receiver](captures-134/Desk.png)
+
+**Listen at the lift** · Export first. R → **Start Sleeper to Åsby** replaces the shift with both surveys filed, Finn home, 45 ¤, and all four conversations available. The first train is already approaching on 18. For ordinary play, inspect the underground station after the collapse. At the lift, press E → **Broadcast receiver · Line 13**, select a destination, and press Escape. Try 01 for the gulls. Turn Music down to zero to hear the waves and the machinery together.
+
+**What survived** · The release history and section 08C specify six arrangements for the 24 remote feeds, local sounds including gulls, and a passing train on 18 Åsby. The surviving .92 game predates the receiver. The six recordings, their names and assignments, the effects, the train artwork, and the timetable are restoration choices. The soundtrack now contains 19 tracks. The 13 earlier recordings are unchanged.
+
+| Arrangement | Channels sharing the recording | Local sound |
+|---|---|---|
+| *Skerry Light* | 01 Sundvik, 05 Tjärnö, 15 Kallvik, and 20 Sandudden | Waves and gulls |
+| *Acre by Acre* | 06 Solbacka, 07 Ängsby, 14 Österdal, and 22 Fårö | Grasshoppers and distant chirps |
+| *At the Timberline* | 04 Svanholm, 11 Granlid, 16 Myrheden, and 17 Lövsta | Woodland air and a soft owl call |
+| *Signal North* | 02 Berghem, 08 Ljusdal, 19 Skogås, and 24 Tallnäs | Wind whistling over high ground |
+| *Quayside* | 10 Bruket, 12 Norrhamn, 21 Nyhamn, and 23 Kopparvik | Chains and creaking rope |
+| *Sleeper to Åsby* | 03 Haga, 09 Västervik, 18 Åsby, and 25 Söderled | Distant traffic. Only Åsby adds the horn and wheels. |
+
+**Sound at the surface** · Local sounds change immediately. Tuning between towns in the same musical group keeps the record playing. Stay in another group for 1.25 seconds and its music fades in at the same point in the 120-second cycle. The old source stops five seconds later. The video switches to Sundvik at 12 seconds. Listen for the water before the guitar comes in. The corner labels are for the video.
+
+The mill stays at one fifth of its ordinary level behind a working feed. Both the local sounds and the machinery fall to a quarter of their current level during speech or a threat. Both fade from 2 to 9 m. The existing depth thresholds still govern the score. The underground desk keeps its own tape. Channel 13 restores the lake birds and surface rotation. **Mill** restores the full machinery and worksite music.
+
+**Timetable and saves** · Selecting 18 starts a ten-second crossing every 24 seconds of shift time. The picture, horn, and wheel noise follow the same departure time. The receiver holds the clock while its monitor shows a still train. Reduced motion also holds the picture still. Closing the receiver or reloading a shift resumes the pass at its saved position. Selecting another channel clears the departure.
+
+The new `-sleeper` slot reads `-surf` first when empty. An older shift already on 18 gets its first departure at the saved clock. The .133 slot stays intact. The browser checks the pixels over the arches and on the water, the second crossing, invalid saved times, all 24 sound assignments, music changes, mute, pause, and both local returns. The [score notes](../../music/README.md) and [sound notes](../../sound/relay/README.md) describe the masters and repeatable edits.
+
 ## Restored v0.0.133 · Channel Surfing
 
 **Twenty-five skies, one tape** · Every working monitor shows the lake. Even the birds are in the same place. Select **18 Åsby** and watch the separate [output monitor](captures-133/Live.png). The wall keeps playing the tape while a moonlit railway appears over [Verksta](captures-133/Asby.png).
@@ -1401,7 +1428,7 @@ Select 13 to restore the lake or **Mill** to cut the feed. The 24 remote destina
 - [x] Follow the recorded bird, inspect Line 13, recycle the bank, and reopen the receiver at the town lift after reloading.
 - [x] Switch between 13 and Mill at the station and lift. Verify that the lake survives salvage and reload, the desk loop stops after salvage, and the surface machinery stays audible with music at zero.
 - [x] In .133, tune all 25 sets from the lift. Switch between 13, Mill, and 18, then reload. Check the scenery, the selected line, and persistent story state after salvage.
-- [ ] In .134, verify the six remote arrangements, local sounds, and the passing train on 18. Check the mix after switching and reloading.
+- [x] In .134, verify the six remote arrangements, local sounds, and the passing train on 18. Check the mix after switching and reloading.
 
 ### 08D · Soundscape and timing
 
@@ -1428,6 +1455,7 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 - [x] In restored .114, check all three choices per early region and every non-repeating follow-up. Stay through a complete cycle, cancel a short visit and pause during a rotation countdown.
 - [x] In restored .121, keep the meadow music through the warning. Start *Piece Rate* at bar one on failure. Check both worksite arrangements after a full cycle and on the 14 m ladder route.
 - [x] In restored .126, compare the two Scrap pickups and landings across the reveal. Check the 11.7 s and 8.3 s loops with Music at zero, descend past 9 m, then transfer locker contents and drill through copper underground.
+- [x] In restored .134, switch between shared and different arrangements. Check the delay, crossfade, saved crossing, and return of the quieter mill with Music at zero. Verify the horn stays on 18 and falls silent in the receiver.
 
 ### 08E · Voices, birds, and the people behind them
 
