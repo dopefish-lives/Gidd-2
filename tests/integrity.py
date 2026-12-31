@@ -64,7 +64,13 @@ assert b"window.deadwood123" not in built
 assert b"window.ashfall124" not in built
 assert b"window.moths125" not in built
 assert b"window.mill126" not in built
-for line in Path('sound/mill/SHA256SUMS').read_text().splitlines():
+assert b"window.lake127" not in built
+lake_files = set(Path('src/assets/lake').glob('*.wav'))
+assert {p.stem for p in lake_files} == {"hollow", "pips", "trill", "warble"}
+lake_hashes = Path('sound/lake/SHA256SUMS').read_text().splitlines()
+assert {Path(line.split()[1]) for line in lake_hashes} == lake_files | {Path('sound/lake/lakeside.flac')}
+assert built.count(base64.b64encode(Path("src/assets/audio/arrival/bird.mp3").read_bytes())) == 1
+for line in lake_hashes + Path('sound/mill/SHA256SUMS').read_text().splitlines():
     digest, path = line.split()
     data = Path(path).read_bytes()
     assert sha(data) == digest, path

@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     page.clock.pause_at(start + timedelta(seconds=3))
     page.goto("http://localhost/")
     assert page.evaluate("mill126.test()")
-    print("Both loops, seams, 44.1/48 kHz, offsets, depth, speech and late decode passed")
+    print("Both loops, seams, 44.1/48 kHz, offsets, depth, speech, and late decode passed")
     key = page.keyboard.press
     advance = page.clock.run_for
 
@@ -46,11 +46,11 @@ with sync_playwright() as pw:
     old = page.evaluate("mill126.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"moths", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-mill');
+        localStorage.removeItem('gidd-2/restored/connected-45-lake');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    migrated = json.loads(read("mill"))
+    migrated = json.loads(read("lake"))
     for field in ("scenery", "network", "ground", "credits", "beds"):
         assert migrated[field] == json.loads(old)[field], field
 
@@ -96,7 +96,7 @@ with sync_playwright() as pw:
             key(toggle)
         advance(100)
         assert state()["count"] == 2 and state()["position"] >= paused["position"], state()
-    print("Soot Moths migration, filings, landing, music at zero, mute, pause and visibility passed")
+    print("Soot Moths migration, filings, landing, music at zero, mute, pause, and visibility passed")
     hold("a", 585)
     assert state()["shaft"] and state()["scrap"] == 2 and state()["hits"] == ["land", "reward"], state()
     hold("s", 1550, 100)
@@ -133,5 +133,4 @@ with sync_playwright() as pw:
     assert read("moths") == old
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Ladder, deep locker, drill, cut, pickup, shift reset and practice export passed")
+    print("Ladder, deep locker, drill, cut, pickup, shift reset, and practice start passed")

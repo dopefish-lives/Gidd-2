@@ -40,11 +40,11 @@ with sync_playwright() as pw:
 
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"ashfall", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-mill');
+        localStorage.removeItem('gidd-2/restored/connected-45-lake');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    migrated = json.loads(read("mill"))
+    migrated = json.loads(read("lake"))
     for field in ("scenery", "broadcast", "network", "ground", "credits", "beds"):
         assert migrated[field] == json.loads(old)[field], field
     page.keyboard.press("r")

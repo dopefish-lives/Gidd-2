@@ -1126,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Across the lake", "group"),
+        z(
+          "Replace this shift on the grassy ledge with Finn. Listen for a bird on the far bank. Walk right to the ladder or continue to the lift.",
+          "fine",
+        ),
+        wA(_, "Start by the lake", () => {
+          EA.close();
+          M(lakeTrialStart());
+        }),
         z("Playtest start · Mill noise", "group"),
         z(
           "Replace this shift beside Finn. Walk left to the lift and stop. Listen as the lake fails, then take the lift down to the mess hall.",
