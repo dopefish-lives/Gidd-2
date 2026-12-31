@@ -4,13 +4,19 @@ class AK {
   muted = !1;
   pauseBuffer;
   pauseLoop;
+  pauseGain;
   pauseMusic(A, V) {
     const q = this.context;
-    if (!A || this.muted || !q) {
+    if (!A || this.muted || !q || !musicSettings.volume) {
       this.pauseLoop?.buffer && this.pauseLoop.stop(),
         (this.pauseLoop = void 0);
       return;
     }
+    if (!this.pauseGain) {
+      this.pauseGain = q.createGain();
+      this.pauseGain.connect(q.destination);
+    }
+    this.pauseGain.gain.value = musicSettings.volume;
     if (this.pauseLoop) return;
     const g = q.createBufferSource();
     if (((this.pauseLoop = g), !this.pauseBuffer)) {
@@ -22,7 +28,7 @@ class AK {
         this.pauseLoop === g &&
           ((g.buffer = M),
           (g.loop = !0),
-          g.connect(q.destination),
+          g.connect(this.pauseGain),
           g.start(),
           V?.());
       })

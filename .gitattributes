@@ -1,5 +1,6 @@
 originals/* -text
 src/assets/** -text
+music/masters/*.flac -text
 *.js text eol=lf
 *.html text eol=lf
 *.css text eol=lf

@@ -1112,6 +1112,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Music for the descent", "group"),
+        z(
+          "Replace this shift at the ladder beside the town lift. Hold S to descend to 14 m, then W to climb. Listen for the change at 9 m down and 5 m up. Press E at the bottom to ride back.",
+          "fine",
+        ),
+        wA(_, "Start at the soundcheck ladder", () => {
+          EA.close();
+          M(soundcheckStart());
+        }),
         z("Playtest start · The first 100 m", "group"),
         z(
           "Replace this shift at the LIVE-A hatch or a shallow copper outcrop with 27 Dirt to sell back in town.",

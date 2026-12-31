@@ -1,5 +1,6 @@
 """First 100 m, ration locker and freight."""
 from pathlib import Path
+import json
 import shutil
 from playwright.sync_api import sync_playwright
 
@@ -71,9 +72,24 @@ with sync_playwright() as pw:
     key("Escape")
     page.evaluate("first111.prices()")
     page.evaluate("first111.terrain()")
+    # Open a build 45 .111 shift on an origin with no newer save. Check the
+    # unmodified game writes a separate copy and keeps the original intact.
+    original = page.evaluate("first111.practice(false)")
+    old_key = "gidd-2/restored/connected-45-outcrops"
+    new_key = "gidd-2/restored/connected-45-descent"
+    migrated = browser.new_page(offline=True, storage_state={"cookies": [], "origins": [{
+        "origin": "http://localhost",
+        "localStorage": [{"name": old_key, "value": original}],
+    }]})
+    migrated.on("pageerror", lambda e: errors.append(str(e)))
+    migrated.route("**/*", lambda route: route.fulfill(path=build, content_type="text/html; charset=utf-8"))
+    migrated.goto("http://localhost/")
+    migrated.locator("#hotbar").wait_for()
+    assert migrated.evaluate("key => localStorage.getItem(key)", old_key) == original
+    before = json.loads(original)
+    after = migrated.evaluate("key => JSON.parse(localStorage.getItem(key))", new_key)
+    for field in ("network", "ground", "hotbar", "collected", "levels", "credits", "hp"):
+        assert before[field] == after[field], field
     assert not errors,errors
-    for hatch,suffix in [(False,"practice"),(True,"hatch")]:
-        save=page.evaluate("value=>first111.practice(value)",hatch)
-        build.with_name(f"Gidd-2-{version}-{suffix}.json").write_text(save)
     browser.close()
     print("Ration hatch, shallow outcrops, migration and whole-lot freight passed")

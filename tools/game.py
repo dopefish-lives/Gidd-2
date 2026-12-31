@@ -49,6 +49,9 @@ def assemble(root):
         html = html.replace('{{'+tag+'}}',code)
     with (root/'assets.csv').open() as f:
         assets = {r['path']:r['mime'] for r in csv.DictReader(f)}
+    # Keep the original .92 manifest byte-exact and the new score separate.
+    for path in (root/'assets/score').glob('*.mp3'):
+        assets['score/'+path.name]='audio/mpeg'
     def inline(m):
         key = m[1]
         data = (root/'assets'/key).read_bytes()

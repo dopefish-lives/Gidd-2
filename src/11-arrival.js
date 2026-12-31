@@ -207,13 +207,20 @@ const DY = "{{asset:audio/arrival/01-radio.mp3}}",
 class wG {
   buffers = new Map();
   active = new Map();
+  // Scripted scenes also contain ambience and preload up to a second ahead.
+  spoken = new Map();
+  speaking(now) {
+    for (const start of this.spoken.values()) if (start <= now) return true;
+    return false;
+  }
   track;
   origin;
   speech;
   stop() {
     if (this.speech) {
       for (const A of this.active.values()) A?.stop();
-      this.active.clear(),
+      this.spoken.clear(),
+        this.active.clear(),
         (this.origin = void 0),
         this.speech.disconnect(),
         (this.speech = void 0),
@@ -253,11 +260,14 @@ class wG {
           a.connect(w ? B : A.destination),
           this.active.set(Q, a),
           (a.onended = () => {
-            a.disconnect(),
+            this.spoken.delete(a),
+              a.disconnect(),
               B === this.speech &&
                 (this.active.set(Q, null), w && this.buffers.delete(C));
-          }),
-          a.start(Math.max(D, A.currentTime), U);
+          });
+        const when = Math.max(D, A.currentTime);
+        a.start(when, U);
+        if (w) this.spoken.set(a, when);
       }).catch(() => {});
     }
   }

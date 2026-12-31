@@ -23,8 +23,16 @@ const bg = ma((E) => {
     E && xC("box"), kq("dll");
   }, yM),
   FE = new wG();
+const score = new DescentScore();
 function pM() {
   const E = !EA.open && !nE.open && !sV.open && !document.hidden;
+  score.sync(
+    hA.context,
+    k,
+    !zA && !hA.muted && !document.hidden && !k.crash,
+    cV.volume > 0 &&
+      (!!cV.active?.source || FE.speaking(hA.context?.currentTime)),
+  );
   if (
     (hA.pauseMusic(qi && zA && E, () => xC("beat")),
     zA || !E || hA.muted || !hA.context)
@@ -63,7 +71,8 @@ const xB = f("saga"),
   silverKey = previousShiftKey + "-silver",
   dispatchKey = previousShiftKey + "-dispatch",
   kilometreKey = previousShiftKey + "-kilometre",
-  Ei = previousShiftKey + "-outcrops";
+  outcropsKey = previousShiftKey + "-outcrops",
+  Ei = previousShiftKey + "-descent";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -72,6 +81,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(outcropsKey) ??
     localStorage.getItem(kilometreKey) ??
     localStorage.getItem(dispatchKey) ??
     localStorage.getItem(silverKey) ??
@@ -957,6 +967,7 @@ function oK() {
   oi(NA.landing()), zo();
 }
 function oi(E) {
+  score.reset();
   FE.stop(),
     VE?.finish(),
     (VE = void 0),
@@ -998,6 +1009,7 @@ const nE = yG(cV, hA, yM, () => {
     Vq(), f("panel").hidden || dg();
   }),
   jq = f("codexUpdate");
+setupMusicSettings(cV, pM);
 let WC = new mo(XB(k));
 function Di() {
   const E = WC.sync(XB(k), k.codexRead);
@@ -1248,6 +1260,7 @@ document.addEventListener("visibilitychange", () => {
         k.works.powered &&
         (EA.open && !bg.open && EA.close(), SA("Foundry report in backpack"));
   }
+  pM();
 });
 function ii() {
   hA.unlock(),
@@ -1388,6 +1401,7 @@ function qC(E) {
       for (sE += A; sE >= YA; ) k.productionTick(), (sE -= YA);
       M !== k.works.completed && hA.chime(),
         V ? ZB?.(!1) : Na(),
+        pM(),
         MA.draw(k, A),
         requestAnimationFrame(qC);
       return;

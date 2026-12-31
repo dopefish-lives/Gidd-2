@@ -25,5 +25,7 @@ test: check
 	python3 tests/dispatch109.py
 	python3 tests/km110.py
 	python3 tests/first111.py
+	python3 tests/soundcheck112.py
+	python3 tests/mixer112.py
 backup: test
 	bash tools/backup.sh

@@ -183,6 +183,17 @@
             <path fill="#fff69c" d="M3 1h10v1H3zm2 2h2v4H5z"/>
           </svg>Achievements
         </button>
+        <div id="pauseMixer" role="group" aria-label="Sound settings">
+          <label for="musicVolume">Music</label>
+          <input id="musicVolume" type="range" min="0" max="100" step="1" value="55" />
+          <output for="musicVolume" id="musicLevel">55%</output>
+          <label for="pausedVoiceVolume">Voices</label>
+          <input id="pausedVoiceVolume" type="range" min="0" max="100" step="1" value="85" />
+          <output for="pausedVoiceVolume" id="pausedVoiceLevel">85%</output>
+          <label class="quietMix">
+            <input id="quietMusic" type="checkbox" checked />Quiet music during speech
+          </label>
+        </div>
         <section id="trophies" hidden></section>
         <button id="backToPause" hidden>← Back to pause menu</button>
       </div>

@@ -358,7 +358,8 @@ class GM {
     );
   }
   at(A) {
-    if (!A.grounded) return;
+    // At the foot of a ladder, releasing S clears grounded even on a solid floor.
+    if (!A.grounded && !(A.climbing && !A.vy && A.solid(A.x, A.y + 0.01))) return;
     let V,
       q = 1.5;
     for (const g of this.stops) {

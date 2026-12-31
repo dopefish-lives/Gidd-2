@@ -267,6 +267,57 @@ nav button{width:42px;padding:0}
 #reset{background:transparent;border:0;padding:0}
 kbd{margin:0;display:grid;place-items:center}
 #paused{position:absolute;inset:0;display:grid;place-content:center;background:#04081899;text-align:center}
+#paused{align-content:safe center}
+#pauseMixer {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) 4ch;
+  align-items:center;
+  column-gap:12px;
+  margin-top:10px;
+  padding:7px 16px 3px;
+  border:1px solid #435b72;
+  border-radius:5px;
+  background:#0b1524f7;
+  text-align:left;
+  font-size:13px;
+}
+#showTrophies[hidden] + #pauseMixer {display:none}
+#pauseMixer input[type=range] {
+  height:36px;
+  margin:0;
+  min-width:0;
+  touch-action:pan-y;
+}
+#pauseMixer output {text-align:right}
+#pauseMixer #pausedVoiceVolume {accent-color:#98e6d1}
+#pauseMixer #pausedVoiceLevel {color:#98e6d1}
+#pauseMixer .quietMix {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:40px;
+  border-top:1px solid var(--line);
+  margin-top:4px;
+  cursor:pointer;
+  color:#d5e1ee;
+}
+#pauseMixer .quietMix input {margin:0;flex-shrink:0}
+@media(max-height:480px) and (min-width:540px) {
+  #paused:has(#showTrophies:not([hidden])) {
+    grid-template-columns:min(38vw,290px) min(54vw,332px);
+    column-gap:12px;
+  }
+  #paused h1 {grid-column:1/-1}
+  #paused>button {grid-column:1}
+  #pauseMixer {
+    grid-column:2;
+    grid-row:2/span 5;
+    margin:0;
+    align-content:center;
+    row-gap:6px;
+  }
+}
 h1{font-size:44px;margin:0 0 18px}
 aside{position:absolute;right:var(--pad);top:80px;max-height:calc(100% - 96px);overflow:auto;width:min(322px,100% - 32px);border:1px solid var(--line);background:#0d1421f7;box-shadow:0 12px 32px #0007;border-radius:7px;padding:16px 19px;font-size:13px;touch-action:pan-y}
 .heading,.switch{justify-content:space-between}

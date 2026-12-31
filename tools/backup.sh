@@ -15,14 +15,14 @@ git bundle create "$folder/$name.bundle" --all
 git bundle verify "$folder/$name.bundle"
 cp "dist/Gidd-2-$version.html" "$folder/"
 cp "dist/Gidd-2-$version-practice.json" "$folder/"
-cp "dist/Gidd-2-$version-hatch.json" "$folder/"
+git archive --format=zip -o "$folder/Gidd-2-$version-soundtrack.zip" HEAD:src/assets/score
 (cd "$folder" && sha256sum *.zip *.bundle *.html *.json > SHA256SUMS.txt)
 python3 - "$folder" <<'PY'
 import sys,tempfile,subprocess,zipfile
 from pathlib import Path
 folder=Path(sys.argv[1])
 with tempfile.TemporaryDirectory() as work:
-    with zipfile.ZipFile(next(folder.glob('*.zip'))) as z:
+    with zipfile.ZipFile(next(folder.glob('*-source.zip'))) as z:
         z.extractall(work)
     subprocess.run(['git','clone','-q',next(folder.glob('*.bundle')),Path(work)/'clone'],check=True)
     for project in ['gidd','clone']:

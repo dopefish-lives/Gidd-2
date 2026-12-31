@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.112 · Music for the Descent
+
+**Evidence and scope** · The release record identifies .112 as the first score. Only references to the descent audio and soundtrack archives survived. Neither the recordings nor the number of regions could be verified. For this restoration we chose two regions and generated two original instrumental loops with Sound. The track names and timing come from 08D, which describes several releases together. Their exact introduction dates remain uncertain. The separate biome themes belong to .113 and the extra early arrangements to .114.
+
+**From town to the mine** · The opening keeps its original audio. After landing, *Meadow* uses soft plucked strings and airy replies on the surface, including the crash pit and greenhouse. Descending to 9 m brings in *Shale*, with a lower bass line and ringing mallets. It continues through the deep layers. Ascending to 5 m brings back *Meadow*. Between the boundaries the current track continues.
+
+**Timing** · Each stereo loop lasts 40 bars in 4/4 at 80 BPM, or 120 seconds. Stay across the threshold for 1.25 seconds to switch. The incoming track joins at the same point in the bar and phrase. The two gains crossfade exponentially with a 0.78 second time constant. The outgoing source stops after five seconds. Checkpoint rides select only the destination. A change of shift resets the clock.
+
+**Mixer** · P opens the music and voice controls. Defaults are 55% music and 85% voice. With Quiet music during speech on, audible speech lowers the score to 22% of its selected level. Preloaded lines and ambience do not trigger this. Pause, M, hiding the page or setting music to zero stops the score and keeps its position. Music at zero leaves voices and effects audible. The original rare pause loop and its achievement remain. The pause loop follows the music slider. The voice archive and pause menu share one setting.
+
+**Continuity and practice** · The new `-descent` slot reads `-outcrops` first when empty. Build 45 saves are unchanged. Mixer preferences stay in browser storage across shifts. R → **Start at the soundcheck ladder** prepares a seed 6 descent beside the lift with a dry checkpoint at 14 m. Hold S until the ride prompt appears. Climb back with W or take the lift. The checkpoint now remains usable after releasing S on a ladder with solid floor underfoot. This fixes a missed interaction found during testing.
+
+**Verification** · The [score archive notes](../../music/README.md) describe the lossless masters, loop edits and separate hashes. Browser tests render a loop boundary and transition, compare both channels to the expected mix, and check threshold reversals, source cleanup, speech, pause, visibility, muting, preference reload and checkpoint rides. The preserved .92 asset manifest still covers all original voices and the pause recording.
+
 ## Restored v0.0.111 · The First 100 m
 
 **LIVE-A service hatch** · New landings use a single ladder down to the 14 m landing. Turn right to reach the original lockers five columns from the ladder. The left passage contains two stacks of scrap. The marker points back to the same ladder after you collect the seeds. Bosse’s original shaft, expiry, lunch and cabin performances remain in sequence. Earlier saves keep their existing two-ladder route.
@@ -989,7 +1003,7 @@ Default music volume was 55%. Speech ducking uses 22% of normal music gain on th
 
 The post-reveal action palette gives drilling and loot an industrial edge. Fans, motors, chains, vents, and the press drift on 11.7 s and 8.3 s loops. Both surface ambience sets fade with depth from 2 to 9 m.
 
-- [ ] Cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind.
+- [x] In restored .112, cross 5 m and 9 m repeatedly, ride a checkpoint, speak, pause, and resume. Test music at zero separately from M. Check that the previous channel leaves no sound behind. Repeat for new regions as they are restored.
 
 ### 08E · Voices, birds, and the people behind them
 

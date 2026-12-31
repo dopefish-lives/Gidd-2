@@ -1,4 +1,4 @@
-import csv, hashlib, sys, tempfile, zipfile
+import base64, csv, hashlib, sys, tempfile, zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path('tools').resolve()))
 import game
@@ -49,4 +49,10 @@ assert b'window.silver108' not in built
 assert b'window.dispatch109' not in built
 assert b"window.km110" not in built
 assert b"window.first111" not in built
+assert b"window.soundcheck112" not in built and b"window.mixer112" not in built
+for line in Path('music/SHA256SUMS').read_text().splitlines():
+    digest,path=line.split()
+    assert sha(Path(path).read_bytes())==digest,path
+    if path.endswith('.mp3'):
+        assert built.count(base64.b64encode(Path(path).read_bytes()))==1,path
 print('Originals, exact reassembly, assets, ledgers and development build OK')
