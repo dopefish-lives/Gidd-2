@@ -2196,6 +2196,7 @@ class NA extends ti {
     return "";
   }
   clearanceError(A, V) {
+    if (receiverArea(this, A, V)) return "Keep the receiver clear.";
     if (yardClearance(this, A, V)) return "Keep the loading area clear.";
     if (this.chartAvailable) {
       if (this.network?.facilities.locker(A, V))
@@ -2255,7 +2256,8 @@ class NA extends ti {
     return true;
   }
   canBuild(A, V, q = !1, g = !1) {
-    return yardClearance(this, A, V) ||
+    return receiverArea(this, A, V) ||
+      yardClearance(this, A, V) ||
       animalAt(this, A, V) ||
       this.network?.facilities.locker(A, V) ||
       this.network?.occupied(A, V) ||
@@ -2340,7 +2342,8 @@ class NA extends ti {
       : q;
   }
   canCut(A, V) {
-    if (yardClearance(this, A, V - 1)) return false;
+    if (receiverArea(this, A, V - 1) || yardClearance(this, A, V - 1))
+      return false;
     if (this.tile(A, V) === HATCH || this.tile(A, V) === BELLSTONE)
       return false;
     if (
@@ -2479,6 +2482,8 @@ class NA extends ti {
   advanceClock() {
     this.clock += YA;
     this.scenery.tick(this);
+    if (this.scenery.collapse === collapseLength && this.broadcast === undefined)
+      ensureBroadcast(this);
   }
   immunity = 0;
   protection = { heat: !1, arc: !1 };
@@ -3183,6 +3188,7 @@ class NA extends ti {
       deaths: this.deaths,
       clock: this.clock,
       scenery: this.scenery,
+      broadcast: this.broadcast ?? undefined,
       immunity: this.immunity,
       protection: this.protection,
       groveSeed: this.groveSeed,
@@ -3840,6 +3846,7 @@ class NA extends ti {
       restoreDispatch(g, q.network?.dispatchYard),
       restoreKilometre(g, q.network?.kilometre),
       restoreForks(g, q.outcrops),
+      restoreBroadcast(g, q.broadcast),
       (g.grounded = g.supported()),
       V !== void 0 &&
         Number.isFinite(q.savedAt) &&

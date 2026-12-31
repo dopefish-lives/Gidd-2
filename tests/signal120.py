@@ -1,4 +1,4 @@
-"""File both survey starts in offline Chromium and export the signal fault shift."""
+"""File both survey starts in offline Chromium and check the signal fault shift."""
 from pathlib import Path
 import shutil
 from playwright.sync_api import expect, sync_playwright
@@ -129,5 +129,5 @@ with sync_playwright() as pw:
     assert final["logs"] == 2 and final["credits"] == 45 and final["finn"] == "home", final
     assert not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
+    assert save, "Missing signal fault shift"
     print("Both filings, warning order, signal crash, pause, backpack, ladder, reduced motion, mute and reload passed")

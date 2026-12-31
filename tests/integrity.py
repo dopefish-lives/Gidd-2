@@ -59,6 +59,10 @@ assert b"window.remove118" not in built and b"window.reclaim118" not in built
 assert b"window.signal119" not in built and b"window.scenery119" not in built
 assert b"window.signal120" not in built and b"window.scenery120" not in built
 assert b"window.landing121" not in built and b"window.worksite121" not in built and b"window.piece121" not in built
+assert b"window.placement122" not in built and b"window.bird122" not in built and b"window.receiver122" not in built
+tape = Path("src/assets/audio/receiver.wav").read_bytes()
+assert sha(tape) == "02b36b2a987aa6caec4abd08a2ea981f687f52c7b75d6eb9b03099ef108ffd5c"
+assert built.count(base64.b64encode(tape)) == 1
 score_files = set()
 for line in Path('music/SHA256SUMS').read_text().splitlines():
     digest,path=line.split()

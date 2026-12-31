@@ -78,6 +78,7 @@ function removalError(game, tool, cell, extension) {
     if (game.network?.stops.some((stop) => stop.x === x && stop.y === y))
       return "Pack up the checkpoint first.";
     if (
+      receiverArea(game, x, y - 1) ||
       yardClearance(game, x, y - 1) ||
       (!game.inMine && game.townFoundation(x, y))
     )

@@ -1,0 +1,150 @@
+/* LIVE-D distribution rack. The set numbers are physical labels. */
+#counter[data-screen=receiver] {
+  width:min(940px,96vw);
+  background:#101a29;
+}
+#counter[data-screen=receiver] .intro small {color:#b8a9ff}
+#counter[data-screen=receiver] #shelves {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(215px,24vw,268px);
+  align-items:center;
+  gap:20px;
+  padding:18px 20px;
+}
+#counter[data-screen=receiver] #receipt {
+  background:#20263c;
+  border-top:1px solid #444563;
+  color:#d5c9ff;
+  font-size:12px;
+}
+.relayBank {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:3px;
+  padding:6px;
+  background:#090e19;
+  box-shadow:0 0 0 1px #465469;
+  border-radius:4px;
+}
+.relayBank>div {
+  min-width:0;
+  background:linear-gradient(#2c3b4e,#1b2635);
+  border-top:2px solid #495869;
+  padding:5px 5px 4px;
+  border-radius:2px;
+}
+.relayBank canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:2;
+  image-rendering:pixelated;
+  background:#0a101d;
+  border:3px solid #090f1a;
+  border-radius:6px;
+  box-sizing:border-box;
+}
+.relayBank span {
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  padding-top:3px;
+  color:#d5e0e6;
+  font:600 14px/1 "Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+}
+.relayBank b {
+  color:#8aecc2;
+  font:500 11px/1 "IBM Plex Mono",monospace;
+}
+.relayBank .relayFailed {
+  background:#512d34;
+  border-color:#ff8170;
+  outline:1px solid #ef6453;
+}
+.relayFailed span,.relayFailed b {color:#ffb092}
+.relayDocket {padding:4px 9px 10px 0}
+.relayDocket h3 {
+  font:italic 800 43px/.95 "Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  color:#ffe3ab;
+  margin:16px 0 4px;
+}
+.relayDocket strong {font-size:13px;letter-spacing:1.75px}
+.relayFault {
+  color:#ff9883;
+  text-transform:uppercase;
+  letter-spacing:1.45px;
+  font-size:12px;
+}
+.relayFault:before {
+  content:"";
+  display:inline-block;
+  background:#ff6e59;
+  box-shadow:0 0 9px #f7674a91;
+  width:8px;
+  height:8px;
+  margin-right:9px;
+  border-radius:50%;
+}
+.relayReport {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:5px;
+  font-size:13px;
+  text-transform:uppercase;
+  border-block:1px solid #36465a;
+  padding:12px 0;
+  margin:15px 0;
+  color:#aabed2;
+}
+.relayReport b {text-align:right;color:#f5d197}
+.relayReport b:first-of-type {color:#ff9883}
+#shelves .relayDocket p {font-size:13px;line-height:1.5}
+#shelves .relayDocket .machineText {
+  color:#8df3c4;
+  font:400 21px/1.05 VT323,monospace;
+  margin:15px 0 26px;
+}
+.relayNote {
+  position:relative;
+  transform:rotate(-3deg);
+  max-width:225px;
+  background:repeating-linear-gradient(#f2e0ac 0 17px,#cbc09a 17px 18px);
+  box-shadow:0 4px 0 #02091470;
+}
+.relayNote svg {display:block;width:100%;height:auto}
+.relayNote:before {
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:34%;
+  width:33%;
+  height:14px;
+  transform:rotate(6deg);
+  background:#d0bc83ae;
+}
+@media(min-width:761px) and (max-width:895px) {
+  .relayBank span {font-size:12px;gap:3px}
+  .relayBank b {font-size:10px}
+  .relayBank>div {padding:4px 3px}
+}
+@media(max-width:760px) {
+  #counter[data-screen=receiver] #shelves {display:block;padding:12px}
+  .relayDocket {display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;padding:18px 1px 9px}
+  .relayDocket h3 {grid-area:2/1;margin:0;font-size:33px}
+  .relayDocket strong {grid-area:3/1}
+  .relayReport {grid-area:1/2/4/3;align-content:center;margin:0}
+  #shelves .relayDocket p {grid-column:span 2;margin:3px 0;font-size:12px}
+  #shelves .relayDocket .machineText {grid-column:span 1;font-size:18px;margin:0}
+  .relayNote {align-self:center}
+}
+@media(max-width:540px) {
+  .relayBank {gap:2px;padding:3px}
+  .relayBank>div {padding:3px 1px}
+  .relayBank canvas {border-width:2px}
+  .relayBank span {display:block;text-align:center;font-size:clamp(10px,2.7vw,13px)}
+  .relayBank b {display:block;font-size:10px}
+  .relayFault,.relayReport {font-size:10px}
+  #counter[data-screen=receiver] #receipt {font-size:11px}
+}

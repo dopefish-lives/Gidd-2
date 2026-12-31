@@ -57,6 +57,7 @@ class AK {
   }
   sounding() {
     if (!(!this.context || this.muted || this.context.state !== "running")) {
+      relayBird.warn(this.context, 0.98);
       this.tone("triangle", 205, 38, 0.44, 0.28),
         this.tone("sine", 93, 35, 0.58, 0.21);
       for (const A of [0, 0.24, 0.48])
@@ -112,6 +113,7 @@ class AK {
   serviceSignal(A, V) {
     const q = this.context;
     if (!q || this.muted || q.state !== "running") return;
+    relayBird.warn(q, 0.55);
     const g = q.createStereoPanner();
     (g.pan.value = V * 0.62), g.connect(q.destination);
     const M = A === "pipe";
@@ -365,6 +367,7 @@ class AK {
         if (V.type === "crack" || V.type === "collapse") continue;
         if (V.type === "knock" || V.type === "burrow") {
           const reply = V.type === "knock";
+          relayBird.warn(this.context, reply ? 0.2 : 0.11);
           this.tone(
             "sine",
             reply ? 195 : 123,
@@ -408,6 +411,7 @@ class AK {
           continue;
         }
         if (V.type === "impact") {
+          relayBird.warn(this.context, 0.32);
           this.tone("sawtooth", 125, 28, 0.32, 0.11),
             this.tone("triangle", 450, 70, 0.17, 0.12, 0.04);
           continue;

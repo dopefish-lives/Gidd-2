@@ -287,6 +287,20 @@ function XB(E) {
       "The vibration sensor can now pick up violet cores.",
     ],
   );
+  if (E.broadcast?.inspected)
+    V(
+      "Expedition",
+      "line-13",
+      "Line 13",
+      "LIVE-D · Broadcast station",
+      true,
+      "",
+      [
+        "Twenty-four towns have the same lake. Same clouds, too. Even the birds are in the same place.",
+        "The screen marked MELLANLAND has gone dark. Someone taped a note to the speaker.",
+        "“Leave the birds on.”",
+      ],
+    );
   const yard = E.network?.dispatchYard;
   V(
     "Expedition",

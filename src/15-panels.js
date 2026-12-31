@@ -20,6 +20,7 @@ const SV = (E) => document.getElementById(E),
     relay: ["Live-A · Field station", "Lost signal"],
     buyer: ["Mos · Radio", "Freight chute"],
     shop: ["Nia · Mechanic", "Rig blueprints"],
+    receiver: ["LIVE-D · Transmission control", "Broadcast station"],
     lift: ["Live-D · Extraction", "Mine lift"],
     bench: ["Field kit", "Crafting bench"],
     pack: ["Field kit", "Backpack"],
@@ -313,6 +314,16 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
         wA(_, "Back at the lift · 100 HP", () => EA.close(), !1, !0);
       return;
     }
+    if (A === "receiver") {
+      m.hidden = true;
+      showReceiver(E, _);
+      return;
+    }
+    if (A === "lift" && E.site === "lift" && E.broadcast?.inspected)
+      wA(_, "Broadcast receiver · Line 13", () => {
+        EA.close();
+        bA("receiver");
+      });
     if (w === "rescue") {
       z("Emergency retrieval", "group"),
         z(
@@ -1115,6 +1126,15 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Dead air", "group"),
+        z(
+          "Replace this shift at the 89 m checkpoint. Follow the violet cable east. Listen for a bird.",
+          "fine",
+        ),
+        wA(_, "Start at the broadcast station", () => {
+          EA.close();
+          M(broadcastTrialStart());
+        }),
         z("Playtest starts · Surface signal", "group"),
         z(
           "Either start replaces this shift. Export first to keep a copy. Walk right with Finn to the town lift to file the surveys. Hold S at the ladder to descend and W to return.",

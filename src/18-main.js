@@ -31,13 +31,12 @@ const bg = ma((E) => {
 const score = new DescentScore();
 function pM() {
   const E = !EA.open && !nE.open && !sV.open && !document.hidden;
-  score.sync(
-    hA.context,
-    k,
-    !zA && !hA.muted && !document.hidden && !k.crash,
+  const enabled = !zA && !hA.muted && !document.hidden && !k.crash;
+  const speaking =
     cV.volume > 0 &&
-      (!!cV.active?.source || FE.speaking(hA.context?.currentTime)),
-  );
+    (!!cV.active?.source || FE.speaking(hA.context?.currentTime));
+  score.sync(hA.context, k, enabled, speaking);
+  relayBird.sync(hA.context, k, enabled, speaking);
   if (
     (hA.pauseMusic(qi && zA && E, () => xC("beat")),
     zA || !E || hA.muted || !hA.context)
@@ -86,7 +85,8 @@ const xB = f("saga"),
   reclaimKey = previousShiftKey + "-reclaim",
   signalKey = previousShiftKey + "-signal",
   surfaceKey = previousShiftKey + "-surface",
-  Ei = previousShiftKey + "-piece";
+  pieceKey = previousShiftKey + "-piece",
+  Ei = previousShiftKey + "-broadcast";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -95,6 +95,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(pieceKey) ??
     localStorage.getItem(surfaceKey) ??
     localStorage.getItem(signalKey) ??
     localStorage.getItem(reclaimKey) ??
@@ -477,11 +478,12 @@ function QK(E) {
     g = AE(k, V);
   if (
     E ||
-    (!q.room && !q.yard && !UC(k)) ||
+    (!salvageFacility(q) && !UC(k)) ||
     k.scene ||
     !g ||
     g.room !== q.room ||
     g.yard !== q.yard ||
+    g.receiver !== q.receiver ||
     g.pod !== q.pod ||
     !hC(k, V)
   ) {
@@ -505,7 +507,7 @@ function QK(E) {
       dir: k.facing,
       upwards: !1,
     }),
-    A.hits >= (q.room || q.yard ? 15 : 3) &&
+    A.hits >= (salvageFacility(q) ? 15 : 3) &&
       ((MA.recycling = void 0), hq(V, !1, !0, true));
 }
 function $Q(E) {
@@ -541,10 +543,24 @@ function updateGuide() {
     Math.abs(k.x / Y - station.x) < 15 &&
     Math.abs(k.y / Y - station.y) < 10;
   const yard = yardNearby(k);
-  f("drillGuide").hidden = !(pet || roof || near || yard) || zA || EA.open;
+  const receiver = broadcastUnit(k);
+  const wall =
+    receiver &&
+    !atReceiver(k) &&
+    k.x / Y >= receiver.x &&
+    k.x / Y < receiver.x + 19 &&
+    k.y / Y <= receiver.y &&
+    k.y / Y > receiver.y - 8;
+  f("drillGuide").hidden =
+    !(pet || roof || near || yard || wall) || zA || EA.open;
   if (f("drillGuide").hidden) return;
   let title, detail;
-  if (yard) {
+  if (wall) {
+    title = "LIVE-D · BROADCAST STATION";
+    detail = receiver.inspected
+      ? "Hold on the monitors · 10 scrap"
+      : "Receiver at the centre desk";
+  } else if (yard) {
     title = "LIVE-B · DISPATCH YARD";
     detail = yardHint(k, yard);
   } else if (near) {
@@ -573,6 +589,14 @@ function updateGuide() {
   }
   kV("guideTitle", title);
   kV("guideStep", detail);
+}
+function inspectReceiver() {
+  if (!atReceiver(k)) return SA("Move closer to the centre desk.");
+  k.broadcast.inspected = true;
+  hA.mechanism("latch");
+  yA();
+  bA("receiver");
+  gV();
 }
 function interactAnimal() {
   const message = visitAnimal(k);
@@ -605,6 +629,7 @@ function Kg(E) {
     return;
   }
   if (k.chopping) return;
+  if (atReceiver(k)) return inspectReceiver();
   const yardMessage = useYard(k);
   if (yardMessage) {
     SA(yardMessage);
@@ -781,7 +806,11 @@ function gV() {
           : "Empty locker") +
         " · " +
         o.code
-      : k.fieldAction || I;
+      : atReceiver(k)
+        ? k.broadcast.inspected
+          ? "Review Line 13"
+          : "Inspect receiver"
+        : k.fieldAction || I;
   (f("call").hidden =
     k.scene ||
     !!MA.moment ||
@@ -819,6 +848,7 @@ function ug() {
 function hq(E, A = !1, V = ug(), finished = false) {
   if (V && !finished) {
     const target = AE(k, E ?? k.removeTarget() ?? {});
+    if (target?.receiver) return SA(HB(target) || "Hold on the monitors to recycle.");
     if (target?.yard) return SA(HB(target) || "Hold on the track to recycle.");
     if (target?.room) return SA("Hold on the room to recycle.");
   }
@@ -970,7 +1000,9 @@ MA.canvas.onpointerdown = (E) => {
   MA.recycling = void 0;
   const V = AE(k, A);
   const removing = E.button === 2 || E.shiftKey || ug();
-  if ((V?.room || V?.yard) && (removing || UC(k))) {
+  if (V?.receiver && !removing && UC(k) && !V.receiver.inspected)
+    return inspectReceiver();
+  if (salvageFacility(V) && (removing || UC(k))) {
     E.preventDefault();
     const why = HB(V);
     if (why) return SA(why);
@@ -1166,6 +1198,7 @@ function oK() {
 }
 function oi(E) {
   score.reset();
+  relayBird.reset();
   FE.stop(),
     VE?.finish(),
     (VE = void 0),
@@ -1581,6 +1614,7 @@ let VC = 0,
   xI = performance.now(),
   sE = 0;
 function qC(E) {
+  if (EA.open && EA.dataset.screen === "receiver") updateReceiver(E / 1e3);
   const A = Math.max(0, Math.min(0.075, (E - xI) / 1e3));
   (xI = E),
     !k.scene && E >= VC && !sV.open && (Di(), (VC = E + 250)),

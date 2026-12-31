@@ -52,6 +52,8 @@ def assemble(root):
     # Keep the original .92 manifest byte-exact and the new score separate.
     for path in (root/'assets/score').glob('*.mp3'):
         assets['score/'+path.name]='audio/mpeg'
+    if (root/'assets/audio/receiver.wav').is_file():
+        assets['audio/receiver.wav']='audio/wav'
     def inline(m):
         key = m[1]
         data = (root/'assets'/key).read_bytes()

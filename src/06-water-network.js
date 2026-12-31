@@ -262,6 +262,7 @@ class GM {
           !((M !== AV && M !== JV) || A.tile(q, g + 1)) &&
             !(
               this.stops.some((B) => B.x === q && B.y === g) ||
+              receiverArea(A, q, g + 1) ||
               animalAt(A, q, g + 1) ||
               this.occupied(q, g + 1) ||
               this.facilities.locker(q, g + 1) ||
@@ -404,6 +405,7 @@ class GM {
   safe(A, V) {
     const { x: q, y: g } = V;
     return (
+      !receiverArea(A, q, g - 1) &&
       !yardClearance(A, q, g - 1) &&
       this.supported(A, V) &&
       [g - 1, g - 2].every(

@@ -1387,6 +1387,7 @@ class _a {
         U.fillRect(W, m, D, G),
         K(A.x + A.facing * 14, A.y - 18, 34, "#ffd56a25");
     }
+    if (A.stage === "done") drawBroadcast(U, A, a, W, m, D, G);
     if (
       (Gw(U, A, W, m, D, G, a),
       Pa(U, A, W, m, D, G),
@@ -1475,7 +1476,7 @@ class _a {
         s(
           O - 19,
           v - 7,
-          Math.round((38 * e) / (F.room || F.yard ? 15 : 3)),
+          Math.round((38 * e) / (F.room || F.yard || F.receiver ? 15 : 3)),
           4,
           "#ffb754",
         );

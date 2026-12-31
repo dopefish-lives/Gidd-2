@@ -25,12 +25,12 @@ with sync_playwright() as pw:
     page.add_init_script("""{
         const key = "gidd-2/restored/connected-45-";
         window.original = localStorage.getItem(key + "ladders");
-        localStorage.removeItem(key + "piece");
+        localStorage.removeItem(key + "broadcast");
     }""")
     page.reload()
     assert page.evaluate("""() => {
         const key = "gidd-2/restored/connected-45-";
-        const shift = JSON.parse(localStorage.getItem(key + "piece"));
+        const shift = JSON.parse(localStorage.getItem(key + "broadcast"));
         return localStorage.getItem(key + "ladders") === window.original &&
             shift.counterweight &&
             JSON.stringify(shift.ground.ladders) === JSON.stringify(JSON.parse(window.original).ground.ladders) &&
