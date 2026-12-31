@@ -3,6 +3,30 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.128 · Stuck on Repeat
+
+**Listen at the lift** · [Watch the 12-second survey clip](captures-128/StuckOnRepeat.mp4) with headphones. A bird calls on the left as Bosse walks. When the reports go in, the last little piece of that call sticks. Count two chirps, then three, then four. The lake comes back. A bird has just enough time to answer before the machinery cuts it off.
+
+**Earlier clues** · [Compare Bo, Bea, and Nia arriving](captures-128/Touchdowns.mp4). At each touchdown, a 75 ms piece of birdsong plays twice as the sky slips. Bo and Bea each disturb a different patch of sky. Nia’s truck takes a strip across the clouds. Skip an impact and its sound goes with it. Both clips show the game canvas with Music at zero. The arrival clip cuts together three separate approaches.
+
+| Time from the first survey payment | Picture | Bird |
+|---|---|---|
+| 0 s | [A fine line through the clouds](captures-128/First.png) | 2 copies over 150 ms |
+| 0.58 s | [An orange strip above the lift](captures-128/Second.png) | 3 copies over 225 ms |
+| 1.22 s | [Factory windows across the lake](captures-128/Third.png) | 4 copies over 300 ms |
+| 2.45 s | A last thin line | No repeat |
+| 3 s, if both reports are filed | The six-second collapse begins | Outdoor birds stop immediately. The mill starts. |
+
+With one report filed, the meadow stays on after the warning. When the second report comes in, the collapse starts without another warning. Even after the [mill fills the valley](captures-128/Mill.png), the underground station still plays its ten-second recording.
+
+**Practice** · Export your shift first. R → **Start by the lift path** or import the .128 practice save. [Bosse and Finn start under the tree](captures-128/Ridge.png) with both reports. For the timing in the clip, wait about 0.7 seconds, hold D for 1.1 seconds, and release at the lift. Try waiting longer before walking. A different bird can get stuck.
+
+**Evidence and choices** · Section 08E specifies the fragment length, repetition counts, survey timing, pitch, stereo position, room near 3,100 Hz in Bea’s impact, and immediate cutoff. The precise cuts and mix are reconstructed. Nia and the survey use the current or most recently heard meadow bird. Bo and Bea use the surviving .92 arrival chirp, on the right for Bo and the left for Bea. A brief 10 dB cut centred on 3,100 Hz leaves the low thump and Bea’s scene dialogue intact. It lasts 150 ms and fades out over 50 ms. The [audio notes](../../sound/lake/README.md#stuck-on-repeat) explain how quiet gaps, playback speed, and the original recordings are handled.
+
+**Continuity** · A pause holds the fragment. Unmuting rejoins the picture at its current position. Build 45 saves the flight or warning clock. The sampled audio lives only in memory. On a fresh load with no recent bird, the remaining beats use the .92 chirp. An empty `-repeat` slot reads `-lake` first and leaves the .127 shift intact.
+
+**Checks** · Render all three approaches and the survey at 44.1 and 48 kHz. Compare the repeated samples against a moving bird, check both stereo channels, and measure Bea’s impact separately from speech. Reload between bursts, skip the landings, and try reduced motion. File both reports with Finn, confirm the first tick of collapse clears the pending reply, and visit the station underground.
+
 ## Restored v0.0.127 · Across the Lake
 
 **Listen from the ledge** · [Hear the first 19 seconds in stereo](captures-127/AcrossTheLake.mp3) or [download the WAV](captures-127/AcrossTheLake.wav). A few short notes sound on the left. A softer trill answers from the right. After a stretch of quiet, the next exchange starts on the other side. About 15 seconds in, listen for a familiar double chirp. It’s the same bird Bosse heard when Bea arrived. Follow the violet cable underground, and he’ll hear it again.
@@ -1288,6 +1312,7 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 **Record · Across the lake and Stuck on repeat.** The meadow has 5 varied calls, sometimes answered from the far bank. On each landing and Nia’s arrival, repeat a 75 ms fragment twice. The first survey uses 2, 3, and 4 repetitions at 0, 0.58, and 1.22 s. Retain the pitch and position of the sampled call. Bea’s impact leaves space near 3,100 Hz. Cut all ambient birds on collapse. The hidden station still plays its recording.
 
 - [x] In restored .127, listen for both banks in stereo, hear all five calls, and check the softer replies. Pause in the gap before an answer. Descend past 9 m, climb back up, and check that no old answer follows you to the surface.
+- [x] In restored .128, check the slips at both landings and Nia’s arrival. Match the survey repeats to the moving bird, check Bea’s impact at 3,100 Hz, and verify that only the station keeps its bird after the collapse.
 
 #### Cast reference
 
@@ -1306,7 +1331,7 @@ Bosse chooses uniformly among takes for a cue, avoiding the previous take. Other
 
 Bea’s incidental deck and potato lines require a growing or ripe crop after the tutorial. Crossing the deck has a 20% roll, with a rare flub recorded at 1%. Passing 2 blocks below has a 20% potato roll. Recorded deck, flub, and potato cooldowns are 18, 30, and 16 s. Her visit dialogue also distinguishes injuries and new expeditions.
 
-- [ ] Check the 2 landing tears and the survey stutter against the actual call present. Walk past Bea repeatedly. Verify that her lines leave the drill, camera, and movement responsive.
+- [ ] Walk past Bea repeatedly. Verify that her lines leave the drill, camera, and movement responsive.
 
 ### 08F · Bosse’s voice archive
 
