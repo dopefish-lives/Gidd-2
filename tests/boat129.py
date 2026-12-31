@@ -87,11 +87,11 @@ with sync_playwright() as pw:
     old = page.evaluate("boat129.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"repeat", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-boat');
+        localStorage.removeItem('gidd-2/restored/connected-45-channel13');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("boat"))
+    before, migrated = json.loads(old), json.loads(read("channel13"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert not markers() and not state()["near"]
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
     advance(100)
     button.click(force=True)
     speaking("Finn")
-    assert "coffee" in line.text_content()
+    assert "pounding" in line.text_content().lower()
     page.keyboard.down("e")
     advance(920)
     page.keyboard.up("e")
@@ -197,5 +197,4 @@ with sync_playwright() as pw:
     assert not state()["near"] and not state()["story"] and state()["site"] == "foundry"
     assert read("repeat") == old and not errors, errors
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-    print("Reduced motion, recorder-only route, and practice export passed")
+    print("Reduced motion and recorder-only route passed")

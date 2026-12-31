@@ -155,11 +155,16 @@ window.boat129 = {
         lines.length >= 3 && lines[0].speaker === id.slice(4),
         "Opening " + id,
       );
-      if (id === "boatFinn")
+      if (id === "boatFinn") {
+        const finn = lines.filter(({ speaker }) => speaker === "Finn");
         check(
-          !lines.some(({ line }) => /pound|rescu/i.test(line)),
-          "Later Finn rewrite",
+          lines.length === 3 &&
+            /pounding/i.test(lines[0].line) &&
+            lines.some(({ line }) => /\bmill\b/i.test(line)) &&
+            finn.some(({ line }) => /come to get me/i.test(line)),
+          "Finn remembers the rescue",
         );
+      }
       check(
         boatNearby(game) === id && boatPending(game, id),
         "Wrong speaker " + id,

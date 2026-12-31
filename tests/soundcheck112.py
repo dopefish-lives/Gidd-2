@@ -46,9 +46,9 @@ with sync_playwright() as pw:
     # Move the saved shift into the .112 slot before the next page starts.
     page.add_init_script("""{
         const key = "gidd-2/restored/connected-45-";
-        const saved = localStorage.getItem(key + "boat");
+        const saved = localStorage.getItem(key + "channel13");
         localStorage.setItem(key + "descent", saved);
-        localStorage.removeItem(key + "boat");
+        localStorage.removeItem(key + "channel13");
         window.beforeMigration = saved;
     }""")
     page.reload()
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     assert page.evaluate("""() => {
         const key = "gidd-2/restored/connected-45-";
         return localStorage.getItem(key + "descent") === window.beforeMigration &&
-            JSON.parse(localStorage.getItem(key + "boat")).network.stops[0].name === "Soundcheck";
+            JSON.parse(localStorage.getItem(key + "channel13")).network.stops[0].name === "Soundcheck";
     }""")
     key("r")
     page.get_by_role("button", name="Start at the soundcheck ladder").click()
