@@ -3,6 +3,20 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.126 · Mill Noise
+
+**Listen from the lift** · [Hear the mill in stereo](captures-126/MillNoise.mp3) or [download the WAV](captures-126/MillNoise.wav). In the first five seconds, listen for a boot on steel and the rattle of Scrap. The machinery recedes as Bosse descends. A locker slides and catches. The drill bites into soil, taps against copper and breaks through. On the way up the motors come back. This 19-second demonstration stages the sounds in the game’s Web Audio mixer with the music and voices left out.
+
+**The valley** · The mill stays quiet through the first survey warning. At the start of the permanent failure, the machinery comes in with the first bar of *Piece Rate*. Fans, motors and escaping air run for 11.7 seconds. Chains and the press run for 8.3 seconds. Each repeats on its own clock, so a press stroke falls against a different part of the fan cycle on each pass. The machinery stays at full level down to 2 m, reaches half gain at 5.5 m and falls silent at 9 m. It returns on the climb. Music at zero leaves the mill running. M, pause and a hidden tab hold both positions. Dialogue and danger lower the machinery to a quarter of its usual gain.
+
+**Work sounds** · At tick 606 of the failure, 5.05 seconds in, the last strip of lake vanishes. The drill rattles on each strike and shears through on the last one. A loose pickup or ore payout clinks down a chute. A landing has a heel strike and a second contact. A successful locker transfer slides and latches once, even when only part of **Take all** fits. Opening a locker, moving things inside the pack or failing to transfer anything cannot trigger the latch. A payout and loose pickup in the same tick share one sound. All five effects remain audible underground. The axe, falling timber, danger cues, station recording, voices and 13 music tracks keep their earlier sounds.
+
+**Practice** · Export first. R → **Start by the mill** or import the .126 practice file. In seed 6, [Bosse and Finn](captures-126/Before.png) carry both reports. Compare a jump and a Scrap pickup on either side of the [town lift](captures-126/Mill.png), waiting for the reveal between them. The 14 m ladder is just west of the lift. The practice checkpoint goes to [A-01 Mess hall](captures-126/MessHall.png) at 67 m. Take all from the left locker. Step one block right of the checkpoint and drill down to [copper](captures-126/Copper.png). The loose Scrap and the extra checkpoint belong to this practice shift.
+
+**Evidence and choices** · The .126 release record and sections 08A and 08D identify the five actions, the machinery, both periods and the depth range. The original mill audio is lost. The [replacement recordings and synthesized effects](../../sound/mill/README.md), division of machinery between loops, levels, linear fade and exact switch times are reconstruction choices. The machinery starts with the .121 score. The work sounds change with the .124 vegetation. The meadow calls and repeats belong to later releases. Build 45 adds no save fields. An empty `-mill` slot reads `-moths` first and leaves the .125 shift intact.
+
+**Checks** · Render past both seams at 44.1 and 48 kHz. Verify gain, independent restart offsets, delayed decoding, mute, pause, hidden tabs and shift resets. Test the tick before the switch and the switch itself. Follow the practice route with Music at zero and count actual audio starts for the pickups, locker, landing and copper cut.
+
 ## Restored v0.0.125 · Soot Moths
 
 **Look beside the cabin** · [Watch the meadow change up close](captures-125/SootMoths.mp4) in a silent gameplay clip. A butterfly bobs over the grass just right of Bosse. During the first survey warning it keeps its colour. Even when [the picture starts to come apart](captures-125/Break.png), the wildflowers are still bright. When the last strip of lake disappears, look again. A [soot moth](captures-125/SootMoth.png) flutters on chipped wings. The [flowers hang head down](captures-125/Wilted.png). A few stems carry a second pod.
@@ -1253,6 +1267,7 @@ The post-reveal action palette gives drilling and loot an industrial edge. Fans,
 - [x] In restored .113, follow the local layer across vertical and lateral contacts. Ride to all six underground themes and back, check the loop clock and reload in the Lower Svavel Rift.
 - [x] In restored .114, check all three choices per early region and every non-repeating follow-up. Stay through a complete cycle, cancel a short visit and pause during a rotation countdown.
 - [x] In restored .121, keep the meadow music through the warning. Start *Piece Rate* at bar one on failure. Check both worksite arrangements after a full cycle and on the 14 m ladder route.
+- [x] In restored .126, compare the two Scrap pickups and landings across the reveal. Check the 11.7 s and 8.3 s loops with Music at zero, descend past 9 m, then transfer locker contents and drill through copper underground.
 
 ### 08E · Voices, birds, and the people behind them
 
