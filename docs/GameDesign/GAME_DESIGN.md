@@ -3,6 +3,30 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.130 · Channel 13
+
+**Watch the sky above Verksta** · [Channel 13](captures-130/Channel13.mp4) shows the six-second collapse and the next three seconds in town. The machinery starts before the first window appears. The clip uses the game’s stereo mill with the music turned down. The error sounds and tearing foliage belong to .131.
+
+The earlier landing glitches and the three-second survey warning leave the channel number hidden. During the final collapse, the sky identifies itself as `LIVE-D SCENERY.EXE` on `CH 13`. The windows take no input. Bosse can keep moving, and the [green crown by the lift](captures-130/LiftFatal.png) stays in front of the picture.
+
+| Time into the collapse | What appears in the sky |
+|---|---|
+| 0.25 s · tick 30 | [A warning triangle](captures-130/Warning.png) beside **SIGNAL LOST** and **LOADING BACKUP**. |
+| 2.05 s · tick 246 | [The backup fails](captures-130/Backup.png). The file is `LAKE_01.VID`. |
+| 3.50 s · tick 420 | [The title bar turns red](captures-130/Fatal.png). **FATAL ERROR** appears above **WORKSITE VISIBLE**. |
+| 5.05 s · tick 606 | The window disappears with the last strip of lake. |
+| 6.00 s · tick 720 | The [yellow marks](captures-130/Mill.png) appear. Finn is ready to talk if he came home. |
+
+**Finn outside Verksta** · After spilling his coffee, Finn recognises the [pounding from Glass Hollow](captures-130/Pounding.png). Bosse tells him it’s the mill. [Finn remembers answering it](captures-130/Finn.png).
+
+> I know that now. I used to knock back. I thought they’d come to get me.
+
+**Practice** · Export first. R → **Start at Channel 13** or import the .130 practice save. Bosse starts facing Finn, just inside talking range, with both reports filed and 45 ¤. Wait six seconds, press F to ask, and advance with E. E still opens Verksta outside the conversation. In [the recorder-only outcome](captures-130/Recorder.png), the same channel fails, but Finn stays below. The other three conversations are unchanged.
+
+**Evidence and choices** · Section 08B supplies the program name, channel, filename, final error, and meaning of Finn’s memory. The exact window artwork, warning text, and dialogue are reconstructions. The bevel and blue title bar follow the surviving Kontor 486 error. We used the three documented sound cues to place the visual changes. The handoff supplies no separate window timings or Finn performance for these lines. The .129 coffee exchange remains in its tagged build.
+
+**Continuity and checks** · An empty `-channel13` slot reads `-boat` first and leaves that .129 shift intact. Build 45 already stores the collapse clock, the `boatFinn` line number, and whether the conversation is finished. A saved exchange resumes at the same line in the revised script. A completed exchange stays finished. Check all 721 clock positions, pause during the failed backup, reload with reduced motion, and walk to the lift with both reports. Compare the [phone view](captures-130/Phone.png) with the lift to check the leaves against the lettering.
+
 ## Restored v0.0.129 · The Little Boat
 
 **Watch both ends of town** · [The Little Boat](captures-129/TheLittleBoat.mp4) shows the whole valley above two close-ups of the same frames. On the right, Bea looks up and covers her mouth. Finn spills his coffee. On the left, Nia lowers her wrench and pulls down her welding goggles. The brass handset on the freight chute lights up. The recording puts Bosse by the truck with Music at zero. The machinery is 10 dB louder in the clip and fades out at the end.
@@ -1262,7 +1286,8 @@ Standing trees remain bare in the worksite. Grass goes grey and brown. Replace b
 
 - [x] Watch the final strip disappear. Check standing trees, grey-brown turf and drifting ash, then reload, chop and regrow a tree in the [Ashfall restoration](#restored-v00124--ashfall).
 - [x] Watch the four butterfly paths change to moths. Check the flower heads, hover labels and reduced motion in the [Soot Moths restoration](#restored-v00125--soot-moths).
-- [ ] Check tearing foliage and its overlap with error windows in .131.
+- [x] Watch all three [Channel 13 windows](#restored-v00130--channel-13), reload during the failed backup, and verify that the green crown crosses the frame at the lift.
+- [ ] Check tearing foliage, the three error sounds, and the overlap with error windows in .131.
 
 #### The little boat · .129
 
@@ -1276,7 +1301,7 @@ Only the final collapse earns these reactions. Poses settle by 6 seconds. Each a
 | Finn, if home | Spills coffee. The revised .130 line connects the mill’s pounding to what he heard underground and mistook for rescuers. |
 
 - [x] In [restored .129](#restored-v00129--the-little-boat), leave Mos unread, reload, and return. Check the handset, both Finn outcomes, the six-second cutoff, and the mill during a conversation.
-- [ ] Check the later diagnostic sounds and the overlap of canopies and error windows in .130 and .131.
+- [x] In [restored .130](#restored-v00130--channel-13), ask Finn about the pounding, resume his saved third line, and confirm the recorder-only route leaves him underground.
 
 ### 08C · Broadcast station and remote channels
 
