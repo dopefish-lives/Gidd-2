@@ -3,6 +3,29 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.131 · System Sounds
+
+**Listen at the lift** · [Watch the nine-second recording](captures-131/SystemSounds.mp4) with the in-game mill in stereo, or [hear the three errors in isolation](captures-131/Diagnostics.wav). The birds have already stopped. At first the mill is easier to hear than to see. The last sound catches on a fraction of the impact while the leaves are coming apart.
+
+| Collapse time | What the player hears | What to watch |
+|---|---|---|
+| 0.25 s · tick 30 | A bright ping with a short metallic ring. | [The warning](captures-131/Warning.png) sits behind the green crowns. |
+| 1.15 s · tick 138 | The mill continues under the signal. | The first permanent losses begin. |
+| 2.05 s · tick 246 | Two lower knocks, with the second lower again. | [The backup fails](captures-131/Backup.png). Look for broken strips of greenery around the lift. |
+| 3.50 s · tick 420 | A heavier rasp jams on a 60 ms fragment. | [The fatal error](captures-131/Fatal.png) shows through gaps in the leaves. |
+| 5.05 s · tick 606 | Only the usual worksite sounds remain. | [The last strip has gone](captures-131/Bare.png). Bare trees, dry turf, wilted flowers, moths, and ash remain. |
+| 6.00 s · tick 720 | The mill continues. | The [station and conversation markers](captures-131/Mill.png) are available. |
+
+**Which pixels fail** · The sky and the plants lose broad horizontal bands in the same order. Narrower strips of foliage slip sideways, pick up a coloured edge, and drop out. [Look through the tree above Finn](captures-131/Tear.png). The branches hold their shape while the leaves move across them. Root tufts, new shoots, drifting leaves, shrubs, flowers, grass, and trailing vines share the failure. The lift, signs, crops, townspeople, and player stay intact. Green crowns can obscure a corner of the window, particularly on a [narrow screen](captures-131/Phone.png).
+
+**Practice** · Export first. R → **Start at System Sounds** or import the .131 practice save. The shift starts at the lift in seed 6 with both reports filed, the warning spent, Finn home, and 45 ¤. For the [recorder-only route](captures-131/RecorderSky.png), choose **Start by Bea · Recorder only**. The signals fail on both routes. [Reduced motion](captures-131/Dissolve.png) dissolves the plants into their dry versions without the sideways slips. The three sounds still play.
+
+**Saves and sound** · An empty `-system` slot reads `-channel13` first and leaves .130 intact. The effects follow the existing build 45 collapse clock. Pausing, muting, opening a menu, or leaving the surface stops playback. On return, playback seeks to the current tick. The sound effects remain audible with the music slider at zero. There are no new failure sounds on landing, during the first survey warning, or after the collapse.
+
+**Evidence and choices** · Section 08B records the three onsets, the character of each sound, the 60 ms fragment, and the intended foreground order. The original implementation of that overlap was uncertain. This reconstruction uses a centred, synthesized speaker sound. The second knock follows the first by 165 ms. The final hit repeats six copies of the same 2,880 samples at 48 kHz. The timbres, spacing within each cue, repeat count, colour fringes, and exact pattern of broken leaves are reconstruction choices.
+
+**Checks** · Compare the normal and reduced-motion views before and after a phone resize. Inspect the crown at the lift, verify the lettering remains readable, and check the grass and flowers separately from the turf. Reload a .130 shift during the backup error. Verify the three onsets at 44.1 and 48 kHz, the six identical cuts, the silence between errors, and the final handover to the mill.
+
 ## Restored v0.0.130 · Channel 13
 
 **Watch the sky above Verksta** · [Channel 13](captures-130/Channel13.mp4) shows the six-second collapse and the next three seconds in town. The machinery starts before the first window appears. The clip uses the game’s stereo mill with the music turned down. The error sounds and tearing foliage belong to .131.
@@ -1287,7 +1310,7 @@ Standing trees remain bare in the worksite. Grass goes grey and brown. Replace b
 - [x] Watch the final strip disappear. Check standing trees, grey-brown turf and drifting ash, then reload, chop and regrow a tree in the [Ashfall restoration](#restored-v00124--ashfall).
 - [x] Watch the four butterfly paths change to moths. Check the flower heads, hover labels and reduced motion in the [Soot Moths restoration](#restored-v00125--soot-moths).
 - [x] Watch all three [Channel 13 windows](#restored-v00130--channel-13), reload during the failed backup, and verify that the green crown crosses the frame at the lift.
-- [ ] Check tearing foliage, the three error sounds, and the overlap with error windows in .131.
+- [x] In [restored .131](#restored-v00131--system-sounds), compare the foliage against the error windows, listen for all three signals, and check the 60 ms repeat.
 
 #### The little boat · .129
 
