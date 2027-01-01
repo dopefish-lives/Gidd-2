@@ -961,6 +961,22 @@ class _a {
   }
   effects(A) {
     for (const V of A.events) {
+      if (V.type === "ice") {
+        if (!signalMotion.matches && (V.cue === "break" || V.cue === "freeze"))
+          for (let i = 0; i < (V.cue === "break" ? 9 : 4); i++)
+            this.particles.push({
+              x: V.x + (Math.random() - 0.5) * 14,
+              y: V.y - 7,
+              vx: (Math.random() - 0.5) * 66,
+              vy: -18 - Math.random() * 38,
+              life: 0.18 + Math.random() * 0.18,
+              color: ["#92eeff", "#4bace6", "#d0ffff"][i % 3],
+              glitter: i % 4 === 0,
+            });
+        continue;
+      }
+      if (V.type === "iceStop" ||
+          V.type === "frostCase" || V.type === "frostHatch") continue;
       if (V.type === "knock" || V.type === "burrow")
         this.shake = V.type === "knock" ? 2.2 : 1.3;
       if (V.type === "timber" && V.landed) {
@@ -1292,6 +1308,8 @@ class _a {
       drawDispatch(U, A);
       drawKilometre(U, A);
       if (A.depth >= 1280) {
+        if (A.network.plants?.length && A.depth >= 1960)
+          drawRefrigeration(U, A, a, W, m, D, G);
         drawReturnBackdrop(U, A, a, W, m, D, G);
         drawFreightLines(U, A, a, W, m, D, G);
       }
@@ -1398,6 +1416,8 @@ class _a {
           }
       }
       drawSpans(U, A, a);
+      if (A.network.plants?.length && A.depth >= 1960)
+        drawFrostPipe(U, A, W, m, D, G);
       for (const F of A.network.facilities.rooms)
         if (!F.recycled && !((F.y - 2) * Y > m + G || F.y * Y < m))
           for (const e of F.leads)

@@ -366,6 +366,11 @@ class AK {
     const industrial = game && worksiteRevealed(game);
     let pickup = industrial && game.loosePickup;
     for (const V of A) {
+      if (V.type === "ice") {
+        iceSound.hit(this.context, game, V);
+        continue;
+      }
+      if (V.type === "iceStop" || V.type === "frostCase" || V.type === "frostHatch") continue;
       if (industrial) {
         if (V.type === "chip" || V.type === "cut" || V.type === "land") {
           millSound.hit(this.context, V.type, V.force, V.level);

@@ -317,6 +317,27 @@ function XB(E) {
         "The lighting crew bolted a sign to the ice. Their cable ends here, wound around a nail.",
         "The curtains of light keep moving. Whatever is lighting this place, it isn’t plugged in.",
       ]);
+  for (const p of E.network?.plants ?? []) {
+    if (!p.restored) continue;
+    const entries = [
+      ["Frozen freight",
+        "The defrost log lists 4 blasting charges and 1 return ticket. The ticket expired 9 years ago.",
+        "Someone has written on the pipe in grease pencil. ‘Run hot to get it out. Run cold to get across.’"],
+      ["Crossing allowance",
+        "The last maintenance crew requested a footbridge. Accounts sent back the price of 6 seconds of electricity.",
+        "A boot print at the far lip has frozen all the way through."],
+      ["Clock in",
+        "There are 4 men behind the glass. The clock punches 4 cards. Each one says 0471.",
+        "In the box marked “Time outside paid hours”, the counter is still running."],
+    ];
+    const [title, ...lines] = entries[p.id];
+    V("Expedition", "frost-" + p.id, title, p.name, true, "", lines);
+  }
+  if (E.network?.lastSurvey)
+    V("Expedition", "frost-end", "End of the line", "Lower Norrsken · 2,500 m", true, "", [
+      "The pipe ends in a blind flange. Someone on this side has put an ear to it often enough to polish the brass.",
+      "I stood there for a while with the drill off.",
+    ]);
   if (E.broadcast?.inspected)
     V(
       "Expedition",

@@ -1954,6 +1954,8 @@ class NA extends ti {
     if (this.depth >= 1300 && returnQuest(this))
       return this.depth >= 1996 ? "2 km · Survey the first crossing" :
         "Violet cables · Use the vibration sensor";
+    const coldGoal = refrigerationGoal(this);
+    if (coldGoal) return coldGoal;
     // W cuts the ceiling only when both feet and helmet are clear of ladders.
     if (this.depth > 0 && this.depth <= 9 && this.grounded && this.y % Y === 0) {
       const col = Math.floor(this.x / Y), row = this.y / Y;
@@ -2233,19 +2235,20 @@ class NA extends ti {
       if (B) return B;
       if (this.water?.at(g.x, g.y)) return "Build in a dry space.";
     }
-    if (A === "brace" && [0, JV, AV, PV, Bq, iV].includes(this.tile(V, q + 1)))
+    if (A === "brace" && [0, JV, AV, PV, Bq, iV, ICE].includes(this.tile(V, q + 1)))
       return "Anchor the brace on solid ground.";
     if (A === "hearth") {
       for (const g of [V, V + 1])
         if (
           q + 1 >= this.rows ||
-          [0, JV, AV, PV, Bq].includes(this.tile(g, q + 1))
+          [0, JV, AV, PV, Bq, ICE].includes(this.tile(g, q + 1))
         )
           return "Place the hearth on 2 level, stable blocks.";
     }
     return "";
   }
   clearanceError(A, V) {
+    if (frostWheelAt(this, A, V)) return "Keep the compressor wheel clear.";
     if (receiverArea(this, A, V)) return "Keep the receiver clear.";
     if (yardClearance(this, A, V)) return "Keep the loading area clear.";
     if (this.chartAvailable) {
@@ -2306,7 +2309,8 @@ class NA extends ti {
     return true;
   }
   canBuild(A, V, q = !1, g = !1) {
-    return receiverArea(this, A, V) ||
+    return frostWheelAt(this, A, V) ||
+      receiverArea(this, A, V) ||
       yardClearance(this, A, V) ||
       animalAt(this, A, V) ||
       this.network?.facilities.locker(A, V) ||
@@ -2403,7 +2407,9 @@ class NA extends ti {
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
-      if (freightCase(this.tile(A, V)))
+      if (this.tile(A, V) === FROST_CASE)
+        this.bitWarning = "Blasting case · Requires steel.";
+      else if (freightCase(this.tile(A, V)))
         this.bitWarning = "Freight case · Requires steel.";
       else if ([RETURN_CASE, RETURN_HATCH].includes(this.tile(A, V)))
         this.bitWarning = "LIVE-D · Requires a wolfram tip.";
@@ -2523,7 +2529,7 @@ class NA extends ti {
     return this.drops.reduce((A, V) => A + V.count, 0);
   }
   visibleTile(A, V) {
-    if (freightCase(this.tile(A, V)) &&
+    if ((freightCase(this.tile(A, V)) || this.tile(A, V) === FROST_CASE) &&
         !this.discovered.has(V * this.cols + A) && !this.explored.has(V * this.cols + A))
       return OA;
     if (this.inMine) {
@@ -2768,6 +2774,11 @@ class NA extends ti {
     this.deliverTipPlan();
     markKilometre(this);
     markSecondCrossing(this);
+    if (this.network) {
+      frostTick(this);
+      if (!this.network.lastSurvey && this.depth >= 2500)
+        this.network.lastSurvey = { x: Math.floor(this.x / Y), y: t + 2500 };
+    }
     (this.deepestLayer = Math.max(this.deepestLayer, this.layer)),
       !M && this.wading && this.event("splash", 0.72),
       (this.wetTime = M || this.wading ? 3 : Math.max(0, this.wetTime - YA)),
@@ -3151,6 +3162,7 @@ class NA extends ti {
       this.discovered.add(V);
   }
   arrive(A, V) {
+    this.weakIce = undefined;
     const yard = this.network?.dispatchYard;
     if (yard) {
       yard.ride = "none";
@@ -3303,6 +3315,7 @@ class NA extends ti {
       dispatch: this.dispatch,
       water: this.water?.snapshot(),
       waterTick: this.waterTick,
+      weakIce: this.weakIce?.size ? [...this.weakIce] : undefined,
       explored: packSurvey(this.explored, this.cols * this.rows),
       finds: this.finds,
       lastFind: this.lastFind,
@@ -3413,10 +3426,13 @@ class NA extends ti {
       q.surface.seen = unpackSurvey(q.surface.seen, CV * q.surface.tiles?.length);
     const oldGround = q.surface ?? q.ground;
     const upgradeWorks = oldGround?.tiles?.length < t + 2106;
+    const upgradeFrost = oldGround?.tiles?.length < EM;
     if (o(oldGround, CV, t + 704 + 2))
       extendKilometre(oldGround.tiles, q.groveSeed);
     if (o(oldGround, CV, t + 1304 + 2))
       extendReturn(oldGround.tiles, q.groveSeed);
+    if (o(oldGround, CV, t + 2104 + 2))
+      extendRefrigeration(oldGround.tiles, q.groveSeed);
     function i(K, l) {
       const p = l ? cq : CV,
         R = t + (l ? 120 : 214);
@@ -3959,6 +3975,8 @@ class NA extends ti {
       restoreForks(g, q.outcrops),
       restoreStreambed(g, q.streambed),
       restoreFreightLines(g, q.network?.crossings, upgradeWorks),
+      restoreRefrigeration(g, q.network?.frost, upgradeFrost),
+      restoreWeakIce(g, q.weakIce),
       restoreBroadcast(g, q.broadcast),
       (g.grounded = g.supported()),
       V !== void 0 &&

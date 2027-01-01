@@ -311,6 +311,7 @@ class GM {
   }
   shafts = [];
   crossings = [];
+  plants = [];
   kilometre = null;
   dispatchYard = null;
   drowned = null;
@@ -354,6 +355,7 @@ class GM {
         this.forks = shallowForks(A, V, this);
         this.streambed = carveStreambed(A, V, this);
         installFreightLines(A, this);
+        installRefrigeration(this, V);
       }
     }
   }
@@ -391,7 +393,8 @@ class GM {
       return !1;
     const M = A.tile(q, g);
     return !M ||
-      [iV, Bq, PV, bV].includes(M) ||
+      [iV, Bq, PV, bV, ICE].includes(M) ||
+      frostWheelAt(A, q, g - 1) || frostWheelAt(A, q, g - 2) ||
       (M === lq &&
         !$E.some((B) =>
           Object.values(this.sites[B]).some(
@@ -441,6 +444,7 @@ class GM {
       ironSeams: true,
       kilometre: this.kilometre,
       second: this.second,
+      frost: refrigerationSnapshot(this),
       crossings: this.crossings.map(({ id, opened }) => ({ id, opened })),
       dispatchYard: this.dispatchYard,
       silverSeams: true,

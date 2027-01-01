@@ -74,6 +74,17 @@ function surveyTerrain(A) {
           E.fillRect(lead.x * 5, lead.y * 5, 5, 3);
         }
     }
+  if (A.network?.plants.length) {
+    for (const { x1, x2, y1, y2 } of refrigerationPipe(A.network.plants)) {
+      const length = Math.abs(x2 - x1) + Math.abs(y2 - y1);
+      for (let i = 0; i <= length; i++) {
+        const x = x1 + Math.sign(x2 - x1) * i, y = y1 + Math.sign(y2 - y1) * i;
+        if (!A.explored.has(y * A.cols + x)) continue;
+        E.fillStyle = i % 6 ? "#58baff" : "#ffbc48";
+        E.fillRect(x * 5 + (x1 === x2), y * 5 + (y1 === y2), x1 === x2 ? 3 : 5, y1 === y2 ? 3 : 5);
+      }
+    }
+  }
   return raster;
 }
 
@@ -81,6 +92,8 @@ function surveyTerrain(A) {
 const surveyIcons = {
   kilometre: ["#ffdb75", [8, 8, 127, 62, 28, 54, 65]],
   second: ["#87ffea", [8, 8, 127, 62, 28, 54, 65]],
+  survey: ["#ffe094", [8, 8, 127, 62, 28, 54, 65]],
+  plant: ["#80e5ff", [8, 42, 28, 127, 28, 42, 8]],
   works: ["#c08bff", [65, 65, 85, 127, 127, 119, 119]],
   freight: ["#ffac53", [62, 65, 127, 73, 65, 65, 127]],
   shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
@@ -172,6 +185,12 @@ function surveyLocations(game) {
     );
   if (net.second)
     add("second", "Second kilometre", net.second.x, net.second.y, "2,000 m · First crossing");
+  if (net.lastSurvey)
+    add("survey", "End of the line", net.lastSurvey.x, net.lastSurvey.y, "2,500 m · First crossing");
+  for (const p of net.plants)
+    if (p.reached)
+      add("plant", p.name, p.x + 3 * p.dir, p.y,
+        (p.restored ? "Commissioned" : "Idle plant") + (p.opened ? " · Case opened" : ""));
   for (const span of net.crossings)
     if (freightSeen(game, span))
       add("freight", "D-0" + (span.id + 1) + " freight case", span.far, span.y + 4,

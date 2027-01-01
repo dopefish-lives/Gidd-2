@@ -68,17 +68,20 @@ function carveReturnWorks(tiles, seed) {
 }
 
 function deployServiceLadder(game, x, y) {
-  const room = game.network?.facilities.rooms.find(
+  const plant = game.network?.plants.find(p => p.hatch === x && p.y === y);
+  const room = plant ?? game.network?.facilities.rooms.find(
     (r) => r.works && r.hatch === x && r.y === y,
   );
   if (!room) return;
-  for (let row = y; row < room.end; row++) {
+  let row = y;
+  for (; row < room.end; row++) {
     if (game.tile(x, row) || game.construction.at(x, row) ||
         game.benchAt(x, row) || game.network.occupied(x, row) ||
         game.growBedAt(x, row)) break;
     game.ladders.add(row * game.cols + x);
   }
   game.construction.warehouse.revision++;
+  if (plant) game.events.push({ type: "frostHatch", length: row - y, blocked: row < room.end });
 }
 
 function returnBearing(rooms, room) {

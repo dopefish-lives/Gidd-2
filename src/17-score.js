@@ -204,8 +204,11 @@ class DescentScore {
     const now = context.currentTime;
     // A short sag in the transmission at touchdown. Only the music bus
     // changes gain. Keep the mechanic's line and the loop position intact.
+    const compressor = compressorField(game);
     const level =
       (speaking && quiet ? volume * 0.22 : volume) *
+      (compressor?.mode ? 1 - 0.55 * compressor.level : 1) *
+      (game.weakIce?.size ? 0.5 : 1) *
       (niaSignal(game) ? 0.4 : 1);
     if (!this.bus) {
       this.bus = context.createGain();

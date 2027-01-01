@@ -743,7 +743,7 @@ const MQ = new Map();
 function aw(E, A, V, q, g, M) {
   const { box: B, glow: Q, line: C } = X(E),
     I = A === 3 || A === 6 || g === PV;
-  MQ.has(A) || MQ.set(A, sw(A === 3 || A === 6, A === 5)),
+  MQ.has(A) || MQ.set(A, A === 7 ? frostGneiss() : sw(A === 3 || A === 6, A === 5)),
     E.drawImage(MQ.get(A), V % 512, q % 512, Y, Y, V, q, Y, Y);
   const o = I ? "#fb8350" : "#6dc8d9",
     i = I ? "#ffce83" : "#baffef",
@@ -820,6 +820,11 @@ function Kw(E, A, V, q, g, M) {
         E.rect(G * Y - V, (t + a) * Y - q, Y, (U[high] - a) * Y);
       }
       E.clip();
+      if (low === "cold") {
+        drawColdVault(E, V, q, g, M, A.clock);
+        E.restore();
+        continue;
+      }
       const h = E.createLinearGradient(0, 0, 0, M);
       h.addColorStop(0, fault ? "#181729" : I ? "#210e25" : "#0d0e35"),
         h.addColorStop(0.58, fault ? "#54404d" : I ? "#ad3924" : "#125276"),
@@ -1262,6 +1267,12 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === ICE || h === FROST_CASE) {
+        drawFrozenTile(E, A, i, o, h);
+        continue;
+      }
+      if (U === 7 && !I[o + 1]?.[i] && h === OA)
+        drawSplitIcicles(E, w, D + Y, i + o * 43);
       if (freightCase(h)) {
         drawFreightCase(E, w, D, h - FREIGHT_CASE);
         continue;

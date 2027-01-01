@@ -41,6 +41,7 @@ function pM() {
   millSound.sync(hA.context, k, enabled, speaking);
   remoteSound.sync(hA.context, k, enabled, speaking, E && !k.scene);
   worksSound.sync(hA.context, k, enabled, speaking, relayBird.warningUntil, E && !k.scene);
+  iceSound.sync(hA.context, k, enabled && E && !k.scene, speaking);
   systemSound.sync(hA.context, k, enabled && E);
   // Bo's landing can break the feed before the score or meadow starts.
   if (audible && hA.context && ((k.crash && !k.inOrbit) || k.beaFlight))
@@ -115,7 +116,8 @@ const xB = f("saga"),
   sleeperKey = previousShiftKey + "-sleeper",
   clockKey = previousShiftKey + "-clock",
   linesKey = previousShiftKey + "-lines",
-  Ei = previousShiftKey + "-seam";
+  seamKey = previousShiftKey + "-seam",
+  Ei = previousShiftKey + "-frost";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -124,6 +126,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(seamKey) ??
     localStorage.getItem(linesKey) ??
     localStorage.getItem(clockKey) ??
     localStorage.getItem(sleeperKey) ??
@@ -664,6 +667,12 @@ function startBoatCall() {
   gV();
 }
 f("boatCall").onclick = startBoatCall;
+function turnCompressor(plant) {
+  if (!toggleWheel(k, plant)) return SA("Stand on the floor beside the wheel.");
+  SA(plant.name + (plant.mode === "heat" ? " · Heat on" : " · Cold on"));
+  yA();
+  gV();
+}
 function Kg(E) {
   if (zA) return;
   if (!k.scene && !MA.moment && interactAnimal()) return;
@@ -687,6 +696,8 @@ function Kg(E) {
     return;
   }
   if (k.chopping) return;
+  const wheel = nearWheel(k);
+  if (wheel && !E) return turnCompressor(wheel);
   if (atReceiver(k)) return inspectReceiver();
   const yardMessage = useYard(k);
   if (yardMessage) {
@@ -827,7 +838,8 @@ function gV() {
     kV("cells", k.load + "/" + k.capacity),
     f("bag").classList.toggle("full", k.load >= k.capacity);
   const C = k.nearbyStorage(),
-    I = k.atStop
+    wheel = nearWheel(k),
+    I = wheel ? wheelLabel(wheel) : k.atStop
       ? "Checkpoint · Ride up"
       : C
         ? C.key === "terminal"
@@ -1130,6 +1142,8 @@ MA.canvas.onpointerdown = (E) => {
     return SA("Survey complete · " + fB + " m · G for map");
   }
   if (k.tool === "hand") {
+    const wheel = frostWheelAt(k, A.x, A.y);
+    if (wheel) return turnCompressor(wheel);
     if (animalAt(k, A.x, A.y) && interactAnimal()) return;
     const result = k.harvest(A);
     if (result?.error) return SA(result.error);
@@ -1264,6 +1278,7 @@ function oi(E) {
   millSound.reset();
   remoteSound.reset();
   worksSound.reset();
+  iceSound.reset();
   systemSound.reset();
   meadowBirds.reset();
   birdRepeat.reset();
@@ -1743,6 +1758,7 @@ function qC(E) {
       const lastPhase = k.network?.gallery?.phase;
       const crossed = k.network?.kilometre,
         second = k.network?.second,
+        lastSurvey = k.network?.lastSurvey,
         hadTip = k.hasPlan("tip");
       const hadSteelPlan = k.hasPlan("steel"),
         a = k.finds,
@@ -1775,7 +1791,13 @@ function qC(E) {
           bA("death");
         break;
       }
-      if (!second && k.network?.second) {
+      if (!lastSurvey && k.network?.lastSurvey) {
+        SA("2,500 m · Crossing charted · C for End of the line");
+        YB = 4;
+        hA.chime();
+        yA();
+        gV();
+      } else if (!second && k.network?.second) {
         SA("2,000 m · Crossing charted · C for The lighting crew");
         YB = 4;
         hA.chime();
@@ -1802,7 +1824,22 @@ function qC(E) {
         yA();
       }
       for (const event of k.events)
-        if (event.type === "freightCase") {
+        if (event.type === "iceStop" || event.type === "frostCase" || event.type === "frostHatch") {
+          if (event.type === "iceStop")
+            SA(event.blocked
+              ? "Lift blocked · Clear the landing and run another cycle"
+              : event.plant.name + " · Town lift connected");
+          else if (event.type === "frostHatch")
+            SA("Service ladder · " + event.length + " m" + (event.blocked ? " · Obstructed" : ""));
+          else {
+            SA("Blasting case · " + frostLoad(event.plant).label +
+              (event.overflow ? " · " + event.overflow + " left behind" : " recovered"));
+            hA.mechanism("latch");
+          }
+          YB = 3;
+          yA();
+          gV();
+        } else if (event.type === "freightCase") {
           SA("Freight case · " + freightLoads[event.id].label +
             (event.overflow ? " · " + event.overflow + " left on the ledge" : " recovered"));
           YB = 3;

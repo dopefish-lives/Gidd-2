@@ -1127,6 +1127,18 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest starts · The refrigeration line", "group"),
+        z("Replace this shift at 2,000 m. Jump east to the blue pipe, then hold S. Follow the amber brackets to 2,500 m.", "fine"),
+        wA(_, "Start at the ice shelf", () => {
+          EA.close();
+          M(iceShelfStart());
+        }),
+        z("Start beside a compressor. Stand at the wheel and press E. Heat releases water. Cold needs water to make a bridge.", "fine"),
+        refrigerationLayout(6).forEach(p =>
+          wA(_, "Start at " + p.name, () => {
+            EA.close();
+            M(iceShelfStart(p.id));
+          })),
         z("Playtest start · Follow the seam", "group"),
         z("Replace this shift at 37 m. Hold D through five copper faces. Listen for the motor picking up speed. Cut left for the fossil.", "fine"),
         wA(_, "Start at the hanging gravel", () => {

@@ -7,7 +7,7 @@ const nM = 20,
       fault: 704,
       lower: 1000,
       cold: 2000,
-      bottom: 2104,
+      bottom: 2552,
     },
     dive: { rock: 69, rift: 176, deep: 292, bottom: 420 },
   },
@@ -351,6 +351,7 @@ function pQ(E = 0, A = !1) {
       for (let x = 0; x < CV; x++) if (g[y][x] === yq) g[y][x] = rq;
   extendKilometre(g, E);
   extendReturn(g, E);
+  extendRefrigeration(g, E);
   return g;
 }
 class ti extends Si {

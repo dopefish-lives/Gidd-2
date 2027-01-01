@@ -162,6 +162,8 @@ const Y = 16,
   RETURN_CASE = 72,
   RETURN_HATCH = 73,
   FREIGHT_CASE = 74,
+  ICE = 77,
+  FROST_CASE = 78,
   XV = {
     pump: 63,
     pipe: 64,
@@ -220,6 +222,8 @@ const nB = (E) => MC.find((A) => Wq[A] === E),
     terminal: "Pneumatic terminal",
   },
   yE = new Map([
+    [ICE, { name: "Ice", hp: 3, color: "#84e3ff" }],
+    [FROST_CASE, { name: "Blasting case", hp: 4, minPenetration: 20, color: "#ffd85f" }],
     ...["Ladder case", "Seismic case", "Checkpoint case"].map((name, id) =>
       [FREIGHT_CASE + id, { name, hp: 4, minPenetration: 20, color: "#ff963d" }]),
     [RETURN_CASE, { name: "LIVE-D casing", hp: 6, minPenetration: 30, color: "#9286ac", drop: VA }],
@@ -828,9 +832,11 @@ class Si {
           )
             this.collect(K, A, s) && UV.has(K) && a.set(K, (a.get(K) ?? 0) + 1);
         this.placedSolids.delete(s * this.cols + A);
-        this.tiles[s][A] = 0;
+        if (S === ICE) releaseIce(this, A, s, "break", true);
+        else this.tiles[s][A] = 0;
         if (S === RETURN_HATCH) deployServiceLadder(this, A, s);
         if (freightCase(S)) openFreightCase(this, A, s, S);
+        if (S === FROST_CASE) openFrostCase(this, A, s);
       }
       if (Q.seam) {
         Q.seam.total += a.get(Q.seam.ore) ?? 0;

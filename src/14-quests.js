@@ -22,6 +22,8 @@ function packObjectives(shift) {
     else if (shift.network?.carried.size || (shift.inMine && shift.logged))
       add("File survey data", "Return to the lift · " + shift.pending + " ¤");
     const goal = shift.nextGoal;
+    if (shift.network?.second && !shift.network.lastSurvey)
+      add("The refrigeration line", "Follow the coolant pipe to 2,500 m. Run a compressor for 6 seconds to connect its lift.");
     if (returnQuest(shift)) {
       const bearing = shift.network.facilities.rooms
         .filter((r) => r.works)
