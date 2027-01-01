@@ -63,6 +63,10 @@ with sync_playwright() as pw:
     for uid,hits in [('72',6),('73',3)]:
         tile=current['terrain'].pop(uid)
         assert tile['hp']==hits and tile['minPenetration']==30 and tile['drop']==13
+    for uid,name in [('74','Ladder case'),('75','Seismic case'),('76','Checkpoint case')]:
+        tile=current['terrain'].pop(uid)
+        assert tile['name']==name and tile['hp']==4 and tile['minPenetration']==20
+        assert 'drop' not in tile
     assert current["seed6"]["rooms"][-3:]==[['time',232,1395],['air',289,1623],['cold',342,1849]]
     del current["seed6"]["rooms"][-3:]
     assert current["seed6"]["rows"]==2118

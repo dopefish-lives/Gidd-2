@@ -59,5 +59,6 @@ test: check
 	python3 tests/surf133.py
 	python3 tests/sleeper134.py
 	python3 tests/clock135.py
+	python3 tests/lines136.py
 backup: test
 	bash tools/backup.sh

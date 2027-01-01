@@ -38,11 +38,11 @@ with sync_playwright() as pw:
     previous = page.evaluate("deadwood123.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"broadcast", previous])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-clock');
+        localStorage.removeItem('gidd-2/restored/connected-45-lines');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    assert json.loads(read("clock"))["broadcast"] == json.loads(previous)["broadcast"]
+    assert json.loads(read("lines"))["broadcast"] == json.loads(previous)["broadcast"]
     assert read("broadcast") == previous
 
     key("r")
@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     page.mouse.up()
     falling = state()
     assert 20 <= falling["fall"]["ticks"] <= 40 and not falling["wood"]
-    assert json.loads(read("clock"))["fallingTree"]["column"] == falling["fall"]["column"]
+    assert json.loads(read("lines"))["fallingTree"]["column"] == falling["fall"]["column"]
     key("p")
     advance(1200)
     assert state() == {**falling, "paused": True}
@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     advance(450)
     paid = state()
     assert not paid.get("fall") and paid["wood"] == 5 and paid["trees"] == 1
-    assert "fallingTree" not in json.loads(read("clock"))
+    assert "fallingTree" not in json.loads(read("lines"))
     advance(1000)
     assert state() == paid and read("broadcast") == previous
     assert not errors, errors

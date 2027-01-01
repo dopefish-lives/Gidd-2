@@ -115,6 +115,8 @@ window.coalTest = {
     const water = wI(tiles);
     new GM(6, s.collected).carve(tiles, water, false);
     raw.ground.tiles = tiles;
+    delete raw.network.crossings;
+    delete raw.streambed;
     raw.water = water.snapshot();
     delete raw.network.drowned;
     delete raw.network.dispatchYard;

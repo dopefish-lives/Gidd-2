@@ -1,4 +1,4 @@
-"""Travel through the return works, read the slips, and export a playable approach."""
+"""Travel through the return works, bridge the gaps, and read the slips."""
 import json
 from pathlib import Path
 import shutil
@@ -54,4 +54,3 @@ with sync_playwright() as pw:
     print("Station salvage, bearings, archived slips, and blocked ladder passed")
     assert not errors, errors
     browser.close()
-    Path(f"dist/Gidd-2-{version}-practice.json").write_text(save)

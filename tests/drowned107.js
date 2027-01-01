@@ -92,6 +92,8 @@ window.drowned107 = {
     delete raw.network.dispatchYard;
     raw.water = water.snapshot();
     raw.ground.tiles = tiles;
+    delete raw.network.crossings;
+    delete raw.streambed;
     raw.explored.push(y * bench.cols + x);
     tiles[y][x] = zV;
     const migrated = NA.restore(JSON.stringify(raw));

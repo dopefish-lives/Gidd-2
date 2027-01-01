@@ -170,6 +170,8 @@ window.gallery103 = {
     const water = wI(tiles);
     new GM(6, s.collected).carve(tiles, water, true, false);
     raw.ground.tiles = tiles;
+    delete raw.network.crossings;
+    delete raw.streambed;
     raw.water = water.snapshot();
     delete raw.network.drowned;
     delete raw.network.dispatchYard;

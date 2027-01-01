@@ -42,12 +42,20 @@ window.testWorks135 = async function () {
   check(!worksField({ ...game, inMine: true }), "Machinery in separate mine");
 
   const sound = new WorksSound();
-  const entry = context(48000, 0.5);
-  sound.sync(entry, practice, true);
-  check(sound.voice?.room === office, "Practice shift out of earshot");
-  const approach = await listen(entry, sound.voice.pan > 0 ? 1 : 0);
-  check(approach(0, 0.25) > 0.006, "No opening punch from the approach");
-  sound.reset();
+  async function firstPunch() {
+    const entry = context(48000, 0.5);
+    sound.sync(entry, practice, true);
+    check(sound.voice?.room === office, "Practice shift out of earshot");
+    const approach = await listen(entry, sound.voice.pan > 0 ? 1 : 0);
+    sound.reset();
+    return approach(0, 0.25);
+  }
+  // The new run-up starts six tiles behind the original practice position.
+  const approach = await firstPunch();
+  const gap = practice.network.crossings.find(c => c.id === office.id);
+  practice.arrive((gap.near + 0.5) * Y, gap.y);
+  const lip = await firstPunch();
+  check(approach > 0.003 && lip > 0.006 && lip > approach, "Opening punch and bearing");
 
   for (const rate of [44100, 48000]) {
     // Join just before the strike. Both measured attacks must land on the

@@ -49,11 +49,11 @@ with sync_playwright() as pw:
     old = page.evaluate("channel130.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"boat", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-clock');
+        localStorage.removeItem('gidd-2/restored/connected-45-lines');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("clock"))
+    before, migrated = json.loads(old), json.loads(read("lines"))
     for field in ("network", "scenery", "career", "credits", "ground", "x", "y", "heard", "story"):
         assert migrated[field] == before[field], field
     assert state()["story"] == {"id": "boatFinn", "time": 2} and state()["paused"]

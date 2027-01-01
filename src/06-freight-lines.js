@@ -120,6 +120,10 @@ function restoreFreightLines(game, records, newDepths) {
   if (newDepths) return installFreightLines(game.tiles, net);
   const spans = net.facilities.rooms.filter(r => r.works).map(freightSpan);
   if (records === undefined) {
+    // A legacy shift cannot already have a stranded case. Reject a partial
+    // export here, before replacing the player's last good save.
+    if (spans.some(c => freightCase(game.tile(c.far, c.y + 4))))
+      throw Error("Inconsistent freight case");
     const original = [];
     extendReturn(original, game.groveSeed);
     net.crossings = spans.filter(c => untouchedFreightSite(game, original, c));

@@ -376,6 +376,8 @@ class AK {
           continue;
         }
       }
+      // The recovery notice plays the latch once, including for a full pack.
+      if (V.type === "freightCase") continue;
       // Nearby rockfalls already emit a positional burrow impact.
       if (V.type === "crack" || V.type === "collapse") continue;
       if (V.type === "knock" || V.type === "burrow") {

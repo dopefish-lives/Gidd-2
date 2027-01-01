@@ -29,7 +29,7 @@ window.clock135 = {
       for (let i = 0; i < 60; i++) tick({});
     }
     check(rooms.length === 3 && objective(s).detail.includes("violet"), "Quest and stations");
-    check(s.nextGoal.includes("Violet") && readSensor(s).includes("D-01 Time office · Hoist"), "Approach");
+    check(s.nextGoal.includes("Violet") && readSensor(s).includes("▮▮▯ · D-01 Time office · Hoist"), "Approach");
     const stop = s.network.kilometre;
     delete s.network.kilometre;
     check(!objective(s), "Premature quest");
@@ -49,6 +49,13 @@ window.clock135 = {
       check(s.tile(r.hatch, r.y) === RETURN_HATCH && s.hitsAt(r.hatch, r.y) === 3, "Hatch");
       check(s.tile(center, r.y) === RETURN_CASE && s.hitsAt(center, r.y) === 6, "Casing");
       check(!s.onLadder(r.hatch, r.y + 1), "Early ladder");
+      // Bridge the new freight gap with a normal drag from the near lip.
+      const { near, far, dir, width, y } = s.network.crossings.find(c => c.id === r.id);
+      walk(near - dir);
+      const stock = s.planks;
+      const deck = placeBuildRun(s, "platform", { x: near + dir, y }, { x: far - dir, y });
+      check(!deck.error && deck.cost === width && s.planks === stock - width,
+        "Platform run to " + label + " " + deck.error);
       walk(r.hatch);
       check(Math.floor(s.x / Y) === r.hatch && s.y === r.y * Y, "Walk to " + label);
       const old = s.amount(VA);
