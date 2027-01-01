@@ -86,7 +86,7 @@ window.testTerrain138 = function () {
   return ["straight", "restore", "jump", "tunnel"].map(replay);
 
   function replay(route) {
-    const game = iceShelfStart(), plants = game.network.plants;
+    const game = legacyIceShelf138(), plants = game.network.plants;
     const before = game.mined, tunnel = route === "tunnel", restore = route === "restore";
     let ticks = 0, jumps = 0;
     function tick(input) {

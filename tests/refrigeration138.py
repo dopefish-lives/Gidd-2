@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     expect(page.locator("#route")).to_contain_text("10 m east")
     # Construct the previous two-row seal at 2,104 m, before the new sump,
     # pressure timers, and first-crossing marker existed.
-    old = json.loads(save)
+    old = json.loads(page.evaluate("legacyIceShelf138().serialize()"))
     floor = 12 + 2104
     del old["network"]["frost"]
     del old["ground"]["tiles"][floor:-2]
@@ -60,12 +60,12 @@ with sync_playwright() as pw:
     prefix = "gidd-2/restored/connected-45-"
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"seam", raw])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-frost');
+        localStorage.removeItem('gidd-2/restored/connected-45-clockin');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
     def saved():
-        return json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"frost"))
+        return json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"clockin"))
     migrated = saved()
     for field in ("ground", "network", "water", "explored", "levels", "x", "y"):
         assert migrated[field] == practice[field], field
@@ -96,5 +96,3 @@ with sync_playwright() as pw:
     assert not errors, errors
     print("Ice shelf, E, Hand reversal, commissioning, survey marker, and reload passed")
     browser.close()
-
-build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)

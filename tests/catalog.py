@@ -67,6 +67,10 @@ with sync_playwright() as pw:
         tile=current['terrain'].pop(uid)
         assert tile['name']==name and tile['hp']==4 and tile['minPenetration']==20
         assert 'drop' not in tile
+    casing=current["terrain"].pop("79")
+    assert casing["hp"]==6 and casing["minPenetration"]==30 and casing["drop"]==13
+    for name in ("collar","array"):
+        assert current["fittings"].pop(name)["drawing"] is True
     ice=current["terrain"].pop("77")
     assert ice["hp"]==3 and ice['name']=="Ice" and "drop" not in ice
     case=current["terrain"].pop("78")

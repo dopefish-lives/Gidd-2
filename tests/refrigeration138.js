@@ -1,4 +1,17 @@
 // Test hooks are appended only to the browser's in-memory response.
+function legacyIceShelf138() {
+  const game = iceShelfStart();
+  const tiles = [];
+  extendReturn(tiles, game.groveSeed);
+  extendRefrigeration(tiles, game.groveSeed);
+  for (let y = t + 2000; y < game.rows; y++) game.tiles[y] = tiles[y];
+  // The earlier pressure tank and case records remain in place.
+  const log = game.network.frost;
+  log.basin = false;
+  for (const key of Object.keys(log.galleries)) log.galleries[key] = false;
+  return game;
+}
+
 window.refrigeration138 = {
   capture() {
     window.refrigeration138.save = k.serialize();
