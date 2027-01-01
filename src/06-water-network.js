@@ -310,6 +310,7 @@ class GM {
     this.sites = { ridge: q("ridge", DA + 23), glass: q("glass", so + 12) };
   }
   shafts = [];
+  crossings = [];
   kilometre = null;
   dispatchYard = null;
   drowned = null;
@@ -351,6 +352,8 @@ class GM {
         addSilver(A, V, this);
         this.dispatchYard = placeDispatch(A, V, this);
         this.forks = shallowForks(A, V, this);
+        this.streambed = carveStreambed(A, V, this);
+        installFreightLines(A, this);
       }
     }
   }
@@ -438,6 +441,7 @@ class GM {
       ironSeams: true,
       kilometre: this.kilometre,
       second: this.second,
+      crossings: this.crossings.map(({ id, opened }) => ({ id, opened })),
       dispatchYard: this.dispatchYard,
       silverSeams: true,
       drowned: this.drowned,

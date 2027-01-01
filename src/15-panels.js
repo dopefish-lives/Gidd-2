@@ -1127,9 +1127,14 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
-        z("Playtest start · Still on the clock", "group"),
+        z("Playtest starts · Broken freight lines", "group"),
+        z("Replace this shift at a dry streambed. Cut left through the fossil or follow the copper to the right.", "fine"),
+        wA(_, "Start at the hanging gravel", () => {
+          EA.close();
+          M(streambedStart());
+        }),
         z(
-          "Replace this shift in the return works with a wolfram tip. Follow the violet cable. Press E at each locker. Hold S over the striped hatch to release the service ladder.",
+          "Replace this shift at a broken crossing. Jump or bridge the gap. Look below the far lip for stranded cargo. Press E at each locker and hold S on the striped hatch.",
           "fine",
         ),
         ["time", "air", "cold"].forEach((kind, index) =>

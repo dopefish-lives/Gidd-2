@@ -109,7 +109,8 @@ const xB = f("saga"),
   airKey = previousShiftKey + "-air",
   surfKey = previousShiftKey + "-surf",
   sleeperKey = previousShiftKey + "-sleeper",
-  Ei = previousShiftKey + "-clock";
+  clockKey = previousShiftKey + "-clock",
+  Ei = previousShiftKey + "-lines";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -118,6 +119,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(clockKey) ??
     localStorage.getItem(sleeperKey) ??
     localStorage.getItem(surfKey) ??
     localStorage.getItem(airKey) ??
@@ -1793,7 +1795,14 @@ function qC(E) {
         yA();
       }
       for (const event of k.events)
-        if (event.type === "crack" || event.type === "collapse") {
+        if (event.type === "freightCase") {
+          SA("Freight case · " + freightLoads[event.id].label +
+            (event.overflow ? " · " + event.overflow + " left on the ledge" : " recovered"));
+          YB = 3;
+          hA.mechanism("latch");
+          yA();
+          gV();
+        } else if (event.type === "crack" || event.type === "collapse") {
           if (
             Math.abs(k.x - event.x) < 9 * Y &&
             Math.abs(k.y - event.y) < 6 * Y

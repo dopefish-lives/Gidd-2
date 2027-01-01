@@ -1262,6 +1262,10 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (freightCase(h)) {
+        drawFreightCase(E, w, D, h - FREIGHT_CASE);
+        continue;
+      }
       if (h === RETURN_CASE || h === RETURN_HATCH) {
         drawReturnTile(E, h, i, o);
         continue;

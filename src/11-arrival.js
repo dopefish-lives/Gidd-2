@@ -529,6 +529,9 @@ function KI(E, { x: A, y: V }) {
     return E.wolframDrill
       ? "Violet core · 3 wolfram"
       : "Violet core · Requires wolfram tip";
+  if (freightCase(C))
+    return yE.get(C).name + " · " + freightLoads[C - FREIGHT_CASE].label +
+      (E.steelDrill ? " · 4 strikes" : " · Requires steel");
   if (C === RETURN_CASE || C === RETURN_HATCH)
     return yE.get(C).name + (!E.wolframDrill ? " · Requires wolfram tip" :
       C === RETURN_CASE ? " · 6 strikes · 1 scrap" : " · 3 strikes · Release ladder");

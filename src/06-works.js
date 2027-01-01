@@ -36,7 +36,7 @@ function carveReturnWorks(tiles, seed) {
     const { x, y, entry, hatch, id, dir } = room;
     const left = Math.min(x - 14, entry - 3);
     const right = Math.max(x + room.w + 13, entry + 3);
-    // Keep an intact approach on each side. The freight gaps come later.
+    // Keep the intact .135 approaches as the reference for save migration.
     for (let col = left; col <= right; col++) {
       const inside = col >= x && col < x + room.w;
       const roof = y - (inside ? room.h + 1 : 5);

@@ -1283,7 +1283,10 @@ class _a {
       drawDrowned(U, A);
       drawDispatch(U, A);
       drawKilometre(U, A);
-      if (A.depth >= 1280) drawReturnBackdrop(U, A, a, W, m, D, G);
+      if (A.depth >= 1280) {
+        drawReturnBackdrop(U, A, a, W, m, D, G);
+        drawFreightLines(U, A, a, W, m, D, G);
+      }
       for (const shaft of A.network.shafts)
         if (
           shaft.x * Y < W + D &&

@@ -6,10 +6,12 @@ function deepWorksStart(kind = "time") {
   game.wolframDrill = true;
   game.deepestLayer = 6;
   game.lifetime.deepest = room.y - t;
+  const entry = room.id ? room.entry : room.entry - 6 * room.dir;
+  game.planks = 48;
   game.network.stops.push({
-    x: room.entry - 2 * room.dir, y: room.y, name: wC(room) + " approach",
+    x: entry - 2 * room.dir, y: room.y, name: wC(room) + " approach",
   });
-  game.arrive((room.entry + 0.5) * Y, room.y);
+  game.arrive((entry + 0.5) * Y, room.y);
   game.facing = room.dir;
   return game;
 }

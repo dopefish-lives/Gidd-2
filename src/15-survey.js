@@ -82,6 +82,7 @@ const surveyIcons = {
   kilometre: ["#ffdb75", [8, 8, 127, 62, 28, 54, 65]],
   second: ["#87ffea", [8, 8, 127, 62, 28, 54, 65]],
   works: ["#c08bff", [65, 65, 85, 127, 127, 119, 119]],
+  freight: ["#ffac53", [62, 65, 127, 73, 65, 65, 127]],
   shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
   player: ["#ffe595", [28, 62, 127, 54, 28, 62, 99]],
   lift: ["#8cc6ff", [127, 65, 73, 93, 73, 65, 127]],
@@ -171,6 +172,10 @@ function surveyLocations(game) {
     );
   if (net.second)
     add("second", "Second kilometre", net.second.x, net.second.y, "2,000 m · First crossing");
+  for (const span of net.crossings)
+    if (freightSeen(game, span))
+      add("freight", "D-0" + (span.id + 1) + " freight case", span.far, span.y + 4,
+        span.opened ? "Case opened" : freightLoads[span.id].label, span.opened);
   for (const shaft of net.shafts) {
     if (shaftSeen(game, shaft)) {
       const remaining = 2 - (shaft.opened & 1) - (shaft.opened >> 1);

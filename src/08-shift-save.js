@@ -2378,7 +2378,9 @@ class NA extends ti {
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
-      if ([RETURN_CASE, RETURN_HATCH].includes(this.tile(A, V)))
+      if (freightCase(this.tile(A, V)))
+        this.bitWarning = "Freight case · Requires steel.";
+      else if ([RETURN_CASE, RETURN_HATCH].includes(this.tile(A, V)))
         this.bitWarning = "LIVE-D · Requires a wolfram tip.";
       else if (this.tile(A, V) === VIOLET_CORE)
         this.bitWarning = "Violet core · Requires a wolfram tip.";
@@ -2496,6 +2498,9 @@ class NA extends ti {
     return this.drops.reduce((A, V) => A + V.count, 0);
   }
   visibleTile(A, V) {
+    if (freightCase(this.tile(A, V)) &&
+        !this.discovered.has(V * this.cols + A) && !this.explored.has(V * this.cols + A))
+      return OA;
     if (this.inMine) {
       const q = this.tile(A, V);
       return UV.has(q) && !this.discovered.has(V * this.cols + A)
@@ -3246,6 +3251,7 @@ class NA extends ti {
       pantry: this.pantry,
       shortRoute: this.shortRoute,
       outcrops: true,
+      streambed: this.network ? true : undefined,
       lockerScrapped: this.lockerScrapped,
       landerRecycled: this.landerRecycled,
       capsuleRecycled: this.capsuleRecycled,
@@ -3905,6 +3911,8 @@ class NA extends ti {
       restoreKilometre(g, q.network?.kilometre),
       restoreSecondCrossing(g, q.network?.second),
       restoreForks(g, q.outcrops),
+      restoreStreambed(g, q.streambed),
+      restoreFreightLines(g, q.network?.crossings, upgradeWorks),
       restoreBroadcast(g, q.broadcast),
       (g.grounded = g.supported()),
       V !== void 0 &&
