@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     expect(page.locator("#route")).to_contain_text("10 m east")
     # Construct the previous two-row seal at 2,104 m, before the new sump,
     # pressure timers, and first-crossing marker existed.
-    old = json.loads(page.evaluate("legacyIceShelf138().serialize()"))
+    old = json.loads(page.evaluate("refrigeration138.previous()"))
     floor = 12 + 2104
     del old["network"]["frost"]
     del old["ground"]["tiles"][floor:-2]

@@ -13,6 +13,7 @@ function legacyIceShelf138() {
 }
 
 window.refrigeration138 = {
+  previous: () => legacyIceShelf138().serialize(),
   capture() {
     window.refrigeration138.save = k.serialize();
   },
