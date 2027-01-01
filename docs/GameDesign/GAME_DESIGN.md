@@ -3,6 +3,44 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.137 · Follow the Seam
+
+Bosse can cut seven copper out of the bank in under ten seconds. The company has yet to shorten his shift.
+
+[Compare .136 and .137 with sound](captures-137/FollowTheSeam.mp4) · [Catch the second face](captures-137/First.png) · [See the last payout](captures-137/Reward.png)
+
+**Play the recorded route** · Export your shift before using R. Press E, skip to settlement, and choose R → **Start at the hanging gravel**. The .137 practice JSON opens at the same stop. Hold D until the fifth face gives way. Listen for the first strike on fresh copper, then the quicker taps. Let go between faces to hear the difference. The fossil and the gold shelf are still to the left.
+
+| Seed 7 at 37 m, stock motor | Face 1 | Face 2 | Face 3 | Face 4 | Face 5 |
+|---|---:|---:|---:|---:|---:|
+| Hits/s after the first strike | 3 | 5 | 7 | 9 | 9 |
+| Strikes on this face | 8 | 8 | 8 | 8 | 8 |
+| Copper in the pack | 1 | 3 | 4 | 5 | 7 |
+| Elapsed simulation ticks at the break | 333 | 579 | 777 | 949 | 1,121 |
+
+Both builds spent 40 strikes on the same five columns and yielded seven copper. From the first movement input to the last break, .136 took 1,765 ticks (14.71 s) and .137 took 1,121 (9.34 s). The comparison shows both games running at normal speed. Its counters read the simulation at 120 Hz, and the sound comes from .137.
+
+**What keeps a run going** · Reach another face of the same mineral within 90 ticks while holding the drill. The ore cells must share an edge. A pair of blocks clears together, and the harder block still determines the hit count. A diagonal, a gap, a different mineral, a mixed face, a tougher companion block, a blocked cut, a jump, or a release breaks the run. Dense iron joins iron. Dense wolfram and the violet core join wolfram. Each block still checks the bit before drilling starts.
+
+The first impact on each stock copper face lands on tick 40 of that cut. Each step adds two hits per second to the following impacts, up to three steps. Each step raises playback speed by 6.5% in both sound palettes. Sparks follow the same steps unless reduced motion is enabled. The chevrons and speed appear on the second face. Only ore that enters the pack counts toward the total. If the pack is full, the mineral and speed remain visible, and the loose ore stays on the ground.
+
+**At the bench** · R → **Start at the 300 m ladder** → E. Select a pattern or lay it out on Free grid. Pin it to move it to the [top of the book](captures-137/Pinned.png). Parts show stock against the cost of one set, including connected storage. A pin keeps the current grid intact. Several pins keep their order, including [on a phone](captures-137/PinnedPhone.png). Installing a one-time fitting or upgrade retires just that pin. The next motor tier has its own entry.
+
+**At Verksta** · R → **Start with deep ores** → E. [Finished goods](captures-137/Output.png) sit above machine status. The forecast counts complete batches in connected Feeders and work already on the line. It credits fuel already spent. An odd unit that needs a partner waits. With [seven copper and two coal](captures-137/Forecast.png), the line can make three ingots and needs one more fuel. A jam takes priority over the estimate.
+
+| Pinned blueprint | Finished parts | Full cost |
+|---|---|---|
+| Heat baffle | 2 Wolfram plates and 1 Rubber seal | 3 fuel and 1 extra Biomass binder beside the fuel |
+| Insulated harness | 2 Copper coils and 1 Ceramic sleeve | 3 fuel across two loads on the starter line |
+
+Fluorite takes all four Feeder cells. Load it after the Malachite leaves. The tests pin each plan, feed the actual line, collect the finished parts, and install the protection. The line estimate uses loaded stock only. Future extraction and automatic deliveries can change it.
+
+**Bea and the lift** · After the throw, Bosse can keep moving through [Bea’s instructions](captures-137/Lesson.png). Her [compact subtitles](captures-137/Mobile.png) follow the original recordings. Completing a step early queues the next lesson. Conversations with replies still wait for input. In the first nine metres, stand on solid ground below exposed Scrap or Biomass and hold W to cut overhead. A ladder takes priority. At 9 m, a separate hint points toward the salvage rig. The [punched 0471 card](captures-137/Card.png) hangs quietly on the right post of the town lift.
+
+**Reconstruction choices** · Section 09C records the stock timing and the number of lessons. The original .137 implementation is lost. We applied the motor and career link from 06A before adding the seam bonus, with a ceiling of 12 hits/s. Motor II with the link goes from 10 to 12. The five cues are the consecutive lessons for placing the bench, making rungs, packing the bench, laying beds, and planting (`unpack`, `rungs`, `packBench`, `beds`, and `planted`). The handoff leaves those identities, the exact hint conditions, the pin and forecast displays, and the new pixel art open to interpretation.
+
+**Save compatibility** · The new `-seam` slot reads `-lines` first when empty. A .136 practice shift retained all three freight crossings and its original terrain. An imported .137 practice run retained all seven copper on reload. Pins and pending instructions travel with the shift. Drill momentum ends on reload. The .92 evidence, recorded performances, and score remain unchanged. The refrigeration line belongs to .138. The later puzzle proposals and future lore remain separate.
+
 ## Restored v0.0.136 · Broken Freight Lines
 
 The violet cable runs straight to the time office. The floor stops eleven metres short. Somebody has left twelve ladder kits on the wrong side of the gap.
@@ -1617,7 +1655,7 @@ Preserve the old map above the prior seal. Replace the old 2 bedrock rows and ge
 
 ### 09C · Follow the seam
 
-**Record · .137.** Give the player a reason to commit to a run of exposed ore. The first strike still tells them the hardness of the new face. The following strikes should make it feel good to follow the deposit sideways.
+**Record · .137.** [Restored run and verification](#restored-v00137--follow-the-seam) · Give the player a reason to commit to a run of exposed ore. The first strike still tells them the hardness of the new face. The following strikes should make it feel good to follow the deposit sideways.
 
 #### Momentum
 
@@ -1638,8 +1676,8 @@ Place finished goods above machine status. Forecast fuel for the whole recipe. S
 
 The speed gain came from the cadence. The reward and required impacts stayed constant. Keep the timing fixture tied to stock equipment and the same terrain.
 
-- [ ] Reproduce the 7-copper run. Compare an uninterrupted pass with a delay longer than 0.75 s. Check that running into a harder gate never inherits permission to cut it.
-- [ ] Pin a plan and compare the fuel forecast with the completed product. Play the revised Bea instructions while moving.
+- [x] Reproduce the 7-copper run. Compare an uninterrupted pass with a delay longer than 0.75 s. Check that running into a harder gate never inherits permission to cut it.
+- [x] Pin a plan and compare the fuel forecast with the completed product. Play the revised Bea instructions while moving.
 
 ## Refrigeration
 

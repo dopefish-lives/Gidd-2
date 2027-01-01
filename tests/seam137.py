@@ -25,9 +25,13 @@ with sync_playwright() as pw:
     page.locator("#skip").click()
     page.locator("#hotbar").wait_for()
     assert page.evaluate("testFactory137()")
-    print("Fuel, costs, stalled batches, binders, and finished stock passed")
+    print("Both pinned protection plans, fuel, stalled batches, and finished stock passed")
     assert page.evaluate("seam137.timing()")
     assert page.evaluate("seam137.faces()")
+    page.emulate_media(reduced_motion="reduce")
+    assert page.evaluate("seam137.sparks()") == [4, 4, 4, 4]
+    page.emulate_media(reduced_motion="no-preference")
+    assert page.evaluate("seam137.sparks()") == [4, 6, 8, 10]
     assert page.evaluate("seam137.pickups()")
     print("1,121 ticks, 40 strikes, seven copper, motor tiers, resets, and gates passed")
     assert page.evaluate("seam137.audio()")

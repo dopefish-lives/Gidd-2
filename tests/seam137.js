@@ -10,6 +10,22 @@ window.seam137 = {
     const run = MA.seamTally?.run;
     return run && [run.total, run.rate, run.level, run.ore === CA];
   },
+  sparks() {
+    const game = streambedStart(), ctx = oq(256, 96);
+    game.x = 128;
+    game.y = 76;
+    for (const ore of seamMinerals) {
+      // Include fractional rates and every digit used in the bitmap tally.
+      for (const total of [0, 12345, 67890])
+        drawSeamTally(ctx, game, { ore, total, level: 2, rate: 11.5 }, 1);
+    }
+    return [0, 1, 2, 3].map(level => {
+      MA.reset();
+      game.events = [{ type: "chip", force: 1, x: 128, y: 76, level }];
+      MA.effects(game);
+      return MA.particles.length;
+    });
+  },
   pickups() {
     const start = streambedStart().serialize();
     try {

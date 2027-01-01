@@ -89,6 +89,44 @@ window.testFactory137 = function () {
   run(rock, 5500);
   check(rock.ready(Fq) === 2 && !rock.fuel, "Missing Pavers");
 
+  // Follow each pinned blueprint from the pack through the entire line,
+  // then install it at a bench using only the parts that came out.
+  for (const [key, inputs, biomass] of [
+    ["heat", [[yq, 2], [rq, 1]], 4],
+    ["arc", [[Lq, 2], [qE, 1]], 3],
+  ]) {
+    const shift = NA.partsStart(true), floor = shift.works;
+    const pattern = Ja(shift).gear.find(recipe => recipe.rig === key);
+    pinPattern(shift, pattern, true);
+    const feed = (item, count, bin) => {
+      const stack = shift.collected.items.findIndex(p => p.id === item);
+      check(shift.loadFeeder(stack, bin, false, undefined, qg(item), count) === count,
+        "Failed to load " + item);
+    };
+    feed(oA, biomass, 64);
+    // Fluorite occupies all four cells, so the harness needs a second load.
+    const loads = key === "arc" ? inputs.map(pair => [pair]) : [inputs];
+    let cost = 0;
+    for (const load of loads) {
+      for (const [id, count] of load) feed(id, count, 102);
+      const order = floor.fuelForecast();
+      cost += order.batches + order.binders;
+      check(order.covered === order.batches &&
+        load.every(([id, n]) => order.products.get(qM(id).product) === n), "Wrong order " + key);
+      run(floor, 6000);
+    }
+    check(cost === biomass, "Cost of the complete recipe " + key);
+    check(!floor.fuel && !floor.fuelForecast() && floor.partsMade === 3, "Unfinished " + key);
+    for (const [id, n] of pattern.parts) {
+      const slot = floor.outputs[0].slots.findIndex(stack => stack?.id === id);
+      check(floor.ready(id) === n && shift.takeStack(130, slot) === n, "Missing " + id);
+    }
+    shift.benches.push({ x: Math.floor(shift.x / Y) - 1, y: t });
+    check(shift.pinnedPatterns.includes(patternId(pattern)) && shift.craftUpgrade(key) &&
+      shift.protection[key] && pattern.parts.every(([id]) => !shift.amount(id)),
+      "Installation failed " + key);
+  }
+
   const game = NA.partsStart(), works = game.works;
   const panel = document.createElement("section"), meter = document.querySelector("#meter");
   const original = [...meter.childNodes], noop = () => {};
