@@ -3,6 +3,60 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.139 · Clock In
+
+Bosse punches in. Four men behind glass get the same employee number.
+
+[Watch the 24-second tour with sound](captures-139/ClockIn.mp4) · [Five cards](captures-139/FiveCards.png) · [The third knock](captures-139/Knock3.png) · [Two discoveries on the map](captures-139/MapPlate.png)
+
+**Try the clock first.** Export your shift before using R. Press E at the title, skip to settlement, and choose R → **Start at the personnel clock**. Stand on the floor and press E, or click with Hand. The second hand stops. Bosse gets a gold **0471**. A rack slides across the sign. Starting with the nearest press, the four workers open their eyes and print red **0471** cards at 1.8, 2.7, 3.6, and 4.5 seconds. The sound travels across the room. At seven seconds the cards stay up and **Punch again** becomes available. The next visit to the town lift triggers one extra stamp. A replay never earns a second one.
+
+**Follow the pipe.** Dig through the striped hatch under Bosse and descend the ladder. Crossing 2,500 m anywhere still chimes, saves the actual column, and closes the refrigeration objective. On seed 6 the ladder reaches column 348. Walk right to the brass plate in column 352. Press E or click with Hand to listen. The pipe answers at 0.8, 1.24, and 2.5 seconds. At 3.2 seconds G gains a separate **Blind flange** entry. **Listen again** repeats the knocks and keeps the original survey. R → **Start at the end plate** begins with just the survey recorded.
+
+### The fork and the two ore galleries
+
+The practice JSON and R → **Start at the ice shelf** both start on seed 6 at 2,000 m. Jump the gap or bridge it with eight planks. Go ten blocks east to the blue pipe. Hold S until the first reinforced floor. For the shorter start, use R → **Start at DRAIN**.
+
+| Depth | Route on seed 6 |
+|---|---|
+| [DRAIN](captures-139/DrainFace.png) · 2,052 m | Keep drilling down or follow the amber collars twelve blocks east. Stand on the [three-wide cap](captures-139/Cap.png) until it cracks or drill it. |
+| [RETURN](captures-139/Return.png) · 2,098 m | Fall 46 m past six malachite blocks and six fluorite blocks. Walk left to the original pipe and cut the casing. Let go of S as you land in Defrost bay at 2,136 m. The reinforced floor gives you time to stop. |
+| [ORE](captures-139/Ore.png) · 2,200 m | Look up. A hoist carries ten fluorite blocks in two rows, nine and ten blocks above the path. |
+| [SINK](captures-139/Sink.png) · 2,350 m | Break through the ice and follow the stepped deposits nine blocks down. The main passage continues to Personnel storage. |
+
+**Timed descent.** The timed replay used the saved .138 practice shift and default movement settings. Timing began at the pipe and ended on the floor of Defrost bay. The .138 approach took 63.09 seconds and 77 cuts. Taking DRAIN and drilling the cap took 29.30 seconds and 25 cuts, close to the recorded 29 seconds. Letting it break under Bosse took 30.11 seconds and 24 cuts. Both runs ended at 100 HP. The initial walk across the bridge adds 1.52 seconds.
+
+Two further runs started on the shelf, took DRAIN, punched in, and listened through the last knock. The route that commissioned all three lifts took 98.22 seconds and 28 cuts. Jumping from the pool lip, cutting through the case, and clearing the ice door without running any compressor took 81.88 seconds and 29 cuts. Each run ended at 100 HP with 36 buckets in the upper tank and the parcel still locked. The jump earned twelve ladder kits. These are measurements of the reconstruction at 120 ticks per second.
+
+### The maintenance parcel
+
+1. At [Coolant lift](captures-139/Tank.png) on seed 6, run the wheel for six seconds to commission the stop. Make sure the landing stays clear. The first cycle freezes a bridge. Cross to the steel case for twelve ladder kits if you need them. Return to the wheel and thaw the cap. Ice still counts toward pressure.
+2. Drop into the tank at the flashing grate. Hold S through one malachite block and one casing. Casing takes six hits and needs 30 penetration. [Ride the water down](captures-139/Drainage.png) into the catch basin 22 m below the wheel. The gauge starts at 36 buckets. Release requires a commissioned lift, no ice, and no water the bucket can collect. Isolated films are harmless. Refilling never relocks the parcel.
+3. Jump twice toward the left on this seed to reach the dry landing. Build [eight rungs to the parcel](captures-139/Parcel.png) or dig another approach. Press E or use Hand within reach, even on a rung. The drawing goes into the shift record. The compressor also freezes and thaws the lower basin.
+
+The drain test tracked all 288 water units through the grate, the lower freeze, and the thaw. It left clear spaces for Bosse, a ladder, a tube, and a cargo drop. On the two-cut route Bosse reached the dry landing at 100 HP.
+
+### Drawings and fittings
+
+After building Verksta, take either recovered drawing to a bench. The pack lists each outstanding installation. A fitted upgrade survives reload and cannot be issued again.
+
+| Drawing | How to recover it | Restored recipe and effect |
+|---|---|---|
+| Impact collar | Open the red case at Defrost bay and complete a cold cycle. The case still awards four charges. | Two ceramic sleeves and one rubber seal. The collar halves impact damage. Impact damage is off by default. |
+| Ladder array | Collect the released maintenance parcel in Coolant lift. | Four ladder kits and one copper coil add 8 blocks/s in both directions. Normal climbing goes from 16 to 24 blocks/s. With the counterweight, it goes from 24 to 32. |
+
+**Evidence and choices.** The handoff describes the fork, the tank, the press sequence, and the timing of the answers. Its surviving puzzle edits give the earlier cold-cycle and punch rules. The recipes, effects, exact room details, pixel art, and effect sounds are reconstructed. The grate has a slight pitch so the water simulation can drain the last connected puddles. The plate sits 4½ tiles from the left edge of the final ladder. The middle knock uses the nearest simulation tick, 149. The Expedition text stays paired as in .138. With the later unlock mapping uncertain, commissioning still unlocks the three plant entries, punching also unlocks *Clock in*, and the first survey still unlocks *End of the line*.
+
+The clock works without heat. A short heat cycle reversed to cold still qualifies for the collar once the case is open. The proposed heat requirements, wet-cell placement restriction, and winch changes remain in chapter 11. The .140 first-kilometre work and future lore remain separate.
+
+### Saves and verification
+
+The new `-clockin` slot reads `-frost` first when empty and leaves it intact. On migration, each proposed gallery, the Defrost landing, and the basin are checked against the original seed. Existing terrain edits, exploration, water changes, equipment, cargo, and occupancy can rule out a site. Each decision persists. A skipped fork has no arrows. If the basin cannot go in, collect the released parcel on the existing upper ledge instead. The upper tank still needs to drain.
+
+The .138 practice file migrated in Chromium and retained its original slot. Fresh terrain, water, and network records matched .138 upgrades after two loads on twelve seeds. A separate legacy dive kept its 420 m mine and chart. A modified connected shift kept its work, kit count, and lift stops. The tests cover the two complete descents, both room orientations, all five card numbers, stereo panning, replay, mid-scene reloads, and bench installation. The .138 route tests still use the old terrain for the original four benchmarks. All 62 scripts passed on the .139 build. The managed browser blocked direct file navigation, so Chromium loaded the standalone HTML from an isolated local server.
+
+The tour uses four staged starts, a tracking camera, and the game’s own audio. Ore is already scanned and the parcel sequence begins with twelve buckets left above. The ORE, SINK, and sump stills use staged positions. The clock, plate, and map stills come from the standalone HTML.
+
 ## Restored v0.0.138 · The Refrigeration Line
 
 Accounts declined the footbridge. Bosse gets six seconds of electricity and a layer of ice.
@@ -1770,7 +1824,7 @@ Use 7 procedural ice cues. Separate compressor idle, heat, and cold speeds. Duck
 
 ### 10C · A shortcut worth finding
 
-**Record · .139.** A timed .138 run spent 63 seconds getting to the first room. Much of the digging came before the first choice. Add a visible fork, a faster fall, and a reason to look above or below the horizontal route.
+**Record · .139.** [Restored route and checks](#restored-v00139--clock-in) · A timed .138 run spent 63 seconds getting to the first room. Much of the digging came before the first choice. Add a visible fork, a faster fall, and a reason to look above or below the horizontal route.
 
 | Marker | What changes |
 |---|---|
@@ -1787,8 +1841,8 @@ The 9 × 4 upper tank holds 36 bucket equivalents. Drill 1 malachite and 1 casin
 
 Use the stepped exit and dry landing. The parcel is 8 blocks overhead. The 12 ladder kits upstairs make an 8-rung approach possible. Allow construction or digging. The compressor must be restored and the tank drained. Ignore isolated films too small to collect. Remaining ice counts toward pressure. After release, refilling cannot relock the parcel. Recover the **Ladder array** plan and install at a bench.
 
-- [ ] Try a jump across the upper room, then deliberately drain the tank. Compare travel, pressure, lift status, and parcel eligibility.
-- [ ] Freeze the lower basin with equipment nearby. Verify the alternate ledge delivery on a previously modified save.
+- [x] Try a jump across the upper room, then deliberately drain the tank. Compare travel, pressure, lift status, and parcel eligibility.
+- [x] Freeze the lower basin with equipment nearby. Verify the alternate ledge delivery on a previously modified save.
 
 ### 10D · Personnel storage and the end plate
 
@@ -1813,8 +1867,8 @@ The first crossing of 2,500 m records the actual column, chimes, autosaves, and 
 
 Earlier builds ended the refrigeration quest at any crossing. Preserve that survey credit. Retaining leads to unfinished sites is a playtest request. The parcel, punch card, and pipe interaction each need their own state.
 
-- [ ] Reach the clock from both sides. Check all 5 stamps, leave and return, reload, and punch again without a second permanent reward.
-- [ ] Cross 2,500 m far from the plate. Then find the plate and listen. Check separate map and discovery flags.
+- [x] Reach the clock from both sides. Check all 5 stamps, leave and return, reload, and punch again without a second permanent reward.
+- [x] Cross 2,500 m far from the plate. Then find the plate and listen. Check separate map and discovery flags.
 
 ### 10E · What the paperwork says
 
@@ -1963,7 +2017,7 @@ All 4 ended at 100 HP. Rooms appeared at 2,136, 2,286, and 2,437 m. The final la
 - Preserve `punched`, `listened`, `collar`, `array`, and `released`. Keep `clockPowered` and `defrostHeated` in the later proposal. Default missing new upgrade fields safely. Do not reissue installed plans.
 - The .110 performance notes mention bitsets above 5% coverage, a 5 MB import cap, autosaves about every 1.5 s, and a 3× map raster. Benchmark those assumptions at 2,552 m before more growth.
 
-- [ ] Load a legacy save, a modified connected world, and a pristine upgrade candidate twice. Verify no duplicate kit, lift stop, or regenerated vein.
+- [x] Load a legacy save, a modified connected world, and a pristine upgrade candidate twice. Verify no duplicate kit, lift stop, or regenerated vein.
 
 ### 12C · What to leave open
 
