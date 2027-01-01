@@ -60,4 +60,3 @@ with sync_playwright() as pw:
     assert not errors, errors
     print("Keyboard drilling, survey state, D-01 practice export, and reload passed")
     browser.close()
-    build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)

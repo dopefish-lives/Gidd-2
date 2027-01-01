@@ -16,7 +16,8 @@ window.testStreambed136 = function () {
       if (event.type === "cut") cuts++;
     }
   }
-  check(ticks === 1765 && cuts === 5 && strikes === 40 && run.amount(CA) === 7,
+  // The same .136 face layout took 1,765 ticks before the .137 motor change.
+  check(ticks === 1121 && cuts === 5 && strikes === 40 && run.amount(CA) === 7,
     "Copper route " + [ticks, cuts, strikes, run.amount(CA)].join("/"));
   check(!run.network.fossil && !run.amount(HA), "Crossed rewards");
   const spent = NA.restore(run.serialize());

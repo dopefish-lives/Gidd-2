@@ -58,6 +58,11 @@ with sync_playwright() as pw:
     aurora = upper + ', #vitals[data-layer="7"] strong'
     assert any(rule.startswith(aurora) for rule in styles)
     styles = [rule.replace(aurora, upper) for rule in styles]
+    # The original rack style now applies to the split input and output groups.
+    bins = '#bins, #inputBins, #outputBins'
+    assert any(rule.startswith(bins) and 'min-width: 0px;' in rule for rule in styles)
+    styles = [rule.replace(bins, '#bins').replace(' min-width: 0px;', '')
+              if rule.startswith(bins) else rule for rule in styles]
     # Guard the baseline CSS outside the restored inventory rules.
     for rule in set(css).difference(styles):
         assert any(token in rule for token in ('cargoInfo', 'cargoPiece', 'turnCargo', 'movingParcel', '.benchCount')), rule[:150]

@@ -3,7 +3,7 @@
 function drawSeamTally(ctx, game, run, alpha) {
   const { box } = X(ctx);
   const mineral = UV.get(run.ore);
-  const label = "+" + run.total + " " + mineral.name.toUpperCase();
+  const label = (run.total ? "+" + run.total + " " : "") + mineral.name.toUpperCase();
   const speed = +run.rate.toFixed(1) + "/S";
   const width = 46 + (label.length + speed.length) * 6;
   const x = Math.round(game.x - width / 2);

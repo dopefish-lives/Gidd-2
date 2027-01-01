@@ -934,7 +934,7 @@ class _a {
       (this.shake = 0),
       (this.camX = this.camY = 0);
   }
-  popup(A, V, q) {
+  popup(A, V, q, ore) {
     const g = document.createElement("div");
     (g.className = "pickup"),
       (g.textContent = V),
@@ -944,7 +944,7 @@ class _a {
       B = A.y - 37;
     for (const Q of this.popups)
       Math.abs(Q.x - M) < 50 && Math.abs(Q.y - B) < 25 && (Q.y -= 12);
-    this.popups.push({ element: g, x: M, y: B, age: 0 });
+    this.popups.push({ element: g, x: M, y: B, age: 0, ore });
   }
   scrapped(A, V) {
     this.popup(A, "+" + V.scrap + " Scrap", "#ffdb91"), (this.shake = 1.4);
@@ -1021,7 +1021,7 @@ class _a {
         for (const [M, B] of V.loot) {
           const Q = UV.get(M);
           if (!A.seam?.level || A.seam.ore !== M)
-            this.popup(A, "+" + B + " " + Q.name, Q.color);
+            this.popup(A, "+" + B + " " + Q.name, Q.color, M);
           for (let C = 0; C < 32; C++) {
             const I = C * 2.4,
               o = 32 + Math.random() * 65;
@@ -1748,7 +1748,7 @@ class _a {
       } else s(F.x, F.y, F.life > 0.2 ? 2 : 1, 1, F.color);
     drawBoatMarkers(U, A, a);
     const run = A.dig?.seam ?? A.seam;
-    if (run?.level && run.total && run.rate) this.seamTally = { run, age: 0 };
+    if (run?.level && run.rate) this.seamTally = { run, age: 0 };
     else if (A.dig || A.scene) this.seamTally = undefined;
     if (this.seamTally) {
       const tally = this.seamTally;
@@ -1760,6 +1760,11 @@ class _a {
       ((this.particles = this.particles.filter((F) => F.life > 0)),
       U.restore(),
       (this.popups = this.popups.filter((F) => {
+        // The running total replaces the first face's floating pickup.
+        if (F.ore && F.ore === this.seamTally?.run.ore) {
+          F.element.remove();
+          return false;
+        }
         if (((F.age += V), F.age >= 1.35)) return F.element.remove(), !1;
         const e = F.element.style;
         return (

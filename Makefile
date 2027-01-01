@@ -60,5 +60,8 @@ test: check
 	python3 tests/sleeper134.py
 	python3 tests/clock135.py
 	python3 tests/lines136.py
+	python3 tests/pin137.py
+	python3 tests/guidance137.py
+	python3 tests/seam137.py
 backup: test
 	bash tools/backup.sh
