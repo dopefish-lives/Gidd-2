@@ -112,7 +112,7 @@ class MillSound {
   }
 
   // Local tools and the locker stay close even when the mill is out of earshot.
-  hit(context, kind, force = 1) {
+  hit(context, kind, force = 1, level = 0) {
     if (context.state !== "running") return;
     if (!this.effects.has(kind))
       this.effects.set(kind, millEffectBuffer(context, kind));
@@ -122,7 +122,7 @@ class MillSound {
     gain.gain.value = force * (kind === "reward" ? 0.7 : 0.85);
     const soil = (kind === "chip" || kind === "cut") && force < 1;
     source.playbackRate.value =
-      (soil ? 0.82 : 1) * (0.97 + ((this.strike++ * 3) % 7) / 100);
+      (soil ? 0.82 : 1) * (0.97 + ((this.strike++ * 3) % 7) / 100) * seamPitch(level);
     source.connect(gain).connect(context.destination);
     this.playing.add(source);
     source.onended = () => {

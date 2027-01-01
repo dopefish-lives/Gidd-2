@@ -134,6 +134,18 @@ function PM(E, A, V) {
       (V -= M), (g.count -= M), g.count || (E.slots[q] = null);
     }
 }
+// Seals draw a second unit from the same Feeder. Biomass can serve as
+// either fuel or binder, but one piece can never cover both jobs.
+function furnaceFuel(bin, product) {
+  const fuel = Fg(bin);
+  if (!qQ(fuel)) return;
+  if (product === Sq && NE(bin, oA) < (fuel === oA ? 2 : 1)) return;
+  return fuel;
+}
+function spendFuel(bin, product, fuel) {
+  PM(bin, fuel, 1);
+  if (product === Sq) PM(bin, oA, 1);
+}
 function kB(E) {
   const { w: A, h: V } = $(E);
   return A * V;
@@ -342,6 +354,77 @@ class lB {
   }
   get fuel() {
     return furnaceFuels.reduce((sum, id) => sum + this.stored(id), 0);
+  }
+  fuelForecast() {
+    if (this.blocked || !this.active) return;
+    const products = new Map(), supplies = new Map();
+    const copy = (bin) => ({ slots: bin.slots.map((s) => s && { ...s }) });
+    let batches = 0, covered = 0, binders = 0;
+    const add = (product, count) => {
+      batches += count;
+      if (product === Sq) binders += count;
+      products.set(product, (products.get(product) ?? 0) + count);
+    };
+    for (const unit of [...this.furnaces, ...this.presses])
+      if (unit.product) add(unit.product, 1);
+    for (const item of this.cargo)
+      if (item.kind === "input" || this.tiles[item.dispatch.source.at] === "press")
+        add(item.product, 1);
+    const paid = batches;
+    // Trace each loaded source once, even when it branches. A furnace
+    // delivery already paid for its fuel when it left the Feeders.
+    const queue = (at, material, amount) => {
+      let routes = this.#A.filter((r) => r.from.at === at);
+      while (routes[0]?.to.role === "rock") {
+        material = HM(material);
+        if (!material) return;
+        at = routes[0].to.at;
+        routes = this.#A.filter((r) => r.from.at === at);
+      }
+      const recipe = qM(material);
+      if (!recipe || routes[0]?.to.role !== "ore") return;
+      const { product } = recipe;
+      let count = Math.floor(amount / recipe.count);
+      if (!count) return;
+      add(product, count);
+      for (const { to } of routes) {
+        for (const link of this.#A) {
+          if (link.to.at !== to.at || link.to.role !== "fuel") continue;
+          const source = link.from.at;
+          if (!supplies.has(source)) supplies.set(source, copy(this.bin(source)));
+          const bin = supplies.get(source);
+          while (count) {
+            const fuel = furnaceFuel(bin, product);
+            if (!fuel) break;
+            spendFuel(bin, product, fuel);
+            count--;
+            covered++;
+          }
+          if (!count) return;
+        }
+      }
+    };
+    // Count work already at a crusher before its incoming supply.
+    for (const crusher of this.crushers)
+      if (crusher.product) queue(crusher.at, crusher.product, 1);
+    for (const item of this.cargo)
+      if (item.kind === "crush") queue(item.dispatch.target.at, HM(item.product), 1);
+    for (const bin of this.feeders) {
+      // Like feed(), top up the front stack from matching slots within
+      // this Feeder only. An incomplete pair holds up everything behind it.
+      if (!this.linked(bin.at, "feed") || !Fg(bin) || qQ(Fg(bin))) continue;
+      const stock = copy(bin);
+      for (const slot of stock.slots) {
+        if (!slot) continue;
+        const { id, count } = slot, size = qM(id)?.count ?? 1;
+        const sets = Math.min(Math.ceil(count / size), Math.floor(NE(stock, id) / size));
+        if (!sets) break;
+        queue(bin.at, id, sets * size);
+        PM(stock, id, sets * size);
+        if (Fg(stock) === id && NE(stock, id) < size) break;
+      }
+    }
+    if (batches) return { products, batches, covered, binders, paid };
   }
   inProgress(A) {
     return [
@@ -779,14 +862,10 @@ class lB {
       for (const I of V) {
         if (I.to.role !== "fuel") continue;
         const o = this.bin(I.from.at),
-          i = Fg(o);
-        if (
-          !(i === void 0 || !qQ(i)) &&
-          !(Q === Sq && NE(o, oA) < (i === oA ? 2 : 1))
-        ) {
+          i = furnaceFuel(o, Q);
+        if (i !== undefined) {
           this.drawMaterial(q, M, C),
-            PM(o, i, 1),
-            Q === Sq && PM(o, oA, 1),
+            spendFuel(o, Q, i),
             this.cargo.push({
               kind: "input",
               product: Q,
@@ -952,14 +1031,13 @@ class lB {
         I = qM(C);
       if (I && Q && NE(Q, C) < I.count)
         return "Needs " + (I.count - NE(Q, C)) + " " + $(C).name.toLowerCase();
-      const o = M.find(
+      const fuelLines = M.filter(
         (h) => h.to.role === "fuel" && Fg(this.bin(h.from.at)) !== void 0,
       );
-      if (!o) return "Needs wood, biomass, coal or charcoal";
-      const i = this.bin(o.from.at);
-      return I?.product === Sq && NE(i, oA) < (Fg(i) === oA ? 2 : 1)
-        ? "Needs biomass binder"
-        : "Ready";
+      if (!fuelLines.length) return "Needs wood, biomass, coal, or charcoal";
+      return fuelLines.some((h) => furnaceFuel(this.bin(h.from.at), I?.product) !== undefined)
+        ? "Ready"
+        : "Needs biomass binder";
     }
     return "Waiting for material";
   }

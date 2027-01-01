@@ -1127,12 +1127,13 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
-        z("Playtest starts · Broken freight lines", "group"),
-        z("Replace this shift at a dry streambed. Cut left through the fossil or follow the copper to the right.", "fine"),
+        z("Playtest start · Follow the seam", "group"),
+        z("Replace this shift at 37 m. Hold D through five copper faces. Listen for the motor picking up speed. Cut left for the fossil.", "fine"),
         wA(_, "Start at the hanging gravel", () => {
           EA.close();
           M(streambedStart());
         }),
+        z("Playtest starts · Broken freight lines", "group"),
         z(
           "Replace this shift at a broken crossing. Jump or bridge the gap. Look below the far lip for stranded cargo. Press E at each locker and hold S on the striped hatch.",
           "fine",

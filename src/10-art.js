@@ -4467,6 +4467,16 @@ function hI(E, A, V) {
     const Q = -35 + (Math.round(V * 6) % 5) + B * 6;
     g(-5, Q, 0, Q + 3, Dg, 2), g(0, Q + 3, 5, Q, Dg, 2);
   }
+  // One old punch card under the right-hand clip.
+  q(11, -41, 22, 16, cA);
+  q(12, -40, 20, 14, "#c29b68");
+  q(12, -40, 19, 12, "#ebcf95");
+  q(12, -38, 19, 1, "#b45c42");
+  q(16, -43, 8, 4, cA);
+  q(17, -42, 6, 2, "#98a2a3");
+  q(12, -27, 18, 1, "#916342");
+  for (const x of [13, 16, 22, 25, 28]) q(x, -30, 1, 2, "#5b392f");
+  yardStencil(E, "0471", 22, -36, "#502d2a");
   E.restore();
 }
 function Ow(E, A) {

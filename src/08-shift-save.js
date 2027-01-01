@@ -1,4 +1,5 @@
 const uQ = 45;
+const beaInstructions = ["unpack", "rungs", "packBench", "beds", "planted"];
 const treeFallTicks = Math.round(0.75 / YA);
 function wI(E) {
   const A = new Cg(E);
@@ -754,15 +755,24 @@ class NA extends ti {
   story;
   beginStory(A) {
     if (Object.hasOwn(boatStories, A) && boatNearby(this) !== A) return false;
-    return !A || this.scene || this.heard.has(A)
-      ? !1
-      : (this.heard.add(A),
-        (this.story = { id: A, time: 0 }),
-        (this.events.length = 0),
-        !0);
+    if (!A || this.scene || this.heard.has(A)) return false;
+    // A fast builder can finish the next step before Bea finishes speaking.
+    // Keep her recordings in order without taking control away from Bosse.
+    if (this.instruction && beaInstructions.includes(A)) {
+      const next = this.story.next ??= [];
+      if (!next.includes(A)) next.push(A);
+      return false;
+    }
+    this.heard.add(A);
+    this.story = { id: A, time: 0 };
+    if (!this.instruction) this.events.length = 0;
+    return true;
+  }
+  get instruction() {
+    return !!this.story && beaInstructions.includes(this.story.id);
   }
   get scene() {
-    return !!this.story || this.crash > 0 || this.arrival > 0;
+    return (!!this.story && !this.instruction) || this.crash > 0 || this.arrival > 0;
   }
   get beaFlight() {
     return this.solo ? this.arrival : 0;
@@ -1944,6 +1954,21 @@ class NA extends ti {
     if (this.depth >= 1300 && returnQuest(this))
       return this.depth >= 1996 ? "2 km · Survey the first crossing" :
         "Violet cables · Use the vibration sensor";
+    // W cuts the ceiling only when both feet and helmet are clear of ladders.
+    if (this.depth > 0 && this.depth <= 9 && this.grounded && this.y % Y === 0) {
+      const col = Math.floor(this.x / Y), row = this.y / Y;
+      const part = this.tile(col, row - 3);
+      if ((part === VA || part === oA) && !this.climbing &&
+          this.ladderBelow(this.y) < 0 && !this.onLadder(col, row - 1) &&
+          !this.onLadder(col, row - 2) && this.blocked(col, row) &&
+          !this.townFoundation(col, row - 3) && this.canCut(col, row - 3))
+        return $(part).name + " overhead · Stand still and hold W";
+    }
+    if (this.depth === 9 && !this.rigSalvaged && Math.abs(this.x / Y - hM - 0.5) <= 5) {
+      const dx = hM + 0.5 - this.x / Y;
+      if (Math.abs(dx) < 1.9) return "Land beside the rig to salvage its parts";
+      return dx > 0 ? "Walk right to salvage the rig →" : "← Walk left to salvage the rig";
+    }
     if (this.network && this.depth >= 6) return "";
     const A = (g, M) =>
         this.site === g ? "" : this.x < AA[g].x ? M + " →" : "← " + M,
@@ -2615,7 +2640,17 @@ class NA extends ti {
   }
   tick(A, V) {
     this.loosePickup = false;
-    if (this.story) {
+    if (this.instruction) {
+      this.story.time += YA;
+      if (this.story.time >= fV[this.story.id].end) {
+        const next = this.story.next;
+        this.story = undefined;
+        if (next?.length) {
+          this.beginStory(next.shift());
+          if (next.length) this.story.next = next;
+        }
+      }
+    } else if (this.story) {
       (this.events.length = 0),
         !fV[this.story.id].manual && (this.story.time += YA),
         (this.vx *= 0.84),
@@ -3130,6 +3165,7 @@ class NA extends ti {
       (this.climbing = this.jet = !1),
       (this.grounded = !0),
       (this.facing = 1),
+      (this.seam = undefined),
       (this.dig = null),
       (this.events.length = 0),
       this.survey();
@@ -3260,6 +3296,7 @@ class NA extends ti {
       arrival: this.arrival,
       bankWater: this.inMine ? this.bankWater.snapshot() : void 0,
       hotbar: this.hotbar,
+      pinnedPatterns: this.pinnedPatterns?.length ? this.pinnedPatterns : undefined,
       tool: this.tool,
       pending: this.pending,
       escort: this.escort,
@@ -3788,6 +3825,7 @@ class NA extends ti {
     )
       throw Error("Invalid service call");
     g.hotbar = vi(q.hotbar);
+    g.pinnedPatterns = restorePatternPins(q.pinnedPatterns);
     let s = q.tool === "workshop" && !g.workshopUnlocked ? "hand" : q.tool;
     if (
       (g.stage === "done" &&
@@ -3886,6 +3924,14 @@ class NA extends ti {
       )
         throw Error("Invalid conversation");
       g.story = { id: K, time: q.story.time };
+      const next = q.story.next;
+      if (next !== undefined) {
+        if (!g.instruction || !Array.isArray(next) || next.length >= beaInstructions.length ||
+            new Set(next).size !== next.length ||
+            next.some(id => !beaInstructions.includes(id) || g.heard.has(id)))
+          throw Error("Invalid instructions");
+        g.story.next = next;
+      }
     }
     return (
       (g.bankWater = Cg.restore(

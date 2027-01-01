@@ -325,7 +325,7 @@ class AK {
       );
   }
   drillSounds = new Map();
-  drillHit(A, V) {
+  drillHit(A, V, level) {
     const q = this.context,
       g = V < 1,
       M = (g ? "soil" : "rock") + (A ? "Break" : "Tap");
@@ -357,7 +357,7 @@ class AK {
     }
     const Q = q.createBufferSource();
     (Q.buffer = B),
-      (Q.playbackRate.value = (A ? 0.86 : 1) * (0.97 + Math.random() * 0.06)),
+      (Q.playbackRate.value = (A ? 0.86 : 1) * (0.97 + Math.random() * 0.06) * seamPitch(level)),
       Q.connect(q.destination),
       Q.start();
   }
@@ -368,7 +368,7 @@ class AK {
     for (const V of A) {
       if (industrial) {
         if (V.type === "chip" || V.type === "cut" || V.type === "land") {
-          millSound.hit(this.context, V.type, V.force);
+          millSound.hit(this.context, V.type, V.force, V.level);
           continue;
         }
         if (V.type === "reward") {
@@ -400,7 +400,7 @@ class AK {
         continue;
       }
       if (V.type === "chip" || V.type === "cut") {
-        this.drillHit(V.type === "cut", V.force);
+        this.drillHit(V.type === "cut", V.force, V.level);
         continue;
       }
       if (V.type === "chop") {

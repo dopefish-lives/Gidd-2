@@ -508,6 +508,7 @@ class Si {
   step = 0;
   squash = 0;
   dig = null;
+  seam;
   lifetime = rI();
   mined = 0;
   collected = new Map([[mA, lQ]]);
@@ -546,6 +547,9 @@ class Si {
   }
   tick(A, V) {
     this.events.length = 0;
+    if (this.seam && ((!A.dir && !A.down && !A.up) || A.pressed || A.jump ||
+        ++this.seam.age > seamWindow))
+      this.seam = undefined;
     const q = this.x,
       g = this.y,
       { dir: M, down: B, up: Q } = A,
@@ -740,6 +744,7 @@ class Si {
       B.every((a) => !this.tile(A, a)) ||
       B.some((a) => this.tile(A, a) && !this.canCut(A, a))
     ) {
+      if (B.some(row => this.tile(A, row))) this.seam = undefined;
       this.dig = null;
       return;
     }
@@ -750,7 +755,10 @@ class Si {
       this.dig.dir !== q
     ) {
       const a = Math.max(...B.map((s) => this.hitsAt(A, s)));
+      const seam = seamFace(this, A, B, a);
+      this.seam = undefined;
       this.dig = {
+        seam,
         x: A,
         y: V,
         dir: q,
@@ -769,10 +777,16 @@ class Si {
     const C = zI(g),
       I = Q.hits < Xq ? 0 : g.delay / (YA * 1e3);
     Q.engaged = Q.elapsed >= I;
+    if (Q.seam && !Q.landed) Q.seam.rate = seamRate(BC(g), Q.seam.level);
     const o = Q.soil ? C * 0.065 : C / Xq,
       i = Q.hits * o,
       h = Q.hits === 1 ? o : Math.max(o, Math.min(I, i - Q.hits + 1)),
-      w = Q.hits === 1 ? h : h + ((i - h) * Q.landed) / (Q.hits - 1);
+      level = Q.seam?.level ?? 0,
+      // Keep the original first impact. Schedule subsequent impacts from
+      // that same origin so fractional tick intervals never accumulate drift.
+      w = !Q.landed ? h : level
+        ? h + Q.landed / (YA * Q.seam.rate)
+        : h + ((i - h) * Q.landed) / (Q.hits - 1);
     if (Q.elapsed + 1e-9 < w) return;
     Q.landed++;
     const D = A * Y + 8 - q,
@@ -781,6 +795,7 @@ class Si {
     if (
       (this.events.push({
         type: U ? "cut" : "chip",
+        level,
         x: D,
         y: G,
         dir: q,
@@ -816,6 +831,10 @@ class Si {
         this.tiles[s][A] = 0;
         if (S === RETURN_HATCH) deployServiceLadder(this, A, s);
         if (freightCase(S)) openFreightCase(this, A, s, S);
+      }
+      if (Q.seam) {
+        Q.seam.total += a.get(Q.seam.ore) ?? 0;
+        this.seam = Q.seam;
       }
       q && Q.hits < Xq && (this.vx = this.dirtSpeed),
         (this.dirtSpeed = 0),

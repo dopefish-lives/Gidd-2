@@ -65,7 +65,11 @@ function pM() {
 let TM = new zD(),
   jM = !1;
 function rE(E) {
-  k.beginStory(E) && (Vq(), cV.stop(), SA(""), yA());
+  if (!k.beginStory(E)) return;
+  if (!k.instruction) Vq();
+  cV.stop();
+  SA("");
+  yA();
 }
 function kq(E) {
   k.story ||
@@ -110,7 +114,8 @@ const xB = f("saga"),
   surfKey = previousShiftKey + "-surf",
   sleeperKey = previousShiftKey + "-sleeper",
   clockKey = previousShiftKey + "-clock",
-  Ei = previousShiftKey + "-lines";
+  linesKey = previousShiftKey + "-lines",
+  Ei = previousShiftKey + "-seam";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -119,6 +124,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(linesKey) ??
     localStorage.getItem(clockKey) ??
     localStorage.getItem(sleeperKey) ??
     localStorage.getItem(surfKey) ??
@@ -798,6 +804,7 @@ function gV() {
     kV("chapter", k.inOrbit ? "The saga continues" : "Short Rations"),
     kV("speaker", M?.speaker === "Bosse" ? k.playerName : (M?.speaker ?? "")),
     MK(M?.speaker);
+  f("radio").classList.toggle("instruction", k.instruction);
   const B = M?.line ?? "";
   k.inOrbit
     ? (VE ??= nG(B, (w) => hA.terminal(w)))
@@ -1742,7 +1749,7 @@ function qC(E) {
         s = k.rigSalvaged,
         S = k.planks,
         K = k.stage,
-        l = k.story,
+        l = k.scene && k.story,
         p = k.drillLost,
         R = k.crash,
         j = k.beaFlight,

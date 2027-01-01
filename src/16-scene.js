@@ -368,7 +368,11 @@ function da(E, A = !1) {
     return JE - E.crash < fV.promotion.end
       ? VI({ id: "promotion", time: 0 })
       : { speaker: "Live-D", line: "Brace for landing.", reply: "Skip" };
-  if (E.story) return VI(E.story);
+  if (E.story) {
+    const line = VI(E.story);
+    if (E.instruction) delete line.reply;
+    return line;
+  }
   if (!E.solo) {
     if (A)
       return {
@@ -918,6 +922,7 @@ class _a {
       (this.canvas.width = Math.round(V * A));
   }
   reset() {
+    this.seamTally = undefined;
     (this.recycling = void 0),
       (this.pulse = void 0),
       (this.moment = void 0),
@@ -1015,7 +1020,8 @@ class _a {
         this.shake = 2.4;
         for (const [M, B] of V.loot) {
           const Q = UV.get(M);
-          this.popup(A, "+" + B + " " + Q.name, Q.color);
+          if (!A.seam?.level || A.seam.ore !== M)
+            this.popup(A, "+" + B + " " + Q.name, Q.color);
           for (let C = 0; C < 32; C++) {
             const I = C * 2.4,
               o = 32 + Math.random() * 65;
@@ -1038,6 +1044,7 @@ class _a {
       }
       if (V.type === "jet" || (V.type === "jump" && !A.wetTime)) continue;
       const q = V.type === "cut" || V.type === "chip";
+      const boost = signalMotion.matches ? 0 : V.level ?? 0;
       q && (this.strike = { ...V, age: 0 }),
         (V.type === "land" || V.type === "cut") && (this.shake = V.force * 1.6);
       const g =
@@ -1046,8 +1053,8 @@ class _a {
           : V.type === "land"
             ? Math.ceil(4 * V.force)
             : V.type === "chip"
-              ? 4
-              : Math.round(13 * V.force);
+              ? 4 + boost * 2
+              : Math.round(13 * V.force) + boost * 2;
       for (let M = 0; M < g; M++) {
         const B = q
           ? ["#fff8c7", "#ffcf59", "#ed7933", "#906b62"][M % 4]
@@ -1057,10 +1064,11 @@ class _a {
         this.particles.push({
           x: V.x + Math.random() * 6 - 3,
           y: V.y - 1,
-          vx: (Math.random() - 0.5) * 95,
-          vy: -Math.random() * (q ? 68 : 32),
+          vx: (Math.random() - 0.5) * (95 + 12 * boost),
+          vy: -Math.random() * (q ? 68 + 12 * boost : 32),
           life: Math.random() * 0.23 + 0.08,
-          color: B,
+          color: boost && M % 3 === 0 ? "#fff6b8" : B,
+          glitter: boost && M < boost,
         });
       }
     }
@@ -1739,6 +1747,15 @@ class _a {
           s(F.x, F.y, 1, 1, "#ffffff");
       } else s(F.x, F.y, F.life > 0.2 ? 2 : 1, 1, F.color);
     drawBoatMarkers(U, A, a);
+    const run = A.dig?.seam ?? A.seam;
+    if (run?.level && run.total && run.rate) this.seamTally = { run, age: 0 };
+    else if (A.dig || A.scene) this.seamTally = undefined;
+    if (this.seamTally) {
+      const tally = this.seamTally;
+      tally.age += V;
+      if (tally.age > 1) this.seamTally = undefined;
+      else drawSeamTally(U, A, tally.run, Math.min(1, (1 - tally.age) * 3));
+    }
     if (
       ((this.particles = this.particles.filter((F) => F.life > 0)),
       U.restore(),

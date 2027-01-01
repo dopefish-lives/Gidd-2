@@ -161,3 +161,47 @@ function reserveSurplus(pack, parts, leftovers) {
     }
   }
 }
+
+// Tally stock for one set, including items borrowed by the current pattern.
+// Pinning only changes the book. Never rebuild or reset the reservation grid.
+function benchPatternTools(game, panel, stock, onChange) {
+  const pin = document.createElement("button");
+  pin.type = "button";
+  pin.className = "patternPin";
+  const list = document.createElement("div");
+  list.className = "patternStock";
+  list.title = "In stock / needed for one set";
+  let current;
+  function refreshPin() {
+    const pinned = game.pinnedPatterns?.includes(patternId(current)) ?? false;
+    pin.ariaPressed = String(pinned);
+    pin.textContent = pinned ? "Unpin" : "Pin";
+    pin.ariaLabel = pin.textContent + " " + current.name;
+    pin.title = pinned ? "Return to its section" : "Keep at the top of the pattern book";
+  }
+  pin.onclick = () => {
+    pinPattern(game, current, pin.ariaPressed !== "true");
+    refreshPin();
+    onChange();
+  };
+  return function show(recipe) {
+    if (!pin.parentNode) {
+      const row = panel.querySelector("h3");
+      row.querySelector("button").before(pin);
+      row.after(list);
+    }
+    pin.hidden = list.hidden = !recipe;
+    if (recipe === current) return;
+    current = recipe;
+    list.replaceChildren();
+    if (!recipe) return;
+    refreshPin();
+    for (const [id, need] of recipe.parts) {
+      const count = tq(game, id, stock);
+      const item = document.createElement("span");
+      item.classList.toggle("short", count < need);
+      item.append(aq(id), $(id).name + " " + count + "/" + need);
+      list.append(item);
+    }
+  };
+}

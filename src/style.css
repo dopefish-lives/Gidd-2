@@ -1061,7 +1061,14 @@ main:has(#survey:not([hidden])) #codexUpdate{top:132px}}@media(max-width:620px)a
 #floorHead #installedAngle,#floorHead #angle{min-width:4ch;color:#ffcc71}
 #rotateMachine:disabled{opacity:.5}
 @media(max-width:540px){#floorActions{order:1;flex-basis:100%;justify-content:space-between}}#guide[aria-pressed=true]{background:#20454c;color:#98efda!important}
-#bins{display:grid;gap:5px;color:#a9c5d6;font-size:11px}
+#bins,#inputBins,#outputBins{display:grid;gap:5px;min-width:0;color:#a9c5d6;font-size:11px}
+#inputBins:empty,#outputBins:empty{display:none}
+#finished{display:flex;align-items:center;justify-content:space-between;color:#b9dafe;line-height:16px}
+#finished b{letter-spacing:1.2px;text-transform:uppercase}
+#fuelForecast{border-top:1px solid #2d4758;padding-top:4px;margin-top:4px}
+#batchYield{color:#d8e9f4}
+#fuelCost{color:#96ebcd}
+#fuelForecast.short #fuelCost{color:#ffcb86}
 .rack{display:grid;grid-template-columns:minmax(78px,1.9fr) repeat(4,1fr);align-items:center;padding:4px;gap:4px;border:1px solid #335064;border-radius:5px;background:#0a1828;color:#93e5c4}
 .rack.output{color:#9dccff;border-color:#41628a;background:#102239}
 .rack span{font-weight:600;padding-left:3px;letter-spacing:0;font-size:12px}
@@ -1262,4 +1269,41 @@ main:has(#paused:not([hidden])) #townActions {visibility:hidden}
   #townActions:has(#boatCall:not([hidden])) {bottom:58px}
   #boatCall {font-size:15px}
   #townActions:has(#boatCall:not([hidden])) #call {padding-inline:7px;font-size:11px}
+}
+
+/* Pattern book */
+#shelves .benchRecipe .patternPin{margin-left:auto;margin-right:6px;color:#ffda8a;display:inline-flex;align-items:center;gap:6px}
+#shelves .benchRecipe .patternPin[hidden],.patternStock[hidden]{display:none}
+#shelves .benchRecipe .patternPin[aria-pressed=true]{color:#102234;background:#ffca66;border-color:#ffe8a6}
+.patternPin:before,.benchBook h3:has(+.pinnedPatterns):before{content:"";display:inline-block;width:12px;height:14px;background:currentColor;clip-path:polygon(17% 0,83% 0,83% 14%,75% 14%,75% 43%,100% 57%,100% 64%,58% 64%,58% 88%,50% 100%,42% 88%,42% 64%,0 64%,0 57%,25% 43%,25% 14%,17% 14%)}
+.benchBook h3:has(+.pinnedPatterns){color:#ffcf77;justify-content:flex-start;align-items:center;gap:7px;margin-top:8px}
+#shelves .pinnedPatterns button:not([aria-pressed=true]){border-color:#836537;background:#2c2d31}
+.benchBook .pinnedPatterns:has(:only-child){grid-template-columns:1fr}
+#shelves .pinnedPatterns button:only-child{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;gap:3px 9px;min-height:54px;padding:7px 10px;text-align:left;justify-items:start}
+.pinnedPatterns button:only-child canvas{grid-row:span 2;justify-self:center}
+.pinnedPatterns button:only-child small{margin:0}
+.benchBook button{touch-action:pan-y}
+.patternStock{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;color:#99efcc;margin:2px 0 10px}
+.patternStock span{display:inline-flex;gap:5px;align-items:center}
+.patternStock .short{color:#ffb7a5}
+.patternStock canvas{max-width:24px;max-height:18px;object-fit:contain}
+@media(max-width:940px){.benchBook:has(.benchGrid:nth-of-type(2)){max-height:42dvh;overflow-y:auto;scrollbar-color:#506b86 #0b1726}
+#shelves .benchRecipe h3 button{min-height:35px}}
+@media(max-width:640px){.benchRecipe:has(.patternPin) .itemInfo{margin:8px 0}
+.benchRecipe:has(.patternPin) .patternHint{font-size:11px;line-height:1.35}}
+
+/* Bea keeps speaking while the player uses the greenhouse tools. */
+@media(max-width:600px) and (orientation:portrait){
+  main:has(#hotbar:not([hidden])) #radio.instruction{bottom:83px}
+}
+#radio.instruction{pointer-events:none;width:min(560px,94%);padding:8px 12px 8px 8px;gap:12px;
+  color:#fff9ed;background:#0b1827f2;border-color:#528578;text-shadow:none}
+#radio.instruction #portrait{width:53px;height:53px}
+#radio.instruction .speaker{font-size:17px;margin-bottom:3px}
+#radio.instruction #line{font-size:14px;line-height:1.32}
+@media(max-width:600px),(max-height:480px){
+  #radio.instruction{gap:7px;padding:5px 8px 5px 5px}
+  #radio.instruction #portrait{width:38px;height:38px}
+  #radio.instruction .speaker{font-size:13px;margin:0 6px 0 0;float:left}
+  #radio.instruction #line{font-size:12px;line-height:1.2}
 }

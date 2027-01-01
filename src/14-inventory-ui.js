@@ -1608,13 +1608,6 @@ function ca(E, A, V, q, g, M, B) {
     T.className = "benchBook";
     const x = document.createElement("section");
     (x.className = "benchRecipe"), o.append(T, x);
-    if (!I) {
-      const free = wA(T, "Free grid", () => {
-        Q = undefined;
-        h();
-      });
-      free.ariaPressed = String(!selected);
-    }
     function L(y, J) {
       const n = document.createElement("h3");
       n.textContent = y;
@@ -1655,18 +1648,30 @@ function ca(E, A, V, q, g, M, B) {
           d.append(QA);
       }
     }
-    if (
-      (L(
-        I
-          ? "Greenhouse · Step " + (E.stage === "saw" ? 1 : 2) + " of 2"
-          : "Supplies",
-        G,
-      ),
-      s.length && L("Construction", s),
-      U.length && L("Rig blueprints", U),
-      a.length && L("Verksta fittings", a),
-      !I)
-    ) {
+    function renderBook() {
+      T.replaceChildren();
+      if (I) {
+        L("Greenhouse · Step " + (E.stage === "saw" ? 1 : 2) + " of 2", G);
+        return;
+      }
+      const free = wA(T, "Free grid", () => {
+        Q = undefined;
+        h();
+      });
+      free.ariaPressed = String(!selected);
+      const pins = E.pinnedPatterns ?? [];
+      const byId = new Map(recipes.map(r => [patternId(r), r]));
+      const pinned = pins.map(id => byId.get(id)).filter(Boolean);
+      if (pinned.length) {
+        L("Pinned", pinned);
+        T.lastChild.classList.add("pinnedPatterns");
+      }
+      for (const [label, group] of [
+        ["Supplies", G], ["Construction", s], ["Rig blueprints", U], ["Verksta fittings", a],
+      ]) {
+        const rest = group.filter(r => !pinned.includes(r));
+        if (rest.length) L(label, rest);
+      }
       const y = og
         .filter((J) => E.levelOf(J))
         .map((J) => nV[J][E.levelOf(J) - 1].name);
@@ -1679,6 +1684,7 @@ function ca(E, A, V, q, g, M, B) {
           T.append(J);
       }
     }
+    renderBook();
     const P = document.createElement("div");
     P.className = "benchHero";
     const H = document.createElement("div");
@@ -1707,6 +1713,11 @@ function ca(E, A, V, q, g, M, B) {
     x.append(m);
     const c = document.createElement("button");
     c.className = "primary";
+    const showPattern = !I && benchPatternTools(E, x, D, () => {
+      renderBook();
+      T.scrollTop = 0;
+      V("cargo");
+    });
     const r = bD(
       E,
       selected,
@@ -1718,6 +1729,7 @@ function ca(E, A, V, q, g, M, B) {
       D,
       recipes,
       (match, total) => {
+        if (showPattern) showPattern(match ?? selected);
         const shown = match ?? l;
         const count = total || shown.output;
         H.querySelector("strong").textContent =
@@ -1732,6 +1744,7 @@ function ca(E, A, V, q, g, M, B) {
       if (!result) return;
       const { recipe, total } = result;
       const install = recipe.rig || recipe.fitting;
+      if (install) pinPattern(E, recipe, false);
       g(install ? "rig" : recipe.key === "split" ? "done" : "perfect");
       V();
       if (E.stage === "fold") {
@@ -2140,6 +2153,10 @@ function ya(E, A) {
       w = g("div", h, "partsHeading");
     w.append(i.name);
     const D = g("span", w, "");
+    const fuel = i.parts.reduce((n, [, count]) => n + count, 0);
+    const binder = i.parts.find(([id]) => id === Sq)?.[1] ?? 0;
+    g("div", h, "smallprint").textContent =
+      "Full recipe · " + fuel + " fuel" + (binder ? " + " + binder + " biomass binder" : "");
     q.push(() =>
       M(
         D,
@@ -2182,10 +2199,10 @@ function ya(E, A) {
           r = [H, W, m, c, Z].join();
         r !== P &&
           ((P = r),
-          j.data !== H + "/1" && (j.data = H + "/1"),
-          T && x.data !== W + "/1" && (x.data = W + "/1"),
-          R.classList.toggle("short", !H),
-          T?.classList.toggle("short", !W),
+          (j.data = H + "/" + U),
+          T && (x.data = W + "/" + U),
+          R.classList.toggle("short", H < U),
+          T?.classList.toggle("short", W < U),
           M(
             L,
             Z +
@@ -2199,9 +2216,8 @@ function ya(E, A) {
       });
     }
   }
-  const C = g("div", A, "smallprint");
-  C.textContent =
-    "Each part uses 1 fuel. Rubber seals need 1 extra biomass in the same supply as the fuel.";
+  g("div", A, "smallprint").textContent =
+    "Each part uses 1 fuel. For rubber seals, load the extra biomass in the same Feeder as the fuel.";
   function I() {
     for (const o of q) o();
   }
@@ -2272,9 +2288,20 @@ function ea(E, A, V, q, g) {
   <div id="instruction" role="status"></div>
  </section>
  <section id="operations">
-  <div class="readout"><strong id="stage"></strong><div id="counts"></div></div>
+  <div id="bins">
+    <div id="finished"><b>Finished goods</b><span id="counts"></span></div>
+    <div id="outputBins"></div>
+    <div class="readout">
+      <strong id="stage"></strong>
+      <div id="beltHelp" hidden>Separate the red belts or clear the blocked Feeder.</div>
+      <div id="fuelForecast" hidden>
+        <div id="batchYield"></div>
+        <div id="fuelCost"></div>
+      </div>
+    </div>
+    <div id="inputBins"></div>
+  </div>
   <div id="airStatus"></div>
-  <div id="bins"></div>
   <div id="materials"><div id="packLabel"><strong>Backpack</strong><span id="stackName"></span></div><div id="packGrid"></div>
   <div id="dropHint" role="status"></div></div>
   <details id="recipes"><summary>Recipes</summary><div id="batchCost"></div><div id="goldCost"></div><section id="partsList"></section></details>
@@ -2434,7 +2461,7 @@ function ea(E, A, V, q, g) {
   A.onscroll = () => {
     m.hidden = !0;
   };
-  const r = h("bins");
+  const r = h("bins"), inputs = h("inputBins"), outputs = h("outputBins");
   let y = "",
     J = 0,
     n = -1,
@@ -2548,6 +2575,22 @@ function ea(E, A, V, q, g) {
   }
   const aV = E.construction.warehouse.walls(KV).length,
     Dq = [];
+  function showForecast() {
+    const plan = M.fuelForecast(), panel = h("fuelForecast");
+    panel.hidden = !plan;
+    if (!plan) return;
+    const { products, batches, covered, binders, paid } = plan;
+    const missing = batches - paid - covered;
+    const cost = batches + " fuel" + (binders ? " + " + binders + " biomass" : "");
+    const supply = paid === batches ? "Spent"
+      : !missing ? "Supplied"
+      : binders ? (paid + covered) + "/" + batches + " supplied · Keep binder with fuel"
+      : "Add " + missing + " fuel";
+    a("batchYield", "Line · " +
+      [...products].map(([id, n]) => n + " × " + $(id).name).join(" · "));
+    a("fuelCost", cost + " · " + supply);
+    panel.classList.toggle("short", missing > 0);
+  }
   function wV() {
     const N = E.construction.warehouse,
       b = N.waiting(KV);
@@ -2571,10 +2614,13 @@ function ea(E, A, V, q, g) {
     }
     (Dq.length = 0),
       (sA = IA),
-      r.replaceChildren(),
+      inputs.replaceChildren(),
+      outputs.replaceChildren(),
       M.bins.length ||
-        (r.textContent = "Build 2 feeders and an output for a complete line.");
-    for (const qA of [...M.feeders, ...M.outputs]) {
+        (inputs.textContent = "Build 2 feeders and an output for a complete line.");
+    h("finished").hidden = !M.outputs.length;
+    let finished = 0;
+    for (const qA of [...M.outputs, ...M.feeders]) {
       const { at: xA, kind: dA } = qA,
         rV = NM(qA.slots),
         tV = document.createElement("div");
@@ -2703,8 +2749,12 @@ function ea(E, A, V, q, g) {
         const MV = vD(E, qA, () => V("cargo"));
         Dq.push(MV), tV.append(MV.node);
       }
-      r.append(tV);
+      if (dA === "output") {
+        for (const slot of qA.slots) finished += slot?.count ?? 0;
+        outputs.append(tV);
+      } else inputs.append(tV);
     }
+    a("counts", finished ? finished + " in storage" : "Empty");
   }
   (w.oncontextmenu = (N) => N.preventDefault()),
     (w.onpointerdown = (N) => {
@@ -2857,6 +2907,7 @@ function ea(E, A, V, q, g) {
       q("bong"),
       (zC = !!M.pressing),
       wV(),
+      showForecast(),
       h("recipes").open && Yi.update();
     for (const JA of r.querySelectorAll("[data-bin]")) {
       const Xg = Number(JA.dataset.bin);
@@ -2911,24 +2962,7 @@ function ea(E, A, V, q, g) {
       tV = M.statusAt(E.productionRate);
     a("stage", rV && !M.blocked && !M.full ? $(rV).name + " · " + tV : tV),
       h("stage").classList.toggle("jammed", M.blocked),
-      a(
-        "counts",
-        M.blocked
-          ? "Separate the red belts or clear the blocked feeder."
-          : M.aggregateReady && !M.completed
-            ? M.aggregateReady + " loose blocks in storage"
-            : M.stock +
-              (M.stock === 1 ? " ingot · " : " ingots · ") +
-              M.partsReady +
-              (M.partsReady === 1 ? " part" : " parts") +
-              (M.blocksReady
-                ? " · " +
-                  M.blocksReady +
-                  (M.blocksReady === 1 ? " block" : " blocks")
-                : "") +
-              (M.aggregateReady ? " · " + M.aggregateReady + " loose" : "") +
-              " in storage",
-      ),
+      (h("beltHelp").hidden = !M.blocked),
       GE(
         "extend",
         dA
