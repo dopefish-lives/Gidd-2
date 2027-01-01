@@ -1412,8 +1412,8 @@ class NA extends ti {
     q.arrive(AA.lift.x), V ? q.beginOuting() : q.descend();
     const g = V ? _A.surface : _A.dive,
       M = A === 3,
-      B = V ? DA + 131 : bq,
-      Q = t + (M ? g.rift : g.deep) + 33;
+      Q = t + (M ? g.rift : g.deep) + 33,
+      B = V ? deepTrialColumn(q, Q) : bq;
     for (let C = -10; C <= 10; C++) {
       const I = Q - 6 - Math.round(3 * Math.abs(Math.cos(C * 0.45)));
       for (let i = I; i < Q; i++) q.tiles[i][B + C] = 0;
