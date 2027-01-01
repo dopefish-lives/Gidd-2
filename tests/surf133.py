@@ -87,11 +87,11 @@ with sync_playwright() as pw:
     old = page.evaluate("surf133.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"air", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-seam');
+        localStorage.removeItem('gidd-2/restored/connected-45-frost');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("seam"))
+    before, migrated = json.loads(old), json.loads(read("frost"))
     for field in ("network", "scenery", "broadcast", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert migrated["broadcast"]["channel"] == 0

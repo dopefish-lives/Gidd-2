@@ -99,7 +99,7 @@ with sync_playwright() as pw:
     expect(status).to_contain_text('Grid · 500 m')
     chart.hover()
     page.mouse.wheel(0,-200)
-    expect(status).to_contain_text('Grid · 100 m')
+    expect(status).to_contain_text('Grid · 200 m')
     page.get_by_role('button',name='Center',exact=True).click()
     for w,h in [(375,667),(667,320),(1280,720)]:
         page.set_viewport_size(dict(width=w,height=h))

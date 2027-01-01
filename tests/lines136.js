@@ -176,6 +176,8 @@ window.lines136 = {
     delete old.network.crossings;
     delete old.streambed;
     extendReturn(old.ground.tiles, 6);
+    delete old.network.frost;
+    old.water.wet = old.water.wet.filter(([index]) => index < (t + 2104) * CV);
     const fresh = NA.restore(JSON.stringify(old));
     check(fresh.network.crossings.length === 3 &&
       JSON.stringify(fresh.tiles.slice(t + 1304)) === JSON.stringify(original.tiles.slice(t + 1304)),

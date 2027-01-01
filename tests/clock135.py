@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     save = page.evaluate("clock135.save")
     practice = json.loads(save)
     assert practice["wolframDrill"] and practice["groveSeed"] == 6
-    assert len(practice["ground"]["tiles"]) == 2118
+    assert len(practice["ground"]["tiles"]) == 2566
     for i in range(2):
         page.evaluate("i => clock135.atLocker(i)", i)
         key("e")

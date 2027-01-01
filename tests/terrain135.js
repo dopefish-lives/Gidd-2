@@ -7,14 +7,16 @@ window.testTerrain135 = function () {
   game.skipIntro();
   const pin = secondSign(6);
   check(pin === 377 && secondSign(0) === 119 && secondSign(47) === 230, "Sign columns");
-  check(game.rows === t + 2106 && game.cols === 480, "Return dimensions");
+  check(game.rows === t + 2554 && game.cols === 480, "Return dimensions");
   check(game.tiles.slice(-2).every(row => row.every(tile => tile === bV)), "Open seal");
 
   // Compare the entire new section, including ore, room foundations, and hazards.
   for (const depth of [704, 1304]) {
     const old = JSON.parse(game.serialize());
     const floor = t + depth;
-    old.ground.tiles.splice(floor, 2104 - depth);
+    old.ground.tiles.splice(floor, 2552 - depth);
+    delete old.network.frost;
+    old.water.wet = old.water.wet.filter(([index]) => index < floor * CV);
     old.network.facilities = old.network.facilities.filter(room => room.y < floor);
     const col = 23, row = floor - 8, index = row * CV + col;
     old.ground.tiles[row][col] = 0;
@@ -46,7 +48,7 @@ window.testTerrain135 = function () {
   legacy.arrive(AA.lift.x);
   check(legacy.descend(), "No legacy dive");
   const dive = JSON.parse(legacy.serialize());
-  dive.surface.tiles.splice(t + 1304, 800);
+  dive.surface.tiles.splice(t + 1304, 1248);
   const count = CV * (t + 1306), covered = new Set();
   for (let i = 0; i < count; i += 10) covered.add(i);
   dive.surface.seen = packSurvey(covered, count);

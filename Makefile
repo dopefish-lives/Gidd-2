@@ -63,5 +63,6 @@ test: check
 	python3 tests/pin137.py
 	python3 tests/guidance137.py
 	python3 tests/seam137.py
+	python3 tests/refrigeration138.py
 backup: test
 	bash tools/backup.sh

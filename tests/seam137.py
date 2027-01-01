@@ -51,11 +51,11 @@ with sync_playwright() as pw:
     assert "pinnedPatterns" not in practice and not practice.get("story")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"lines", save])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-seam');
+        localStorage.removeItem('gidd-2/restored/connected-45-frost');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    migrated = json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"seam"))
+    migrated = json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"frost"))
     for field in ("ground", "network", "x", "y", "collected", "career", "levels", "heard"):
         assert migrated[field] == practice[field], field
     expect(page.locator("#depth")).to_contain_text("37 m")
@@ -71,5 +71,3 @@ with sync_playwright() as pw:
     assert not errors, errors
     print("Practice start, keyboard run, tally, and reload passed")
     browser.close()
-
-build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)

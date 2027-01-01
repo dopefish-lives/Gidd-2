@@ -67,11 +67,15 @@ with sync_playwright() as pw:
         tile=current['terrain'].pop(uid)
         assert tile['name']==name and tile['hp']==4 and tile['minPenetration']==20
         assert 'drop' not in tile
+    ice=current["terrain"].pop("77")
+    assert ice["hp"]==3 and ice['name']=="Ice" and "drop" not in ice
+    case=current["terrain"].pop("78")
+    assert case["hp"]==4 and case["minPenetration"]==20 and "drop" not in case
     assert current["seed6"]["rooms"][-3:]==[['time',232,1395],['air',289,1623],['cold',342,1849]]
     del current["seed6"]["rooms"][-3:]
-    assert current["seed6"]["rows"]==2118
+    assert current["seed6"]["rows"]==2566
     current["seed6"]["rows"]=baseline["seed6"]["rows"]
-    assert current["layers"]["surface"]==dict(rock=300,rift=404,deep=544,fault=704,lower=1000,cold=2000,bottom=2104)
+    assert current["layers"]["surface"]==dict(rock=300,rift=404,deep=544,fault=704,lower=1000,cold=2000,bottom=2552)
     current["layers"]["surface"]=baseline["layers"]["surface"]
     assert current["plans"].pop("tip")[0]["parts"]==[[21,2],[13,1],[68,1]]
     assert next(item for item in current["items"] if item["name"]=="Dirt").pop("lot")==10

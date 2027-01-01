@@ -26,7 +26,7 @@ window.km110 = {
         all.filter((i) => i === DENSE_WOLFRAM).length !== 5 ||
         all.filter((i) => i === VIOLET_CORE).length !== 6 ||
         all.indexOf(yq) < (t + 1041) * CV ||
-        s.rows !== t + 2106 ||
+        s.rows !== t + 2554 ||
         !s.tiles
           .slice(-2)
           .flat()
@@ -50,7 +50,9 @@ window.km110 = {
         s.skipIntro();
         const old = JSON.parse(s.serialize());
         old.network.facilities.splice(-3);
-        old.ground.tiles.splice(t + 704, 1400);
+        old.ground.tiles.splice(t + 704, 1848);
+        delete old.network.frost;
+        old.water.wet = old.water.wet.filter(([index]) => index < (t + 704) * CV);
         old.ground.tiles[t + 680][71] = 0;
         old.ground.ladders.push((t + 680) * CV + 71);
         const a = NA.restore(JSON.stringify(old));
