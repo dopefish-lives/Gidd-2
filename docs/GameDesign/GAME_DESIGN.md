@@ -3,6 +3,49 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.138 · The Refrigeration Line
+
+Accounts declined the footbridge. Bosse gets six seconds of electricity and a layer of ice.
+
+[Watch all three compressors with sound](captures-138/TheRefrigerationLine.mp4) · [Start at the ice shelf](captures-138/Shelf.png) · [Read the defrost log](captures-138/Codex.png)
+
+**Play the line** · Export your shift first. From the title, press E, skip to settlement, and select R → **Start at the ice shelf**. The .138 practice JSON starts at the same spot. At 2,000 m, jump east across the gap or bridge it with eight planks. The pipe drops ten columns east of the start. Hold S under the elbow and release it as soon as the first room opens up. Its floor still drills through.
+
+The three rooms also have individual R starts. Stand beside a wheel and press E, or select Hand and click it. Stay on the floor, within 2½ blocks horizontally and one vertically. The wheel takes six seconds. Turn it again to reverse. The new cycle starts at zero and the water already moved stays put. The first complete cycle with a clear landing adds a [named town lift stop](captures-138/MapDetail.png). Clear a blocked stop and run the wheel again. Packing up a stop returns its kit once.
+
+| Plant on seed 6 | Crossing | Optional steel case |
+|---|---|---|
+| [Defrost bay](captures-138/Heating.png) · 2,136 m | Go west. Cross ahead of the thaw, or finish heating and run cold to make a bridge. | [Four seismic charges](captures-138/DefrostPool.png) under the ice |
+| [Coolant lift](captures-138/CoolantBridge.png) · 2,286 m | Go east. Freeze the full tank, cross the cap, and jump up to the ledge. | Twelve ladder kits on the ledge |
+| [Personnel storage](captures-138/PersonnelDoor.png) · 2,437 m | Go west. Heat the pool and the two-column door. Jump the gap or run cold before crossing. | Two checkpoint kits under the ice |
+
+Each case takes four strikes. Anything the pack cannot hold falls at the opening. The striped hatch needs three strikes with a wolfram tip. Hold S on the stripes to ride the ladder down. The first two ladders span 64 m each, and the last stops at 2,500 m. Construction interrupts deployment. These rungs carry freight and can be salvaged without adding to Bosse’s placement tally. Follow the amber brackets along the open galleries. Scanning reveals the line in rock. The short branch behind each landing hides ore under ice.
+
+**What the ice does** · A mined, melted, or fractured block releases eight units of water. The ordinary water simulation runs every eight ticks. Heat clears one column at a time, including the final door and its catch. Cold spends eight units to cap a column of supported water. Draining the sump reduces what can freeze. The cold air outside the plants leaves loose water alone. Thin ice creaks at 0.375 and 1.125 seconds, then breaks after 1.5 seconds of continuous load. Two unsupported tiles can go together. A solid bank holds. Seven new effects share one cue per simultaneous change. The compressor has idle, heat, and cold speeds. The music drops under load.
+
+**Survey and records** · G marks each reached plant. The first crossing of 2,500 m anywhere in the mine chimes, saves, marks the actual column, and closes the objective. Commissioning the three lifts unlocks *Frozen freight*, *Crossing allowance*, and *Clock in* respectively. Crossing unlocks *End of the line*. C → Expedition keeps the four surviving texts from §10E. The four workers, time clock, and blind flange are visible. The shortcut, parcel, punch card, and listening interaction belong to .139. The later puzzle proposals stay separate.
+
+### Comparing the four seed 6 descents
+
+The browser regression replays the practice shift at 120 ticks per second with the default movement settings. It uses eight planks at columns 383–390 for the full route and the high bypass. The low bypass jumps the opening. Every run finished with 100 HP. All cut, jump, and commissioning counts agree with the historical notes in §11C.
+
+| Route | Recorded | Restored | Cuts | Jumps | Plants commissioned | First crossing | Case opened |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Hold S immediately | 5:02 | 4:58.43 | 394 | 0 | 0 | 381 | Defrost bay |
+| Run all three compressors | 2:14 | 2:00.93 | 80 | 2 | 3 | 348 | None |
+| Jump from the pool lip and clear the door | 1:43 | 1:44.59 | 81 | 2 | 0 | 348 | Coolant lift |
+| Tunnel under the ledge and jump the door | 1:50 | 1:47.88 | 93 | 2 | 0 | 348 | None |
+
+The direct shaft cuts through the first case without turning a wheel. Jumping onto the middle ledge lets Bosse drill its case without freezing the sump. The tunnel enters the side of the shaft with its hatch intact. Both bypasses clear the last door while it is frozen. All three shortcuts still earn the survey. Only a commissioned lift grants its plant entry.
+
+The pipe approach took 63.09 seconds after crossing the opening. It accounted for 77 of 80 cuts on the complete run. The first room registered 0.30 seconds before touchdown. Holding S carried Bosse below its floor about 0.67 seconds after landing. The long approach and short stopping window explain the changes recorded for .139.
+
+**Reconstruction choices** · The handoff supplies dimensions, depths, historical routes, and the four entries. The exact generator, artwork, effect waveforms, and input recordings were lost. The replacement layout uses an independent seed stream. We matched the recorded seed 6 landmarks and cut counts, checked both orientations across 12 seeds, and left the measured time differences visible. The practice kit uses Drill motor II, hydraulic legs, a wolfram tip, a sensor, 48 planks, and an empty bucket. It starts one second into the shift clock so that holding S immediately clears the original 2,091 m arc between pulses. Waiting can change the outcome. The 24-second film uses three practice starts, pre-revealed cases, a tracking camera, and captions. The game supplies the motion, sound effects, and existing Aurora track.
+
+**Replay evidence** · The four routes took 35,811, 14,511, 12,551, and 12,946 ticks respectively in both Chromium and Node. Times above round half up to hundredths of a second. These are four runs on one seed. The 12-seed geometry and migration checks cover different layouts. The historical 36-run timing study remains a separate reference.
+
+**Save compatibility** · The new `-frost` slot reads `-seam` first when empty. A .137 shift keeps every row above the old 2,104 m seal. Only the two bedrock rows are replaced to extend the mine to 2,552 m. A fresh middle tank holds 288 units. A reload preserves the actual water, cracks underfoot, compressor progress, cases, stops, and first crossing. Chromium loaded a real .137 practice file, retained all 2,116 terrain rows above the seal and the original slot, imported the .138 practice shift, and reloaded a commissioned lift. Across seeds 1–12, upgrading a fresh .137 world produced the same terrain, water, and network as a fresh .138 world. Browser storage is finite. Keep exported JSON outside the browser as well.
+
 ## Restored v0.0.137 · Follow the Seam
 
 Bosse can cut seven copper out of the bank in under ten seconds. The company has yet to shorten his shift.
@@ -1683,7 +1726,7 @@ The speed gain came from the cadence. The reward and required impacts stayed con
 
 ### 10A · The last 500 m
 
-**Record · .138.** At 2 km, follow the coolant pipe east from the sign. From a distance, its bright amber fittings carry the direction. At close range the pipe is blue. Scanned rock shows the buried trace, and open sections hang free. Amber arrow hangers mark the way along horizontal galleries.
+**Record · .138.** [Restored route and checks](#restored-v00138--the-refrigeration-line) · At 2 km, follow the coolant pipe east from the sign. From a distance, its bright amber fittings carry the direction. At close range the pipe is blue. Scanned rock shows the buried trace, and open sections hang free. Amber arrow hangers mark the way along horizontal galleries.
 
 | Plant | Generated floor depth | Blasting case |
 |---|---|---|
@@ -1706,7 +1749,7 @@ The first landing is 14 blocks east of the second-kilometre face. Subsequent off
 
 Service ladders stop at obstructing construction. They carry freight, can be salvaged, and do not inflate player placement statistics. A short counter-route at each landing hides rich ore beneath ice.
 
-- [ ] Verify left- and right-facing rooms, hatch delivery against construction, and a safe return without requiring every optional case.
+- [x] Verify left- and right-facing rooms, hatch delivery against construction, and a safe return without requiring every optional case.
 
 ### 10B · Water has to come from somewhere
 
@@ -1722,8 +1765,8 @@ Service ladders stop at obstructing construction. They carry freight, can be sal
 
 Use 7 procedural ice cues. Separate compressor idle, heat, and cold speeds. Duck music under strain and share one effect for simultaneous changes. Outside installed sumps, cold does not automatically make ice.
 
-- [ ] Stand across 2 weak tiles and then straddle a bank. Compare the warning times, broken cells, and released water.
-- [ ] Reverse the wheel mid-cycle, drain a column, and freeze again. Confirm the missing water stays missing and obstructions stay safe.
+- [x] Stand across 2 weak tiles and then straddle a bank. Compare the warning times, broken cells, and released water.
+- [x] Reverse the wheel mid-cycle, drain a column, and freeze again. Confirm the missing water stays missing and obstructions stay safe.
 
 ### 10C · A shortcut worth finding
 
@@ -1868,6 +1911,8 @@ At the case interaction, require the existing bit and inspect the gap from the n
 
 #### One reproducible 2 km practice save · .138
 
+[Compare the four restored runs](#comparing-the-four-seed-6-descents)
+
 | Route | Time | Cuts | Jumps | Restored |
 |---|---|---|---|---|
 | Hold Down | 5:02 | 394 | 0 | 0 |
@@ -1879,7 +1924,7 @@ All 4 ended at 100 HP. Rooms appeared at 2,136, 2,286, and 2,437 m. The final la
 
 **Repeatable method.** Use normal inputs from a known fixture. Keep terrain, items, and movement honest. Measure discovery, travel, spending, machine use, loot, and return separately. Repeat in both orientations and after a reload.
 
-- [ ] Log a straight run, the intended route, and at least one creative path through every site. Report any reward obtained while its physical prerequisite remains untouched.
+- [x] Log a straight run, the intended route, and at least one creative path through every site. Report any reward obtained while its physical prerequisite remains untouched.
 
 ## Restoration
 
