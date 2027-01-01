@@ -3,6 +3,10 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+[Read the .140 retrospective](RETROSPECTIVE_140.md) · [Review all 70 handoff checks](REVIEW_140.csv) · [Recover a session-only shift](RETROSPECTIVE_140.md#protect-the-current-shift)
+
+The review compares the original handoff with the tagged game. Checkboxes track work on individual releases. The recommendations for new development remain separate from the historical record.
+
 ## Restored v0.0.140 · Live Wires
 
 Bosse has twenty-four planks, thirty-seven blocks of Dirt, and a dangerous opportunity to learn the difference.
@@ -1075,6 +1079,8 @@ After the story reveal, choosing a pleasant transmission is a player decision. U
 
 ### 02A · A promotion and an empty stomach
 
+**Review · 02A-1.** The surviving .92 and restored .140 use “Bo” before the exchange and “Bosse” afterwards. The neutral label below is the handoff’s account.
+
 **Record · Opening dialogue and quests.** LIVE-D welcomes Employee 0471 to Mellanland and congratulates him on his promotion. His benefits do not include meal vouchers. Let the player learn what this means by trying to get lunch.
 
 | Beat | Action and fiction |
@@ -1097,6 +1103,8 @@ He fumbles his employee number, then offers “Bo.” Bea replies, “Ah! Bosse.
 - [ ] Recover the drill, salvage the pod, and use the scrap toward the antenna. Check that the story can still advance.
 
 ### 02B · Bea’s cellar and Nia’s invitation
+
+**Review · 02B-1.** The game allows a report to Bea with the beds still dry. The player can then make the bucket needed for Nia’s call. The handoff puts watering earlier.
 
 **Record · Teaching through construction.** The player learns to plan a small build in the greenhouse before being asked to design a factory. Bea reacts to a gold discovery where the greenhouse will go.
 
@@ -1235,6 +1243,8 @@ Right-click an unheld stack to split it. While carrying a stack, right-click pla
 
 ### 04C · Buckets, beds, and the seed economy
 
+**Review · §04C.** The packet return below has no confirmed release. [Four harvests](../../tests/review140/early.js) of the shared beds in .140 gave twelve tomatoes and zero seed packets. Cart finds and seeded kit recovery still work.
+
 **Record · .95 onward.** A full bucket contains 8 fluid units, exactly 1 full tile. Reach is 5 blocks. With the bucket equipped, left-click water to scoop, or left-click a valid empty space to pour. A shallow scoop can draw from connected water. Failed transfers leave the world and bucket unchanged. Ordinary Dirt can overwrite water. The proposed pressure exception is in 11A.
 
 #### From the lesson to an outpost
@@ -1353,6 +1363,8 @@ Nia’s store is a blueprint grid. Hide wreck-only plans. A purchase leaves the 
 - [x] Load a whole Dirt stack with one right click. Sell 27 Dirt for 2 ¤ and keep 7.
 
 ### 05D · Timing, prices, and bottlenecks
+
+**Review · 05D.** The [restored catalogue](CATALOG_140.md) lists all 41 tested patterns, 28 sale rates, and the capsule timing formula. In .140, Sand, Clay, and Gravel have no raw freight listing. The complete starter line produced its first ingot after 17 seconds unlined or 15 seconds lined. The [factory replay](../../tests/review140/factory.js) also checks a blocked Output and alternating presses.
 
 **Record · Production values from historical implementation and design notes.** Treat these as comparison values for the new build. Where a single sell price appears it applies per item, even if a batch uses several inputs.
 
@@ -1904,6 +1916,8 @@ Use the stepped exit and dry landing. The parcel is 8 blocks overhead. The 12 la
 
 ### 10D · Personnel storage and the end plate
 
+**Review · 10D-2.** A [direct descent](../../tests/review140/shelf.js) earned the survey at column 381 while the plate stood at 352. The Codex already described listening, even though the separate Listen flag remained false. Keeping an optional lead is a [future design recommendation](RETROSPECTIVE_140.md#where-new-work-should-begin).
+
 **Record · .138 to .139.** Four people behind glass and an unresponsive clock made a player want to do something. The follow-up gives them exactly one ordinary workplace action.
 
 #### Punch in
@@ -2057,6 +2071,8 @@ All 4 ended at 100 HP. Rooms appeared at 2,136, 2,286, and 2,437 m. The final la
 - [x] Restore one playable baseline, reload an exported save, and verify an independent backup.
 
 ### 12B · Technical continuity
+
+**Review · 12B-1.** All 47 archived exports were stable on a second load after migration. Older saves can still fill browser storage. [Export a session-only shift](RETROSPECTIVE_140.md#protect-the-current-shift) before leaving the game.
 
 **Record.** A TypeScript simulation drives a pixel-art canvas. Earlier technical records name the following files. These are search hints for a recovered project. Minified bundles may no longer contain these strings.
 

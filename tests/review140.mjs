@@ -30,3 +30,28 @@ for (const name of ["early", "factory", "pressure", "continuity", "shelf"]) {
   const check = new Function("document", "assert", "fixtures", code + "\n{\n" + body + "\n}");
   check(document, assert, fixtures);
 }
+
+// When the original backup collection is available, check only the 47 named
+// exports. Never scan for personal shifts or read unverified saves.
+if (process.argv.includes("--archives")) {
+  const csv = readFileSync(new URL("review140/exports.csv", import.meta.url), "utf8");
+  const rows = csv.trim().split("\n").slice(1);
+  assert.equal(rows.length, 47);
+  const check = new Function("document", "assert", "raw", code + `
+    {
+      const first = NA.restore(raw).serialize();
+      const second = NA.restore(first).serialize();
+      assert.deepEqual(JSON.parse(second), JSON.parse(first));
+    }
+  `);
+  for (const row of rows) {
+    const [backup, name, digest] = row.split(",");
+    assert.match(backup, /^[0-9a-f]{12}$/);
+    assert.match(name, /^Gidd-2-0\.0\.\d+-(practice|hatch|seam)\.json$/);
+    const bytes = readFileSync(new URL("../backups/" + backup + "/" + name, import.meta.url));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), digest, name);
+    check(document, assert, bytes.toString("utf8"));
+    console.log("Restored twice", name);
+  }
+  console.log("All 47 archived shifts were stable after migration.");
+}

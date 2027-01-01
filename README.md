@@ -2,6 +2,14 @@
 
 Restored v0.0.140 · [Release notes](docs/GameDesign/GAME_DESIGN.md#restored-v00140--live-wires) · [All 49 checkpoints](docs/GameDesign/RESTORATION.md) · [GitHub](https://github.com/dopefish-lives/Gidd-2) · [Assessment and restoration plan](docs/RECOVERY.md) · [Living design book](docs/GameDesign/GAME_DESIGN.md) · [Catalog](docs/catalog-92.json)
 
+[.140 retrospective and next steps](docs/GameDesign/RETROSPECTIVE_140.md) · [Evidence for all 70 handoff checks](docs/GameDesign/REVIEW_140.csv) · [Crafting and freight reference](docs/GameDesign/CATALOG_140.md)
+
+For a searchable offline copy of the review, run `python3 tools/review140.py` with Pandoc installed. Open `dist/Gidd-2-0.0.140-Review.html`. With Playwright and Chromium installed, run `python3 tests/reader140.py` to test the offline reader. The game build needs only Python.
+
+> **If the backpack says “Session only” then export before closing or reloading.** With .138 and .139 saves on the same origin, .140 can run out of browser storage and lose the latest shift on reload. Open the backpack with I, choose **Export save**, and keep the JSON. Leave this tab open.
+>
+> In a fresh browser profile, open .140, press E, skip to settlement, and use **I → Import save → Load this shift**. Check your depth, inventory, and “Autosave on this device” message. Reload the new copy to confirm it persisted. Keep your older saves and the export. Git backups exclude browser storage.
+
 ## Play and edit
 
 Run `python3 tools/game.py build` from this directory with Python 3.10+ and open `dist/Gidd-2-0.0.140.html` in a browser. For local development run `python3 -m http.server 8092 --bind 127.0.0.1 --directory dist` and visit [the game](http://127.0.0.1:8092/Gidd-2-0.0.140.html). Rebuild and reload after edits. No dependencies or network needed for the build.

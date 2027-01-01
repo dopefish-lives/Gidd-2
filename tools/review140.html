@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gidd 2 · Short Rations · The .140 retrospective</title>
+<style>
+@font-face{font-family:Barlow;src:url({{heading}})}
+@font-face{font-family:Display;src:url({{title}})}
+@font-face{font-family:Plex;src:url({{mono}})}
+:root{color-scheme:dark;--base:#081525;--panel:#102238;--line:#29415a;--gold:#ffcc68;--mint:#81edc9;--text:#e0e8ef;--muted:#a9bdd1}
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid var(--gold);background:var(--base);color:var(--text);font:17px/1.6 system-ui,sans-serif}
+main,header,footer{width:min(1120px,91vw);margin:auto}
+header,nav,.filter,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line);font:15px Plex,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+header strong{color:var(--gold);font:25px Display,sans-serif}
+nav{font:13px Plex,monospace;letter-spacing:0;text-transform:none;gap:22px}
+a{color:var(--mint);text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover,nav a:hover{color:var(--gold)}
+nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:38px;align-items:center;padding:44px 0 36px}
+.hero p{font-size:17px;line-height:1.55;margin-bottom:0}
+.hero p:last-child{font:13px/2 Plex,monospace;color:var(--muted)}
+.eyebrow,h4,figcaption,.code,#total,.tag{font:13px/1.5 Plex,monospace;letter-spacing:.5px}
+.eyebrow,h4{color:var(--gold);text-transform:uppercase;letter-spacing:1.4px}
+h1{font:clamp(50px,5.25vw,80px)/1 Display,sans-serif;margin:10px 0 16px;color:#fff4d8}
+h1 span{color:var(--gold)}
+figure{margin:20px 0 0}
+.hero figure{margin:0}
+img{display:block;width:100%;height:auto;border:1px solid #45617a;image-rendering:pixelated}
+figcaption{margin-top:7px;color:var(--muted)}
+h2,h3{font:38px/1.12 Barlow,sans-serif;margin:46px 0 16px;padding-top:24px;color:var(--gold);border-top:1px solid var(--line)}
+h3{font-size:28px;border:none;padding-top:0;margin:29px 0 12px;color:#fff4d8}
+#protect-the-current-shift{margin-top:0}
+#protect-the-current-shift+p{padding:17px 22px;background:#282337;border-left:4px solid #ff9689;max-width:none}
+#protect-the-current-shift+p strong:first-child{color:#ffb6a5}
+article p,article ul{max-width:84ch}
+article figure{max-width:780px}
+p{margin:12px 0 16px}
+li{margin:12px 0}
+strong{color:#fff3d4}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:20px 0}
+td,th{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{background:#193149;font:21px/1.3 Barlow,sans-serif}
+td{line-height:1.48}
+td:first-child{color:#ffe0a2;min-width:132px}
+tr:nth-child(even){background:var(--panel)}
+code,pre{font:14px/1.65 Plex,monospace;color:#ffe0a2;overflow-wrap:anywhere}
+pre{background:var(--panel);padding:16px;white-space:pre-wrap}
+#catalogue{margin-top:32px;background:var(--panel);padding:16px;border:1px solid var(--line)}
+#catalogue summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:26px Barlow,sans-serif;color:var(--gold)}
+#catalogue summary:after{content:"+";margin-left:auto}
+#catalogue[open] summary:after{content:"−"}
+#catalogue td:first-child{min-width:0}
+button,input{font:14px/1.4 Plex,monospace;padding:10px 13px;color:var(--text);background:var(--panel);border:1px solid #38516c;border-radius:4px}
+button,summary{cursor:pointer}
+button:hover,summary:hover{background:#203953}
+button[aria-pressed=true]{color:var(--base);background:var(--gold);border-color:var(--gold)}
+input{padding:13px;width:min(100%,470px);min-width:0}
+input::placeholder{color:var(--muted)}
+.filter{justify-content:start;gap:8px;margin:16px 0}
+#total{color:var(--muted);margin:14px 0}
+#checks .row a{font:14px Plex,monospace}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.item{border-top:1px solid var(--line);--tone:var(--mint)}
+.item[data-status=Partial]{--tone:var(--gold)}
+.item[data-status=Proposal]{--tone:#b4adff}
+.item[data-status=Mismatch]{--tone:#ffa48b}
+.item[data-status=Decision]{--tone:#8ed4ff}
+.item summary{display:grid;grid-template-columns:80px 110px auto 22px;gap:10px;padding:12px 15px;align-items:center}
+.item summary:after{content:"+";font:24px Plex,monospace;color:var(--tone)}
+.item[open] summary:after{content:"−"}
+.item[open]{background:var(--panel);border-left:3px solid var(--tone)}
+.tag{color:var(--tone)}
+.code,small{color:var(--muted)}
+.topic b{font:23px/1.25 Barlow,sans-serif}
+small{font-size:14px;margin-left:12px}
+.data{padding:0 4% 12px 20%;max-width:96ch}
+h4{margin:13px 0 5px;color:var(--tone)}
+.data p{margin:4px 0 15px;font-size:16px}
+footer{padding:24px 0 45px;border-top:1px solid var(--line);font:13px Plex,monospace;color:var(--muted)}
+footer details{width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;gap:18px;padding:26px 0}
+.hero figure{max-width:630px}
+.item summary{grid-template-columns:60px 86px auto 18px;gap:5px;padding:12px 5px}
+small{display:block;margin-left:0}
+.data{padding:0 18px 9px}
+}
+@media(max-width:650px){
+body,.hero p{font-size:16px}
+h2{font-size:32px}
+nav{gap:16px}
+header{font-size:12px}
+#protect-the-current-shift+p{padding:14px}
+table,tbody,tr,td{display:block}
+thead{position:absolute;overflow:hidden;clip-path:inset(100%);height:1px;width:1px}
+tr{border-bottom:1px solid var(--line);padding:6px 0 11px}
+td{border:none;padding:6px 12px}
+td:before{content:attr(data-heading);color:var(--muted);display:block;text-transform:uppercase;font:11px/1.65 Plex,monospace;letter-spacing:1px}
+.item summary{grid-template-columns:65px auto 20px;gap:4px 5px;padding:12px 9px}
+.item summary:after{grid-column:3;grid-row:1}
+.topic{grid-row:2;grid-column:1/-1}
+button{padding:9px 10px;font-size:13px}
+}
+@media print{
+body{border:none;color:#000;font-size:11pt;background:#fff}
+*{color:#111!important}
+nav,.filter,.row,footer,#total{display:none}
+.hero{display:block}
+.hero figure,article figure{max-width:70%}
+tr,figure,details{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header><div><strong>GIDD 2</strong> &nbsp; Short Rations</div>
+<nav><a href="#protect-the-current-shift">Saves</a><a href="#what-the-restoration-established">History</a><a href="#where-new-work-should-begin">Next steps</a><a href="#catalogue">Reference</a><a href="#checks">Checklist</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Mellanland &nbsp; / &nbsp; Restoration review</div>
+<h1>The <span>.140</span> retrospective</h1>
+{{lead}}</div>
+<figure><img alt="Six amber arc warnings light the passage near Bosse at 577 m." src="{{still}}">
+<figcaption>.140 · Live Wires &nbsp; / &nbsp; Seed 6 &nbsp; / &nbsp; 577 m</figcaption></figure>
+</section>
+<article>{{body}}</article>
+<details id="catalogue">
+<summary>Crafting and freight reference <small>41 patterns · 28 prices · Tube timing</small></summary>
+{{catalogue}}
+</details>
+<section id="checks">
+<h2>Handoff checklist</h2>
+<p>Filter by finding, or search the original checks, evidence, and remaining work. Open a row for the full comparison. Source links open GitHub.</p>
+<div class="row"><input type="search" aria-label="Search all checklist fields" placeholder="Search by ID, subject, or evidence"><a href="{{download}}" download="REVIEW_140.csv">Download all 70 checks ↓</a></div>
+<div class="filter" role="group" aria-label="Filter by finding">{{filters}}</div>
+<div class="row"><span id="total" role="status" aria-live="polite"></span><button id="clear">Reset filters</button></div>
+<div id="items">{{rows}}</div>
+</section>
+</main>
+<footer><span>GIDD 2 &nbsp; / &nbsp; .92–.140 &nbsp; / &nbsp; Restoration review</span><a href="#top">Back to top ↑</a>
+<details><summary>Font credits and licence</summary><pre>{{license}}</pre></details></footer>
+<script>
+for(const table of document.querySelectorAll("table")){
+  const titles = Array.from(table.querySelectorAll("th"), cell => cell.textContent);
+  for (const cell of table.querySelectorAll("td")) cell.dataset.heading = titles[cell.cellIndex];
+}
+for(const link of document.querySelectorAll('a[href="#catalogue"]')){
+  link.addEventListener("click", () => document.getElementById("catalogue").open = true);
+}
+if(location.hash === "#catalogue") document.getElementById("catalogue").open = true;
+const field = document.querySelector("input");
+const buttons = document.querySelectorAll(".filter button");
+const rows = Array.from(document.querySelectorAll(".item"), row =>
+  ({row, text: row.textContent.toLowerCase()}));
+let statusFilter = "All";
+function refresh(){
+  const terms = field.value.toLowerCase().trim().split(/\s+/);
+  let count = 0;
+  for (const button of buttons) button.setAttribute("aria-pressed",button.dataset.status === statusFilter);
+  for (const {row,text} of rows){
+    const show = (statusFilter === "All" || row.dataset.status === statusFilter)
+      && terms.every(term => text.includes(term));
+    row.hidden = !show;
+    if (show) count++;
+  }
+  document.querySelector("#total").textContent = count
+    ? count + " of " + rows.length + " checks" : "No matching checks. Try another word or reset filters.";
+}
+for (const button of buttons) button.onclick = () => {
+  statusFilter = button.dataset.status;
+  refresh();
+};
+field.addEventListener("input", refresh);
+document.querySelector("#clear").onclick = () => {
+  statusFilter = "All";
+  field.value = "";
+  refresh();
+  field.focus();
+};
+refresh();
+</script>
+</body>
+</html>

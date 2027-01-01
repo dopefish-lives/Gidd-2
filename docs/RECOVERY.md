@@ -1,5 +1,7 @@
 # Gidd 2 · Recovery and gap report
 
+Read the [.140 retrospective](GameDesign/RETROSPECTIVE_140.md) for the final comparison, [all 70 checks](GameDesign/REVIEW_140.csv), and the [tested recovery steps for a session-only save](GameDesign/RETROSPECTIVE_140.md#protect-the-current-shift). The original assessment below compares .92 with the target.
+
 ## Checkpoint at v0.0.140
 
 The [checkpoint index](GameDesign/RESTORATION.md) covers the editable .92 baseline and all 48 release steps through [Live Wires](GameDesign/GAME_DESIGN.md#restored-v00140--live-wires). It links the notes, Git tags, and tests for each step. The original comparison tables below describe what survived **at .92**. The design book records the work since then.
