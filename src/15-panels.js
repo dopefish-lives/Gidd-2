@@ -1127,6 +1127,12 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest start · Live Wires", "group"),
+        z("Norrsken Deep · 577 m. Watch the two arc nodes from the ladder. Platforms let an arc through. Solid cover stops it.", "fine"),
+        wA(_, "Start at the arc nodes", () => {
+          EA.close();
+          M(arcTrialStart());
+        }),
         z("Playtest starts · Clock In", "group"),
         z("Replace this shift at the DRAIN fork, the personnel clock, or the end of the pipe. Use E or click with Hand.", "fine"),
         wA(_, "Start at DRAIN", () => {

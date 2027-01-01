@@ -1407,8 +1407,8 @@ class NA extends ti {
       V
     );
   }
-  static deepStart(A, V = !1) {
-    const q = NA.companyStart(V);
+  static deepStart(A, V = !1, seed) {
+    const q = NA.companyStart(V, seed);
     q.arrive(AA.lift.x), V ? q.beginOuting() : q.descend();
     const g = V ? _A.surface : _A.dive,
       M = A === 3,
@@ -1434,6 +1434,11 @@ class NA extends ti {
       for (let C = Q - 9; C < Q - 4; C++) q.tiles[C][B + 3] = OA;
       q.tiles[Q - 4][B + 3] = Bq;
     }
+    // Only the practice room is carved over a generated cave. A new
+    // floor or emitter cannot share its cell with the old pool on reload.
+    for (let row = Q - 9; row <= Q + 4; row++)
+      for (let col = B - 10; col <= B + 10; col++)
+        if (q.tiles[row][col]) q.water.cells[row * q.cols + col] = 0;
     return (
       (q.x = (B + 0.5) * Y),
       (q.y = Q * Y),
@@ -1484,8 +1489,8 @@ class NA extends ti {
     for (const { ore: g } of LE) V.collected.add(g, 2);
     return V.collected.add(oA, 8), V.arrive(AA.foundry.x), V;
   }
-  static companyStart(A = !1) {
-    const V = A ? NA.connected() : new NA();
+  static companyStart(A = !1, seed) {
+    const V = A ? NA.connected(seed) : new NA();
     return (
       V.skipIntro(),
       V.collected.delete(HA),

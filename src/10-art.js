@@ -773,25 +773,22 @@ function aw(E, A, V, q, g, M) {
       Q(V + 6, q - 2, 12, "#42eee854");
     }
   }
-  if (
-    (M & 2 && B(V, q, 1, 16, o),
-    M & 4 && B(V + 15, q, 1, 16, o),
-    g === PV || g === Bq)
-  ) {
-    const D = g === PV;
-    E.save(),
-      E.translate(V + 8, q + 8),
-      D || E.rotate(Math.PI * 0.5),
-      B(-8, -8, 16, 14, h);
+  if (M & 2) B(V, q, 1, 16, o);
+  if (M & 4) B(V + 15, q, 1, 16, o);
+  if (g === Bq) return drawArcNode(E, V, q);
+  if (g === PV) {
+    E.save();
+    E.translate(V + 8, q + 8);
+    B(-8, -8, 16, 14, h);
     for (let G = -7; G <= 5; G += 4) {
       const U = 4 + Math.abs(G);
-      B(G, -8, 3, U, D ? "#ce3921" : "#9841e3"),
-        B(G, -8, 2, U - 2, D ? "#ff9b23" : "#e784ff");
+      B(G, -8, 3, U, "#ce3921");
+      B(G, -8, 2, U - 2, "#ff9b23");
     }
-    B(-6, -8, 12, 2, D ? "#fff67d" : "#fff3ff"),
-      C(-4, 2, 0, -2, o, 2),
-      C(0, -2, 4, 2, o, 2),
-      E.restore();
+    B(-6, -8, 12, 2, "#fff67d");
+    C(-4, 2, 0, -2, o, 2);
+    C(0, -2, 4, 2, o, 2);
+    E.restore();
   } else Pg(g) && (Q(V + 7, q + 7, 15, UV.get(g).color + "68"), JC(E, g, V, q));
 }
 function Kw(E, A, V, q, g, M) {
@@ -894,30 +891,26 @@ function Sw(E, A, V, q, g, M) {
     ) {
       const h = A.tiles[o][i];
       if (h !== Bq && h !== PV) continue;
-      const { heat: w, length: D, phase: G } = cQ(A.tiles, i, o, A.clock),
-        U = D * Y,
-        a = G >= OB;
-      E.save(),
-        E.translate((i + (w ? 0.5 : 1)) * Y, (o + (w ? 0 : 0.5)) * Y),
-        w || E.rotate(Math.PI / 2);
-      const s = w ? "#ff6926" : "#b658ff",
-        S = w ? "#ffed76" : "#fdc9ff";
+      const hazard = cQ(A.tiles, i, o, A.clock);
+      if (!hazard.heat) {
+        drawArcLane(E, hazard);
+        continue;
+      }
+      const G = hazard.phase, U = hazard.length * Y, a = G >= OB;
+      E.save();
+      E.translate((i + 0.5) * Y, o * Y);
+      const s = "#ff6926", S = "#ffed76";
       if ((Q(0, 0, a ? 32 : 17, s + "c4"), U && G >= fI)) {
         for (let K = -8; K <= 8; K += 16)
           for (let l = 0; l < U; l += 6) B(K, -l - 3, 1, 3, S);
         if (a) {
           B(-7, -U, 14, U, s + "90");
           const K = LA(Math.floor(A.clock * 18) + i);
-          let l = 0;
           for (let p = 0; p < U; p += 4) {
             const R = K(9) - 5;
-            w
-              ? (B(R - 3, -p - 4, 9, 5, "#ff9b20"),
-                B(R, -p - 4, 4, 5, "#fff984"))
-              : (C(l, -p, R, -p - 4, "#d778ff", 4),
-                C(l + 1, -p, R + 1, -p - 4, "#ffffff", 2),
-                (l = R)),
-              p % 12 === 0 && Q(0, -p, 24, s + "78");
+            B(R - 3, -p - 4, 9, 5, "#ff9b20");
+            B(R, -p - 4, 4, 5, "#fff984");
+            if (p % 12 === 0) Q(0, -p, 24, s + "78");
           }
         } else {
           B(-7, -U, 14, U, s + "54");

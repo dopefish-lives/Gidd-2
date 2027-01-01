@@ -118,7 +118,8 @@ const xB = f("saga"),
   linesKey = previousShiftKey + "-lines",
   seamKey = previousShiftKey + "-seam",
   frostKey = previousShiftKey + "-frost",
-  Ei = previousShiftKey + "-clockin";
+  clockInKey = previousShiftKey + "-clockin",
+  Ei = previousShiftKey + "-wires";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -127,6 +128,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(clockInKey) ??
     localStorage.getItem(frostKey) ??
     localStorage.getItem(seamKey) ??
     localStorage.getItem(linesKey) ??
