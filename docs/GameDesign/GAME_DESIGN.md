@@ -3,6 +3,32 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.136 · Broken Freight Lines
+
+The violet cable runs straight to the time office. The floor stops eleven metres short. Somebody has left twelve ladder kits on the wrong side of the gap.
+
+[Watch the 20-second tour with sound](captures-136/BrokenFreightLines.mp4) · [See the hanging streambed](captures-136/Fossil.png) · [Look below the time office](captures-136/Far.png)
+
+**Two ways out at 37 m** · Export your shift first. Outside the pack, press R → **Start at the hanging gravel**. Hold A to cut the fossil. The gravel drops into the chute, and the sand to the west gives way to gold. For a second run, choose the same start and hold D. With the stock drill, the five cuts to the east yield seven copper in 40 strikes. That took 1,765 ticks at 120 Hz, or 14.71 seconds, matching the .136 measurement in 09C. The motor still runs at its ordinary cadence.
+
+**The freight route** · R → **Start at D-01 · Time office** and the .136 practice JSON both put Bosse six blocks back from the first break. The three stations lie east in seed 6. You have a wolfram tip, 24 ladder kits, and 48 planks. The menu also offers separate starts at D-02 and D-03. Each start replaces the current shift.
+
+| Practice stop | Gap, width × depth | Route | Below the far lip |
+|---|---|---|---|
+| [D-01 · Time office](captures-136/Pier.png) at 1,383 m | 11 × 9 m | Run, jump onto the hanging girder, and jump again. | [12 ladder kits](captures-136/Far.png) |
+| [D-02 · Compressor hall](captures-136/D02.png) at 1,611 m | 14 × 12 m | Watch the heat vent. The jet passes through platforms. | [4 seismic charges](captures-136/HeatFar.png) |
+| [D-03 · Cold store](captures-136/D03arc.png) at 1,837 m | 16 × 15 m | Watch for a live arc beneath the deck before dropping down. | [2 checkpoint kits](captures-136/ArcFar.png) |
+
+**Building a way across** · From a lip, select 3 and drag a platform from the first empty tile to the last. A level deck costs 41 planks across all three breaks. For more clearance, start three rows higher and jump up through the bridge. You can still reach the station lockers, release the service ladder, and chart the second kilometre without touching the freight.
+
+**Recovering the cargo** · Stand on the far bank. If a level bridge covers the gap, right-click to remove the platform two columns back from the lip. Select 2, [drag five rungs down](captures-136/Ladder.png) from that opening, and hold S on the ladder to descend. Face the orange case and hold the direction key to drill sideways. The case sits four metres below the lip and takes four strikes with steel penetration 20 or better. The casing around it needs wolfram. A full pack leaves excess kits or charges on the ledge. Press G to find the orange marker once you discover the case. After [recovery](captures-136/Recovered.png), the marker turns grey and reads [**Case opened**](captures-136/Survey.png). Opening or recycling the room leaves the case alone.
+
+**What was reconstructed** · Sections 07A, 09B, and 09C record the encounters, dimensions, hazards, loads, and copper timing. The .92 game predates them. The broken machinery, hanging girders, ledges, case art, and exact ore positions are new interpretations. Each lower seam repeats the recorded three dense wolfram, two ordinary wolfram, and two sulphur blocks. The handoff leaves repetition uncertain. The dry streambed uses a natural Dirt bank, preferably at 37–54 m, with a fallback at 28–36 m. The four-block chute and three gold blocks are reconstruction choices. The tour cuts between four practice scenes and uses the game’s own sounds and music.
+
+**Saves and checks** · An empty `-lines` slot reads `-clock` first. Migration leaves the earlier save intact and only places encounters on untouched sites. The .135 practice export keeps its explored D-01 approach and gains the other two breaks. Use the .136 start to see all three. Tests exercise both directions, jumps, bridges, lower ledges, steel access, independent lockers, recycling, overflow, the chart, and reloads. A separate keyboard run in the standalone build crossed all three gaps with two jumps each at 100 HP.
+
+**Historical boundary** · The nine-Dirt route over the fossil still works. A full platform deck still permits salvage. Holding S over the ledge drops Bosse through the planks. The five-metre fall cost one HP in the steel-drill tests. A ladder lets him return to the deck. The proposed changes in 11B stay separate, and seam momentum belongs to .137.
+
 ## Restored v0.0.135 · Still on the Clock
 
 At 1,383 m in the practice shift, the time office is empty. Wait twelve seconds. Somebody’s card is still getting punched.
@@ -1279,7 +1305,7 @@ The phase was `(time / period + x × 0.387 + y × 0.173) mod 1`. Arcs start warn
 | Shallow outcrops · .111 | At 31–94 m, choose between a dry passage and a mineral-bearing split. Early ore should teach the value of turning. |
 | Buried LIVE-A | The recorded layout attempts 12 rooms across 55–290 m, with a mess hall near 65 m east of Bea. Mess, pump, repair, and dispatch rooms have cable and pipe traces extending 50–90 tiles on opposite sides. |
 | Mineshaft · .97–.99 | Spot a hoist, old carts, salvage, seed finds, and compact fuel. Deeper Topsoil supports copper-gated iron from about 200 m. Ancient roots in the 450–599 m region also carry 4–7 coal. |
-| Hanging gravel · .136 onward | A dry streambed hangs over a fossil support. A release opens access to a gold shelf. Explore the alternative copper route. See 11B for the unresolved incentive. |
+| Hanging gravel · .136 onward | A dry streambed hangs over a fossil support. A release opens access to a gold shelf. Explore the alternative copper route. The [restored seed 7 start](#restored-v00136--broken-freight-lines) puts the fossil west and the copper east. See 11B for the unresolved incentive. |
 
 #### Empty the lockers, then take the walls
 
@@ -1587,7 +1613,7 @@ Preserve the old map above the prior seal. Replace the old 2 bedrock rows and ge
 
 **Audit.** Being able to cross and being able to recover the case are separate questions. The 3-row winch rule in 11B was proposed after .140.
 
-- [ ] Try the upper route, lower route, and a high bridge at each crossing. Check independent locker, case, and map states and both room orientations.
+- [x] Try the upper route, lower route, and a high bridge at each crossing. Check independent locker, case, and map states and both room orientations.
 
 ### 09C · Follow the seam
 

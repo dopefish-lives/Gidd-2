@@ -84,7 +84,7 @@ window.lines136 = {
         for (let i = 0; i < 60; i++) tick({});
         check(used && target() > width && game.y === y * Y && !c.opened, "High route");
 
-        // In the historical rules a built deck doesn't gate the case below.
+        // Build down from the far bank, recover the case, and climb back.
         at(far + dir, y);
         const x = far - 2 * dir;
         const ladder = placeBuildRun(game, "ladder", { x, y }, { x, y: y + 4 });
@@ -111,6 +111,9 @@ window.lines136 = {
           game.amount(item) === before + count, "Case contents");
         check(room.bins.every(b => !b.opened && b.grid.size) &&
           markers().some(p => p.x === far + 0.5 && p.detail === "Case opened"), "Independent salvage");
+        for (let i = 0; i < 160 && (game.x / Y - x - 0.5) * dir > 0.44; i++) tick({ dir: -dir });
+        for (let i = 0; i < 200 && game.y > y * Y; i++) tick({ up: true });
+        check(game.y === y * Y && game.hp > 0, "Return to deck");
       }
       const copy = NA.restore(game.serialize());
       check(copy.network.crossings.every(c => c.opened && !copy.tile(c.far, c.y + 4)) &&
@@ -130,9 +133,18 @@ window.lines136 = {
     }
     const wall = AE(game, { x: room.x + 10, y: room.y - 2 });
     check(!ri(game, wall) && room.recycled && !c.opened, "Room consumed case");
+    // The later winch proposal would block this. In .136 a complete deck
+    // still permits dropping through, opening the case, and collecting it.
+    game.arrive((c.near - 1.5) * Y, c.y);
+    const deck = placeBuildRun(game, "platform", { x: c.near + 1, y: c.y },
+      { x: c.far - 1, y: c.y });
+    check(!deck.error && deck.cost === c.width, "Full platform deck");
     game.collected.clear();
     game.collected.add(RV, game.capacity);
-    game.arrive((c.far - 1.5) * Y, c.y + 5);
+    game.arrive((c.far - 1.5) * Y, c.y);
+    for (let i = 0; i < 130 && game.y < (c.y + 5) * Y; i++)
+      game.tick({ dir: 0, down: true }, LM);
+    check(game.y === (c.y + 5) * Y && !c.opened, "Drop through deck");
     for (let i = 0; i < 140 && !c.opened; i++) game.tick({ dir: 1 }, LM);
     check(c.opened && !game.kits && game.drops.some(d => d.id === _V && d.count === 12), "Lost overflow");
     const saved = JSON.parse(game.serialize());
