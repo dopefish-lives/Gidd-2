@@ -1,6 +1,12 @@
 # Gidd 2 · Recovery and gap report
 
-**Working baseline v0.0.92 · Historical target v0.0.140**
+## Checkpoint at v0.0.140
+
+The [checkpoint index](GameDesign/RESTORATION.md) covers the editable .92 baseline and all 48 release steps through [Live Wires](GameDesign/GAME_DESIGN.md#restored-v00140--live-wires). It links the notes, Git tags, and tests for each step. The original comparison tables below describe what survived **at .92**. The design book records the work since then.
+
+The .140 reconstruction retains the .92 electrical rules and redraws the signs, warnings, and discharge. The 577 m room, three direct copper routes, dispatch records, freight payments, and Bellstone seal have reproducible checks. The precise warning artwork and the original wash, kiln, scales, and dispatch office puzzles remain unverified. Keep the later puzzle proposals and lore separate. Compare any newly recovered executable with this tag before revising the historical record.
+
+## Original assessment · v0.0.92 against v0.0.140
 
 The surviving game is self-contained and editable. Keep its rendering, simulation, performances, timing, item IDs and save paths as the reference. No feature changes were made. There is no surviving .140 executable here to establish exact final parity.
 

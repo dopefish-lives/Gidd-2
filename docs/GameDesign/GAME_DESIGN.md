@@ -3,6 +3,62 @@
 **Game design and reconstruction reference**  
 Mellanland · From the v0.0.92 fallback to the v0.0.140 target · Includes spoilers
 
+## Restored v0.0.140 · Live Wires
+
+Bosse has twenty-four planks, thirty-seven blocks of Dirt, and a dangerous opportunity to learn the difference.
+
+[Watch the 24-second run with sound](captures-140/LiveWires.mp4) · [Compare the two arcs](captures-140/Idle.png) · [See the hit](captures-140/Hit.png) · [Browse all 49 checkpoints](RESTORATION.md)
+
+[![Bosse shelters behind one block of Dirt as the arc stops three squares from the plate.](captures-140/ThreeCells.png)](captures-140/LiveWires.mp4)
+
+**Try the room.** Export first. Playtest starts replace the current shift. After the landing or Skip to settlement, press R and choose **Start at the arc nodes**. The .140 practice JSON gives the same start on seed 6. Stay on the ladder in Norrsken Deep at 577 m. The lower node points at Bosse’s head. From the ladder he can watch both cycles safely.
+
+| On the lower line | Amber warning | Violet discharge |
+|---|---|---|
+| Leave it open | [Six square marks](captures-140/Warning.png) | [Six blocks right](captures-140/Discharge.png) |
+| Use 3 to place a platform in square four | [Six marks, including the plank](captures-140/Platform.png) | [All six remain dangerous](captures-140/PlatformLive.png) |
+| Right-click to reclaim the plank and use 1 to put Dirt there | [Three marks](captures-140/Cover.png) | [Stops at the Dirt](captures-140/CoverLive.png) |
+
+Square four is four blocks left of the ladder and two rows above the floor. Remove the Dirt and step into the [warning](captures-140/InLane.png) to see the danger message. To get through unharmed, wait out the flash, switch to Hand with Escape, and hold A to drill out the source. The upper node keeps working. Fluorite lies under the return walk.
+
+### What the plate tells you
+
+The lower node is at column 392, row 587. The upper node is at 403, 585. The game counts the twelve sky rows when it computes the offset. The lower arc crosses columns 393–398 and the upper one crosses 404–409. Both use the surviving .92 calculation in `src/01-geology.js`.
+
+| Phase within one 3.8 s cycle | Duration | Visible cue |
+|---|---|---|
+| 0 to below 0.56 | 2.128 s | Yellow lightning plate, ceramic ribs, and a small contact light |
+| 0.56 to below 0.81 | 0.950 s | Amber brackets and a bolt on each threatened cell |
+| 0.81 to below 1 | 0.722 s | A branching violet-white spark across precisely those cells |
+
+The offset is `(time / 3.8 + x × 0.387 + y × 0.173) mod 1`. Both art and collision use the same reach calculation. The arc stops before solid rock, passes through platforms, and disappears when mined. Motion reduction holds the marks and branches still within each phase. A hit costs 36 HP, or 18 with arc protection. Heat vents still fire upward up to four cells every 4.6 seconds for 26 HP, or 13 with heat protection.
+
+**Historical evidence.** The .92 emitter and collision routines match the surviving source after formatting differences are removed. The handoff names the three phases, signs, insulators, colours, and 577 m fixture. The precise pixels, charge sweep, reduced-motion treatment, seed choice, and title *Live Wires* are restoration choices. The room uses the earlier deep practice cavern. No recorded .140 build or original artwork for the revision survives here.
+
+### First-kilometre route audit
+
+The audit names three shafts on seed 6. Start a fresh connected world, skip the introduction, fit only the copper bit, place Bosse on the first solid cell in each column, and hold Down. Start each run from the same save. All three reached the survey at the starting column without a death. These are measurements of this restoration at 120 ticks per second. They exclude travel to the starting point.
+
+| Column | Ticks | Elapsed | Blocks cut | HP at 1,000 m |
+|---|---|---|---|---|
+| 274 | 111,968 | 15 min 33.07 s | 727 | 74 |
+| 471 | 120,546 | 16 min 44.55 s | 825 | 74 |
+| 477 | 121,726 | 16 min 54.38 s | 879 | 100 |
+
+Run `node tests/shafts140.mjs` for the full descents. The regular browser suite checks copper penetration along those shafts. No new wall, required detour, or balancing pass has been added.
+
+**What a crossing pays.** In the existing Dispatch Yard at 639 m on seed 6, jumping off one tick before arrival and walking to the office still lets Bosse copy the archive. Staying aboard earns the departure-board record as well. Reload preserves the difference. Neither crossing settles the recorder or sells freight. In the test, the lift pays 95 ¤ for the recorder. Freight pays 1 ¤ for ten of the eleven Dirt. Separately, even a wolfram bit cannot tunnel around the closed Bellstone seal.
+
+**What remains unknown.** The handoff says the wash, kiln, scales, and dispatch office allowed creative solutions. It does not give enough information to place those rooms, reproduce their scripts, or assign rewards. The LIVE-A Dispatch rooms at 119, 185, and 266 m on seed 6 and the LIVE-B yard are identifiable older content. Their existence cannot establish the layout of the later puzzle. Keep this gap open until stronger evidence turns up. The puzzle proposals in chapter 11 and the provisional Synthcola scene remain outside the historical target.
+
+### Save and replay checks
+
+- The build 45 slot ends in `-wires`. When empty it reads `-clockin` first. The .139 ice shelf export retained all 2,566 terrain rows, the water, the network, the player, and the original slot. The .140 practice file starts at time zero with 100 HP. Dirt placed across the arc survives a reload.
+- The old practice generator could cut through a pump hatch or entomb water in a new floor. When necessary, the connected practice shaft now moves aside to miss lockers and Pump 04. Newly solid practice cells clear displaced water. Seeds 3 and 12 reload with all 48 buckets in the sealed tank. Across seeds 1–50, both the 437 m vent start and the 577 m arc start reloaded with their water intact in all 100 trials. Ten arc starts moved. Seed 6 retains the original ladder at column 400. Ordinary mine generation is unchanged.
+- `tests/wires140.py` compares nine vent renders with the original .92 pixels. It also checks every reach from zero through six, partial views, reduced motion, damage, immunity, protection, the critical display at 36 HP, the close call at 20 HP, town healing, Statistics, and lost-pack priority and recovery after reload.
+- All 63 scripts in the Makefile passed on the same HTML. The .122 receiver test timed out waiting for the lift button during a parallel run and passed on its own with the same test and game files. Managed Chromium blocked direct file navigation, so the browser checks used filtered localhost connections.
+- The film follows one continuous 2,880-tick run. The controller places three planks, takes a 36 HP hit, recovers the planks, puts up Dirt, eats two tomatoes, recovers the Dirt, drills out the source, and collects one fluorite at 579 m. The game supplies the effects and *A Sky Underground* (`aurora`). Camera moves, captions, and the enlarged health display belong to the film. The stills in the comparison table come from the unmodified game.
+
 ## Restored v0.0.139 · Clock In
 
 Bosse punches in. Four men behind glass get the same employee number.
@@ -1011,7 +1067,7 @@ After the story reveal, choosing a pleasant transmission is a player decision. U
 | .137 | **Follow the seam** · Connected ore acceleration, machine and fuel feedback, pinned plans, early guidance, and the 0471 slip. *Record* | 09C |
 | .138 | **The refrigeration line** · 2,500 m survey, 3 refrigeration plants, physical ice, valves, and a 2,552 m floor. Timed runs exposed skipped rooms. *Build* | 10A–B, 11C |
 | .139 | **Clock in** · DRAIN, ORE, SINK, lift parcel, interactive clock, and physical pipe discovery. Protect existing saves. *Checks* | 10C–E |
-| .140 | First-kilometre pass. Arc cues verified. Audit mentions wash, kiln, scales, dispatch, and alternative routes. Full layouts remain open. *Mixed* | 06D, 07, 11 |
+| .140 | [First-kilometre pass](#restored-v00140--live-wires). Arc cues verified. Audit mentions wash, kiln, scales, dispatch, and alternative routes. Full layouts remain open. *Mixed* | 06D, 07, 11 |
 
 **After .140.** Proposed pressure guards, extra machine requirements, and winch clearance belong to the separate audit. Synthcola is a later writing idea. No released .141 is established.
 
@@ -1423,10 +1479,12 @@ Health starts at 100 HP, armor at 0, and regeneration at 0 HP/s. Matching hazard
 
 #### Electrical readability pass · .140
 
+[Compare the restored room with and without cover](#restored-v00140--live-wires) · [Route measurements](#first-kilometre-route-audit)
+
 The phase was `(time / period + x × 0.387 + y × 0.173) mod 1`. Arcs start warning at 56% and fire at 81%. The art revision keeps the existing rules. Use yellow lightning stencils, ceramic insulators, amber cues on every threatened tile, and a branching violet-white discharge. The fixture at 577 m showed all 3 phases. A node must never read as a safe platform.
 
-- [ ] Compare a platform, solid cover, and an open arc lane. Match the warning cells to the actual reach. Test vent orientation separately.
-- [ ] Verify protection, low-health feedback, lost-pack priority, and healing using the same HP values as Statistics.
+- [x] Compare a platform, solid cover, and an open arc lane. Match the warning cells to the actual reach. Test vent orientation separately.
+- [x] Verify protection, low-health feedback, lost-pack priority, and healing using the same HP values as Statistics.
 
 ## First kilometre
 
@@ -1995,8 +2053,8 @@ All 4 ended at 100 HP. Rooms appeared at 2,136, 2,286, and 2,437 m. The final la
 
 **If .140 resurfaces**, compare it directly with this record. Prefer its actual numbers for historical parity. Keep the creator’s later corrections as pending design decisions.
 
-- [ ] Produce a read-only inventory of .92 and a missing-feature report before modifying the extracted code.
-- [ ] Restore one playable baseline, reload an exported save, and verify an independent backup.
+- [x] Produce a read-only inventory of .92 and a missing-feature report before modifying the extracted code.
+- [x] Restore one playable baseline, reload an exported save, and verify an independent backup.
 
 ### 12B · Technical continuity
 
