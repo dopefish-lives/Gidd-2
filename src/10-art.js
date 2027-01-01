@@ -1267,6 +1267,10 @@ function Rw(E, A, V, q, g, M) {
         D = o * Y,
         G = +!I[o - 1]?.[i] + 2 * +!I[o][i - 1] + 4 * +!I[o][i + 1],
         U = NB(A.inMine, o - t, i, A.groveSeed);
+      if (h === FROST_CASING) {
+        drawFrostCasing(E, w, D);
+        continue;
+      }
       if (h === ICE || h === FROST_CASE) {
         drawFrozenTile(E, A, i, o, h);
         continue;
@@ -3288,6 +3292,18 @@ function DE(E, A) {
         V(6, 6, 4, 4, "#ff693b"),
         V(7, 4, 2, 5, "#ffc549"),
         V(7, 8, 2, 2, M);
+    } else if (A === "collar") {
+      V(0, 4, 16, 8, g), V(2, 2, 12, 12, g);
+      V(1, 5, 14, 6, "#706598"), V(3, 3, 10, 10, "#ad99ce");
+      V(4, 3, 8, 2, "#f1e7ff"), V(4, 6, 8, 5, g);
+      V(5, 7, 6, 2, "#ffae3c"), V(1, 7, 2, 2, M), V(13, 7, 2, 2, M);
+    } else if (A === "array") {
+      V(2, 0, 12, 16, g);
+      for (const i of [3, 10]) {
+        V(i, 1, 3, 14, "#a35227"), V(i, 1, 1, 14, "#ffab42");
+      }
+      for (const j of [2, 7, 12])
+        V(5, j, 6, 2, "#48bdb6"), V(6, j, 4, 1, "#b0ffef");
     } else if (A === "counterweight") {
       V(5, 0, 6, 6, g),
         V(6, 1, 4, 4, "#f2a64a"),

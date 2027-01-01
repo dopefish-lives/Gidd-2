@@ -119,12 +119,25 @@ function freezeColumn(game, x, top, depth) {
 function advanceFrost(game, plant, offset) {
   const x = plant.x + plant.dir * offset, y = plant.y;
   const door = offset >= 15, depth = door ? 5 : 4;
+  // The return line carries the same front into the lower catch. It
+  // cannot create coolant or freeze over a ladder, machine, or worker.
+  if (plant.id === 1 && game.network.frost?.basin) {
+    if (plant.mode === "cold") freezeColumn(game, x, y + 18, 4);
+    else for (let row = y + 18; row < y + 22; row++)
+      if (game.tile(x, row) === ICE) releaseIce(game, x, row, "melt");
+  }
   if (plant.mode === "cold") return freezeColumn(game, x, y, depth);
   for (let row = y - (door ? 5 : 0); row < y + depth; row++)
     if (game.tile(x, row) === ICE) releaseIce(game, x, row, "melt");
 }
 
 function finishFrost(game, plant) {
+  const frost = game.network.frost;
+  if (plant.id === 0 && plant.mode === "cold" && plant.opened &&
+      frost && !frost.collar && !game.collar) {
+    frost.collar = true;
+    game.events.push({ type: "icePlan", plan: "collar" });
+  }
   plant.mode = null;
   plant.ticks = 0;
   iceCue(game, "ready", plant.x + plant.dir * 3, plant.y - 1);

@@ -117,7 +117,8 @@ const xB = f("saga"),
   clockKey = previousShiftKey + "-clock",
   linesKey = previousShiftKey + "-lines",
   seamKey = previousShiftKey + "-seam",
-  Ei = previousShiftKey + "-frost";
+  frostKey = previousShiftKey + "-frost",
+  Ei = previousShiftKey + "-clockin";
 let k = NA.landing(),
   rC = !0,
   oM,
@@ -126,6 +127,7 @@ let k = NA.landing(),
 try {
   const E =
     localStorage.getItem(Ei) ??
+    localStorage.getItem(frostKey) ??
     localStorage.getItem(seamKey) ??
     localStorage.getItem(linesKey) ??
     localStorage.getItem(clockKey) ??
@@ -667,6 +669,17 @@ function startBoatCall() {
   gV();
 }
 f("boatCall").onclick = startBoatCall;
+function workStation(station) {
+  const error = useLineStation(k, station);
+  if (error) return SA(error);
+  if (station === "parcel") {
+    SA("Ladder array · Drawing recovered · Install at a bench");
+    hA.mechanism("latch");
+    YB = 4;
+  } else SA("");
+  yA();
+  gV();
+}
 function turnCompressor(plant) {
   if (!toggleWheel(k, plant)) return SA("Stand on the floor beside the wheel.");
   SA(plant.name + (plant.mode === "heat" ? " · Heat on" : " · Cold on"));
@@ -698,6 +711,8 @@ function Kg(E) {
   if (k.chopping) return;
   const wheel = nearWheel(k);
   if (wheel && !E) return turnCompressor(wheel);
+  const station = nearLineStation(k);
+  if (station && !E) return workStation(station);
   if (atReceiver(k)) return inspectReceiver();
   const yardMessage = useYard(k);
   if (yardMessage) {
@@ -839,7 +854,8 @@ function gV() {
     f("bag").classList.toggle("full", k.load >= k.capacity);
   const C = k.nearbyStorage(),
     wheel = nearWheel(k),
-    I = wheel ? wheelLabel(wheel) : k.atStop
+    station = nearLineStation(k),
+    I = wheel ? wheelLabel(wheel) : station ? stationLabel(k, station) : k.atStop
       ? "Checkpoint · Ride up"
       : C
         ? C.key === "terminal"
@@ -1144,6 +1160,8 @@ MA.canvas.onpointerdown = (E) => {
   if (k.tool === "hand") {
     const wheel = frostWheelAt(k, A.x, A.y);
     if (wheel) return turnCompressor(wheel);
+    const station = lineStationAt(k, A.x, A.y);
+    if (station) return workStation(station);
     if (animalAt(k, A.x, A.y) && interactAnimal()) return;
     const result = k.harvest(A);
     if (result?.error) return SA(result.error);
@@ -1824,7 +1842,19 @@ function qC(E) {
         yA();
       }
       for (const event of k.events)
-        if (event.type === "iceStop" || event.type === "frostCase" || event.type === "frostHatch") {
+        if (event.type === "lineDone" || event.type === "icePlan" || event.type === "parcelRelease") {
+          if (event.type === "icePlan")
+            SA("Impact collar · Drawing recovered · Install at a bench");
+          else if (event.type === "parcelRelease")
+            SA(k.network.frost.basin ? "Maintenance parcel released · Below the grate" :
+              "Maintenance parcel released · Upper ledge");
+          else if (event.kind === "punch") SA("0471 · Shift recorded");
+          else if (event.kind === "listen") SA("End plate · Three knocks recorded");
+          if (event.type !== "lineDone") hA.mechanism("latch");
+          YB = 3;
+          yA();
+          gV();
+        } else if (event.type === "iceStop" || event.type === "frostCase" || event.type === "frostHatch") {
           if (event.type === "iceStop")
             SA(event.blocked
               ? "Lift blocked · Clear the landing and run another cycle"

@@ -318,7 +318,7 @@ function XB(E) {
         "The curtains of light keep moving. Whatever is lighting this place, it isn’t plugged in.",
       ]);
   for (const p of E.network?.plants ?? []) {
-    if (!p.restored) continue;
+    if (!p.restored && !(p.id === 2 && E.network.frost?.punched)) continue;
     const entries = [
       ["Frozen freight",
         "The defrost log lists 4 blasting charges and 1 return ticket. The ticket expired 9 years ago.",

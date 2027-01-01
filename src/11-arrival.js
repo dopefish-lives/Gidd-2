@@ -483,6 +483,8 @@ function KI(E, { x: A, y: V }) {
   if (cart)
     return cart.empty ? "Empty mine cart" : "Old mine cart · E to search";
   if (receiverArea(E, A, V)) return yQ(E, receiverTarget(E.broadcast));
+  const station = lineStationAt(E, A, V);
+  if (station) return stationLabel(E, station) + " · Hand or E";
   const wheel = frostWheelAt(E, A, V);
   if (wheel) return wheelLabel(wheel) + " · Hand or E";
   const g = E.network?.occupied(A, V);
@@ -532,6 +534,8 @@ function KI(E, { x: A, y: V }) {
       ? "Violet core · 3 wolfram"
       : "Violet core · Requires wolfram tip";
   if (C === ICE) return thinIce(E, A, V) ? "Thin ice · Keep moving" : "Ice · Holds 1 bucket";
+  if (C === FROST_CASING)
+    return E.wolframDrill ? "Casing · 6 strikes · 1 scrap" : "Casing · Requires a wolfram tip";
   if (C === FROST_CASE) {
     const plant = E.network?.plants.find(p => p.caseX === A && p.caseY === V);
     return "Blasting case" + (plant ? " · " + frostLoad(plant).label : "") +

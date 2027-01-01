@@ -10,6 +10,7 @@ function installRefrigeration(net, water) {
 
 function refrigerationSnapshot(net) {
   return {
+    ...net.frost,
     survey: net.lastSurvey,
     plants: net.plants.map(({ id, reached, opened, restored, mode, ticks, next }) =>
       ({ id, reached, opened, restored, mode, ticks, next })),
@@ -22,6 +23,7 @@ function restoreRefrigeration(game, data, upgrade) {
   if (upgrade) {
     if (data !== undefined) throw Error("Refrigeration below an old seal");
     installRefrigeration(net, game.water);
+    installLineRecords(net, game.tiles, game);
     return;
   }
   if (!Array.isArray(data?.plants) || data.plants.length !== 3)
@@ -39,6 +41,7 @@ function restoreRefrigeration(game, data, upgrade) {
     const { reached, opened, restored, mode, ticks, next } = r;
     Object.assign(p, { reached, opened, restored, mode, ticks, next });
   }
+  restoreLineRecords(game, data);
   const marker = data.survey;
   if (marker === undefined) return;
   if (!net.second || !Number.isInteger(marker?.x) || marker.x < 0 ||
@@ -72,7 +75,9 @@ function wheelLabel(p) {
 
 function refrigerationGoal(game) {
   const net = game.network;
-  if (!net?.second || net.lastSurvey || game.depth < 1996) return "";
+  if (!net?.second || game.depth < 1996) return "";
+  const local = lineObjective(game);
+  if (local || net.lastSurvey) return local;
   const p = net.plants.find(room => game.y / Y >= room.y - 12 && game.y / Y <= room.y + 4 &&
     (game.x / Y - room.x - 0.5) * room.dir >= -4.5 &&
     (game.x / Y - room.x - 0.5) * room.dir <= 25.5);

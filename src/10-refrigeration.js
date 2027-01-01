@@ -174,31 +174,37 @@ function frostDuct(ctx, x, y, length, vertical = false) {
   ctx.restore();
 }
 
-function frostPersonnel(ctx, room) {
+function frostPersonnel(ctx, room, ticks = -1) {
   const { box: b, line, glow } = X(ctx);
-  // Four shut inspection windows. The clock still runs on the other side.
+  // The press closest to the clock answers first in either orientation.
   for (let i = 0; i < 4; i++) {
     const x = 278 + 27 * i;
+    const age = ticks - pressAnswers[3 - i], awake = age >= 0;
+    const stir = awake && age < 88 && !signalMotion.matches
+      ? Math.round(4 * Math.sin(age * Math.PI / 88)) : 0;
     const skin = ["#dcab93", "#e08869", "#ba8259", "#edbc94"][i];
     const coat = ["#9789bc", "#409292", "#b8767e", "#5994b7"][i];
     b(x - 13, -91, 26, 83, BA);
     b(x - 12, -90, 24, 81, "#48637a");
     b(x - 10, -85, 20, 66, "#10273e");
     b(x - 9, -84, 18, 61, "#194358");
-    b(x - 8, -79, 16, 51, "#20596b");
+    b(x - 8, -79, 16, 51, awake ? "#7e4749" : "#20596b");
     for (const dir of [-1, 1]) {
       b(x + dir * 4 - 2, -42, 5, 16, "#142337");
       b(x + dir * 4 - 3, -29, 6, 4, BA);
-      b(x + dir * 7 - 1, -55, 3, 11, coat);
+      b(x + dir * 7 - 1, -55 - stir, 3, 11, coat);
+      b(x + dir * 7 - 1, -44 - stir, 3, 3, skin);
     }
-    const y = -68 + (i % 3) * 2;
+    const y = -68 + (i % 3) * 2 - (awake ? 2 : 0) - stir;
     b(x - 6, y, 12, 12, BA);
     b(x - 5, y + 3, 10, 9, skin);
     b(x - 6, y, 12, 4, ["#4c4557", "#965b36", "#342c40", "#95a9ab"][i]);
     b(x - 6, y + 3, 2, 3, "#583c50");
     b(x + 4, y + 3, 2, 3, "#583c50");
-    b(x - 4, y + 7, 3, 1, BA);
-    b(x + 2, y + 7, 3, 1, BA);
+    for (const dx of [-4, 2]) {
+      if (awake) b(x + dx, y + 6, 3, 3, "#fff9db");
+      b(x + dx + (awake ? 1 : 0), y + 7, awake ? 1 : 3, awake ? 2 : 1, BA);
+    }
     b(x - 1, y + 10, 3, 1, "#583c50");
     b(x - 6, y + 12, 13, -39 - y - 12, coat);
     b(x - 6, y + 12, 13, 2, "#c0916d");
@@ -208,10 +214,10 @@ function frostPersonnel(ctx, room) {
     b(x - 9, -83, 2, 59, "#a2efff8d");
     line(x - 7, -47, x + 7, -61, "#d0ffff42", 2);
     line(x - 7, -43, x + 7, -57, "#ddffff66");
-    b(x - 7, -88, 14, 2, "#a8fffa");
+    b(x - 7, -88, 14, 2, awake ? "#ff8a68" : "#a8fffa");
     b(x - 8, -17, 16, 5, BA);
-    b(x - 6, -16, 4, 2, "#e67662");
-    glow(x, -82, 23, "#60f5ff59");
+    b(x - 6, -16, awake ? 12 : 4, 2, awake ? "#ffb059" : "#e67662");
+    glow(x, -82, 23, awake ? "#ff6d595c" : "#60f5ff59");
   }
   b(373, -76, 30, 75, BA);
   b(375, -74, 26, 71, "#8d5943");
@@ -231,6 +237,50 @@ function frostPersonnel(ctx, room) {
   b(265, -110, 70, 16, BA);
   b(267, -108, 66, 12, "#1c344b");
   frostLabel(ctx, room, 300, -105, "OFF SHIFT", "#c5e1ea");
+}
+
+function drawPunchRack(ctx, room, ticks) {
+  const { box: b, glow } = X(ctx);
+  const fixed = signalMotion.matches;
+  // The shutter slides over OFF SHIFT. Its four slots line up with the
+  // workers. The clock's own gold card stands outside the rack.
+  const travel = fixed ? 1 : Gq((ticks - 42) / 123, 0, 1);
+  const rack = Math.round(113 * travel * travel * (3 - 2 * travel));
+  if (rack) {
+    b(374 - rack, -117, rack, 25, BA);
+    b(375 - rack, -116, rack - 1, 23, "#465673");
+    for (let i = 0; i < 4; i++) {
+      const x = 279 + 27 * i + 113 - rack;
+      if (x + 12 > 374) continue;
+      b(x - 13, -115, 26, 22, "#1a273e");
+      b(x - 10, -110, 20, 3, BA);
+      b(x - 10, -107, 20, 1, "#47596d");
+    }
+    b(375 - rack, -116, rack - 1, 2, "#b2cbdb");
+    b(375 - rack, -95, rack - 1, 2, "#627c9a");
+    b(374 - rack, -116, 5, 23, "#778faa");
+    for (let i = 3; i < rack; i += 9) b(374 - i, -116, 2, 1, "#2c3548");
+  }
+  for (let n = -1; n < 4; n++) {
+    const age = ticks - (n < 0 ? 0 : pressAnswers[n]);
+    if (age < 0) continue;
+    const gold = n < 0, x = gold ? 388 : 359 - n * 27;
+    const feed = fixed ? 0 : Math.round(14 * Math.max(0, 1 - age / 27) ** 2);
+    const y = (gold ? -104 : -113) + (gold ? feed : -feed);
+    if (gold) {
+      b(373, -83, 30, 8, BA);
+      b(374, -81, 28, 4, "#c98e52");
+    }
+    b(x - 13, y, 26, 20, BA);
+    b(x - 12, y + 1, 24, 18, gold ? "#ffbe48" : "#a92e32");
+    b(x - 12, y + 1, 24, 2, gold ? "#ffed99" : "#ff7652");
+    b(x - 12, y + 14, 24, 1, gold ? "#c5792a" : "#ec5640");
+    for (const dx of [-10, -7, -4, 3, 7, 9]) b(x + dx, y + 16, 1, 2, BA);
+    frostLabel(ctx, room, x, y + 5, "0471", gold ? "#3d2423" : "#fff3c9");
+    b(x - 5, y - 2, 10, 4, BA);
+    b(x - 4, y - 1, 8, 2, "#aabeca");
+    if (!fixed && age < 40) glow(x, y + 9, 43 - age, gold ? "#ffe06063" : "#ff472459");
+  }
 }
 
 function frostShell(room) {
@@ -386,7 +436,7 @@ function frostShell(room) {
   return ctx.canvas;
 }
 
-function drawPlantController(ctx, room, seconds) {
+function drawPlantController(ctx, room, seconds, frost) {
   const { box: b, line, glow } = X(ctx);
   const mode = room.mode ?? room.next;
   const hot = mode === "heat", colour = hot ? "#ff9c4a" : "#6aeaff";
@@ -429,9 +479,15 @@ function drawPlantController(ctx, room, seconds) {
     }
   }
   if (room.id === 2) {
-    const angle = seconds * Math.PI / 30;
+    const ticks = frost?.punch >= 0 ? frost.punch : frost?.punched ? 840 : -1;
+    if (ticks >= 0) {
+      frostPersonnel(ctx, room, ticks);
+      drawPunchRack(ctx, room, ticks);
+    }
+    const angle = ticks < 0 ? seconds * Math.PI / 30 : 0;
     line(388, -58, 388 + room.dir * Math.round(8 * Math.sin(angle)),
       -58 - Math.round(8 * Math.cos(angle)), "#ba332c");
+    if (ticks >= 0) return;
   }
   // The hatch warning hangs above the deck, clear of the service ladder.
   const level = room.id === 2 ? -115 : -66;
@@ -451,12 +507,12 @@ function drawRefrigeration(ctx, game, seconds, left, top, width, height) {
     ctx.translate(x, y);
     ctx.scale(room.dir, 1);
     ctx.drawImage(frostShell(room), -72, -192);
-    drawPlantController(ctx, room, time);
+    drawPlantController(ctx, room, time, game.network.frost);
     ctx.restore();
   }
 }
 
-function blindFlange(ctx, x, y) {
+function blindFlange(ctx, x, y, game) {
   const { box: b, line, glow } = X(ctx);
   ctx.save();
   ctx.translate(x, y);
@@ -485,6 +541,30 @@ function blindFlange(ctx, x, y) {
   returnLettering(ctx, 0, -44, "2500 M", gg);
   for (const dx of [-33, 30]) b(dx, -42, 3, 3, YE);
   glow(0, -42, 47, "#ffc4654d");
+  const frost = game.network.frost;
+  if (frost?.listen >= 0 || frost?.listened) {
+    const ticks = frost.listen >= 0 ? frost.listen : 384;
+    // A brass listening patch catches the light with each knock. Leave
+    // three polished studs on the bracket after the last reply.
+    for (const [r, ink] of [[13, "#a75728"], [12, "#d59845"], [11, "#8d5427"]])
+      XE(ctx, 0, 0, r, r, ink);
+    line(-8, 0, 0, -8, "#ffcd76", 2);
+    line(-6, 4, 4, -6, "#e89f51");
+    for (let i = 0; i < 3; i++) {
+      const dx = (i - 1) * 7, age = ticks - pipeAnswers[i];
+      b(dx - 2, -2, 5, 5, "#4c2b24");
+      b(dx - 1, -1, 3, 3, age >= 0 ? "#fff3a0" : "#b67844");
+      if (age < 0 || age > 46 || signalMotion.matches) continue;
+      ctx.save();
+      ctx.globalAlpha = 1 - age / 46;
+      glow(0, 0, 40, "#ffd460ae");
+      for (let j = 0; j < 72; j++) {
+        const theta = Math.PI * j / 36, r = 21 + age / 2;
+        b(Math.cos(theta) * r, Math.sin(theta) * r, 2, 2, "#ffde7f");
+      }
+      ctx.restore();
+    }
+  }
   ctx.restore();
 }
 
@@ -493,6 +573,7 @@ function blindFlange(ctx, x, y) {
 function drawFrostPipe(ctx, game, left, top, width, height) {
   const { box: b, line, glow } = X(ctx);
   const plants = game.network.plants;
+  const phase = signalMotion.matches ? 24 : Math.floor(game.clock * 30) % 48;
   for (const { x1, y1, x2, y2 } of refrigerationPipe(plants)) {
     const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1);
     const length = Math.abs(x2 - x1) + Math.abs(y2 - y1);
@@ -511,6 +592,14 @@ function drawFrostPipe(ctx, game, left, top, width, height) {
         }
       } else {
         frostDuct(ctx, x + (dy ? 8 : 0), y + (dx ? 8 : 0), 16, !!dy);
+        // Each travelling collar spans its tile boundary as the fluid advances.
+        for (let k = 0; k < Y; k++) {
+          const i = (n * Y + k + 48 - phase) % 48;
+          if (i > 5) continue;
+          const at = dx < 0 ? Y - 1 - k : k;
+          const metal = [BA, "#677e9b", "#fff4aa", "#ffae38", "#b56122", BA][i];
+          b(x + (dx ? at : 1), y + (dx ? 1 : at), dx ? 1 : 14, dx ? 14 : 1, metal);
+        }
         if (n % 5 === 2) {
           b(x + 1, y + 1, 14, 14, BA);
           b(x + 2, y + 2, 12, 12, "#aa6630");
@@ -529,5 +618,5 @@ function drawFrostPipe(ctx, game, left, top, width, height) {
   }
   const last = plants[2], x = (last.hatch + 4.5) * Y, y = (last.end - 1.5) * Y;
   if (x + 46 > left && x - 46 < left + width && y + 24 > top && y - 52 < top + height)
-    blindFlange(ctx, x, y);
+    blindFlange(ctx, x, y, game);
 }

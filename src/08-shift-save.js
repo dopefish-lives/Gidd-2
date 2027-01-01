@@ -1889,8 +1889,10 @@ class NA extends ti {
   }
   lens = !1;
   counterweight = !1;
+  collar = false;
+  array = false;
   get climbSpeed() {
-    return super.climbSpeed * (this.counterweight ? Do : 1);
+    return super.climbSpeed * (this.counterweight ? Do : 1) + (this.array ? 8 * Y : 0);
   }
   get scanBonus() {
     return this.lens ? io : 0;
@@ -2407,7 +2409,9 @@ class NA extends ti {
       return !1;
     if (this.drillLost) return A === gA.drill && V === gA.deck;
     if ((this.blockAt(A, V).minPenetration ?? 0) > this.drillPenetration) {
-      if (this.tile(A, V) === FROST_CASE)
+      if (this.tile(A, V) === FROST_CASING)
+        this.bitWarning = "Casing · Requires a wolfram tip.";
+      else if (this.tile(A, V) === FROST_CASE)
         this.bitWarning = "Blasting case · Requires steel.";
       else if (freightCase(this.tile(A, V)))
         this.bitWarning = "Freight case · Requires steel.";
@@ -2600,7 +2604,7 @@ class NA extends ti {
   recordDamage(A, V = "impact") {
     if (this.stage !== "done") return super.recordDamage(A);
     if (this.immunity > 0) return;
-    const q = V !== "impact" && this.protection[V],
+    const q = V === "impact" ? this.collar : this.protection[V],
       g = Math.ceil(A * (1 - yI) * (q ? 1 - UB : 1));
     (this.hp = Math.max(0, this.hp - g)),
       (this.immunity = 1.15),
@@ -2776,6 +2780,10 @@ class NA extends ti {
     markSecondCrossing(this);
     if (this.network) {
       frostTick(this);
+      if (this.network.frost) {
+        sumpTick(this);
+        clockTick(this);
+      }
       if (!this.network.lastSurvey && this.depth >= 2500)
         this.network.lastSurvey = { x: Math.floor(this.x / Y), y: t + 2500 };
     }
@@ -2875,12 +2883,15 @@ class NA extends ti {
   fitted(A) {
     return A === "lining" ? this.works.lined : this[A];
   }
+  fittingAvailable(key) {
+    return !this.fitted(key) && (!zg[key]?.drawing || !!this.network?.frost?.[key]);
+  }
   canFit(A, V) {
     return (
       this.stage === "done" &&
       this.works.built &&
       this.atBench &&
-      !this.fitted(A) &&
+      this.fittingAvailable(A) &&
       zg[A].parts.every(([q, g]) => tq(this, q, V) >= g)
     );
   }
@@ -3326,6 +3337,8 @@ class NA extends ti {
       works: this.works,
       lens: this.lens,
       counterweight: this.counterweight,
+      collar: this.collar,
+      array: this.array,
       zone: this.zone,
       logs: this.logs,
       logged: this.logged,
@@ -3517,7 +3530,7 @@ class NA extends ti {
     (g.zone = q.zone), (g.logs = q.logs), (g.logged = q.logged);
     const w = [];
     g.works = lB.restore(q.works, w);
-    for (const K of ["lens", "counterweight"]) {
+    for (const K of ["lens", "counterweight", "collar", "array"]) {
       if (q[K] !== void 0 && typeof q[K] != "boolean")
         throw Error("Invalid fitting");
       g[K] = q[K] ?? !1;

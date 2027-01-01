@@ -975,6 +975,8 @@ class _a {
             });
         continue;
       }
+      if (V.type === "lineSound" || V.type === "lineDone" ||
+          V.type === "parcelRelease" || V.type === "icePlan") continue;
       if (V.type === "iceStop" ||
           V.type === "frostCase" || V.type === "frostHatch") continue;
       if (V.type === "knock" || V.type === "burrow")
@@ -1416,8 +1418,11 @@ class _a {
           }
       }
       drawSpans(U, A, a);
-      if (A.network.plants?.length && A.depth >= 1960)
+      if (A.network.plants?.length && A.depth >= 1960) {
         drawFrostPipe(U, A, W, m, D, G);
+        drawFrostGalleries(U, A, W, m, D, G, a);
+        drawSump(U, A, W, m, D, G, a);
+      }
       for (const F of A.network.facilities.rooms)
         if (!F.recycled && !((F.y - 2) * Y > m + G || F.y * Y < m))
           for (const e of F.leads)

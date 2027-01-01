@@ -164,6 +164,7 @@ const Y = 16,
   FREIGHT_CASE = 74,
   ICE = 77,
   FROST_CASE = 78,
+  FROST_CASING = 79,
   XV = {
     pump: 63,
     pipe: 64,
@@ -223,6 +224,7 @@ const nB = (E) => MC.find((A) => Wq[A] === E),
   },
   yE = new Map([
     [ICE, { name: "Ice", hp: 3, color: "#84e3ff" }],
+    [FROST_CASING, { name: "Casing", hp: 6, minPenetration: 30, color: "#e29750", drop: VA }],
     [FROST_CASE, { name: "Blasting case", hp: 4, minPenetration: 20, color: "#ffd85f" }],
     ...["Ladder case", "Seismic case", "Checkpoint case"].map((name, id) =>
       [FREIGHT_CASE + id, { name, hp: 4, minPenetration: 20, color: "#ff963d" }]),

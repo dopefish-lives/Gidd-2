@@ -909,6 +909,13 @@ function Ra(E, A) {
       for (const g of [0, 2]) for (const M of [0, 1]) q(0, g, M, !1, 1);
       q(0, 1, 2, !1, 1), q(1, 1, 1);
       break;
+    case "collar":
+      q(0, 0, 1, false, 1), q(1, 1, 1), q(0, 2, 1, false, 1);
+      break;
+    case "array":
+      for (const x of [0, 2]) q(0, x, 0, false, 2);
+      q(1, 1, 1);
+      break;
     case "counterweight":
       for (const g of [0, 2]) q(1, g, 0, !1, 1);
       for (let g = 0; g < 3; g++) q(0, 1, g, !1, 1);
@@ -1559,7 +1566,7 @@ function Ja(E, A) {
   const B = [];
   if (!V && E.works.built)
     for (const C of wo)
-      E.fitted(C) ||
+      E.fittingAvailable(C) &&
         B.push({
           ...zg[C],
           key: C,

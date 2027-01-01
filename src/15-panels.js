@@ -1127,6 +1127,20 @@ function za(E, A, V, q, g, M, B, Q, C, I, o) {
           !0,
         ),
         wA(_, "Keep playing", () => EA.close()),
+        z("Playtest starts · Clock In", "group"),
+        z("Replace this shift at the DRAIN fork, the personnel clock, or the end of the pipe. Use E or click with Hand.", "fine"),
+        wA(_, "Start at DRAIN", () => {
+          EA.close();
+          M(lineStart("drain"));
+        }),
+        wA(_, "Start at the personnel clock", () => {
+          EA.close();
+          M(lineStart("clock"));
+        }),
+        wA(_, "Start at the end plate", () => {
+          EA.close();
+          M(lineStart("plate"));
+        }),
         z("Playtest starts · The refrigeration line", "group"),
         z("Replace this shift at 2,000 m. Jump east to the blue pipe, then hold S. Follow the amber brackets to 2,500 m.", "fine"),
         wA(_, "Start at the ice shelf", () => {

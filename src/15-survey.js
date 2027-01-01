@@ -94,6 +94,9 @@ const surveyIcons = {
   second: ["#87ffea", [8, 8, 127, 62, 28, 54, 65]],
   survey: ["#ffe094", [8, 8, 127, 62, 28, 54, 65]],
   plant: ["#80e5ff", [8, 42, 28, 127, 28, 42, 8]],
+  punch: ["#ff9078", [62, 65, 73, 79, 65, 62, 0]],
+  plate: ["#ffcc6d", [0, 28, 34, 107, 34, 28, 0]],
+  parcel: ["#89efcb", [0, 127, 73, 127, 73, 73, 127]],
   works: ["#c08bff", [65, 65, 85, 127, 127, 119, 119]],
   freight: ["#ffac53", [62, 65, 127, 73, 65, 65, 127]],
   shaft: ["#f5b668", [62, 20, 34, 65, 127, 62, 34]],
@@ -187,6 +190,14 @@ function surveyLocations(game) {
     add("second", "Second kilometre", net.second.x, net.second.y, "2,000 m · First crossing");
   if (net.lastSurvey)
     add("survey", "End of the line", net.lastSurvey.x, net.lastSurvey.y, "2,500 m · First crossing");
+  if (net.frost?.punched)
+    add("punch", "Personnel clock", clockPosition(game).x, net.plants[2].y, "Punched · 0471");
+  if (net.frost?.listened)
+    add("plate", "Blind flange", platePosition(game).x, net.plants[2].end, "Three knocks");
+  if (net.frost?.array) {
+    const parcel = parcelPosition(game);
+    add("parcel", "Maintenance parcel", parcel.x, parcel.y, "Ladder array · Collected", true);
+  }
   for (const p of net.plants)
     if (p.reached)
       add("plant", p.name, p.x + 3 * p.dir, p.y,

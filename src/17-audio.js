@@ -366,6 +366,11 @@ class AK {
     const industrial = game && worksiteRevealed(game);
     let pickup = industrial && game.loosePickup;
     for (const V of A) {
+      if (V.type === "lineSound") {
+        playLineSound(this.context, game, V);
+        continue;
+      }
+      if (V.type === "lineDone" || V.type === "parcelRelease" || V.type === "icePlan") continue;
       if (V.type === "ice") {
         iceSound.hit(this.context, game, V);
         continue;

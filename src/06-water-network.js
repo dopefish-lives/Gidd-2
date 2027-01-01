@@ -356,6 +356,7 @@ class GM {
         this.streambed = carveStreambed(A, V, this);
         installFreightLines(A, this);
         installRefrigeration(this, V);
+        installLineRecords(this, A);
       }
     }
   }

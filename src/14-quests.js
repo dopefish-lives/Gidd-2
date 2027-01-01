@@ -24,6 +24,9 @@ function packObjectives(shift) {
     const goal = shift.nextGoal;
     if (shift.network?.second && !shift.network.lastSurvey)
       add("The refrigeration line", "Follow the coolant pipe to 2,500 m. Run a compressor for 6 seconds to connect its lift.");
+    for (const key of ["collar", "array"])
+      if (shift.network?.frost?.[key] && !shift.fitted(key))
+        add(zg[key].name, "Drawing recovered · Install at a bench.");
     if (returnQuest(shift)) {
       const bearing = shift.network.facilities.rooms
         .filter((r) => r.works)
