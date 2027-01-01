@@ -51,11 +51,11 @@ with sync_playwright() as pw:
     assert "pinnedPatterns" not in practice and not practice.get("story")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"lines", save])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-clockin');
+        localStorage.removeItem('gidd-2/restored/connected-45-wires');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    migrated = json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"clockin"))
+    migrated = json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"wires"))
     for field in ("ground", "network", "x", "y", "collected", "career", "levels", "heard"):
         assert migrated[field] == practice[field], field
     expect(page.locator("#depth")).to_contain_text("37 m")

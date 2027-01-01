@@ -1,4 +1,4 @@
-"""Restore Clock In and export the reproducible seed 6 ice shelf practice shift."""
+"""Verify Clock In and the reproducible seed 6 ice shelf practice shift."""
 import json
 from pathlib import Path
 import shutil
@@ -102,6 +102,4 @@ with sync_playwright() as pw:
     assert not any(log[k] for k in ("array", "collar", "listened", "punched", "released", "returned"))
     assert not errors, errors
     browser.close()
-
-build.with_name(f"Gidd-2-{version}-practice.json").write_text(save)
-print("Exported the clean ice shelf practice save")
+print("Verified the clean ice shelf practice save")

@@ -76,6 +76,7 @@ assert all(name not in built for name in (b"window.clock135", b"testWorks135", b
 assert b"window.lines136" not in built and b"testStreambed136" not in built
 assert all(name not in built for name in (
     b"window.seam137", b"window.guidance137", b"testGuidance137", b"testPin137", b"testFactory137",
+    b"window.wires140", b"testHazards140", b"hazardHud140", b"testAlternatives140", b"testArcRoute140",
     b"window.clockin139", b"testTimeClock139", b"testSump139", b"testGalleries139",
     b"window.refrigeration138", b"testFrost138", b"testTerrain138",
 ))

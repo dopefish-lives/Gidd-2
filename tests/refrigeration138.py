@@ -60,12 +60,12 @@ with sync_playwright() as pw:
     prefix = "gidd-2/restored/connected-45-"
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"seam", raw])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-clockin');
+        localStorage.removeItem('gidd-2/restored/connected-45-wires');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
     def saved():
-        return json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"clockin"))
+        return json.loads(page.evaluate("key => localStorage.getItem(key)", prefix+"wires"))
     migrated = saved()
     for field in ("ground", "network", "water", "explored", "levels", "x", "y"):
         assert migrated[field] == practice[field], field

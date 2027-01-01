@@ -65,5 +65,6 @@ test: check
 	python3 tests/seam137.py
 	python3 tests/refrigeration138.py
 	python3 tests/clockin139.py
+	python3 tests/wires140.py
 backup: test
 	bash tools/backup.sh

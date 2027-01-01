@@ -63,7 +63,7 @@ with sync_playwright() as pw:
 
     def changed(channel):
         # Check the immediate save while the receiver still holds the shift.
-        saved = json.loads(read("clockin"))
+        saved = json.loads(read("wires"))
         assert saved["broadcast"]["channel"] == channel
         assert saved["scenery"] == {"warning": 360, "collapse": 720}
         inspect(channel)
@@ -91,11 +91,11 @@ with sync_playwright() as pw:
     old = page.evaluate("air132.previous()")
     page.evaluate("([key,data]) => localStorage.setItem(key,data)", [prefix+"system", old])
     page.add_init_script("""if (!sessionStorage.migrated) {
-        localStorage.removeItem('gidd-2/restored/connected-45-clockin');
+        localStorage.removeItem('gidd-2/restored/connected-45-wires');
         sessionStorage.migrated = 'yes';
     }""")
     page.reload()
-    before, migrated = json.loads(old), json.loads(read("clockin"))
+    before, migrated = json.loads(old), json.loads(read("wires"))
     for field in ("network", "scenery", "broadcast", "career", "credits", "ground", "x", "y", "heard"):
         assert migrated[field] == before[field], field
     assert "channel" not in migrated["broadcast"] and "boatFinn" in migrated["heard"]
